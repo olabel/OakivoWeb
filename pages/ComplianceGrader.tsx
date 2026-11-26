@@ -151,7 +151,7 @@ export const ComplianceGrader: React.FC = () => {
 
               <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link
-                  to="/contact"
+                  to="/booking"
                   className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-mono font-bold text-xs uppercase tracking-wider transition-colors shadow-lg shadow-cyan-500/20"
                 >
                   <span>{isFr ? 'Planifier une Remise à Niveau' : 'Schedule Hardening Architecture Review'}</span>

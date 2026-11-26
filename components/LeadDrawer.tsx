@@ -9,9 +9,19 @@ interface LeadDrawerProps {
   isOpen: boolean;
   onClose: () => void;
   defaultTopic?: string;
+  defaultFocus?: string;
 }
 
-const LeadDrawer: React.FC<LeadDrawerProps> = ({ isOpen, onClose, defaultTopic }) => {
+const VALID_FOCUS_AREAS = [
+  'Speed-to-Lead & Lead Capture (< 90s)',
+  'Automated Quote Resurrection & Revival',
+  'Zero-Typing Receipt & Invoice Sync',
+  'Digital Experiences & Web Software Studio',
+  'Executive Advisory & Applied Systems Deployment',
+  'Modern ERP Implementation & Migration'
+] as const;
+
+const LeadDrawer: React.FC<LeadDrawerProps> = ({ isOpen, onClose, defaultTopic, defaultFocus }) => {
   const { t, language } = useLanguage();
   const isFr = language === 'fr';
 
@@ -19,7 +29,7 @@ const LeadDrawer: React.FC<LeadDrawerProps> = ({ isOpen, onClose, defaultTopic }
     name: '',
     email: '',
     company: '',
-    focusArea: 'AI Speed-to-Lead & Lead Capture (< 90s)',
+    focusArea: 'Speed-to-Lead & Lead Capture (< 90s)',
     bottleneck: ''
   });
   const [honeypot, setHoneypot] = useState('');
@@ -27,13 +37,30 @@ const LeadDrawer: React.FC<LeadDrawerProps> = ({ isOpen, onClose, defaultTopic }
   const [errors, setErrors] = useState<Partial<Record<keyof typeof formData, string>>>({});
 
   React.useEffect(() => {
-    if (defaultTopic && isOpen) {
-      setFormData(prev => ({
+    if (!isOpen) return;
+    setFormData(prev => {
+      let nextFocus = prev.focusArea;
+      if (defaultFocus) {
+        const matched = VALID_FOCUS_AREAS.find(
+          opt => opt.toLowerCase() === defaultFocus.toLowerCase()
+        );
+        if (matched) {
+          nextFocus = matched;
+        } else if (defaultFocus.toLowerCase().includes('advisory') || defaultFocus.toLowerCase().includes('consultation')) {
+          nextFocus = 'Executive Advisory & Applied Systems Deployment';
+        } else if (defaultFocus.toLowerCase().includes('quote')) {
+          nextFocus = 'Automated Quote Resurrection & Revival';
+        } else if (defaultFocus.toLowerCase().includes('invoice') || defaultFocus.toLowerCase().includes('erp') || defaultFocus.toLowerCase().includes('workflow')) {
+          nextFocus = 'Zero-Typing Receipt & Invoice Sync';
+        }
+      }
+      return {
         ...prev,
-        bottleneck: prev.bottleneck ? prev.bottleneck : defaultTopic
-      }));
-    }
-  }, [defaultTopic, isOpen]);
+        focusArea: nextFocus,
+        bottleneck: defaultTopic && !prev.bottleneck ? defaultTopic : prev.bottleneck
+      };
+    });
+  }, [defaultTopic, defaultFocus, isOpen]);
 
   const handleReset = () => {
     setStatus('idle');
@@ -41,7 +68,7 @@ const LeadDrawer: React.FC<LeadDrawerProps> = ({ isOpen, onClose, defaultTopic }
       name: '', 
       email: '', 
       company: '', 
-      focusArea: 'AI Speed-to-Lead & Lead Capture (< 90s)',
+      focusArea: 'Speed-to-Lead & Lead Capture (< 90s)',
       bottleneck: '' 
     });
     setErrors({});

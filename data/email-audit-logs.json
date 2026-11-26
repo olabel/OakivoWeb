@@ -1,5 +1,37 @@
 [
   {
+    "id": "log_1795714277567_19ysk",
+    "timestamp": "2026-11-26T17:31:17.567Z",
+    "type": "client_lead",
+    "recipient": "test@example.com (Mirrored to olabel@gmail.com)",
+    "sender": "Oakivo Security <onboarding@resend.dev>",
+    "subject": "Inquiry Received: Oakivo Cloud Security & Architecture Advisory (Consultation)",
+    "provider": "resend",
+    "status": "sandbox_mode",
+    "resendMessageId": "01a218e9-609e-7801-b592-e9a0fd3c0fa2",
+    "error": "In Resend Testing Mode, client auto-reply was mirrored to olabel@gmail.com. Complete DNS verification on resend.com/domains to deliver to external inboxes.",
+    "metadata": {
+      "type": "lead",
+      "recipientEmail": "test@example.com"
+    }
+  },
+  {
+    "id": "log_1795714277443_x8z0g",
+    "timestamp": "2026-11-26T17:31:17.443Z",
+    "type": "lead_notification",
+    "recipient": "olabel@gmail.com",
+    "sender": "Oakivo Solutions <onboarding@resend.dev>",
+    "subject": "[Oakivo Lead Alert] New LEAD: Inquiry",
+    "provider": "resend",
+    "status": "sandbox_mode",
+    "resendMessageId": "01a218e9-6017-75dd-8e1f-19f34f40aa44",
+    "error": "Delivered safely via Resend (onboarding@resend.dev). Add DNS verification for custom domain at resend.com/domains.",
+    "metadata": {
+      "email": "test@example.com",
+      "_hp_trap": "bot"
+    }
+  },
+  {
     "id": "log_1791300195924_xzbh3",
     "timestamp": "2026-10-06T15:23:15.924Z",
     "type": "client_lead",

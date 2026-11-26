@@ -4,22 +4,22 @@
   xmlns:content="http://purl.org/rss/1.0/modules/content/"
   xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
-    <title>Oakivo Insights | Applied Automation, Digital Experiences &amp; Cloud Sovereignty</title>
+    <title>Oakivo Insights | Modern ERP, Workflow Automation, Digital Experiences &amp; Sovereign Cloud</title>
     <link>https://www.oakivo.com/insights</link>
-    <description>Authoritative executive research on deterministic systems, event-driven state machines, high-impact digital experiences, Canadian healthcare data sovereignty, SOC 2 compliance, and Law 25 cloud security by Oakivo Solutions.</description>
+    <description>Executive research on agentic commerce, modern ERP architectures, quote-to-cash workflow automations, bespoke digital experiences, Canadian healthcare data sovereignty, and cloud security by Oakivo Solutions.</description>
     <language>en-ca</language>
     <copyright>Copyright 2026 Oakivo Solutions Inc. All rights reserved.</copyright>
-    <managingEditor>hello@oakivo.com (Oakivo Editorial Board)</managingEditor>
+    <managingEditor>hello@oakivo.com (Oakivo Editorial Team)</managingEditor>
     <webMaster>hello@oakivo.com (Oakivo Webmaster)</webMaster>
-    <lastBuildDate>Thu, 22 Oct 2026 19:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 26 Nov 2026 17:30:35 GMT</lastBuildDate>
     <atom:link href="https://www.oakivo.com/feed.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title><![CDATA[Deterministic Systems vs. Stochastic Agents: Why 74% of Enterprise Automation Pilots Fail to Scale, and the Architectural Shift to Event-Driven State Machines]]></title>
+      <title><![CDATA[Deterministic Systems vs. Stochastic Agents: Why 74% of Enterprise Automation Pilots Stall at Proof-of-Concept, and the Architectural Shift to Event-Driven State Machines]]></title>
       <link>https://www.oakivo.com/insights/deterministic-systems-vs-stochastic-agents-enterprise-automation-2026</link>
       <guid isPermaLink="true">https://www.oakivo.com/insights/deterministic-systems-vs-stochastic-agents-enterprise-automation-2026</guid>
       <pubDate>Thu, 22 Oct 2026 00:00:00 GMT</pubDate>
       <author><![CDATA[Oakivo Executive Systems Practice & KPMG-Benchmarked Engineering Group]]></author>
-      <description><![CDATA[According to KPMG and Gartner benchmarks, 74% of corporate autonomous agent deployments remain trapped in proof-of-concept limbo. An in-depth executive briefing on compounding probabilistic error cascades, verified Canadian mid-market case studies, and how decoupled event-driven state machines deliver verified operating yield without unmitigated risk.]]></description>
+      <description><![CDATA[Enterprise leadership in 2026 is confronting the hangover of generative buzz: 74% of corporate autonomous agent deployments fail to reach production due to compounding probabilistic drift, lack of deterministic state control, and regulatory exposure under PIPEDA and Quebec Law 25. Here is the operational analysis from KPMG and Gartner benchmarks, alongside three Canadian mid-market case studies demonstrating how event-driven state machines, human authorization air-gaps, and domestic sovereign enclaves deliver verified operating yield without unmitigated risk.]]></description>
       <category><![CDATA[Executive Strategy & Applied Automation]]></category>
       <enclosure url="https://www.oakivo.com/images/insights/deterministic-state-machines-enterprise-2026.jpg" type="image/jpeg" length="0" />
     </item>
@@ -34,7 +34,7 @@
       <enclosure url="https://www.oakivo.com/images/insights/small-business-ai-automation-trends-2026.jpg" type="image/jpeg" length="0" />
     </item>
     <item>
-      <title><![CDATA[The Quiet Automation Revolution: Why the Real Trend for Small Business Isn't Chatbots, but 'Invisible Plumbing']]></title>
+      <title><![CDATA[The Quiet Automation Revolution: Why the Real AI Trend for Small Business Isn’t Chatbots, but 'Invisible Plumbing']]></title>
       <link>https://www.oakivo.com/insights/small-business-ai-automation-trends-invisible-plumbing-2026</link>
       <guid isPermaLink="true">https://www.oakivo.com/insights/small-business-ai-automation-trends-invisible-plumbing-2026</guid>
       <pubDate>Mon, 19 Oct 2026 00:00:00 GMT</pubDate>

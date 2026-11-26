@@ -616,7 +616,7 @@ const SolutionDetail: React.FC = () => {
           <div className="inline-flex items-center gap-2 bg-cyan-500/10 border border-cyan-500/20 px-3.5 py-1.5 rounded-full mb-6">
             <IconComponent size={16} className="text-cyan-400" />
             <span className="text-[11px] font-mono text-cyan-400 font-bold uppercase tracking-widest">
-              {isFr ? "Intégration Clé en Main des Processus" : "Done-For-You Workflow Integration"}
+              {isFr ? "Intégration Clé en Main des Processus" : "Turnkey Workflow Integration"}
             </span>
           </div>
 
@@ -655,7 +655,7 @@ const SolutionDetail: React.FC = () => {
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {solution.benefits.map((benefit, idx) => (
-                <div key={idx} className="bg-slate-900/40 backdrop-blur-md rounded-sm border border-slate-800 rounded-2xl p-5 border border-white/10 flex items-start gap-3">
+                <div key={idx} className="bg-slate-900/40 backdrop-blur-md rounded-2xl p-5 border border-white/10 flex items-start gap-3">
                   <CheckCircle2 size={18} className="text-cyan-400 shrink-0 mt-0.5" />
                   <span className="text-xs md:text-sm text-gray-200 font-medium">{benefit}</span>
                 </div>
@@ -664,7 +664,7 @@ const SolutionDetail: React.FC = () => {
           </div>
 
           {/* Practical Case Example */}
-          <div className="bg-slate-900/40 backdrop-blur-md rounded-sm border border-slate-800 rounded-3xl p-8 border border-white/10 space-y-6">
+          <div className="bg-slate-900/40 backdrop-blur-md rounded-3xl p-8 border border-white/10 space-y-6">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <span className="text-[10px] font-mono uppercase text-cyan-400 font-bold tracking-widest">
                 {isFr ? "Étude de Cas Régionale" : "Regional Case Study"}
@@ -688,7 +688,7 @@ const SolutionDetail: React.FC = () => {
             </h2>
             <div className="space-y-4">
               {solution.faq.map((item, i) => (
-                <div key={i} className="bg-slate-900/40 backdrop-blur-md rounded-sm border border-slate-800 rounded-2xl p-6 border border-white/10 space-y-2">
+                <div key={i} className="bg-slate-900/40 backdrop-blur-md rounded-2xl p-6 border border-white/10 space-y-2">
                   <h3 className="text-base font-bold text-white">{item.question}</h3>
                   <p className="text-xs md:text-sm text-gray-400 leading-relaxed">{item.answer}</p>
                 </div>
@@ -697,7 +697,7 @@ const SolutionDetail: React.FC = () => {
           </div>
 
           {/* Final Callout */}
-          <div className="bg-slate-900/40 backdrop-blur-md rounded-sm border border-slate-800 rounded-3xl p-8 md:p-12 border border-white/10 text-center space-y-6">
+          <div className="bg-slate-900/40 backdrop-blur-md rounded-3xl p-8 md:p-12 border border-white/10 text-center space-y-6">
             <span className="text-[10px] font-mono text-cyan-400 font-bold uppercase tracking-widest block">
               {isFr ? "Passez à l'Action" : "Start"}
             </span>

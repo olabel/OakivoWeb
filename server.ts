@@ -1718,6 +1718,7 @@ Timestamp: ${new Date().toISOString()}
   // Automated XML Sitemap Generator & RSS Syndication
   app.get(['/rss.xml', '/feed.xml'], (req, res) => {
     const siteUrl = 'https://www.oakivo.com';
+    const selfFeedPath = req.path === '/feed.xml' ? '/feed.xml' : '/rss.xml';
     
     let rssItems = '';
     try {
@@ -1727,6 +1728,16 @@ Timestamp: ${new Date().toISOString()}
         const pubDateStr = new Date(post.date).toUTCString();
         const escapedContent = post.content ? post.content.replace(/]]>/g, ']]&gt;') : '';
         const escapedExcerpt = post.excerpt ? post.excerpt.replace(/]]>/g, ']]&gt;') : '';
+        const fullImageUrl = post.coverImage
+          ? post.coverImage.startsWith('http')
+            ? post.coverImage
+            : `${siteUrl}${post.coverImage.startsWith('/') ? '' : '/'}${post.coverImage}`
+          : '';
+        const mimeType = fullImageUrl.toLowerCase().endsWith('.png')
+          ? 'image/png'
+          : fullImageUrl.toLowerCase().endsWith('.webp')
+          ? 'image/webp'
+          : 'image/jpeg';
         
         rssItems += `
     <item>
@@ -1737,7 +1748,7 @@ Timestamp: ${new Date().toISOString()}
       <author><![CDATA[${post.author || 'Oakivo Research Group'}]]></author>
       <description><![CDATA[${escapedExcerpt}]]></description>
       <content:encoded><![CDATA[${escapedContent}]]></content:encoded>
-      ${post.coverImage ? `<enclosure url="${post.coverImage.replace(/&/g, '&amp;')}" type="image/jpeg" length="0" />` : ''}
+      ${fullImageUrl ? `<enclosure url="${fullImageUrl.replace(/&/g, '&amp;')}" type="${mimeType}" length="0" />` : ''}
       <category><![CDATA[${post.category}]]></category>
     </item>`;
       });
@@ -1759,7 +1770,7 @@ Timestamp: ${new Date().toISOString()}
     <managingEditor>hello@oakivo.com (Oakivo Editorial Team)</managingEditor>
     <webMaster>hello@oakivo.com (Oakivo Webmaster)</webMaster>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
-    <atom:link href="${siteUrl}/rss.xml" rel="self" type="application/rss+xml" />${rssItems}
+    <atom:link href="${siteUrl}${selfFeedPath}" rel="self" type="application/rss+xml" />${rssItems}
   </channel>
 </rss>`;
 

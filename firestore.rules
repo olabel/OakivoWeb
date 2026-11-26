@@ -10,64 +10,96 @@ service cloud.firestore {
       return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-\\.]+$');
     }
 
-    // Public insights publications
+    function isAuthenticated() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && (
+        request.auth.token.email in [
+          'olabel@gmail.com',
+          'hello@oakivo.com',
+          'contact@oakivo.com',
+          'admin@oakivo.com'
+        ] ||
+        request.auth.token.email.matches('.*@oakivo\\.com$')
+      );
+    }
+
+    // Boot-time connectivity check (no sensitive data stored)
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Public insights publications (split get/list so collection queries succeed)
     match /insights/{insightId} {
-      allow read: if isValidId(insightId);
-      allow write: if request.auth != null;
+      allow get: if isValidId(insightId);
+      allow list: if true;
+      allow write: if isAdmin();
     }
 
     // Form leads, applicants, and newsletter subscription entries
     match /entries/{entryId} {
       allow create: if isValidId(entryId) &&
+        request.resource.data.keys().hasOnly(['createdAt', 'type', 'data', 'status']) &&
         request.resource.data.type in ['lead', 'applicant', 'subscriber'] &&
-        request.resource.data.status in ['new', 'processed', 'archived'] &&
+        request.resource.data.status == 'new' &&
         request.resource.data.createdAt is string &&
-        request.resource.data.createdAt.size() <= 64;
-      allow read, update, delete: if request.auth != null;
+        request.resource.data.createdAt.size() > 0 &&
+        request.resource.data.createdAt.size() <= 64 &&
+        request.resource.data.data is map;
+      allow read, update, delete: if isAdmin();
     }
 
     // Dedicated subscribers collection
     match /subscribers/{subscriberId} {
-      allow create, update: if isValidId(subscriberId) &&
+      allow create: if isValidId(subscriberId) &&
+        request.resource.data.keys().hasAll(['email', 'subscribedAt']) &&
+        request.resource.data.keys().size() <= 6 &&
         request.resource.data.email is string &&
         request.resource.data.email.size() > 3 &&
         request.resource.data.email.size() <= 256 &&
-        request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$');
-      allow read, delete: if request.auth != null;
+        request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$') &&
+        request.resource.data.subscribedAt is string &&
+        request.resource.data.subscribedAt.size() <= 64;
+      allow read, update, delete: if isAdmin();
     }
 
     // Real-time client page view analytics telemetry
     match /analytics_events/{eventId} {
       allow create: if isValidId(eventId) &&
+        request.resource.data.keys().size() <= 16 &&
         request.resource.data.path is string &&
         request.resource.data.path.size() <= 256 &&
         request.resource.data.timestamp is string &&
         request.resource.data.timestamp.size() <= 64;
-      allow read, delete: if request.auth != null;
+      allow read, delete: if isAdmin();
     }
 
-    // Real-time automated security scans (Authenticated write only)
+    // Real-time automated security scans (Enclave read, authenticated write)
     match /security_scans/{scanId} {
-      allow read: if true;
-      allow create, update: if request.auth != null &&
+      allow get: if isValidId(scanId);
+      allow list: if true;
+      allow create, update: if isAuthenticated() &&
         isValidId(scanId) &&
         request.resource.data.target is string &&
         request.resource.data.target.size() <= 256 &&
         request.resource.data.timestamp is string &&
         request.resource.data.timestamp.size() <= 64;
-      allow delete: if request.auth != null;
+      allow delete: if isAdmin();
     }
 
-    // Real-time automated incident remediations (Authenticated write only)
+    // Real-time automated incident remediations (Enclave read, authenticated write)
     match /incident_remediations/{remediationId} {
-      allow read: if true;
-      allow create, update: if request.auth != null &&
+      allow get: if isValidId(remediationId);
+      allow list: if true;
+      allow create, update: if isAuthenticated() &&
         isValidId(remediationId) &&
         request.resource.data.title is string &&
         request.resource.data.title.size() <= 256 &&
         request.resource.data.timestamp is string &&
         request.resource.data.timestamp.size() <= 64;
-      allow delete: if request.auth != null;
+      allow delete: if isAdmin();
     }
   }
 }

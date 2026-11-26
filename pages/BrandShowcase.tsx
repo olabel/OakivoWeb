@@ -180,7 +180,7 @@ export const BrandShowcase: React.FC = () => {
         description={isFr
           ? "Explorez les concepts d'identité de marque d'Oakivo Solutions, conçus pour les entreprises du Canada atlantique recherchant l'expertise DevSecOps et d'automatisation."
           : "Explore Oakivo Solutions' brand identity concepts, designed for Atlantic Canada enterprises seeking DevSecOps, compliance, and process automation expertise."}
-        canonical="/brandshowcase"
+        canonical="/brand-identity"
       />
 
       <div className="bg-slate-950 text-white min-h-screen pt-32 pb-24 px-4 md:px-8">

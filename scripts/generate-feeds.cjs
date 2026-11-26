@@ -33,18 +33,28 @@ console.log(`Extracted ${insights.length} insight articles for RSS and Sitemap.`
 
 const siteUrl = 'https://www.oakivo.com';
 
-// 1. Generate RSS XML Feed
-let rssItemsXml = '';
-insights.forEach(post => {
-  const postUrl = `${siteUrl}/insights/${post.id}`;
-  let pubDateStr;
-  try {
-    pubDateStr = new Date(post.date).toUTCString();
-  } catch {
-    pubDateStr = new Date().toUTCString();
-  }
+// 1. Generate RSS XML Feed Helper
+const buildRssXml = (selfFileName) => {
+  let rssItemsXml = '';
+  insights.forEach(post => {
+    const postUrl = `${siteUrl}/insights/${post.id}`;
+    const fullImageUrl = post.coverImage.startsWith('http')
+      ? post.coverImage
+      : `${siteUrl}${post.coverImage.startsWith('/') ? '' : '/'}${post.coverImage}`;
+    const mimeType = fullImageUrl.toLowerCase().endsWith('.png')
+      ? 'image/png'
+      : fullImageUrl.toLowerCase().endsWith('.webp')
+      ? 'image/webp'
+      : 'image/jpeg';
 
-  rssItemsXml += `
+    let pubDateStr;
+    try {
+      pubDateStr = new Date(post.date).toUTCString();
+    } catch {
+      pubDateStr = new Date().toUTCString();
+    }
+
+    rssItemsXml += `
     <item>
       <title><![CDATA[${post.title}]]></title>
       <link>${postUrl}</link>
@@ -53,32 +63,33 @@ insights.forEach(post => {
       <author><![CDATA[${post.author}]]></author>
       <description><![CDATA[${post.excerpt}]]></description>
       <category><![CDATA[${post.category}]]></category>
-      <enclosure url="${post.coverImage.replace(/&/g, '&amp;')}" type="image/jpeg" length="0" />
+      <enclosure url="${fullImageUrl.replace(/&/g, '&amp;')}" type="${mimeType}" length="0" />
     </item>`;
-});
+  });
 
-const rssXml = `<?xml version="1.0" encoding="UTF-8" ?>
+  return `<?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0" 
   xmlns:atom="http://www.w3.org/2005/Atom"
   xmlns:content="http://purl.org/rss/1.0/modules/content/"
   xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
-    <title>Oakivo Insights | Modern ERP, Workflow Automation, Creative Web Design &amp; Cloud Security</title>
+    <title>Oakivo Insights | Modern ERP, Workflow Automation, Digital Experiences &amp; Sovereign Cloud</title>
     <link>${siteUrl}/insights</link>
-    <description>Authoritative research on modern ERP architectures, quote-to-cash workflow automations, creative website design &amp; digital exposure, Canadian healthcare data sovereignty, SOC 2 compliance, and cloud security by Oakivo Solutions.</description>
+    <description>Executive research on agentic commerce, modern ERP architectures, quote-to-cash workflow automations, bespoke digital experiences, Canadian healthcare data sovereignty, and cloud security by Oakivo Solutions.</description>
     <language>en-ca</language>
     <copyright>Copyright ${new Date().getFullYear()} Oakivo Solutions Inc. All rights reserved.</copyright>
     <managingEditor>hello@oakivo.com (Oakivo Editorial Team)</managingEditor>
     <webMaster>hello@oakivo.com (Oakivo Webmaster)</webMaster>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
-    <atom:link href="${siteUrl}/rss.xml" rel="self" type="application/rss+xml" />${rssItemsXml}
+    <atom:link href="${siteUrl}/${selfFileName}" rel="self" type="application/rss+xml" />${rssItemsXml}
   </channel>
 </rss>`;
+};
 
 // Write public/rss.xml and public/feed.xml
 const publicDir = path.join(__dirname, '..', 'public');
-fs.writeFileSync(path.join(publicDir, 'rss.xml'), rssXml.trim(), 'utf8');
-fs.writeFileSync(path.join(publicDir, 'feed.xml'), rssXml.trim(), 'utf8');
+fs.writeFileSync(path.join(publicDir, 'rss.xml'), buildRssXml('rss.xml').trim(), 'utf8');
+fs.writeFileSync(path.join(publicDir, 'feed.xml'), buildRssXml('feed.xml').trim(), 'utf8');
 console.log('Successfully written public/rss.xml and public/feed.xml');
 
 // 2. Generate Comprehensive Sitemap XML (Only Canonical, Indexable URLs - No Aliases)

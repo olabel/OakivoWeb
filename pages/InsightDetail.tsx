@@ -290,13 +290,56 @@ export const InsightDetail: React.FC = () => {
             </ReactMarkdown>
           </div>
 
+          {/* High-Conversion Reader Callout */}
+          <div className="p-7 sm:p-9 rounded-3xl bg-[#070a09] border border-[#23c694]/35 shadow-2xl relative overflow-hidden space-y-5">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+              <div className="space-y-2 max-w-xl">
+                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#23c694] font-bold block">
+                  {isFr ? 'ÉVALUATION OPÉRATIONNELLE GRATUITE' : 'APPLIED EXECUTIVE ASSESSMENT'}
+                </span>
+                <h2 className="text-xl sm:text-2xl font-display font-light text-white">
+                  {isFr
+                    ? 'Vous souhaitez appliquer ces principes à vos propres systèmes ?'
+                    : 'Evaluating this architecture for your own operations?'}
+                </h2>
+                <p className="text-xs sm:text-sm text-[#a8b0ad] font-light leading-relaxed">
+                  {isFr
+                    ? 'Obtenez un score de maturité en 60 secondes ou planifiez directement une session confidentielle de 30 minutes avec nos associés fondateurs.'
+                    : 'Benchmark your operational readiness in 60 seconds or schedule a confidential 30-minute review directly with our engineering partners.'}
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0">
+                <Link
+                  to="/booking"
+                  className="nova-outline-btn justify-center py-3 px-5 text-xs font-mono uppercase tracking-wider"
+                >
+                  <span>{isFr ? 'Planifier un Audit (30 Min)' : 'Book Discovery Session'}</span>
+                  <ArrowRight size={13} className="text-[#23c694]" />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => window.dispatchEvent(new CustomEvent('open-ai-audit-modal'))}
+                  className="px-5 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-[#dce3e0] font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                >
+                  {isFr ? 'Diagnostic Express (60s)' : 'Run 60-Sec Diagnostic'}
+                </button>
+              </div>
+            </div>
+          </div>
+
           {/* Article Footer & Consultation CTA */}
-          <footer className="pt-12 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-6">
+          <footer className="pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-6">
             <div className="text-xs font-mono text-slate-400">
               <span>{isFr ? 'Publié par le Bureau d’Ingénierie Oakivo · Dieppe (N.-B.)' : 'Authored by Oakivo Engineering Hub · Dieppe, NB'}</span>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-4 text-xs font-mono">
+              <Link
+                to="/services"
+                className="text-slate-300 hover:text-[#23c694] transition-colors"
+              >
+                {isFr ? 'Explorer Nos Services →' : 'Explore Services →'}
+              </Link>
               <Link
                 to="/booking"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-mono font-semibold text-xs uppercase tracking-wider transition-colors shadow-md"

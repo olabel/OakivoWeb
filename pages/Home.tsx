@@ -9,7 +9,6 @@ import CoreDisciplines from '../components/CoreDisciplines';
 import HumanInTheLoopPrinciple from '../components/HumanInTheLoopPrinciple';
 import SmallBizCaseStudies from '../components/SmallBizCaseStudies';
 import SmallBizFaq from '../components/SmallBizFaq';
-import SmallBizAiAuditModal from '../components/SmallBizAiAuditModal';
 import { useLanguage } from '../context/LanguageContext';
 import { db } from '../utils/database';
 
@@ -124,9 +123,6 @@ export const Home: React.FC = () => {
         }
         keywords="increase sales small business, save cost automation, reduce small business operating costs, launch new product MVP Canada, small business cyber security Canada, workflow automation small business, PIPEDA Law 25 compliance, digital experiences web studio, Atlantic Canada software developer"
       />
-
-      {/* Global Interactive AI Audit Modal */}
-      <SmallBizAiAuditModal />
 
       {/* 1. Calm, Minimalist Hero Section (Faithful to Nova Intelligence design) */}
       <DynamicHero 

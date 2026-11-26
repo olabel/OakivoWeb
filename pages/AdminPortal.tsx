@@ -1,20 +1,29 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { auth } from '../utils/firebase';
-import { signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'firebase/auth';
+import { signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged, User } from 'firebase/auth';
 import { db, DatabaseEntry } from '../utils/database';
 import { analytics, AnalyticsSummary, SEOHealthMetric, PageViewEvent } from '../utils/analytics';
 import { useLanguage } from '../context/LanguageContext';
+import { toast } from 'sonner';
 import { 
   Shield, Trash2, CheckCircle, Clock, Search, Download, LayoutDashboard, Mail, 
   Users, Briefcase, Lock, AlertCircle, Eye, X, Terminal, Code, Fingerprint, 
-  BarChart3, Globe, Smartphone, Monitor, TrendingUp, Search as SearchIcon, 
-  CheckCircle2, RefreshCw, Cpu, Zap, Activity
+  BarChart3, Globe, TrendingUp, Search as SearchIcon, 
+  CheckCircle2, RefreshCw, Zap, Activity, LogOut
 } from 'lucide-react';
 import Button from '../components/Button';
 import Logo from '../components/Logo';
 import SEO from '../components/SEO';
 import AdminAnalyticsDashboard from '../components/AdminAnalyticsDashboard';
 import EmailAuditLogSection from '../components/EmailAuditLogSection';
+
+const ADMIN_EMAILS = ['olabel@gmail.com', 'hello@oakivo.com', 'contact@oakivo.com', 'admin@oakivo.com'];
+const isAdminUser = (u: User | null): boolean => {
+  if (!u?.email) return false;
+  const email = u.email.toLowerCase();
+  return ADMIN_EMAILS.includes(email) || email.endsWith('@oakivo.com');
+};
 
 const AdminPortal: React.FC = () => {
   const { language } = useLanguage();
@@ -29,12 +38,14 @@ const AdminPortal: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'submissions' | 'email_audit' | 'analytics' | 'seo' | 'insights'>('submissions');
 
   // Security State
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [authError, setAuthError] = useState(false);
   const [authErrorMessage, setAuthErrorMessage] = useState('');
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
   // Analytics & SEO State
   const [analyticsSummary, setAnalyticsSummary] = useState<AnalyticsSummary | null>(null);
@@ -48,7 +59,8 @@ const AdminPortal: React.FC = () => {
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
-      setIsAuthenticated(!!user);
+      setCurrentUser(user);
+      setIsAuthenticated(isAdminUser(user));
       setIsLoading(false);
     });
     return () => unsubscribe();
@@ -125,11 +137,31 @@ const AdminPortal: React.FC = () => {
     setAuthError(false);
     setAuthErrorMessage('');
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      const cred = await signInWithEmailAndPassword(auth, email, password);
+      if (!isAdminUser(cred.user)) {
+        setAuthError(true);
+        setAuthErrorMessage(isFr ? 'Compte non autorisé pour le coffre administrateur.' : 'Account is not authorized for the admin vault.');
+      }
     } catch (error: any) {
       setAuthError(true);
       setAuthErrorMessage(error.message || (isFr ? 'Échec de l\'authentification' : 'Authentication failed'));
       setPassword('');
+    }
+  };
+
+  const handleGoogleAuth = async () => {
+    setAuthError(false);
+    setAuthErrorMessage('');
+    try {
+      const provider = new GoogleAuthProvider();
+      const cred = await signInWithPopup(auth, provider);
+      if (!isAdminUser(cred.user)) {
+        setAuthError(true);
+        setAuthErrorMessage(isFr ? 'Ce compte Google ne dispose pas des privilèges administrateur Oakivo.' : 'This Google account does not have Oakivo admin privileges.');
+      }
+    } catch (error: any) {
+      setAuthError(true);
+      setAuthErrorMessage(error.message || (isFr ? 'Échec de la connexion Google' : 'Google Sign-In failed'));
     }
   };
 
@@ -142,14 +174,17 @@ const AdminPortal: React.FC = () => {
   };
 
   const handleDelete = async (id: string) => {
-    const confirmMsg = isFr 
-      ? 'Supprimer définitivement cet actif de renseignement du Coffre ?' 
-      : 'Permanently wipe this intelligence asset from the Vault?';
-    if (confirm(confirmMsg)) {
-      await db.deleteEntry(id);
-      loadEntries();
-      if (selectedEntry?.id === id) setSelectedEntry(null);
+    if (confirmDeleteId !== id) {
+      setConfirmDeleteId(id);
+      toast.info(isFr ? 'Cliquez à nouveau sur Supprimer pour confirmer.' : 'Click Delete again within 5 seconds to confirm.');
+      setTimeout(() => setConfirmDeleteId(prev => (prev === id ? null : prev)), 5000);
+      return;
     }
+    setConfirmDeleteId(null);
+    await db.deleteEntry(id);
+    toast.success(isFr ? 'Entrée supprimée du coffre.' : 'Entry permanently removed from Vault.');
+    loadEntries();
+    if (selectedEntry?.id === id) setSelectedEntry(null);
   };
 
   const filteredEntries = entries.filter(e => {
@@ -173,62 +208,96 @@ const AdminPortal: React.FC = () => {
     return (
       <div className="min-h-screen bg-[#020504] flex items-center justify-center p-6 relative overflow-hidden font-sans">
         <SEO title="Strategy Vault | Oakivo Admin" description="Restricted command portal." noindex={true} />
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-oakivo-secondary/10 rounded-full blur-[160px] -mr-40 -mt-40"></div>
-        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-oakivo-blue/5 rounded-full blur-[140px] -ml-40 -mb-40"></div>
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#23c694]/10 rounded-full blur-[160px] -mr-40 -mt-40"></div>
+        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#0f5e4a]/15 rounded-full blur-[140px] -ml-40 -mb-40"></div>
         
-        <div className="max-w-md w-full bg-white rounded-[48px] p-12 shadow-[0_50px_100px_rgba(0,0,0,0.5)] relative z-10 border border-white/10 animate-fade-in-up">
-           <div className="flex flex-col items-center mb-12">
-              <div className="w-20 h-20 bg-oakivo-primary rounded-3xl flex items-center justify-center mb-8 shadow-2xl">
+        <div className="max-w-md w-full bg-white text-slate-900 rounded-[40px] p-10 md:p-12 shadow-[0_50px_100px_rgba(0,0,0,0.5)] relative z-10 border border-white/10">
+           <div className="flex flex-col items-center mb-8">
+              <div className="w-20 h-20 bg-black rounded-3xl flex items-center justify-center mb-6 shadow-2xl">
                 <Logo className="w-12 h-12" />
               </div>
-              <h1 className="text-3xl font-serif-display font-bold text-oakivo-primary">
+              <h1 className="text-3xl font-display font-bold text-black">
                 {isFr ? 'Coffre Stratégique' : 'Strategy Vault'}
               </h1>
-              <p className="text-gray-400 text-[10px] font-black uppercase tracking-[0.4em] mt-3">
-                {isFr ? 'Accès Tactique Requis' : 'Tactical Access Required'}
+              <p className="text-gray-400 text-[10px] font-black uppercase tracking-[0.4em] mt-2">
+                {isFr ? 'Accès Administrateur Requis' : 'Executive Admin Access'}
               </p>
            </div>
 
-           <form onSubmit={handleAuth} className="space-y-6">
+           {currentUser && !isAdminUser(currentUser) && (
+             <div className="mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-mono space-y-3">
+               <p>
+                 {isFr
+                   ? `Connecté avec ${currentUser.email} (accès client uniquement). Veuillez vous connecter avec un compte administrateur autorisé.`
+                   : `Signed in as ${currentUser.email} (non-admin account). Switch to an authorized admin account.`}
+               </p>
+               <button
+                 type="button"
+                 onClick={() => signOut(auth)}
+                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-900 text-white font-bold text-[11px] cursor-pointer"
+               >
+                 <LogOut size={12} /> {isFr ? 'Se déconnecter' : 'Sign Out'}
+               </button>
+             </div>
+           )}
+
+           <button
+             type="button"
+             onClick={handleGoogleAuth}
+             className="w-full mb-6 py-4 px-5 rounded-2xl bg-[#070a09] hover:bg-[#0f5e4a] text-white font-mono font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-3 shadow-lg transition-all cursor-pointer"
+           >
+             <Shield size={16} className="text-[#23c694]" />
+             <span>{isFr ? 'Connexion avec Google Admin' : 'Sign in with Google Admin'}</span>
+           </button>
+
+           <div className="relative flex items-center justify-center mb-6">
+             <div className="border-t border-gray-200 w-full"></div>
+             <span className="bg-white px-3 text-[10px] font-mono text-gray-400 uppercase tracking-widest shrink-0">
+               {isFr ? 'ou par courriel' : 'or email sign in'}
+             </span>
+             <div className="border-t border-gray-200 w-full"></div>
+           </div>
+
+           <form onSubmit={handleAuth} className="space-y-5">
               <div className="relative group">
-                 <div className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-oakivo-secondary transition-colors">
-                    <Mail size={24} />
+                 <div className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#23c694] transition-colors">
+                    <Mail size={20} />
                  </div>
                  <input 
                     type="email" 
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={isFr ? "Courriel Administrateur" : "Admin Email"}
-                    className={`w-full bg-gray-50 border py-4 pl-14 pr-6 rounded-2xl focus:outline-none transition-all text-sm font-bold tracking-widest ${authError ? 'border-red-500 bg-red-50' : 'border-gray-100 focus:border-oakivo-primary focus:bg-white'}`}
+                    className={`w-full bg-gray-50 text-slate-900 border py-4 pl-14 pr-6 rounded-2xl focus:outline-none transition-all text-sm font-bold ${authError ? 'border-red-500 bg-red-50' : 'border-gray-200 focus:border-black focus:bg-white'}`}
                  />
               </div>
 
               <div className="relative group">
-                 <div className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-oakivo-secondary transition-colors">
-                    <Fingerprint size={24} />
+                 <div className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#23c694] transition-colors">
+                    <Fingerprint size={20} />
                  </div>
                  <input 
                     type="password" 
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder={isFr ? "Phrase de Sécurité" : "Security Keyphrase"}
-                    className={`w-full bg-gray-50 border py-4 pl-14 pr-6 rounded-2xl focus:outline-none transition-all text-sm font-bold tracking-widest ${authError ? 'border-red-500 bg-red-50' : 'border-gray-100 focus:border-oakivo-primary focus:bg-white'}`}
+                    className={`w-full bg-gray-50 text-slate-900 border py-4 pl-14 pr-6 rounded-2xl focus:outline-none transition-all text-sm font-bold ${authError ? 'border-red-500 bg-red-50' : 'border-gray-200 focus:border-black focus:bg-white'}`}
                  />
               </div>
 
               {authError && (
-                 <div className="flex items-center gap-3 text-red-600 text-[10px] font-black uppercase tracking-widest animate-shake">
+                 <div className="flex items-center gap-3 text-red-600 text-[10px] font-black uppercase tracking-widest">
                     <AlertCircle size={16} /> {authErrorMessage || (isFr ? "Accès refusé : Clé non autorisée" : "Access denied: Unauthorized key")}
                  </div>
               )}
 
-              <Button type="submit" variant="black" size="lg" className="w-full flex items-center justify-center gap-4 py-5 shadow-2xl mt-4">
-                 <Shield size={20} className="text-oakivo-secondary" /> {isFr ? 'Authentifier le Coffre' : 'Authenticate Vault'}
+              <Button type="submit" variant="black" size="lg" className="w-full flex items-center justify-center gap-4 py-4 shadow-xl mt-2">
+                 <Shield size={18} className="text-[#23c694]" /> {isFr ? 'Authentifier le Coffre' : 'Authenticate Vault'}
               </Button>
            </form>
 
-           <div className="mt-12 pt-8 border-t border-gray-100 text-center">
-              <p className="text-[9px] text-gray-400 font-bold uppercase tracking-[0.3em] flex items-center justify-center gap-3">
+           <div className="mt-8 pt-6 border-t border-gray-100 text-center">
+              <p className="text-[9px] text-gray-400 font-bold uppercase tracking-[0.25em] flex items-center justify-center gap-2">
                  <Lock size={12} /> {isFr ? 'Chiffrement AES-256 de Qualité Institutionnelle' : 'Institutional Grade AES-256 Encryption'}
               </p>
            </div>
@@ -243,19 +312,19 @@ const AdminPortal: React.FC = () => {
       <div className="container mx-auto px-6">
         
         {/* Operations Command Header */}
-        <div className="bg-oakivo-primary rounded-[56px] p-12 md:p-16 text-white shadow-4xl mb-12 relative overflow-hidden group">
-           <div className="absolute top-0 right-0 w-96 h-96 bg-oakivo-secondary/10 rounded-full blur-[120px] -mr-32 -mt-32 group-hover:bg-oakivo-secondary/20 transition-all duration-1000"></div>
+        <div className="bg-oakivo-primary rounded-[56px] p-12 md:p-16 text-white shadow-2xl mb-12 relative overflow-hidden group">
+           <div className="absolute top-0 right-0 w-96 h-96 bg-[#23c694]/10 rounded-full blur-[120px] -mr-32 -mt-32 group-hover:bg-[#23c694]/20 transition-all duration-1000"></div>
            
            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-12 relative z-10">
               <div className="max-w-2xl">
                  <div className="flex items-center gap-5 mb-8">
                     <Logo className="w-14 h-14" />
                     <div className="h-10 w-[2px] bg-white/10"></div>
-                    <span className="text-[11px] font-black uppercase tracking-[0.4em] text-oakivo-secondary bg-oakivo-secondary/10 px-4 py-1.5 rounded-lg border border-oakivo-secondary/20">
+                    <span className="text-[11px] font-black uppercase tracking-[0.4em] text-[#23c694] bg-[#23c694]/10 px-4 py-1.5 rounded-lg border border-[#23c694]/20">
                       {isFr ? 'Commandement des Opérations' : 'Operations Command'}
                     </span>
                  </div>
-                 <h1 className="text-5xl md:text-7xl font-serif-display font-bold leading-tight tracking-tighter">
+                 <h1 className="text-5xl md:text-7xl font-display font-bold leading-tight tracking-tighter">
                    {isFr ? 'Renseignement Stratégique du Coffre' : 'Strategic Vault Intelligence'}
                  </h1>
                  <p className="text-gray-400 mt-4 text-xl font-light leading-relaxed">
@@ -310,7 +379,7 @@ const AdminPortal: React.FC = () => {
                 onClick={() => setActiveTab('submissions')}
                 className={`px-6 py-3 rounded-2xl text-xs font-black uppercase tracking-widest transition-all flex items-center gap-2 cursor-pointer ${
                   activeTab === 'submissions' 
-                    ? 'bg-oakivo-secondary text-oakivo-primary shadow-lg scale-105' 
+                    ? 'bg-[#23c694] text-black shadow-lg scale-105' 
                     : 'bg-white/5 text-gray-300 hover:bg-white/10'
                 }`}
               >
@@ -321,7 +390,7 @@ const AdminPortal: React.FC = () => {
                 onClick={() => setActiveTab('email_audit')}
                 className={`px-6 py-3 rounded-2xl text-xs font-black uppercase tracking-widest transition-all flex items-center gap-2 cursor-pointer ${
                   activeTab === 'email_audit' 
-                    ? 'bg-oakivo-secondary text-oakivo-primary shadow-lg scale-105' 
+                    ? 'bg-[#23c694] text-black shadow-lg scale-105' 
                     : 'bg-white/5 text-gray-300 hover:bg-white/10'
                 }`}
               >
@@ -332,7 +401,7 @@ const AdminPortal: React.FC = () => {
                 onClick={() => setActiveTab('analytics')}
                 className={`px-6 py-3 rounded-2xl text-xs font-black uppercase tracking-widest transition-all flex items-center gap-2 cursor-pointer ${
                   activeTab === 'analytics' 
-                    ? 'bg-oakivo-secondary text-oakivo-primary shadow-lg scale-105' 
+                    ? 'bg-[#23c694] text-black shadow-lg scale-105' 
                     : 'bg-white/5 text-gray-300 hover:bg-white/10'
                 }`}
               >
@@ -343,7 +412,7 @@ const AdminPortal: React.FC = () => {
                 onClick={() => setActiveTab('seo')}
                 className={`px-6 py-3 rounded-2xl text-xs font-black uppercase tracking-widest transition-all flex items-center gap-2 cursor-pointer ${
                   activeTab === 'seo' 
-                    ? 'bg-oakivo-secondary text-oakivo-primary shadow-lg scale-105' 
+                    ? 'bg-[#23c694] text-black shadow-lg scale-105' 
                     : 'bg-white/5 text-gray-300 hover:bg-white/10'
                 }`}
               >
@@ -354,7 +423,7 @@ const AdminPortal: React.FC = () => {
                 onClick={() => setActiveTab('insights')}
                 className={`px-6 py-3 rounded-2xl text-xs font-black uppercase tracking-widest transition-all flex items-center gap-2 cursor-pointer ${
                   activeTab === 'insights' 
-                  ? 'bg-oakivo-secondary text-oakivo-primary shadow-lg scale-105' 
+                  ? 'bg-[#23c694] text-black shadow-lg scale-105' 
                   : 'bg-white/5 text-gray-300 hover:bg-white/10'
                 }`}
               >
@@ -377,10 +446,10 @@ const AdminPortal: React.FC = () => {
                  { label: isFr ? 'Abonnés Stratégiques' : 'Intelligence Subs', value: entries.filter(e => e.type === 'subscriber').length, icon: <Mail /> },
                ].map((stat, i) => (
                  <div key={i} className="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm group hover:border-oakivo-primary/20 transition-all duration-500">
-                    <div className="flex items-center gap-3 text-oakivo-secondary text-[10px] font-black uppercase tracking-[0.3em] mb-4">
+                    <div className="flex items-center gap-3 text-[#23c694] text-[10px] font-black uppercase tracking-[0.3em] mb-4">
                        {React.cloneElement(stat.icon as React.ReactElement<any>, { size: 18 })} {stat.label}
                     </div>
-                    <div className="text-4xl font-bold font-serif-display text-oakivo-primary tracking-tight">{stat.value}</div>
+                    <div className="text-4xl font-bold font-display text-oakivo-primary tracking-tight">{stat.value}</div>
                  </div>
                ))}
             </div>
@@ -406,7 +475,7 @@ const AdminPortal: React.FC = () => {
                </div>
 
                <div className="relative w-full lg:w-96 group">
-                  <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-oakivo-secondary transition-colors" size={20} />
+                  <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#23c694] transition-colors" size={20} />
                   <input 
                     type="text" 
                     placeholder={isFr ? "Interroger les données du Coffre..." : "Query Vault Intelligence..."} 
@@ -445,7 +514,7 @@ const AdminPortal: React.FC = () => {
                          <tr key={entry.id} className="hover:bg-gray-50/80 transition-all group cursor-pointer" onClick={() => setSelectedEntry(entry)}>
                             <td className="px-10 py-6">
                                <div className="flex items-center gap-3 text-xs font-bold text-gray-500">
-                                  <Clock size={16} className="text-oakivo-secondary" />
+                                  <Clock size={16} className="text-[#23c694]" />
                                   {new Date(entry.createdAt).toLocaleString(isFr ? 'fr-CA' : 'en-CA')}
                                </div>
                             </td>
@@ -472,8 +541,8 @@ const AdminPortal: React.FC = () => {
                                 </div>
                             </td>
                             <td className="px-10 py-6">
-                               <div className={`flex items-center gap-2.5 text-[11px] font-black uppercase tracking-widest ${entry.status === 'new' ? 'text-oakivo-secondary' : 'text-gray-400'}`}>
-                                  {entry.status === 'new' ? <div className="w-2 h-2 rounded-full bg-oakivo-secondary animate-pulse" /> : <CheckCircle size={14} />}
+                               <div className={`flex items-center gap-2.5 text-[11px] font-black uppercase tracking-widest ${entry.status === 'new' ? 'text-[#23c694]' : 'text-gray-400'}`}>
+                                  {entry.status === 'new' ? <div className="w-2 h-2 rounded-full bg-[#23c694] animate-pulse" /> : <CheckCircle size={14} />}
                                   {isFr 
                                     ? (entry.status === 'new' ? 'Nouveau' : entry.status === 'processed' ? 'Traité' : 'Archivé')
                                     : entry.status
@@ -487,7 +556,8 @@ const AdminPortal: React.FC = () => {
                                   </button>
                                   <button 
                                     onClick={(e) => { e.stopPropagation(); handleDelete(entry.id); }}
-                                    className="p-3 text-gray-200 hover:text-red-500 transition-all opacity-0 group-hover:opacity-100"
+                                    className={`p-3 transition-all ${confirmDeleteId === entry.id ? 'text-red-500 opacity-100 bg-red-50 rounded-xl' : 'text-gray-300 hover:text-red-500 opacity-0 group-hover:opacity-100'}`}
+                                    title={confirmDeleteId === entry.id ? (isFr ? 'Confirmer la suppression' : 'Click again to confirm wipe') : (isFr ? 'Supprimer' : 'Delete')}
                                   >
                                      <Trash2 size={20} />
                                   </button>
@@ -513,10 +583,10 @@ const AdminPortal: React.FC = () => {
             {/* Overview Stats */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               <div className="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm">
-                <div className="flex items-center gap-2 text-oakivo-secondary text-[10px] font-black uppercase tracking-widest mb-3">
+                <div className="flex items-center gap-2 text-[#23c694] text-[10px] font-black uppercase tracking-widest mb-3">
                   <Users size={16} /> {isFr ? 'Visiteurs Totaux Plateforme' : 'Total Platform Visitors'}
                 </div>
-                <div className="text-4xl font-extrabold text-oakivo-primary font-serif-display">
+                <div className="text-4xl font-extrabold text-oakivo-primary font-display">
                   {analyticsSummary.totalVisitors.toLocaleString()}
                 </div>
                 <span className="text-[10px] text-emerald-600 font-bold mt-2 block">
@@ -528,7 +598,7 @@ const AdminPortal: React.FC = () => {
                 <div className="flex items-center gap-2 text-cyan-500 text-[10px] font-black uppercase tracking-widest mb-3">
                   <Activity size={16} /> {isFr ? 'Utilisateurs Actifs En Direct' : 'Active Users Right Now'}
                 </div>
-                <div className="text-4xl font-extrabold text-emerald-600 font-serif-display flex items-center gap-3">
+                <div className="text-4xl font-extrabold text-emerald-600 font-display flex items-center gap-3">
                   {analyticsSummary.activeVisitorsNow}
                   <span className="w-3 h-3 bg-cyan-500 rounded-full animate-ping" />
                 </div>
@@ -541,7 +611,7 @@ const AdminPortal: React.FC = () => {
                 <div className="flex items-center gap-2 text-blue-500 text-[10px] font-black uppercase tracking-widest mb-3">
                   <Clock size={16} /> {isFr ? 'Temps Moyen sur le Site' : 'Avg Time on Site'}
                 </div>
-                <div className="text-4xl font-extrabold text-oakivo-primary font-serif-display">
+                <div className="text-4xl font-extrabold text-oakivo-primary font-display">
                   {Math.floor(analyticsSummary.avgDurationSec / 60)}m {analyticsSummary.avgDurationSec % 60}s
                 </div>
                 <span className="text-[10px] text-gray-400 font-bold mt-2 block">
@@ -553,7 +623,7 @@ const AdminPortal: React.FC = () => {
                 <div className="flex items-center gap-2 text-purple-500 text-[10px] font-black uppercase tracking-widest mb-3">
                   <TrendingUp size={16} /> {isFr ? 'Taux de Rebond' : 'Bounce Rate'}
                 </div>
-                <div className="text-4xl font-extrabold text-oakivo-primary font-serif-display">
+                <div className="text-4xl font-extrabold text-oakivo-primary font-display">
                   {analyticsSummary.bounceRatePercent}%
                 </div>
                 <span className="text-[10px] text-emerald-600 font-bold mt-2 block">
@@ -567,8 +637,8 @@ const AdminPortal: React.FC = () => {
               {/* Top Performing Pages */}
               <div className="bg-white rounded-[32px] p-8 border border-gray-100 shadow-sm space-y-6">
                 <div className="flex items-center justify-between pb-4 border-b border-gray-100">
-                  <h3 className="text-lg font-serif-display font-bold text-oakivo-primary flex items-center gap-2">
-                    <Globe size={18} className="text-oakivo-secondary" /> {isFr ? 'Itinéraires les Plus Visités' : 'Top Visited Platform Routes'}
+                  <h3 className="text-lg font-display font-bold text-oakivo-primary flex items-center gap-2">
+                    <Globe size={18} className="text-[#23c694]" /> {isFr ? 'Itinéraires les Plus Visités' : 'Top Visited Platform Routes'}
                   </h3>
                   <span className="text-[10px] font-mono text-gray-400 uppercase">{isFr ? 'En Temps Réel' : 'Real-Time'}</span>
                 </div>
@@ -596,8 +666,8 @@ const AdminPortal: React.FC = () => {
               {/* Traffic Sources */}
               <div className="bg-white rounded-[32px] p-8 border border-gray-100 shadow-sm space-y-6">
                 <div className="flex items-center justify-between pb-4 border-b border-gray-100">
-                  <h3 className="text-lg font-serif-display font-bold text-oakivo-primary flex items-center gap-2">
-                    <Zap size={18} className="text-oakivo-secondary" /> {isFr ? 'Canaux de Trafic Entrant' : 'Inbound Traffic Channels'}
+                  <h3 className="text-lg font-display font-bold text-oakivo-primary flex items-center gap-2">
+                    <Zap size={18} className="text-[#23c694]" /> {isFr ? 'Canaux de Trafic Entrant' : 'Inbound Traffic Channels'}
                   </h3>
                   <span className="text-[10px] font-mono text-gray-400 uppercase">{isFr ? 'Référents' : 'Referrers'}</span>
                 </div>
@@ -637,7 +707,7 @@ const AdminPortal: React.FC = () => {
             {/* Live Visitor Feed */}
             <div className="bg-white rounded-[32px] p-8 border border-gray-100 shadow-sm space-y-6">
               <div className="flex items-center justify-between pb-4 border-b border-gray-100">
-                <h3 className="text-lg font-serif-display font-bold text-oakivo-primary flex items-center gap-2">
+                <h3 className="text-lg font-display font-bold text-oakivo-primary flex items-center gap-2">
                   <Activity size={18} className="text-cyan-500" /> {isFr ? 'Flux de Télémétrie des Visiteurs Récents' : 'Recent Visitor Telemetry Feed'}
                 </h3>
                 <span className="text-[10px] font-mono text-gray-400 uppercase">{isFr ? 'Auto-Actualisé' : 'Auto-Updating'}</span>
@@ -686,9 +756,9 @@ const AdminPortal: React.FC = () => {
                       {isFr ? 'Créer et publier des analyses de sécurité sur /insights.' : 'Create and publish security insights to /insights.'}
                     </p>
                   </div>
-                  <button onClick={() => window.open('/insights', '_blank')} className="px-4 py-2 bg-slate-800 text-white rounded-lg hover:bg-slate-700 font-mono text-xs cursor-pointer">
+                  <Link to="/insights" className="px-4 py-2 bg-slate-800 text-white rounded-lg hover:bg-slate-700 font-mono text-xs inline-block">
                     {isFr ? 'Voir la Page Publique' : 'View Live Page'}
-                  </button>
+                  </Link>
                 </div>
                 
                 <div className="bg-slate-950 p-6 rounded-2xl border border-slate-800">
@@ -726,7 +796,7 @@ const AdminPortal: React.FC = () => {
             {/* Health Score Overview */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm flex items-center gap-6">
-                <div className="w-20 h-20 bg-emerald-50 text-emerald-600 rounded-3xl flex items-center justify-center font-extrabold text-3xl font-serif-display border border-emerald-100">
+                <div className="w-20 h-20 bg-emerald-50 text-emerald-600 rounded-3xl flex items-center justify-center font-extrabold text-3xl font-display border border-emerald-100">
                   96
                 </div>
                 <div>
@@ -740,7 +810,7 @@ const AdminPortal: React.FC = () => {
               </div>
 
               <div className="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm flex items-center gap-6">
-                <div className="w-20 h-20 bg-blue-50 text-blue-600 rounded-3xl flex items-center justify-center font-extrabold text-3xl font-serif-display border border-blue-100">
+                <div className="w-20 h-20 bg-blue-50 text-blue-600 rounded-3xl flex items-center justify-center font-extrabold text-3xl font-display border border-blue-100">
                   100%
                 </div>
                 <div>
@@ -754,7 +824,7 @@ const AdminPortal: React.FC = () => {
               </div>
 
               <div className="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm flex items-center gap-6">
-                <div className="w-20 h-20 bg-purple-50 text-purple-600 rounded-3xl flex items-center justify-center font-extrabold text-3xl font-serif-display border border-purple-100">
+                <div className="w-20 h-20 bg-purple-50 text-purple-600 rounded-3xl flex items-center justify-center font-extrabold text-3xl font-display border border-purple-100">
                   98%
                 </div>
                 <div>
@@ -771,8 +841,8 @@ const AdminPortal: React.FC = () => {
             {/* SEO Audit Detailed List */}
             <div className="bg-white rounded-[32px] p-8 border border-gray-100 shadow-sm space-y-6">
               <div className="flex items-center justify-between pb-4 border-b border-gray-100">
-                <h3 className="text-lg font-serif-display font-bold text-oakivo-primary flex items-center gap-2">
-                  <SearchIcon size={18} className="text-oakivo-secondary" /> {isFr ? 'Ventilation de la Santé SEO Page par Page' : 'Page-by-Page SEO Health Breakdown'}
+                <h3 className="text-lg font-display font-bold text-oakivo-primary flex items-center gap-2">
+                  <SearchIcon size={18} className="text-[#23c694]" /> {isFr ? 'Ventilation de la Santé SEO Page par Page' : 'Page-by-Page SEO Health Breakdown'}
                 </h3>
                 <span className="text-[10px] font-mono text-gray-400 uppercase">{isFr ? 'Audit Diagnostique' : 'Diagnostic Audit'}</span>
               </div>
@@ -831,7 +901,7 @@ const AdminPortal: React.FC = () => {
         {/* Footer Security Notice */}
         <div className="mt-12 p-10 bg-white border border-dashed border-gray-200 rounded-[40px] flex flex-col md:flex-row items-center justify-between gap-8 text-gray-400">
            <div className="flex items-center gap-4 text-xs font-black uppercase tracking-[0.3em]">
-              <Shield size={24} className="text-oakivo-secondary" /> {isFr ? 'Infrastructure de Données Souveraines (v5.2)' : 'Data Sovereign Infrastructure (v5.2)'}
+              <Shield size={24} className="text-[#23c694]" /> {isFr ? 'Infrastructure de Données Souveraines (v5.2)' : 'Data Sovereign Infrastructure (v5.2)'}
            </div>
            <p className="text-[10px] font-bold text-center md:text-right max-w-md uppercase tracking-[0.15em] leading-relaxed">
              {isFr 
@@ -853,13 +923,13 @@ const AdminPortal: React.FC = () => {
                  <div className="flex items-center justify-between relative z-10">
                     <div className="flex items-center gap-6">
                        <div className="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center border border-white/20">
-                          <Eye size={32} className="text-oakivo-secondary" />
+                          <Eye size={32} className="text-[#23c694]" />
                        </div>
                        <div>
-                          <h2 className="text-3xl font-serif-display font-bold">
+                          <h2 className="text-3xl font-display font-bold">
                             {isFr ? 'Analyse de l\'Actif' : 'Asset Analysis'}
                           </h2>
-                          <p className="text-[10px] text-oakivo-secondary font-black uppercase tracking-[0.4em] mt-2">
+                          <p className="text-[10px] text-[#23c694] font-black uppercase tracking-[0.4em] mt-2">
                             {isFr ? 'Référence Coffre :' : 'Vault Reference:'} {selectedEntry.id.substring(0, 13)}
                           </p>
                        </div>
@@ -876,7 +946,7 @@ const AdminPortal: React.FC = () => {
                        <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.3em] block mb-2">
                          {isFr ? 'Plateforme d\'Acquisition' : 'Acquisition Hub'}
                        </label>
-                       <p className="text-xl font-bold text-oakivo-primary font-serif-display tracking-tight">Oakivo Solutions Portal</p>
+                       <p className="text-xl font-bold text-oakivo-primary font-display tracking-tight">Oakivo Solutions Portal</p>
                     </div>
                     <div>
                        <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.3em] block mb-2">
@@ -887,7 +957,7 @@ const AdminPortal: React.FC = () => {
                             <button
                               key={s}
                               onClick={() => handleUpdateStatus(selectedEntry.id, s)}
-                              className={`px-5 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all cursor-pointer ${selectedEntry.status === s ? 'bg-oakivo-secondary text-oakivo-primary shadow-xl scale-105' : 'bg-gray-50 text-gray-400 hover:bg-gray-100'}`}
+                              className={`px-5 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all cursor-pointer ${selectedEntry.status === s ? 'bg-[#23c694] text-black shadow-xl scale-105' : 'bg-gray-50 text-gray-400 hover:bg-gray-100'}`}
                             >
                               {isFr 
                                 ? (s === 'new' ? 'Nouveau' : s === 'processed' ? 'Traité' : 'Archivé')
@@ -901,7 +971,7 @@ const AdminPortal: React.FC = () => {
 
                  <div className="space-y-8">
                     <h3 className="text-[10px] font-black text-oakivo-primary uppercase tracking-[0.4em] flex items-center gap-3">
-                       <Code size={18} className="text-oakivo-secondary" /> {isFr ? 'Charge d\'Information Utile' : 'Information Payload'}
+                       <Code size={18} className="text-[#23c694]" /> {isFr ? 'Charge d\'Information Utile' : 'Information Payload'}
                     </h3>
                     <div className="grid grid-cols-1 gap-6">
                        {Object.entries(selectedEntry.data).map(([key, value]) => (

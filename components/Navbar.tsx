@@ -10,6 +10,7 @@ export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [drawerTopic, setDrawerTopic] = useState<string>('');
+  const [drawerFocus, setDrawerFocus] = useState<string>('');
   
   const location = useLocation();
   const { language, setLanguage } = useLanguage();
@@ -31,11 +32,8 @@ export const Navbar: React.FC = () => {
 
     const openDrawer = (e?: Event) => {
       const customEvent = e as CustomEvent<{ focus?: string; topic?: string }>;
-      if (customEvent?.detail?.focus) {
-        setDrawerTopic(customEvent.detail.focus);
-      } else if (customEvent?.detail?.topic) {
-        setDrawerTopic(customEvent.detail.topic);
-      }
+      setDrawerFocus(customEvent?.detail?.focus || '');
+      setDrawerTopic(customEvent?.detail?.topic || customEvent?.detail?.focus || '');
       setIsDrawerOpen(true);
     };
     window.addEventListener('open-lead-drawer', openDrawer);
@@ -245,6 +243,7 @@ export const Navbar: React.FC = () => {
         isOpen={isDrawerOpen} 
         onClose={() => setIsDrawerOpen(false)} 
         defaultTopic={drawerTopic}
+        defaultFocus={drawerFocus}
       />
     </>
   );

@@ -77,7 +77,7 @@ const AdminAnalyticsDashboard: React.FC<AdminAnalyticsDashboardProps> = ({ event
     <div className="space-y-8 mt-8">
       {/* 1. Visitor Growth Line Chart */}
       <div className="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm">
-        <div className="flex items-center gap-2 text-oakivo-primary font-serif-display font-bold text-lg mb-6">
+        <div className="flex items-center gap-2 text-slate-900 font-display font-bold text-lg mb-6">
           <Users size={20} className="text-cyan-500" />
           {isFr ? 'Trajectoire de Croissance des Visiteurs (7 Derniers Jours)' : 'Visitor Growth (Last 7 Days)'}
         </div>
@@ -99,7 +99,7 @@ const AdminAnalyticsDashboard: React.FC<AdminAnalyticsDashboardProps> = ({ event
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* 2. Page View Interactions Bar Chart */}
         <div className="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm">
-          <div className="flex items-center gap-2 text-oakivo-primary font-serif-display font-bold text-lg mb-6">
+          <div className="flex items-center gap-2 text-slate-900 font-display font-bold text-lg mb-6">
             <Globe size={20} className="text-emerald-500" />
             {isFr ? 'Chemins d\'Interaction Principaux' : 'Top Interaction Paths'}
           </div>
@@ -121,7 +121,7 @@ const AdminAnalyticsDashboard: React.FC<AdminAnalyticsDashboardProps> = ({ event
 
         {/* 3. Device Distribution Pie Chart */}
         <div className="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm">
-          <div className="flex items-center gap-2 text-oakivo-primary font-serif-display font-bold text-lg mb-6">
+          <div className="flex items-center gap-2 text-slate-900 font-display font-bold text-lg mb-6">
             <Monitor size={20} className="text-indigo-500" />
             {isFr ? 'Télémétrie des Appareils Visiteurs' : 'Visitor Device Telemetry'}
           </div>

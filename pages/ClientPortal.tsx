@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import SEO from '../components/SEO';
 import { auth } from '../utils/firebase';
-import { signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, User } from 'firebase/auth';
+import { signInWithEmailAndPassword, createUserWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut, User } from 'firebase/auth';
 import SecurityHealthDashboard from '../components/SecurityHealthDashboard';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -74,6 +74,22 @@ const ClientPortal: React.FC = () => {
           ? 'Échec d\'authentification. Veuillez contacter votre responsable technique de compte Oakivo.' 
           : 'Authentication failed. Please contact your Oakivo technical account manager.');
       }
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleGoogleSignIn = async () => {
+    setIsLoading(true);
+    setError('');
+    try {
+      const provider = new GoogleAuthProvider();
+      await signInWithPopup(auth, provider);
+    } catch (err: any) {
+      console.error(err);
+      setError(isFr 
+        ? 'Échec de la connexion Google. Veuillez réessayer ou utiliser votre courriel corporatif.'
+        : 'Google sign-in failed. Please try again or use your corporate email.');
     } finally {
       setIsLoading(false);
     }
@@ -143,6 +159,24 @@ const ClientPortal: React.FC = () => {
                       <span>{error}</span>
                     </div>
                   )}
+
+                  <button
+                    type="button"
+                    onClick={handleGoogleSignIn}
+                    disabled={isLoading}
+                    className="w-full py-3.5 px-4 rounded-xl bg-white hover:bg-gray-100 text-slate-950 font-mono text-xs font-bold transition-all flex items-center justify-center gap-2.5 cursor-pointer shadow-lg"
+                  >
+                    <Shield size={15} className="text-[#0f5e4a]" />
+                    <span>{isFr ? 'CONTINUER AVEC GOOGLE WORKSPACE' : 'CONTINUE WITH GOOGLE WORKSPACE'}</span>
+                  </button>
+
+                  <div className="relative flex items-center justify-center">
+                    <div className="border-t border-slate-800 w-full"></div>
+                    <span className="bg-slate-900 px-3 text-[10px] font-mono text-slate-500 uppercase tracking-widest shrink-0">
+                      {isFr ? 'ou' : 'or'}
+                    </span>
+                    <div className="border-t border-slate-800 w-full"></div>
+                  </div>
 
                   <form onSubmit={handleAuth} className="space-y-4">
                     <div className="space-y-1.5">

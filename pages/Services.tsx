@@ -245,7 +245,7 @@ const Services: React.FC = () => {
             <span className="text-xs font-mono font-medium uppercase tracking-wider text-cyan-400">
               {t('arsenal.badge')}
             </span>
-            <h2 className="text-3xl md:text-5xl font-extrabold tracking-linear-tight text-slate-100">
+            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-100">
               {t('arsenal.title_main')} {t('arsenal.title_accent')}
             </h2>
             <p className="text-sm md:text-base text-[#8A8F98]">
@@ -348,7 +348,7 @@ const Services: React.FC = () => {
             <span className="text-xs font-mono font-medium uppercase tracking-wider text-cyan-400">
               {t('steps.badge')}
             </span>
-            <h2 className="text-3xl md:text-5xl font-extrabold tracking-linear-tight text-slate-100">
+            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-100">
               {t('steps.title_main')}{t('steps.title_accent')}
             </h2>
             <p className="text-sm md:text-base text-[#8A8F98]">
@@ -360,7 +360,7 @@ const Services: React.FC = () => {
             {processSteps.map((proc, idx) => (
               <div 
                 key={idx}
-                className="bg-slate-900/40 backdrop-blur-md rounded-sm border border-slate-800 rounded-2xl p-8 border border-white/[0.08] relative group flex flex-col justify-between space-y-4"
+                className="bg-slate-900/40 backdrop-blur-md rounded-2xl p-8 border border-white/[0.08] relative group flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-4">
                   <div className="w-10 h-10 rounded-full bg-white text-black font-extrabold text-sm flex items-center justify-center">
@@ -387,12 +387,12 @@ const Services: React.FC = () => {
       {/* Bottom CTA Banner */}
       <section className="py-16 md:py-24 relative">
         <div className="container mx-auto px-4 md:px-6 max-w-7xl">
-          <div className="bg-slate-900/40 backdrop-blur-md rounded-sm border border-slate-800 rounded-2xl md:rounded-3xl p-8 md:p-14 border border-white/[0.08] text-center space-y-6 relative overflow-hidden">
+          <div className="bg-slate-900/40 backdrop-blur-md rounded-2xl md:rounded-3xl p-8 md:p-14 border border-white/[0.08] text-center space-y-6 relative overflow-hidden">
             <div className="max-w-3xl mx-auto space-y-4">
-              <span className="inline-block px-3.5 py-1.5 rounded-full linear-pill text-cyan-400 text-xs font-mono uppercase font-bold">
+              <span className="inline-block px-3.5 py-1.5 rounded-full bg-[#0f5e4a]/25 border border-[#23c694]/35 text-[#23c694] text-xs font-mono uppercase font-bold">
                 {t('drawer.tag')}
               </span>
-              <h2 className="text-3xl md:text-5xl font-extrabold tracking-linear-tight text-slate-100">
+              <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-100">
                 {t('drawer.title')}
               </h2>
               <p className="text-sm md:text-base text-[#8A8F98] max-w-2xl mx-auto">

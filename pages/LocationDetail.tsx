@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Sparkles, MapPin, CheckCircle2, ShieldCheck, Clock, ArrowLeft, ArrowRight, Shield } from 'lucide-react';
+import { Sparkles, MapPin, CheckCircle2, ArrowLeft, ArrowRight, Shield } from 'lucide-react';
 import Section from '../components/Section';
 import SEO from '../components/SEO';
 import NotFound from './NotFound';
@@ -23,7 +23,7 @@ interface LocationData {
   };
 }
 
-const locationsMap: Record<string, LocationData> = {
+const locationsMapEn: Record<string, LocationData> = {
   'new-brunswick': {
     name: 'New Brunswick',
     regionCode: 'CA-NB',
@@ -118,13 +118,13 @@ const locationsMap: Record<string, LocationData> = {
     name: 'Newfoundland & Labrador',
     regionCode: 'CA-NL',
     keyHubs: ["St. John's", 'Corner Brook', 'Grand Falls-Windsor', 'Gander', 'Labrador City'],
-    heroTitle: "Done-For-You Workflow Automation in Newfoundland & Labrador",
-    heroSubtitle: "Connecting operations, dispatch, and financial software for Newfoundland and Labrador businesses.",
+    heroTitle: 'Turnkey Workflow Automation in Newfoundland & Labrador',
+    heroSubtitle: 'Connecting operations, dispatch, and financial software for Newfoundland and Labrador businesses.',
     regionalContext: "Operating across vast distances requires tight communication between field teams, warehouses, and head offices in St. John's and Corner Brook. We connect your existing software endpoints so work logs and invoices flow without manual delays.",
     commonWorkflows: [
       "St. John's Fleet Operations: Automated equipment hour tracking to job costing",
-      "Corner Brook Supply: Synchronizing purchase orders with vendor invoices",
-      "Labrador Industrial: Remote site time tracking pushed to payroll"
+      'Corner Brook Supply: Synchronizing purchase orders with vendor invoices',
+      'Labrador Industrial: Remote site time tracking pushed to payroll'
     ],
     localProof: {
       client: 'NL Logistics & Field Services',
@@ -134,17 +134,128 @@ const locationsMap: Record<string, LocationData> = {
   }
 };
 
-// Support both 'newfoundland' and 'newfoundland-labrador'
-locationsMap['newfoundland'] = locationsMap['newfoundland-labrador'];
+const locationsMapFr: Record<string, LocationData> = {
+  'new-brunswick': {
+    name: 'Nouveau-Brunswick',
+    regionCode: 'CA-NB',
+    keyHubs: ['Moncton', 'Dieppe', 'Fredericton', 'Saint John', 'Miramichi'],
+    heroTitle: 'DevSecOps & Sécurité Cloud au Nouveau-Brunswick (Moncton & Dieppe)',
+    heroSubtitle: 'Conformité continue SOC 2, préparation à la Loi C-26 et infrastructure infonuagique Zero-Trust automatisée pour les entreprises néo-brunswickoises.',
+    regionalContext: 'Des pôles cybersécurité et FinTech de Moncton et Dieppe aux chaînes d’approvisionnement de Saint John et aux partenaires gouvernementaux de Fredericton, les entreprises du Nouveau-Brunswick exigent une posture infonuagique souveraine et des pipelines DevSecOps rigoureux.',
+    commonWorkflows: [
+      'Moncton DevSecOps : Portails CI/CD automatisés et Policy-as-Code',
+      'Dieppe Sécurité Cloud : Collecte continue de preuves SOC 2 et LPRPDE',
+      'Infrastructure Saint John : Durcissement Terraform AWS EKS et benchmarks CIS'
+    ],
+    localProof: {
+      client: 'Atlantic Supply Chain & Enterprise Logistics',
+      city: 'Moncton, N.-B.',
+      result: '100 % des preuves d’audit SOC 2 automatisées et grappes AWS EKS cloisonnées contre les mouvements latéraux.'
+    }
+  },
+  'alberta': {
+    name: 'Alberta',
+    regionCode: 'CA-AB',
+    keyHubs: ['Calgary', 'Edmonton', 'Red Deer', 'Lethbridge'],
+    heroTitle: 'DevSecOps & Sécurité Cloud en Alberta (Calgary & Edmonton)',
+    heroSubtitle: 'Durcissement Terraform AWS EKS, protection des infrastructures énergétiques Loi C-26 et conformité continue pour les leaders albertains.',
+    regionalContext: 'Les pôles technologiques de Calgary et Edmonton exigent une ingénierie infonuagique résiliente à haute vélocité. Oakivo déploie des grappes Kubernetes durcies, des contrôles IAM Zero-Trust et la conformité SOC 2 Type II dans l’Ouest canadien.',
+    commonWorkflows: [
+      'Calgary Cloud Security : Durcissement Terraform AWS EKS et contrôles Kyverno',
+      'Edmonton Infrastructures Critiques : Défense Loi C-26 et télémétrie continue',
+      'FinTech de l’Ouest : Architecture AWS multi-comptes avec souveraineté LPRPDE'
+    ],
+    localProof: {
+      client: 'Plateforme SaaS Énergie Calgary',
+      city: 'Calgary, AB',
+      result: 'Infrastructure EKS portée à 99,99 % de disponibilité et audit SOC 2 Type II réussi sans aucune réserve.'
+    }
+  },
+  'ontario': {
+    name: 'Ontario',
+    regionCode: 'CA-ON',
+    keyHubs: ['Toronto', 'Ottawa', 'Waterloo', 'Mississauga', 'Kitchener'],
+    heroTitle: 'DevSecOps Entreprise & Conformité Cloud en Ontario (Toronto & Ottawa)',
+    heroSubtitle: 'Préparation SOC 2 Type II, feuilles de route Loi C-26 et infrastructure Kubernetes souveraine pour les organisations ontariennes.',
+    regionalContext: 'Au service des institutions financières de Toronto, des entreprises en croissance de Waterloo et des entrepreneurs fédéraux d’Ottawa, Oakivo livre des architectures DevSecOps certifiées et souveraines.',
+    commonWorkflows: [
+      'FinTech Toronto : Conformité continue SOC 2 Type II et PCI-DSS',
+      'Partenaires Fédéraux Ottawa : Architecture infonuagique souveraine et Loi C-26',
+      'Waterloo Scale-Ups : Pipelines automatisés d’analyse SAST/DAST en continu'
+    ],
+    localProof: {
+      client: 'Fournisseur de Technologies Financières',
+      city: 'Toronto, ON',
+      result: 'Réduction de 75 % du temps de préparation aux audits grâce à la collecte automatisée de preuves.'
+    }
+  },
+  'nova-scotia': {
+    name: 'Nouvelle-Écosse',
+    regionCode: 'CA-NS',
+    keyHubs: ['Halifax', 'Dartmouth', 'Sydney', 'Truro', 'New Glasgow'],
+    heroTitle: 'Architecture DevSecOps & Sécurité Cloud en Nouvelle-Écosse (Halifax)',
+    heroSubtitle: 'Accompagnement des secteurs défense, santé numérique et maritime vers une infrastructure Zero-Trust et une conformité continue.',
+    regionalContext: 'À Halifax, Dartmouth et Sydney, les entreprises maritimes, de défense et de santé évoluent rapidement. Oakivo fournit le durcissement AWS EKS, la souveraineté LPRPDE et l’automatisation DevSecOps.',
+    commonWorkflows: [
+      'Halifax Santé Numérique : Stockage infonuagique souverain conforme LPRPDE et PHIA',
+      'Dartmouth Défense : Microsegmentation Zero-Trust et scan continu de conteneurs',
+      'Sydney Technologies Maritimes : Télémétrie offshore sécurisée et Edge résilient'
+    ],
+    localProof: {
+      client: 'Atlantic Marine & Technology Supply',
+      city: 'Halifax, N.-É.',
+      result: 'Déploiement du balayage de sécurité CI/CD automatisé sur plus de 40 microservices.'
+    }
+  },
+  'prince-edward-island': {
+    name: 'Île-du-Prince-Édouard',
+    regionCode: 'CA-PE',
+    keyHubs: ['Charlottetown', 'Summerside', 'Cornwall', 'Stratford'],
+    heroTitle: 'DevSecOps & Sécurité Cloud à l’Île-du-Prince-Édouard',
+    heroSubtitle: 'Sécurité infonuagique, conformité automatisée et infrastructure résiliente pour les entreprises insulaires.',
+    regionalContext: 'Les organisations de l’Î.-P.-É. dans les biosciences, la transformation alimentaire et la finance doivent répondre à des exigences numériques croissantes sans alourdir leur masse salariale interne.',
+    commonWorkflows: [
+      'Charlottetown Biosciences : Flux de données souverains chiffrés conformes à la LPRPDE',
+      'Summerside Agroalimentaire : Télémétrie IoT sécurisée et infrastructure infonuagique',
+      'Services Financiers : Préparation SOC 2 Type II et collecte automatique de preuves'
+    ],
+    localProof: {
+      client: 'Coopérative Agroalimentaire de l’Île',
+      city: 'Charlottetown, Î.-P.-É.',
+      result: 'Infrastructure infonuagique sécurisée avec chiffrement automatisé de 100 % des sauvegardes.'
+    }
+  },
+  'newfoundland-labrador': {
+    name: 'Terre-Neuve-et-Labrador',
+    regionCode: 'CA-NL',
+    keyHubs: ["St. John's", 'Corner Brook', 'Grand Falls-Windsor', 'Gander', 'Labrador City'],
+    heroTitle: 'Automatisation Clé en Main à Terre-Neuve-et-Labrador',
+    heroSubtitle: 'Interconnexion des opérations, de la répartition et de la comptabilité pour les entreprises de Terre-Neuve-et-Labrador.',
+    regionalContext: "Opérer sur de vastes distances exige une synchronisation fluide entre les équipes terrain, les entrepôts et les sièges sociaux à St. John's et Corner Brook. Nous connectons vos outils existants pour supprimer les délais de saisie manuelle.",
+    commonWorkflows: [
+      "Flottes de St. John's : Suivi automatisé des heures d'équipement vers le coût de revient",
+      'Approvisionnement Corner Brook : Synchronisation des bons de commande et factures fournisseurs',
+      'Industrie Labrador : Remontée directe des feuilles de temps distantes vers la paie'
+    ],
+    localProof: {
+      client: 'NL Logistics & Field Services',
+      city: "St. John's, T.-N.-L.",
+      result: 'Délai de facturation réduit de 7 jours à 2 heures après achèvement des interventions.'
+    }
+  }
+};
+
+locationsMapEn['newfoundland'] = locationsMapEn['newfoundland-labrador'];
+locationsMapFr['newfoundland'] = locationsMapFr['newfoundland-labrador'];
 
 const LocationDetail: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const { t, language } = useLanguage();
+  const { language } = useLanguage();
   const isFr = language === 'fr';
 
   const locKey = slug ? slug.toLowerCase() : null;
-  const location = locKey ? locationsMap[locKey] : null;
+  const location = locKey ? (isFr ? locationsMapFr[locKey] : locationsMapEn[locKey]) : null;
 
   if (!location || !locKey) {
     return <NotFound />;
@@ -169,9 +280,11 @@ const LocationDetail: React.FC = () => {
   return (
     <>
       <SEO 
-        title={`DevSecOps & Cloud Security ${location.name} | Moncton, Calgary & Halifax | Oakivo`}
-        description={`Elite DevSecOps automation, zero-trust cloud infrastructure, SOC 2 compliance readiness, and Terraform AWS EKS hardening for enterprises in ${location.name}.`}
-        keywords={`DevSecOps ${location.name}, Cloud Security ${location.name}, DevSecOps Moncton, Cloud Security New Brunswick, Terraform AWS EKS hardening consultant Calgary / Toronto / Halifax, SOC 2 Type II audit readiness checklist Canada, Bill C-26 Critical Cyber Systems compliance roadmap`}
+        title={isFr
+          ? `DevSecOps & Sécurité Cloud ${location.name} | Oakivo`
+          : `DevSecOps & Cloud Security ${location.name} | Moncton, Calgary & Halifax | Oakivo`}
+        description={location.heroSubtitle}
+        keywords={`DevSecOps ${location.name}, Cloud Security ${location.name}, DevSecOps Moncton, Cloud Security New Brunswick, Terraform AWS EKS hardening, SOC 2 audit readiness Canada, Bill C-26 compliance`}
         canonical={`/locations/${locKey}`}
         schema={localBusinessSchema}
       />
@@ -223,7 +336,7 @@ const LocationDetail: React.FC = () => {
           <div className="bg-slate-900/40 backdrop-blur-md rounded-3xl p-8 border border-white/10 space-y-4">
             <h2 className="text-lg font-bold text-white flex items-center gap-2">
               <MapPin size={18} className="text-cyan-400" /> 
-              {isFr ? `Pôles Économiques Desservis en ${location.name}` : `Serving Key Business Communities in ${location.name}`}
+              {isFr ? `Pôles Économiques Desservis : ${location.name}` : `Serving Key Business Communities in ${location.name}`}
             </h2>
             <div className="flex flex-wrap gap-2 pt-2">
               {location.keyHubs.map((hub, i) => (
@@ -245,7 +358,7 @@ const LocationDetail: React.FC = () => {
           {/* Typical Regional Integrations */}
           <div className="space-y-6">
             <h2 className="text-2xl font-bold text-white">
-              {isFr ? `Solutions de Sécurité et Automatisation Déployées en ${location.name}` : `Common Security & DevSecOps Solutions in ${location.name}`}
+              {isFr ? `Solutions de Sécurité et Automatisation Déployées (${location.name})` : `Common Security & DevSecOps Solutions in ${location.name}`}
             </h2>
             <div className="space-y-3">
               {location.commonWorkflows.map((flow, i) => (
@@ -277,19 +390,19 @@ const LocationDetail: React.FC = () => {
                 to="/compliance/bill-c26"
                 className="px-4 py-2 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 text-xs font-mono font-medium hover:bg-cyan-500/30 transition-colors flex items-center gap-1.5"
               >
-                Bill C-26 (CCSPA) Roadmap <ArrowRight size={12} />
+                {isFr ? 'Feuille de route Loi C-26' : 'Bill C-26 (CCSPA) Roadmap'} <ArrowRight size={12} />
               </Link>
               <Link 
                 to="/compliance/pipeda"
                 className="px-4 py-2 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 text-xs font-mono font-medium hover:bg-cyan-500/30 transition-colors flex items-center gap-1.5"
               >
-                PIPEDA Sovereign Cloud <ArrowRight size={12} />
+                {isFr ? 'Cloud Souverain LPRPDE' : 'PIPEDA Sovereign Cloud'} <ArrowRight size={12} />
               </Link>
               <Link 
                 to="/compliance/soc2"
                 className="px-4 py-2 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 text-xs font-mono font-medium hover:bg-cyan-500/30 transition-colors flex items-center gap-1.5"
               >
-                SOC 2 Type II Checklist <ArrowRight size={12} />
+                {isFr ? 'Liste de contrôle SOC 2 Type II' : 'SOC 2 Type II Checklist'} <ArrowRight size={12} />
               </Link>
             </div>
           </div>
@@ -310,7 +423,7 @@ const LocationDetail: React.FC = () => {
             </span>
             <h2 className="text-2xl md:text-3xl font-bold text-white">
               {isFr 
-                ? `Passez vos audits sans friction et sécurisez vos systèmes en ${location.name}.`
+                ? `Passez vos audits sans friction et sécurisez vos systèmes (${location.name}).`
                 : `Eliminate audit anxiety and harden your cloud posture in ${location.name}.`}
             </h2>
             <p className="text-xs md:text-sm text-gray-400 font-light max-w-xl mx-auto">

@@ -489,7 +489,7 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ className = '', on
 
             {/* Big Headline Number */}
             <div className="py-2">
-              <div className="text-4xl md:text-5xl font-mono font-extrabold text-white tracking-tight text-linear-accent">
+              <div className="text-4xl md:text-5xl font-mono font-extrabold text-[#23c694] tracking-tight">
                 ${results.annualSavings.toLocaleString()}
                 <span className="text-sm font-sans font-normal text-slate-400 ml-1.5">CAD / {isFr ? 'an' : 'yr'}</span>
               </div>

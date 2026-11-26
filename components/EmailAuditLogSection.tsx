@@ -488,7 +488,7 @@ const EmailAuditLogSection: React.FC = () => {
         <div className="p-6 border-b border-gray-100 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Activity size={18} className="text-cyan-600" />
-            <h4 className="font-bold text-slate-900 text-base font-serif-display">
+            <h4 className="font-bold text-slate-900 text-base font-display">
               {isFr ? 'Journal de Distribution Resend' : 'Resend Delivery Audit Trail'}
             </h4>
             <span className="text-xs font-mono text-gray-400 bg-gray-100 px-2.5 py-0.5 rounded-full">
@@ -650,15 +650,15 @@ const EmailAuditLogSection: React.FC = () => {
           <div className="bg-white w-full max-w-2xl rounded-[36px] shadow-2xl overflow-hidden relative animate-in zoom-in-95 duration-300">
             
             {/* Modal Header */}
-            <div className="bg-oakivo-primary p-8 text-white relative">
+            <div className="bg-black p-8 text-white relative">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-oakivo-secondary">
+                  <div className="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-[#23c694]">
                     <Mail size={24} />
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold font-serif-display">{isFr ? 'Inspecteur de Télémétrie E-mail' : 'Email Telemetry Inspector'}</h3>
-                    <p className="text-xs font-mono text-oakivo-secondary mt-1">{isFr ? 'Réf. Journal : ' : 'Audit Log Ref: '}{selectedEntry.id}</p>
+                    <h3 className="text-xl font-bold font-display">{isFr ? 'Inspecteur de Télémétrie E-mail' : 'Email Telemetry Inspector'}</h3>
+                    <p className="text-xs font-mono text-[#23c694] mt-1">{isFr ? 'Réf. Journal : ' : 'Audit Log Ref: '}{selectedEntry.id}</p>
                   </div>
                 </div>
                 <button

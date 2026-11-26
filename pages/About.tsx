@@ -150,7 +150,7 @@ const About: React.FC = () => {
               <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-cyan-400 block">
                 {isFr ? 'Notre Positionnement & Notre Raison d\'Être' : 'Our Positioning & Mission'}
               </span>
-              <p className="text-base md:text-lg text-gray-200 font-normal leading-relaxed tracking-linear-normal">
+              <p className="text-base md:text-lg text-gray-200 font-normal leading-relaxed tracking-normal">
                 {isFr
                   ? 'Oakivo Solutions Inc. est implantée à Dieppe, au Nouveau-Brunswick. Nous concevons des implémentations Odoo ERP sur mesure, des automatisations de processus d\'affaires et des architectures infonuagiques résilientes pour les entreprises en croissance à travers le Canada atlantique.'
                   : 'Oakivo Solutions Inc. is headquartered in Dieppe, New Brunswick. We provide tailored Odoo ERP implementations, workflow automations, and resilient cloud engineering for growing businesses across Atlantic Canada.'
@@ -207,7 +207,7 @@ const About: React.FC = () => {
             <span className="text-xs font-mono font-medium uppercase tracking-wider text-cyan-400">
               {isFr ? 'Nos Principes Directeurs' : 'Our Principles'}
             </span>
-            <h2 className="text-3xl md:text-5xl font-extrabold tracking-linear-tight text-slate-100">
+            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-100">
               {isFr ? 'Une Rigueur d’Ingénierie avant Tout' : 'Engineering-First Values'}
             </h2>
             <p className="text-sm md:text-base text-[#8A8F98]">
@@ -256,7 +256,7 @@ const About: React.FC = () => {
             <span className="text-xs font-mono font-medium uppercase tracking-wider text-cyan-400">
               {isFr ? 'L’Avantage Oakivo' : 'The Oakivo Boutique Advantage'}
             </span>
-            <h2 className="text-3xl md:text-4xl font-extrabold tracking-linear-tight text-slate-100">
+            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-100">
               {isFr ? 'Comment nous nous démarquons' : 'How We Compare in Atlantic Canada'}
             </h2>
             <p className="text-sm md:text-base text-[#8A8F98]">
@@ -308,9 +308,9 @@ const About: React.FC = () => {
       {/* Bottom CTA Banner */}
       <section className="py-16 md:py-24 relative">
         <div className="container mx-auto px-4 md:px-6 max-w-7xl">
-          <div className="bg-slate-900/40 backdrop-blur-md rounded-sm border border-slate-800 rounded-2xl md:rounded-3xl p-8 md:p-14 border border-white/[0.08] text-center space-y-6 relative overflow-hidden">
+          <div className="bg-slate-900/40 backdrop-blur-md rounded-2xl md:rounded-3xl p-8 md:p-14 border border-white/[0.08] text-center space-y-6 relative overflow-hidden">
             <div className="max-w-3xl mx-auto space-y-4">
-              <h2 className="text-3xl md:text-5xl font-extrabold tracking-linear-tight text-slate-100">
+              <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-100">
                 {t('drawer.title')}
               </h2>
               <p className="text-sm md:text-base text-[#8A8F98] max-w-2xl mx-auto">

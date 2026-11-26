@@ -37,6 +37,7 @@ import { NavRoute } from './types';
 import { analytics } from './utils/analytics';
 import { initGlobalRoutePrefetch } from './utils/routePrefetch';
 import LiveChat from './components/LiveChat';
+import SmallBizAiAuditModal from './components/SmallBizAiAuditModal';
 import { Analytics } from './components/Analytics';
 import { Toaster } from 'sonner';
 
@@ -165,6 +166,7 @@ const AppLayout = () => {
       </main>
       {!isDemo && <Footer />}
       {!isDemo && <LiveChat />}
+      {!isDemo && <SmallBizAiAuditModal />}
     </div>
   );
 };
