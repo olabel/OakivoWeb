@@ -247,14 +247,14 @@ const DownloadBrochureButton: React.FC<DownloadBrochureButtonProps> = ({
           <div style={{ border: '1px solid #cbd5e1', borderRadius: '6px', padding: '9px 11px', backgroundColor: '#ffffff' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '3px' }}>
               <span style={{ fontSize: '10.5px', fontWeight: '800', color: '#0f172a' }}>
-                3. {isFrench ? 'Conception Web Créative & Visibilité' : 'Creative Website Design & Digital Exposure'}
+                3. {isFrench ? 'Expériences Numériques & Visibilité' : 'Digital Experiences & Brand Exposure'}
               </span>
               <span style={{ fontSize: '8px', color: '#0891b2', fontWeight: '700' }}>UX • SEO • React</span>
             </div>
             <p style={{ fontSize: '9px', color: '#475569', lineHeight: '1.4', margin: '0 0 6px 0' }}>
               {isFrench 
-                ? 'Sites web sur mesure à haute conversion, optimisation SEO locale et capture de prospects reliée directement à vos opérations.'
-                : 'Custom high-converting websites, blazing speed, search engine exposure, and seamless automated lead capture connected to your backend.'}
+                ? 'Expériences numériques sur mesure à haute conversion, optimisation SEO locale et capture de prospects reliée directement à vos opérations.'
+                : 'Custom high-converting digital experiences, blazing speed, search engine exposure, and seamless automated lead capture connected to your backend.'}
             </p>
             <div style={{ fontSize: '8px', color: '#0369a1', fontWeight: '700', backgroundColor: '#f0f9ff', padding: '3px 6px', borderRadius: '3px' }}>
               ✓ {isFrench ? 'Présence numérique remarquable et taux de conversion supérieur' : 'Unforgettable brand exposure with verified visitor conversion'}

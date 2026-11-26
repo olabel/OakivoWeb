@@ -11,11 +11,11 @@ export const SmallBizFaq: React.FC = () => {
   const faqs = [
     {
       q: isFr
-        ? "L'IA risque-t-elle de commettre des erreurs embarrassantes ou d'envoyer des courriels bizarres à mes clients ?"
-        : "Will AI make embarrassing mistakes or send weird messages to my customers?",
+        ? "L'automatisation risque-t-elle de commettre des erreurs embarrassantes ou d'envoyer des courriels bizarres à mes clients ?"
+        : "Will automation make embarrassing mistakes or send weird messages to my customers?",
       a: isFr
-        ? "Non, absolument pas. C'est précisément pour cela que nous appliquons la Règle d'Or Oakivo : « L'IA prépare, l'humain valide ». L'IA n'a jamais l'autorisation d'envoyer un courriel, d'émettre un devis ou de modifier une écriture comptable de façon autonome. Elle analyse le document ou la demande, rédige une proposition impeccable en 40 secondes, et vous présente un bouton « Approuver » sur votre téléphone. Vous gardez 100% du contrôle."
-        : "No, never. This is why we strictly enforce our Golden Rule: 'AI Prepares, Humans Approve'. Autonomous AI is never given permission to hit send on client communications, commit financial transactions, or alter inventory without human oversight. The AI does the heavy lifting in seconds, and you or your staff simply tap 'Approve'. You retain 100% control."
+        ? "Non, absolument pas. C'est précisément pour cela que nous appliquons la Règle d'Or Oakivo : « L'automatisation prépare, l'humain valide ». Le système n'a jamais l'autorisation d'envoyer un courriel, d'émettre un devis ou de modifier une écriture comptable de façon autonome. Il analyse le document ou la demande, rédige une proposition impeccable en 40 secondes, et vous présente un bouton « Approuver » sur votre téléphone. Vous gardez 100% du contrôle."
+        : "No, never. This is why we strictly enforce our Golden Rule: 'Automation Prepares, Humans Approve'. Software is never given permission to hit send on client communications, commit financial transactions, or alter inventory without human oversight. The system does the heavy lifting in seconds, and you or your staff simply tap 'Approve'. You retain 100% control."
     },
     {
       q: isFr
@@ -46,8 +46,8 @@ export const SmallBizFaq: React.FC = () => {
         ? "Quelle est la garantie si le système ne fonctionne pas pour notre entreprise ?"
         : "What is your guarantee if this doesn't work for our business?",
       a: isFr
-        ? "Nous offrons la Garantie Zéro Risque 30 Jours : si votre système d'IA ne vous fait pas gagner au moins 10 heures par semaine ou ne vous rapporte pas de nouveau contrat au cours des 30 premiers jours, nous continuons à travailler gratuitement jusqu'à ce que vous obteniez ces résultats, sans frais supplémentaires."
-        : "We stand behind our work with the Oakivo 30-Day Zero-Risk Guarantee: if your custom AI micro-system doesn't save at least 10 hours a week or win new business in the first 30 days, we work completely free until it does. You carry zero financial downside."
+        ? "Nous offrons la Garantie Zéro Risque 30 Jours : si votre micro-système d’automatisation ne vous fait pas gagner au moins 10 heures par semaine ou ne vous rapporte pas de nouveau contrat au cours des 30 premiers jours, nous continuons à travailler gratuitement jusqu'à ce que vous obteniez ces résultats, sans frais supplémentaires."
+        : "We stand behind our work with the Oakivo 30-Day Zero-Risk Guarantee: if your custom automation micro-system doesn't save at least 10 hours a week or win new business in the first 30 days, we work completely free until it does. You carry zero financial downside."
     },
     {
       q: isFr

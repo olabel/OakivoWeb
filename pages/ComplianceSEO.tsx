@@ -1037,7 +1037,7 @@ const ComplianceSEO: React.FC = () => {
             {/* Primary Action Buttons */}
             <div className="flex flex-wrap gap-4 items-center">
               <button
-                onClick={() => navigate('/schedule')}
+                onClick={() => navigate('/booking')}
                 className="px-8 py-4 rounded-xl bg-cyan-400 text-slate-950 font-bold font-mono text-sm hover:bg-cyan-300 transition-colors flex items-center gap-3 shadow-lg shadow-cyan-500/20"
               >
                 SCHEDULE 30-MIN AUDIT REVIEW
@@ -1261,7 +1261,7 @@ const ComplianceSEO: React.FC = () => {
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <button
-                  onClick={() => navigate('/schedule')}
+                  onClick={() => navigate('/booking')}
                   className="w-full sm:w-auto px-8 py-4 rounded-xl bg-cyan-400 text-slate-950 font-bold font-mono text-sm hover:bg-cyan-300 transition-colors flex items-center justify-center gap-3 shadow-lg shadow-cyan-500/25"
                 >
                   SCHEDULE 30-MIN AUDIT REVIEW

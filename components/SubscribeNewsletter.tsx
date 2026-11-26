@@ -16,6 +16,7 @@ export const SubscribeNewsletter: React.FC<SubscribeNewsletterProps> = ({
 }) => {
   const { language } = useLanguage();
   const [email, setEmail] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
 
@@ -26,6 +27,11 @@ export const SubscribeNewsletter: React.FC<SubscribeNewsletterProps> = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage('');
+
+    if (honeypot) {
+      setStatus('success');
+      return;
+    }
 
     if (!email || !validateEmail(email)) {
       setErrorMessage(
@@ -38,7 +44,7 @@ export const SubscribeNewsletter: React.FC<SubscribeNewsletterProps> = ({
 
     try {
       setStatus('loading');
-      await db.subscribeToNewsletter(email, source);
+      await db.subscribeToNewsletter(email, source, language);
       setStatus('success');
       setEmail('');
       toast.success(
@@ -128,6 +134,16 @@ export const SubscribeNewsletter: React.FC<SubscribeNewsletterProps> = ({
                 exit={{ opacity: 0, y: -10 }}
                 className="space-y-4"
               >
+                <input
+                  type="text"
+                  name="b_company_suite"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                  className="hidden"
+                  aria-hidden="true"
+                />
                 <div className="flex flex-col sm:flex-row gap-3">
                   <div className="relative flex-grow">
                     <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" size={18} />

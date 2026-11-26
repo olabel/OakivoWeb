@@ -57,16 +57,30 @@ export const Home: React.FC = () => {
       setInputError(isFr ? 'Veuillez saisir votre courriel ou téléphone' : 'Please provide your work email or phone');
       return;
     }
+    const isEmail = val.includes('@');
+    if (isEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+      setInputError(isFr ? 'Veuillez saisir un courriel professionnel valide.' : 'Please enter a valid work email address.');
+      return;
+    }
+    if (!isEmail && val.replace(/\D/g, '').length < 7) {
+      setInputError(isFr ? 'Veuillez saisir un courriel valide ou un numéro de téléphone complet.' : 'Please enter a valid email address or full phone number.');
+      return;
+    }
     setInputError('');
     setFormStatus('submitting');
 
     try {
-      await db.saveEntry('lead', {
-        contact: val,
-        focusArea: selectedFocus,
-        source: 'Homepage Streamlined Founder Fast-Track',
-        timestamp: new Date().toISOString()
-      });
+      await db.saveEntry(
+        'lead',
+        {
+          ...(isEmail ? { email: val.toLowerCase() } : { phone: val }),
+          contact: val,
+          focusArea: selectedFocus,
+          source: 'Homepage Streamlined Founder Fast-Track',
+          timestamp: new Date().toISOString()
+        },
+        { language }
+      );
       setFormStatus('success');
     } catch (err) {
       console.error('Failed to submit consultation request:', err);
@@ -105,10 +119,10 @@ export const Home: React.FC = () => {
           : "Oakivo | Applied Automation, Sales Growth & Custom Software for Canadian SMBs"
         }
         description={isFr
-          ? "Développez vos ventes, réduisez vos charges administratives, lancez de nouveaux logiciels et sécurisez vos données canadiennes avec nos micro-systèmes d’IA silencieux. Garantie pilote de 30 jours sans risque."
-          : "Increase sales, cut administrative overhead, launch custom software, and protect Canadian sovereign data with quiet automation. 14-day rapid sprints with our 30-day risk-free pilot guarantee."
+          ? "Développez vos ventes, réduisez vos charges administratives, lancez de nouveaux logiciels et sécurisez vos données canadiennes avec nos micro-systèmes d’automatisation déterministe. Garantie pilote de 30 jours sans risque."
+          : "Increase sales, cut administrative overhead, launch custom digital experiences, and protect Canadian sovereign data with quiet applied automation. 14-day rapid sprints with our 30-day risk-free pilot guarantee."
         }
-        keywords="increase sales small business, save cost automation, reduce small business operating costs, launch new product MVP Canada, small business cyber security Canada, AI automation small business, PIPEDA Law 25 compliance, custom web application, Atlantic Canada software developer"
+        keywords="increase sales small business, save cost automation, reduce small business operating costs, launch new product MVP Canada, small business cyber security Canada, workflow automation small business, PIPEDA Law 25 compliance, digital experiences web studio, Atlantic Canada software developer"
       />
 
       {/* Global Interactive AI Audit Modal */}
@@ -182,7 +196,7 @@ export const Home: React.FC = () => {
                   </div>
                   <div className="flex items-center gap-2.5">
                     <Check size={14} className="text-[#23c694] shrink-0" />
-                    <span>{isFr ? 'Sas de sécurité humain « L’IA prépare, l’humain valide »' : 'Irrevocable human gate: "AI prepares, humans approve"'}</span>
+                    <span>{isFr ? 'Sas de sécurité humain « L’automatisation prépare, l’humain valide »' : 'Irrevocable human gate: "Automation prepares, humans approve"'}</span>
                   </div>
                 </div>
               </div>
@@ -201,8 +215,8 @@ export const Home: React.FC = () => {
                 </div>
                 <div className="flex items-center gap-2 text-[#a8b0ad]">
                   <Mail size={13} className="text-[#23c694] shrink-0" />
-                  <a href="mailto:founders@oakivo.ca" className="hover:text-[#23c694] transition-colors">
-                    founders@oakivo.ca
+                  <a href="mailto:hello@oakivo.com" className="hover:text-[#23c694] transition-colors">
+                    hello@oakivo.com
                   </a>
                 </div>
               </div>
@@ -331,7 +345,7 @@ export const Home: React.FC = () => {
                       {formStatus === 'error' && (
                         <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-mono flex items-center gap-2">
                           <AlertCircle size={14} />
-                          <span>{isFr ? 'Erreur lors de la transmission. Écrivez à founders@oakivo.ca.' : 'Transmission error. Please email founders@oakivo.ca directly.'}</span>
+                          <span>{isFr ? 'Erreur lors de la transmission. Écrivez à hello@oakivo.com.' : 'Transmission error. Please email hello@oakivo.com directly.'}</span>
                         </div>
                       )}
 
@@ -355,7 +369,7 @@ export const Home: React.FC = () => {
                         </button>
                       </div>
 
-                      {/* Secondary instant option: Launch 60s AI Audit modal */}
+                      {/* Secondary instant option: Launch 60s Efficiency Audit modal */}
                       <div className="text-center pt-2">
                         <button
                           type="button"
@@ -363,7 +377,7 @@ export const Home: React.FC = () => {
                           className="text-xs font-mono text-[#7c8581] hover:text-[#23c694] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
                         >
                           <Sparkles size={12} className="text-[#23c694]" />
-                          <span>{isFr ? 'Ou lancer le diagnostic d’éligibilité IA en 60s →' : 'Or run the 60-second AI readiness audit first →'}</span>
+                          <span>{isFr ? 'Ou lancer le diagnostic de maturité en 60s →' : 'Or run the 60-second operational readiness audit first →'}</span>
                         </button>
                       </div>
 

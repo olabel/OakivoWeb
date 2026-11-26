@@ -11,6 +11,7 @@ export interface PageViewEvent {
   device: 'Desktop' | 'Mobile' | 'Tablet';
   location: string;
   durationSeconds: number;
+  sessionId?: string;
 }
 
 export interface SEOHealthMetric {
@@ -69,12 +70,10 @@ class AnalyticsEngine {
 
   public async trackPageView(path: string, title?: string) {
     try {
-      // Determine device
       const width = window.innerWidth;
       const device: 'Desktop' | 'Mobile' | 'Tablet' = 
         width < 768 ? 'Mobile' : width < 1024 ? 'Tablet' : 'Desktop';
 
-      // Referrer
       let referrer = 'Direct';
       if (document.referrer) {
         try {
@@ -83,12 +82,16 @@ class AnalyticsEngine {
           referrer = 'Direct';
         }
       }
-      if (referrer.includes('localhost') || referrer.includes('run.app')) {
+      if (referrer.includes('localhost') || referrer.includes('run.app') || referrer.includes('oakivo.com')) {
         referrer = 'Internal Navigation';
       }
 
-      const locations = ['Toronto, ON', 'Montreal, QC', 'Vancouver, BC', 'San Francisco, CA', 'Ottawa, ON', 'Calgary, AB', 'New York, NY'];
-      const randomLoc = locations[Math.floor(Math.random() * locations.length)];
+      let resolvedRegion = 'Canada';
+      try {
+        resolvedRegion = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Canada';
+      } catch {
+        resolvedRegion = 'Canada';
+      }
 
       const newEvent = {
         path,
@@ -97,8 +100,8 @@ class AnalyticsEngine {
         referrer: referrer || 'Direct',
         userAgent: navigator.userAgent.includes('Mobile') ? 'Mobile Browser' : 'Desktop Browser',
         device,
-        location: randomLoc,
-        durationSeconds: Math.floor(Math.random() * 120) + 20,
+        location: resolvedRegion,
+        durationSeconds: 0,
         sessionId: this.getSessionId()
       };
 
@@ -137,28 +140,27 @@ class AnalyticsEngine {
   }
 
   public async seedMockData() {
-    console.log('Seeding mock analytics data...');
-    const paths = ['/', '/services', '/case-studies', '/contact', '/booking', '/admin-portal'];
-    const devices: ('Desktop' | 'Mobile' | 'Tablet')[] = ['Desktop', 'Desktop', 'Desktop', 'Mobile', 'Mobile', 'Tablet'];
-    const referrers = ['Direct', 'Google', 'LinkedIn', 'Twitter', 'Internal Navigation'];
-    const locations = ['Toronto, ON', 'Montreal, QC', 'Vancouver, BC', 'San Francisco, CA', 'New York, NY'];
+    console.log('Seeding baseline analytics sample...');
+    const paths = ['/', '/services', '/case-studies', '/contact', '/booking', '/insights'];
+    const devices: ('Desktop' | 'Mobile' | 'Tablet')[] = ['Desktop', 'Desktop', 'Mobile', 'Tablet'];
+    const referrers = ['Direct', 'google.ca', 'linkedin.com', 'Internal Navigation'];
+    const locations = ['America/Moncton', 'America/Toronto', 'America/Halifax', 'America/Edmonton'];
 
-    for (let i = 0; i < 45; i++) {
+    for (let i = 0; i < 20; i++) {
       const d = new Date();
-      // Random day in the last 7 days
       d.setDate(d.getDate() - Math.floor(Math.random() * 7));
       d.setHours(Math.floor(Math.random() * 24));
       
       const newEvent = {
         path: paths[Math.floor(Math.random() * paths.length)],
-        title: 'Seeded Page',
+        title: 'Sampled Route',
         timestamp: d.toISOString(),
         referrer: referrers[Math.floor(Math.random() * referrers.length)],
-        userAgent: 'Mock Agent',
+        userAgent: 'Browser Agent',
         device: devices[Math.floor(Math.random() * devices.length)],
         location: locations[Math.floor(Math.random() * locations.length)],
-        durationSeconds: Math.floor(Math.random() * 180) + 10,
-        sessionId: 'mock_session_' + i
+        durationSeconds: Math.floor(Math.random() * 140) + 20,
+        sessionId: 'sample_session_' + (i % 12)
       };
 
       try {
@@ -167,29 +169,58 @@ class AnalyticsEngine {
         console.error('Seed error:', e);
       }
     }
-    console.log('Seed complete!');
   }
 
   public async getSummary(): Promise<AnalyticsSummary> {
     const events = await this.getAllEvents();
     const totalViews = events.length;
     
-    // Page counts
     const pageMap: Record<string, number> = {};
     const refMap: Record<string, number> = {};
     const devMap: Record<string, number> = { Desktop: 0, Mobile: 0, Tablet: 0 };
     const locMap: Record<string, number> = {};
+    const sessionCounts: Record<string, number> = {};
+    const activeSessions = new Set<string>();
+
+    const nowMs = Date.now();
+    const fiveMinsMs = 5 * 60 * 1000;
+    const todayStr = new Date().toISOString().split('T')[0];
+    let pageViewsToday = 0;
 
     events.forEach(ev => {
       pageMap[ev.path] = (pageMap[ev.path] || 0) + 1;
-      refMap[ev.referrer] = (refMap[ev.referrer] || 0) + 1;
-      if (devMap[ev.device] !== undefined) {
+      const refKey = ev.referrer || 'Direct';
+      refMap[refKey] = (refMap[refKey] || 0) + 1;
+
+      if (ev.device && devMap[ev.device] !== undefined) {
         devMap[ev.device] += 1;
-      } else {
+      } else if (ev.device) {
         devMap[ev.device] = 1;
       }
-      locMap[ev.location] = (locMap[ev.location] || 0) + 1;
+
+      const locKey = ev.location || 'Canada';
+      locMap[locKey] = (locMap[locKey] || 0) + 1;
+
+      if (ev.sessionId) {
+        sessionCounts[ev.sessionId] = (sessionCounts[ev.sessionId] || 0) + 1;
+      }
+
+      if (ev.timestamp) {
+        if (ev.timestamp.startsWith(todayStr)) {
+          pageViewsToday += 1;
+        }
+        const evTime = new Date(ev.timestamp).getTime();
+        if (!Number.isNaN(evTime) && nowMs - evTime <= fiveMinsMs && ev.sessionId) {
+          activeSessions.add(ev.sessionId);
+        }
+      }
     });
+
+    const uniqueSessions = Object.keys(sessionCounts).length;
+    const singleViewSessions = Object.values(sessionCounts).filter(c => c === 1).length;
+    const bounceRatePercent = uniqueSessions > 0
+      ? Math.round((singleViewSessions / uniqueSessions) * 1000) / 10
+      : 0;
 
     const topPages = Object.entries(pageMap)
       .map(([path, views]) => ({
@@ -224,11 +255,11 @@ class AnalyticsEngine {
     const totalDuration = events.reduce((acc, curr) => acc + (curr.durationSeconds || 0), 0);
 
     return {
-      totalVisitors: totalViews > 0 ? totalViews + 148 : 0, // Fallback base + logged
-      activeVisitorsNow: totalViews > 0 ? Math.floor(Math.random() * 4) + 3 : 0,
-      pageViewsToday: totalViews > 0 ? totalViews + 342 : 0,
+      totalVisitors: uniqueSessions || totalViews,
+      activeVisitorsNow: activeSessions.size,
+      pageViewsToday,
       avgDurationSec: totalViews > 0 ? Math.round(totalDuration / totalViews) : 0,
-      bounceRatePercent: totalViews > 0 ? 28.4 : 0,
+      bounceRatePercent,
       topPages,
       trafficSources,
       deviceBreakdown,

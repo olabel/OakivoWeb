@@ -17,8 +17,8 @@ export const HumanInTheLoopPrinciple: React.FC = () => {
           </span>
           <h2 className="text-3xl sm:text-5xl font-display font-light tracking-[-0.035em] text-[#f7faf9] mb-4">
             {isFr 
-              ? 'La règle d’or : « L’IA prépare, l’humain valide »'
-              : 'The golden rule: "AI prepares, humans approve."'
+              ? 'La règle d’or : « L’automatisation prépare, l’humain valide »'
+              : 'The golden rule: "Automation prepares, humans approve."'
             }
           </h2>
           <p className="text-[#a8b0ad] text-sm sm:text-base leading-relaxed font-light">

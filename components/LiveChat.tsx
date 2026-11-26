@@ -18,14 +18,14 @@ interface Message {
 const QUICK_STARTERS_EN = [
   "How do you automate invoicing & quote-to-cash?",
   "Can you replace our outdated ERP spreadsheets?",
-  "What makes your web design high-converting?",
+  "What makes your digital experiences high-converting?",
   "How do I schedule a free discovery call?"
 ];
 
 const QUICK_STARTERS_FR = [
   "Comment automatisez-vous la facturation et les devis ?",
   "Pouvez-vous remplacer nos tableurs ERP obsolètes ?",
-  "Qu’est-ce qui rend vos sites web performants ?",
+  "Qu’est-ce qui rend vos expériences numériques performantes ?",
   "Comment réserver un appel de découverte gratuit ?"
 ];
 
@@ -49,18 +49,24 @@ const LiveChat: React.FC = () => {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Initialize Greeting
+  const getInitialGreeting = (fr: boolean) =>
+    fr
+      ? "Bonjour et bienvenue chez Oakivo ! Nous concevons des logiciels de gestion modernes, automatisons vos flux opérationnels et bâtissons des expériences numériques à haute conversion au Canada. Comment pouvons-nous vous aider aujourd'hui ?"
+      : "Hello and welcome to Oakivo! We build clean business software, automate the daily workflow grind, and design high-converting digital experiences. How can our founders help you today?";
+
+  // Initialize or keep single greeting synced with language switch
   useEffect(() => {
-    if (messages.length === 0) {
-      setMessages([{
-        id: 'init-1',
-        type: 'bot',
-        content: isFr
-          ? "Bonjour et bienvenue chez Oakivo ! Nous concevons des logiciels de gestion modernes, automatisons vos flux opérationnels et concevons des sites web à haute conversion au Canada. Comment pouvons-nous vous aider aujourd'hui ?"
-          : "Hello and welcome to Oakivo! We build clean business software, automate the daily workflow grind, and design high-converting websites. How can our founders help you today?",
-        timestamp: new Date()
-      }]);
-    }
+    setMessages((prev) => {
+      if (prev.length === 0 || (prev.length === 1 && prev[0].id === 'init-1')) {
+        return [{
+          id: 'init-1',
+          type: 'bot',
+          content: getInitialGreeting(isFr),
+          timestamp: new Date()
+        }];
+      }
+      return prev;
+    });
   }, [isFr]);
 
   const scrollToBottom = () => {
@@ -91,24 +97,13 @@ const LiveChat: React.FC = () => {
     if (emailMatch || phoneMatch) {
       try {
         const capturedLead = {
-          email: emailMatch ? emailMatch[0] : '',
-          phone: phoneMatch ? phoneMatch[0] : '',
+          ...(emailMatch ? { email: emailMatch[0] } : {}),
+          ...(phoneMatch ? { phone: phoneMatch[0] } : {}),
           chatSnippet: text,
           source: 'Live Chat Lead Detection',
           timestamp: new Date().toISOString()
         };
-        db.saveEntry('lead', capturedLead);
-
-        // Notify executive team
-        fetch('/api/notify-form', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            type: 'lead',
-            entryId: 'CHAT-' + Date.now(),
-            data: capturedLead
-          })
-        }).catch(() => {});
+        await db.saveEntry('lead', capturedLead, { language });
       } catch (e) {
         console.warn('Lead capture exception:', e);
       }
@@ -184,26 +179,15 @@ const LiveChat: React.FC = () => {
 
     setIsSubmittingCallback(true);
     try {
+      const val = callbackContact.trim();
+      const isEmail = val.includes('@');
       await db.saveEntry('lead', {
-        contact: callbackContact,
+        ...(isEmail ? { email: val.toLowerCase() } : { phone: val }),
+        contact: val,
+        inquiryType: 'Instant Callback Request',
         source: 'Live Chat Quick Callback Request',
         timestamp: new Date().toISOString()
-      });
-
-      // Dispatch alert to hello@oakivo.com & olabel@gmail.com
-      fetch('/api/notify-form', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'lead',
-          entryId: 'CALLBACK-' + Date.now(),
-          data: {
-            Type: 'Instant Callback Request',
-            Contact: callbackContact,
-            Source: 'Live Chat Widget'
-          }
-        })
-      }).catch(() => {});
+      }, { language });
 
       setCallbackSubmitted(true);
       setTimeout(() => {
@@ -337,10 +321,11 @@ const LiveChat: React.FC = () => {
                         {isFr ? 'Demande de rappel téléphonique' : 'Request Founder Callback'}
                       </span>
                       <button
+                        type="button"
                         onClick={() => setShowCallbackMode(false)}
                         className="text-[11px] text-slate-400 hover:text-white cursor-pointer"
                       >
-                        Cancel
+                        {isFr ? 'Annuler' : 'Cancel'}
                       </button>
                     </div>
 
@@ -364,7 +349,7 @@ const LiveChat: React.FC = () => {
                           disabled={isSubmittingCallback}
                           className="px-3 py-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs rounded-xl transition-colors cursor-pointer shrink-0"
                         >
-                          {isSubmittingCallback ? <Loader2 size={13} className="animate-spin" /> : "Request"}
+                          {isSubmittingCallback ? <Loader2 size={13} className="animate-spin" /> : (isFr ? 'Envoyer' : 'Request')}
                         </button>
                       </form>
                     )}

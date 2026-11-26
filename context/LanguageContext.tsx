@@ -177,21 +177,21 @@ export const translations: Record<Language, Record<string, any>> = {
       hero_headline: "High-Velocity Operations & Resilient Cloud Infrastructure Backed by Canadian Data Sovereignty.",
       hero_subheadline: "Direct senior founder accountability. 100% bilingual (EN/FR) engineering in Atlantic Standard Time. Zero corporate consulting overhead.",
       strategic_headline: "Why Companies Choose Us Over Big Agencies",
-      strategic_body: "Growing businesses deserve better than impersonal consulting firms with huge retainers or basic IT shops that only fix printers. We combine senior engineering with creative craft: modernizing your back office, automating repetitive admin, crafting websites that turn visitors into clients, and safeguarding your customer data from day one.",
+      strategic_body: "Growing businesses deserve better than impersonal consulting firms with huge retainers or basic IT shops that only fix printers. We combine senior engineering with creative craft: modernizing your back office, automating repetitive admin, crafting digital experiences that turn visitors into clients, and safeguarding your customer data from day one.",
       capabilities_headline: "What We Help You Solve",
       cap1_title: "Modern ERP & Unified Operations",
       cap1_body: "Bring your sales, inventory, accounting, and dispatch into one clean system so your team never has to re-type data across five spreadsheets again.",
       cap2_title: "Hands-Free Workflow & Billing Automation",
       cap2_body: "Connect your tools so approved quotes instantly trigger invoices, sync warehouse stock, and reconcile bank payments without manual busywork.",
-      cap3_title: "Creative Website Design & Digital Exposure",
-      cap3_body: "Stand out with a blazing-fast, custom-designed website that builds immediate credibility and turns casual visitors into qualified inquiries.",
+      cap3_title: "Digital Experiences & Brand Presence",
+      cap3_body: "Stand out with a blazing-fast, custom-crafted digital experience that builds immediate credibility and turns casual visitors into qualified inquiries.",
       cap4_title: "Cloud Infrastructure & Everyday Security",
       cap4_body: "Keep your systems fast, backed up, and protected in Canadian cloud regions with continuous compliance proof for PIPEDA, Law 25, and SOC 2.",
       methodology_headline: "How We Work With You",
       step1_title: "1. Frank 30-Minute Discovery",
-      step1_body: "We look at your current software, bottlenecks, and website goals. If we're a great fit, we deliver a plain-English roadmap with clear costs and timelines.",
+      step1_body: "We look at your current software, bottlenecks, and digital experience goals. If we're a great fit, we deliver a plain-English roadmap with clear costs and timelines.",
       step2_title: "2. Hands-On Build & Automation",
-      step2_body: "We build your software modules, automated workflows, and web designs in isolated preview environments with zero interruption to your daily sales.",
+      step2_body: "We build your software modules, automated workflows, and digital experiences in isolated preview environments with zero interruption to your daily sales.",
       step3_title: "3. Direct Senior Support & Care",
       step3_body: "No ticketing queues or overseas call centers. You work directly with the senior founders right here in Atlantic Standard Time.",
     },
@@ -247,13 +247,13 @@ export const translations: Record<Language, Record<string, any>> = {
       compliance: "Security & Compliance"
     },
     chatbot: {
-      greeting: "Hello! Welcome to Oakivo. We build clean business software, automate the everyday grind, design memorable websites, and keep cloud data secure on Canadian soil. How can we help you today?",
-      placeholder: "Ask about modern ERP, workflow automation, website design, or booking...",
+      greeting: "Hello! Welcome to Oakivo. We build clean business software, automate the everyday grind, design memorable digital experiences, and keep cloud data secure on Canadian soil. How can we help you today?",
+      placeholder: "Ask about modern ERP, workflow automation, digital experiences, or booking...",
       quick_prompts: [
         "Book a Free 30-Min Discovery Call",
         "Modern ERP & Operations",
         "Workflow & Billing Automation",
-        "Creative Website Design & Exposure",
+        "Digital Experiences & Brand Presence",
         "Canadian Cloud & Compliance"
       ],
       audit_btn: "Book a Free 30-Min Discovery"
@@ -272,7 +272,7 @@ export const translations: Record<Language, Record<string, any>> = {
     },
     services: {
       hero_label: "Our Core Services",
-      hero_title: "Modern ERP, Workflow Automation & Creative Web Design.",
+      hero_title: "Modern ERP, Workflow Automation & Digital Experiences.",
       service1_title: "Odoo ERP Implementation & Digital Transformation",
       service2_title: "Workflow & Revenue Automation",
       service3_title: "Cloud Architecture & DevOps Modernization",
@@ -444,10 +444,10 @@ export const translations: Record<Language, Record<string, any>> = {
           category: "Infrastructure Deployment",
           title: "How do you currently provision and manage your cloud infrastructure?",
           options: [
-            { id: '1a', label: "Manually via Cloud Provider Consoles (AWS/Azure GUI)" },
-            { id: '1b', label: "Mix of manual processes and basic scripts" },
-            { id: '1c', label: "Infrastructure-as-Code (Terraform, CloudFormation)" },
-            { id: '1d', label: "IaC with integrated Policy-as-Code (OPA, Checkov)" }
+            { id: '1a', label: "Manually via Cloud Provider Consoles (AWS/Azure GUI)", desc: "High risk of human error and configuration drift." },
+            { id: '1b', label: "Mix of manual processes and basic scripts", desc: "Inconsistent deployments and limited auditability." },
+            { id: '1c', label: "Infrastructure-as-Code (Terraform, CloudFormation)", desc: "Standardized, version-controlled deployments." },
+            { id: '1d', label: "IaC with integrated Policy-as-Code (OPA, Checkov)", desc: "Continuous compliance and proactive misconfiguration blocking." }
           ]
         },
         {
@@ -455,10 +455,10 @@ export const translations: Record<Language, Record<string, any>> = {
           category: "Access & Identity",
           title: "How is access to critical production workloads governed?",
           options: [
-            { id: '2a', label: "Static passwords and shared credentials" },
-            { id: '2b', label: "Standard MFA on primary accounts" },
-            { id: '2c', label: "SSO with Role-Based Access Control (RBAC)" },
-            { id: '2d', label: "Context-aware Zero-Trust (Device posture, mTLS)" }
+            { id: '2a', label: "Static passwords and shared credentials", desc: "Critical vulnerability to credential stuffing and phishing." },
+            { id: '2b', label: "Standard MFA on primary accounts", desc: "Basic protection, but vulnerable to session hijacking." },
+            { id: '2c', label: "SSO with Role-Based Access Control (RBAC)", desc: "Centralized identity management." },
+            { id: '2d', label: "Context-aware Zero-Trust (Device posture, mTLS)", desc: "Cryptographic identity verification for every request." }
           ]
         },
         {
@@ -466,10 +466,10 @@ export const translations: Record<Language, Record<string, any>> = {
           category: "Threat Detection",
           title: "What is your primary mechanism for identifying security breaches?",
           options: [
-            { id: '3a', label: "Reactive (Customer reports, apparent downtime)" },
-            { id: '3b', label: "Manual log reviews and basic alerts" },
-            { id: '3c', label: "Centralized SIEM with automated anomaly detection" },
-            { id: '3d', label: "Kernel-level eBPF monitoring and AI-driven SOAR" }
+            { id: '3a', label: "Reactive (Customer reports, apparent downtime)", desc: "Accepting unquantified risk." },
+            { id: '3b', label: "Manual log reviews and basic alerts", desc: "High mean-time-to-detect (MTTD)." },
+            { id: '3c', label: "Centralized SIEM with automated anomaly detection", desc: "Proactive identification of known threats." },
+            { id: '3d', label: "Kernel-level eBPF monitoring and automated SOAR", desc: "Immediate autonomous mitigation of anomalous behavior." }
           ]
         },
         {
@@ -477,10 +477,21 @@ export const translations: Record<Language, Record<string, any>> = {
           category: "Compliance & Auditing",
           title: "How do you maintain compliance with regulatory frameworks (SOC 2, ISO 27001)?",
           options: [
-            { id: '4a', label: "We do not formally track compliance" },
-            { id: '4b', label: "Manual spreadsheet tracking and periodic audits" },
-            { id: '4c', label: "Automated evidence collection (e.g., Vanta, Drata)" },
-            { id: '4d', label: "Continuous compliance mapped directly to IaC pipelines" }
+            { id: '4a', label: "We do not formally track compliance", desc: "Significant liability and commercial blocker." },
+            { id: '4b', label: "Manual spreadsheet tracking and periodic audits", desc: "High risk of compliance drift between audits." },
+            { id: '4c', label: "Automated evidence collection (e.g., Vanta, Drata)", desc: "Strong baseline, but still reactive." },
+            { id: '4d', label: "Continuous compliance mapped directly to IaC pipelines", desc: "Cryptographically verifiable real-time compliance." }
+          ]
+        },
+        {
+          id: 5,
+          category: "Incident Response",
+          title: "What is your capability to recover from a major ransomware event?",
+          options: [
+            { id: '5a', label: "No formal disaster recovery plan", desc: "Existential risk to business continuity." },
+            { id: '5b', label: "Standard backups (same environment/account)", desc: "Backups are exposed to lateral movement during an attack." },
+            { id: '5c', label: "Immutable, air-gapped backups", desc: "Data is isolated, though full rebuild remains manual." },
+            { id: '5d', label: "Automated multi-region infrastructure rebuild pipelines", desc: "Recovery Time Objective (RTO) measured in minutes." }
           ]
         }
       ],
@@ -788,21 +799,21 @@ export const translations: Record<Language, Record<string, any>> = {
       hero_headline: "Opérations Ultra-Fluides et Infonuagique Résiliente Ancrées dans la Souveraineté Canadienne.",
       hero_subheadline: "Responsabilité directe des fondateurs seniors. Ingénierie 100% bilingue (FR/EN) à l'Heure de l'Atlantique. Zéro lourdeur de cabinet conseil.",
       strategic_headline: "Pourquoi Choisir un Atelier Dédié Plutôt qu'une Méga-Agence",
-      strategic_body: "Les entreprises d'ici méritent mieux que de gros cabinets aux honoraires exorbitants ou de simples dépanneurs informatiques. Nous combinons rigueur technique et créativité : nous modernisons vos opérations avec un ERP propre, automatisons vos tâches administratives, créons des sites web qui convertissent vos visiteurs en clients et sécurisons vos données dès le premier jour.",
+      strategic_body: "Les entreprises d'ici méritent mieux que de gros cabinets aux honoraires exorbitants ou de simples dépanneurs informatiques. Nous combinons rigueur technique et créativité : nous modernisons vos opérations avec un ERP propre, automatisons vos tâches administratives, concevons des expériences numériques qui convertissent vos visiteurs en clients et sécurisons vos données dès le premier jour.",
       capabilities_headline: "Ce Que Nous Réglons Pour Vous",
       cap1_title: "ERP Moderne & Opérations Claires",
       cap1_body: "Regroupez vos ventes, vos stocks, votre comptabilité et votre logistique dans un système unique et intuitif. Finie la ressaisie entre cinq logiciels.",
       cap2_title: "Automatisation des Flux & Facturation",
       cap2_body: "Reliez vos outils pour que chaque commande approuvée génère automatiquement la facture, ajuste les stocks et rapproche les paiements bancaires.",
-      cap3_title: "Conception Web Créative & Image Numérique",
-      cap3_body: "Démarquez-vous avec un site web sur mesure, ultra-rapide et mémorable qui renforce votre crédibilité et transforme vos visiteurs en rendez-vous qualifiés.",
+      cap3_title: "Expériences Numériques & Image de Marque",
+      cap3_body: "Démarquez-vous avec une expérience numérique sur mesure, ultra-rapide et mémorable qui renforce votre crédibilité et transforme vos visiteurs en rendez-vous qualifiés.",
       cap4_title: "Infrastructures Cloud & Sécurité Concrète",
       cap4_body: "Gardez vos systèmes rapides, sauvegardés et protégés dans des centres de données canadiens, avec la conformité LPRPDE, Loi 25 et SOC 2 garantie.",
       methodology_headline: "Notre Façon de Travailler",
       step1_title: "1. Appel Découverte Franc de 30 Minutes",
-      step1_body: "Nous analysons vos logiciels actuels, vos blocages et vos objectifs web. Si nous sommes le bon partenaire, nous vous livrons un plan d'action clair avec coûts et échéanciers nets.",
+      step1_body: "Nous analysons vos logiciels actuels, vos blocages et vos objectifs numériques. Si nous sommes le bon partenaire, nous vous livrons un plan d'action clair avec coûts et échéanciers nets.",
       step2_title: "2. Développement & Automatisations Concrètes",
-      step2_body: "Nous construisons vos modules logiciels, flux automatisés et maquettes web dans un environnement dédié, sans aucune interruption de vos ventes quotidiennes.",
+      step2_body: "Nous construisons vos modules logiciels, flux automatisés et expériences numériques dans un environnement dédié, sans aucune interruption de vos ventes quotidiennes.",
       step3_title: "3. Accompagnement Direct par les Fondateurs",
       step3_body: "Aucune file d'attente impersonnelle. Vous échangez directement avec les fondateurs et ingénieurs seniors ici au Canada atlantique.",
     },
@@ -858,13 +869,13 @@ export const translations: Record<Language, Record<string, any>> = {
       compliance: "Sécurité & Conformité"
     },
     chatbot: {
-      greeting: "Bonjour et bienvenue chez Oakivo ! Nous concevons des logiciels de gestion clairs, automatisons les tâches répétitives, créons des sites web mémorables et sécurisons vos données au Canada. Comment pouvons-nous vous aider aujourd'hui ?",
-      placeholder: "Posez vos questions sur l'ERP, l'automatisation, la création de site web...",
+      greeting: "Bonjour et bienvenue chez Oakivo ! Nous concevons des logiciels de gestion clairs, automatisons les tâches répétitives, créons des expériences numériques mémorables et sécurisons vos données au Canada. Comment pouvons-nous vous aider aujourd'hui ?",
+      placeholder: "Posez vos questions sur l'ERP, l'automatisation, les expériences numériques...",
       quick_prompts: [
         "Réserver un Appel Découverte (30 min)",
         "ERP Moderne & Opérations",
         "Automatisation des Flux & Facturation",
-        "Conception Web Créative & Visibilité",
+        "Expériences Numériques & Visibilité",
         "Cloud Souverain & Conformité"
       ],
       audit_btn: "Réserver un Appel Découverte"
@@ -883,15 +894,15 @@ export const translations: Record<Language, Record<string, any>> = {
     },
     services: {
       hero_label: "Nos Services Principaux",
-      hero_title: "ERP Moderne, Automatisation des Processus & Conception Web.",
+      hero_title: "ERP Moderne, Automatisation des Processus & Expériences Numériques.",
       service1_title: "Implémentation d'ERP Moderne & Opérations Claires",
       service2_title: "Automatisation des Flux & Revenus",
-      service3_title: "Conception Web Créative & Présence Numérique",
+      service3_title: "Expériences Numériques & Studio Web",
       service4_title: "Cybersécurité Cloud & Souveraineté Canadienne",
       list: [
         { title: "ERP Moderne & Opérations Claires", desc: "Remplacez tableurs et outils disparates par un ERP unifié pour CRM, ventes, stocks, facturation et répartition.", insight: "Source unique de vérité et jusqu'à 60 % de charge administrative en moins.", magnet: "erp" },
         { title: "Automatisation des Flux & Revenus", desc: "Automatisez les transmissions devis-commandes-factures et la réconciliation pour supprimer les pertes de revenus.", insight: "Encaissement plus rapide et zéro erreur de double saisie.", magnet: "automation" },
-        { title: "Conception Web Créative & Présence", desc: "Sites web sur mesure à haute conversion, rapides et optimisés pour le référencement naturel régional.", insight: "Visibilité numérique marquante et génération de prospects qualifiés.", magnet: "web" },
+        { title: "Expériences Numériques & Studio Web", desc: "Expériences numériques sur mesure à haute conversion, rapides et optimisées pour le référencement naturel régional.", insight: "Présence numérique marquante et génération de prospects qualifiés.", magnet: "web" },
         { title: "Cybersécurité Cloud & Conformité", desc: "Génération continue automatisée des preuves de conformité (SOC 2, LPRPDE, Loi 25) sans perturber vos équipes.", insight: "Preuves d'audit 24/7 et zéro panique administrative.", magnet: "cspm" }
       ],
       cta_title: "Prêt à supprimer les blocages et accélérer votre croissance ?",
@@ -1055,10 +1066,10 @@ export const translations: Record<Language, Record<string, any>> = {
           category: "Déploiement d'Infrastructure",
           title: "Comment provisionnez-vous et gérez-vous actuellement votre infrastructure cloud ?",
           options: [
-            { id: '1a', label: "Manuellement via les consoles cloud (GUI AWS/Azure)" },
-            { id: '1b', label: "Mélange de processus manuels et de scripts basiques" },
-            { id: '1c', label: "Infrastructure-as-Code (Terraform, CloudFormation)" },
-            { id: '1d', label: "IaC avec Policy-as-Code intégré (OPA, Checkov)" }
+            { id: '1a', label: "Manuellement via les consoles cloud (GUI AWS/Azure)", desc: "Risque élevé d'erreur humaine et de dérive de configuration." },
+            { id: '1b', label: "Mélange de processus manuels et de scripts basiques", desc: "Déploiements irréguliers et traçabilité d'audit limitée." },
+            { id: '1c', label: "Infrastructure-as-Code (Terraform, CloudFormation)", desc: "Déploiements standardisés et versionnés." },
+            { id: '1d', label: "IaC avec Policy-as-Code intégré (OPA, Checkov)", desc: "Conformité continue et blocage proactif des erreurs." }
           ]
         },
         {
@@ -1066,10 +1077,10 @@ export const translations: Record<Language, Record<string, any>> = {
           category: "Accès & Identité",
           title: "Comment l'accès aux charges de travail de production critiques est-il régi ?",
           options: [
-            { id: '2a', label: "Mots de passe statiques et identifiants partagés" },
-            { id: '2b', label: "MFA standard sur les comptes principaux" },
-            { id: '2c', label: "SSO avec contrôle d'accès basé sur les rôles (RBAC)" },
-            { id: '2d', label: "Zero-Trust sensible au contexte (Posture des appareils, mTLS)" }
+            { id: '2a', label: "Mots de passe statiques et identifiants partagés", desc: "Vulnérabilité critique face à l'hameçonnage et au vol d'accès." },
+            { id: '2b', label: "MFA standard sur les comptes principaux", desc: "Protection de base, mais vulnérable au détournement de session." },
+            { id: '2c', label: "SSO avec contrôle d'accès basé sur les rôles (RBAC)", desc: "Gestion centralisée des identités et des rôles." },
+            { id: '2d', label: "Zero-Trust sensible au contexte (Posture des appareils, mTLS)", desc: "Vérification cryptographique d'identité pour chaque requête." }
           ]
         },
         {
@@ -1077,10 +1088,10 @@ export const translations: Record<Language, Record<string, any>> = {
           category: "Détection des Menaces",
           title: "Quel est votre principal mécanisme d'identification des failles de sécurité ?",
           options: [
-            { id: '3a', label: "Réactif (Rapports clients, temps d'arrêt apparent)" },
-            { id: '3b', label: "Revues manuelles des journaux et alertes basiques" },
-            { id: '3c', label: "SIEM centralisé avec détection automatisée des anomalies" },
-            { id: '3d', label: "Surveillance eBPF au niveau du noyau et SOAR piloté par l'IA" }
+            { id: '3a', label: "Réactif (Rapports clients, temps d'arrêt apparent)", desc: "Exposition à un risque financier et opérationnel non maîtrisé." },
+            { id: '3b', label: "Revues manuelles des journaux et alertes basiques", desc: "Délai moyen de détection (MTTD) élevé." },
+            { id: '3c', label: "SIEM centralisé avec détection automatisée des anomalies", desc: "Identification proactive des menaces connues." },
+            { id: '3d', label: "Surveillance eBPF au niveau du noyau et SOAR automatisé", desc: "Atténuation autonome immédiate des comportements anormaux." }
           ]
         },
         {
@@ -1088,10 +1099,21 @@ export const translations: Record<Language, Record<string, any>> = {
           category: "Conformité & Audit",
           title: "Comment maintenez-vous la conformité avec les cadres réglementaires (SOC 2, ISO 27001) ?",
           options: [
-            { id: '4a', label: "Nous ne suivons pas formellement la conformité" },
-            { id: '4b', label: "Suivi manuel par tableur et audits périodiques" },
-            { id: '4c', label: "Collecte automatisée de preuves (ex: Vanta, Drata)" },
-            { id: '4d', label: "Conformité continue cartographiée directement sur les pipelines IaC" }
+            { id: '4a', label: "Nous ne suivons pas formellement la conformité", desc: "Responsabilité juridique élevée et frein aux contrats d'entreprise." },
+            { id: '4b', label: "Suivi manuel par tableur et audits périodiques", desc: "Risque élevé de dérive de conformité entre deux audits." },
+            { id: '4c', label: "Collecte automatisée de preuves (ex: Vanta, Drata)", desc: "Solide base technique, mais approche encore réactive." },
+            { id: '4d', label: "Conformité continue cartographiée directement sur les pipelines IaC", desc: "Conformité vérifiable cryptographiquement en temps réel." }
+          ]
+        },
+        {
+          id: 5,
+          category: "Réponse aux Incidents",
+          title: "Quelle est votre capacité à récupérer après un incident majeur de rançongiciel ?",
+          options: [
+            { id: '5a', label: "Aucun plan formel de reprise après sinistre", desc: "Risque existentiel pour la continuité des activités." },
+            { id: '5b', label: "Sauvegardes standards (même environnement ou compte)", desc: "Les sauvegardes risquent d'être chiffrées lors d'une intrusion." },
+            { id: '5c', label: "Sauvegardes immuables et isolées (air-gapped)", desc: "Les données sont protégées, mais la reconstruction reste lente." },
+            { id: '5d', label: "Pipelines automatisés de reconstruction multi-régions", desc: "Objectif de délai de reprise (RTO) mesuré en quelques minutes." }
           ]
         }
       ],
@@ -1236,7 +1258,13 @@ export const translations: Record<Language, Record<string, any>> = {
 };
 
 export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [language, setLanguage] = useState<Language>('en');
+  const [language, setLanguage] = useState<Language>(() => {
+    if (typeof window !== 'undefined') {
+      const langParam = new URLSearchParams(window.location.search).get('lang');
+      if (langParam === 'fr') return 'fr';
+    }
+    return 'en';
+  });
 
   // Update html lang attribute when language changes
   React.useEffect(() => {

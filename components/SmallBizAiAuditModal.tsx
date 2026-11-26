@@ -68,8 +68,9 @@ export const SmallBizAiAuditModal: React.FC = () => {
       return;
     }
 
-    if (!answers.name.trim() || !answers.email.trim() || !answers.company.trim()) {
-      setError(isFr ? 'Veuillez remplir vos coordonnées.' : 'Please provide your name, company, and email.');
+    const emailTrimmed = answers.email.trim().toLowerCase();
+    if (!answers.name.trim() || !answers.company.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailTrimmed)) {
+      setError(isFr ? 'Veuillez saisir votre nom, votre entreprise et un courriel valide.' : 'Please provide your name, company, and a valid work email.');
       return;
     }
 
@@ -80,20 +81,20 @@ export const SmallBizAiAuditModal: React.FC = () => {
       const score = calculateScore();
       await db.saveEntry('lead', {
         name: answers.name.trim(),
-        email: answers.email.trim().toLowerCase(),
+        email: emailTrimmed,
         company: answers.company.trim(),
         phone: answers.phone.trim(),
-        focusArea: 'Interactive AI Leak & Growth Audit',
+        focusArea: 'Interactive Operational Readiness Audit',
         bottleneck: `Audit Score: ${score}/100 | Response Time: ${answers.responseTime} | FollowUp: ${answers.followUpStyle} | Weekly Admin: ${answers.adminHours} | Tech: ${answers.techStack}`,
-        source: 'Interactive 60-Sec AI Audit Modal'
-      });
+        source: 'Interactive 60-Sec Operational Audit Modal'
+      }, { language });
 
       setSubmitting(false);
       setCompleted(true);
     } catch (err) {
       console.error('Audit submission error:', err);
       setSubmitting(false);
-      setCompleted(true);
+      setError(isFr ? 'Impossible d’enregistrer votre diagnostic. Veuillez réessayer ou écrire à hello@oakivo.com.' : 'Could not save your assessment. Please try again or email hello@oakivo.com.');
     }
   };
 
@@ -146,7 +147,7 @@ export const SmallBizAiAuditModal: React.FC = () => {
             <div className="mb-6 space-y-1">
               <div className="flex items-center gap-2 text-[10px] font-mono font-bold text-[#23c694] uppercase tracking-widest">
                 <Sparkles size={12} className="text-[#23c694]" />
-                <span>{isFr ? 'DIAGNOSTIC EXPRESS EN 60 SECONDES' : '60-SECOND EXECUTIVE AI AUDIT'}</span>
+                <span>{isFr ? 'DIAGNOSTIC EXPRESS EN 60 SECONDES' : '60-SECOND OPERATIONAL AUDIT'}</span>
                 <span className="text-[#36423d]">·</span>
                 <span className="text-[#a8b0ad]">{isFr ? `Étape ${step} sur 5` : `Step ${step} of 5`}</span>
               </div>
@@ -155,7 +156,7 @@ export const SmallBizAiAuditModal: React.FC = () => {
                 {step === 2 && (isFr ? 'Comment relancez-vous vos devis sans réponse ?' : 'How consistently do you follow up on sent quotes & estimates?')}
                 {step === 3 && (isFr ? 'Combien d’heures par semaine sont perdues en paperasse ?' : 'How many hours a week does your team spend on manual paperwork?')}
                 {step === 4 && (isFr ? 'Quels sont vos logiciels d’exploitation principaux ?' : 'What primary software does your business run on today?')}
-                {step === 5 && (isFr ? 'Où devons-nous transmettre votre rapport personnalisé ?' : 'Where should we send your custom AI Roadmap?')}
+                {step === 5 && (isFr ? 'Où devons-nous transmettre votre feuille de route ?' : 'Where should we send your custom Operational Roadmap?')}
               </h3>
             </div>
 
@@ -330,12 +331,12 @@ export const SmallBizAiAuditModal: React.FC = () => {
                   {submitting ? (
                     <>
                       <Loader2 size={15} className="animate-spin text-black" />
-                      <span>{isFr ? 'Calcul en cours...' : 'Calculating AI Yield Score...'}</span>
+                      <span>{isFr ? 'Calcul en cours...' : 'Calculating Yield Score...'}</span>
                     </>
                   ) : (
                     <>
                       <Sparkles size={15} />
-                      <span>{isFr ? 'Générer Mon Score et Ma Feuille de Route' : 'Generate My Executive AI Score'}</span>
+                      <span>{isFr ? 'Générer Mon Score et Ma Feuille de Route' : 'Generate My Operational Score'}</span>
                     </>
                   )}
                 </button>
@@ -359,8 +360,8 @@ export const SmallBizAiAuditModal: React.FC = () => {
           /* Completed Result Screen */
           <div className="space-y-6">
             <div className="text-center space-y-2">
-              <span className="nova-eyebrow text-[#23c694] block">
-                {isFr ? 'RÉSULTATS DE L’AUDIT OAKIVO' : 'OAKIVO AI YIELD ASSESSMENT'}
+              <span className="nova-eyebrow text-[#23c694]">
+                {isFr ? 'RÉSULTATS DU DIAGNOSTIC OAKIVO' : 'OAKIVO OPERATIONAL YIELD ASSESSMENT'}
               </span>
               <div className="text-5xl font-mono font-light text-white tracking-tight">
                 {score} <span className="text-sm font-sans font-light text-[#7c8581]">/ 100</span>
@@ -375,20 +376,32 @@ export const SmallBizAiAuditModal: React.FC = () => {
             <div className="p-4 rounded-xl bg-[#000000]/60 border border-[#1e2d27] space-y-3 text-xs font-mono">
               <div className="text-white font-medium uppercase tracking-wider text-[11px] flex items-center gap-2">
                 <CheckCircle2 size={13} className="text-[#23c694]" />
-                <span>{isFr ? 'Vos 3 Micro-Automations Prioritaires :' : 'Your Top 3 High-Yield Opportunities:'}</span>
+                <span>{isFr ? 'Vos 3 Micro-Systèmes Prioritaires :' : 'Your Top 3 High-Yield Opportunities:'}</span>
               </div>
               <ul className="space-y-2 text-[#a8b0ad] font-sans">
                 <li className="flex items-start gap-2">
                   <span className="text-[#23c694] font-mono font-bold">1.</span>
-                  <span><strong>Speed-to-Lead 45s:</strong> Instant quote drafting before competitors review inquiries.</span>
+                  <span>
+                    {isFr
+                      ? <><strong>Réponse en 45s :</strong> Rédaction instantanée de devis avant que la concurrence n’ouvre son courriel.</>
+                      : <><strong>Speed-to-Lead 45s:</strong> Instant quote drafting before competitors review inquiries.</>}
+                  </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-[#23c694] font-mono font-bold">2.</span>
-                  <span><strong>Automated Quote Resurrector:</strong> Reactivate stalled proposals with polite SMS.</span>
+                  <span>
+                    {isFr
+                      ? <><strong>Relance de Devis Automatisée :</strong> Réactivation courtoise des soumissions en attente par SMS.</>
+                      : <><strong>Automated Quote Resurrector:</strong> Reactivate stalled proposals with polite SMS.</>}
+                  </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-[#23c694] font-mono font-bold">3.</span>
-                  <span><strong>Zero-Typing Invoices:</strong> Eradicate 8–12 hours of weekly invoice entry into accounting.</span>
+                  <span>
+                    {isFr
+                      ? <><strong>Facturation Zéro Saisie :</strong> Élimination de 8 à 12 heures hebdomadaires de saisie comptable.</>
+                      : <><strong>Zero-Typing Invoices:</strong> Eradicate 8–12 hours of weekly invoice entry into accounting.</>}
+                  </span>
                 </li>
               </ul>
             </div>

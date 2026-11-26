@@ -9,47 +9,71 @@ import SEO from '../components/SEO';
 import { useLanguage } from '../context/LanguageContext';
 import MeetOurExperts from '../components/MeetOurExperts';
 
-const OperatingPrinciples = [
-  {
-    number: '01',
-    title: 'Personal Touch & Direct Founder Access',
-    icon: <Users size={24} className="text-cyan-400" />,
-    description: 'No junior hand-offs or multi-tier ticket escalation. You work directly with experienced founders and senior engineers who take personal ownership of your outcomes.'
-  },
-  {
-    number: '02',
-    title: 'Pragmatic Modern ERP & Automation',
-    icon: <Zap size={24} className="text-cyan-400" />,
-    description: 'We replace messy spreadsheets and double-entry busywork with clean modern ERP systems, automated billing workflows, and back-office pipelines that pay for themselves.'
-  },
-  {
-    number: '03',
-    title: 'Creative Web Design & Digital Presence',
-    icon: <Palette size={24} className="text-cyan-400" />,
-    description: 'We craft high-converting, bespoke websites and digital brand experiences that help Canadian businesses gain serious credibility, rank on Google, and win new clients.'
-  },
-  {
-    number: '04',
-    title: 'Built-in Security & Canadian Sovereignty',
-    icon: <ShieldCheck size={24} className="text-amber-400" />,
-    description: 'Every software environment and database is fortified with sovereign Canadian hosting (AWS/Azure) and automated compliance (SOC 2, PIPEDA, Law 25) from day one.'
-  }
-];
-
-const TrustMetrics = [
-  { value: '100% Bilingual', label: 'English & French Engineering', subtext: 'Direct Dieppe, NB team' },
-  { value: '< 15 Mins', label: 'Local Response SLA', subtext: 'Atlantic Standard Time' },
-  { value: 'Weeks, Not Years', label: 'Rapid ERP & Web Deployment', subtext: 'Agile delivery model' },
-  { value: '24/7/365', label: 'Continuous Automated Compliance', subtext: 'SOC 2 & PIPEDA ready' }
-];
-
 const About: React.FC = () => {
   const { t, language } = useLanguage();
   const isFr = language === 'fr';
 
+  const operatingPrinciples = [
+    {
+      number: '01',
+      title: isFr ? 'Proximité & Accès Direct aux Fondateurs' : 'Personal Touch & Direct Founder Access',
+      icon: <Users size={24} className="text-cyan-400" />,
+      description: isFr
+        ? 'Aucun intermédiaire junior ni file d’attente anonyme. Vous collaborez directement avec les fondateurs et ingénieurs seniors qui assument l’entière responsabilité de vos résultats.'
+        : 'No junior hand-offs or multi-tier ticket escalation. You work directly with experienced founders and senior engineers who take personal ownership of your outcomes.'
+    },
+    {
+      number: '02',
+      title: isFr ? 'ERP Moderne & Automatisation Pragmatique' : 'Pragmatic Modern ERP & Automation',
+      icon: <Zap size={24} className="text-cyan-400" />,
+      description: isFr
+        ? 'Nous remplaçons les tableurs dispersés et la double saisie par des systèmes ERP modernes et des pipelines automatisés rentables dès les premières semaines.'
+        : 'We replace messy spreadsheets and double-entry busywork with clean modern ERP systems, automated billing workflows, and back-office pipelines that pay for themselves.'
+    },
+    {
+      number: '03',
+      title: isFr ? 'Expériences Numériques & Présence de Marque' : 'Digital Experiences & Brand Presence',
+      icon: <Palette size={24} className="text-cyan-400" />,
+      description: isFr
+        ? 'Nous concevons des expériences numériques sur mesure à forte conversion qui renforcent votre crédibilité sur le marché canadien et génèrent de nouveaux mandats.'
+        : 'We design high-converting, bespoke digital experiences that give Canadian enterprises undeniable market authority, rank strongly on Google, and win new clients.'
+    },
+    {
+      number: '04',
+      title: isFr ? 'Sécurité Intégrée & Souveraineté Canadienne' : 'Built-in Security & Canadian Sovereignty',
+      icon: <ShieldCheck size={24} className="text-amber-400" />,
+      description: isFr
+        ? 'Chaque environnement logiciel et base de données est hébergé au Canada (AWS/Azure) avec conformité automatisée (SOC 2, LPRPDE, Loi 25) dès le premier jour.'
+        : 'Every software environment and database is fortified with sovereign Canadian hosting (AWS/Azure) and automated compliance (SOC 2, PIPEDA, Law 25) from day one.'
+    }
+  ];
+
+  const trustMetrics = [
+    {
+      value: isFr ? '100 % Bilingue' : '100% Bilingual',
+      label: isFr ? 'Ingénierie Français & Anglais' : 'English & French Engineering',
+      subtext: isFr ? 'Équipe directe à Dieppe, N.-B.' : 'Direct Dieppe, NB team'
+    },
+    {
+      value: '< 15 Mins',
+      label: isFr ? 'SLA de Réponse Locale' : 'Local Response SLA',
+      subtext: isFr ? 'Heure de l’Atlantique (HNA)' : 'Atlantic Standard Time'
+    },
+    {
+      value: isFr ? 'Semaines, pas Années' : 'Weeks, Not Years',
+      label: isFr ? 'Déploiement Rapide ERP & Numérique' : 'Rapid ERP & Experience Delivery',
+      subtext: isFr ? 'Livraison agile itérative' : 'Agile delivery model'
+    },
+    {
+      value: '24/7/365',
+      label: isFr ? 'Conformité Automatisée Continue' : 'Continuous Automated Compliance',
+      subtext: isFr ? 'Prêt pour SOC 2 & LPRPDE' : 'SOC 2 & PIPEDA ready'
+    }
+  ];
+
   const boutiqueComparison = [
     {
-      parameter: isFr ? 'Modèle d\'Équipe' : 'Team & Leadership',
+      parameter: isFr ? 'Modèle d’Équipe' : 'Team & Leadership',
       bigConsulting: isFr ? 'Consultants juniors après la vente, bureaucratie lourde' : 'Junior staff post-pitch, heavy layers of bureaucracy',
       commodityMSP: isFr ? 'Techniciens de soutien généralistes (niveau 1)' : 'Tier-1 helpdesk & break-fix technicians',
       oakivo: isFr ? 'Accès direct aux fondateurs & ingénieurs seniors' : 'Direct senior founders & engineers on every project'
@@ -67,10 +91,10 @@ const About: React.FC = () => {
       oakivo: isFr ? 'Pipelines automatisés déterministes et auto-cicatrisants' : 'End-to-end resilient automated pipelines'
     },
     {
-      parameter: isFr ? 'Conception Web Créative' : 'Creative Web Design',
+      parameter: isFr ? 'Expériences Numériques' : 'Digital Experiences',
       bigConsulting: isFr ? 'Sous-traité à des agences de branding tierces' : 'Outsourced to expensive third-party agencies',
       commodityMSP: isFr ? 'Modèles génériques lents et peu attrayants' : 'Slow cookie-cutter templates that fail to convert',
-      oakivo: isFr ? 'Design sur mesure ultra-rapide, optimisé SEO et axé conversion' : 'Custom, blazing-fast websites engineered to convert'
+      oakivo: isFr ? 'Expériences numériques ultra-rapides, optimisées SEO et axées conversion' : 'Custom, blazing-fast digital experiences engineered to convert'
     },
     {
       parameter: isFr ? 'Délai de Rentabilité' : 'Speed to Value',
@@ -80,9 +104,9 @@ const About: React.FC = () => {
     },
     {
       parameter: isFr ? 'Proximité & Culture' : 'Local Touch & Culture',
-      bigConsulting: isFr ? 'Équipes éloignées à Toronto ou à l\'étranger' : 'Remote Toronto / offshore call centers',
+      bigConsulting: isFr ? 'Équipes éloignées à Toronto ou à l’étranger' : 'Remote Toronto / offshore call centers',
       commodityMSP: isFr ? 'Local mais portée technique très restreinte' : 'Local, but limited technical scope',
-      oakivo: isFr ? '100 % Bilingue (FR/EN) • Heure de l\'Atlantique (HNA)' : '100% Bilingual (EN/FR) in Atlantic Standard Time'
+      oakivo: isFr ? '100 % Bilingue (FR/EN) • Heure de l’Atlantique (HNA)' : '100% Bilingual (EN/FR) in Atlantic Standard Time'
     },
     {
       parameter: isFr ? 'Sécurité & Conformité' : 'Security & Compliance',
@@ -95,9 +119,13 @@ const About: React.FC = () => {
   return (
     <>
       <SEO 
-        title="About Oakivo | Modern Software, Automation & Web Design Studio"
-        description="Founded in Dieppe, New Brunswick, Oakivo delivers tailored modern ERP implementations, workflow automation, creative web design, and built-in cloud compliance with direct senior founder access."
-        keywords="About Oakivo, Modern ERP Atlantic Canada, Creative Website Design Moncton, Workflow Automation New Brunswick, Cloud Engineers Dieppe NB, SOC 2 Canada"
+        title={isFr
+          ? 'À Propos d’Oakivo | Logiciels Modernes, Automatisation & Expériences Numériques'
+          : 'About Oakivo | Modern Software, Automation & Digital Experiences Studio'}
+        description={isFr
+          ? 'Basée à Dieppe, Nouveau-Brunswick, Oakivo déploie des ERP modernes, l’automatisation des flux, des expériences numériques performantes et la sécurité cloud souveraine au Canada.'
+          : 'Founded in Dieppe, New Brunswick, Oakivo delivers tailored modern ERP implementations, workflow automation, high-impact digital experiences, and built-in cloud compliance with direct senior founder access.'}
+        keywords="About Oakivo, Modern ERP Atlantic Canada, Digital Experiences Moncton, Workflow Automation New Brunswick, Cloud Engineers Dieppe NB, SOC 2 Canada"
         canonical="/about"
       />
 
@@ -110,7 +138,7 @@ const About: React.FC = () => {
         <div className="container mx-auto px-6 sm:px-8 lg:px-12 relative z-10 max-w-7xl">
           <div className="max-w-4xl space-y-6">
             <span className="nova-eyebrow text-[#23c694]">
-              Dieppe, New Brunswick · Atlantic Canada Headquarters
+              {isFr ? 'Dieppe, Nouveau-Brunswick · Siège Social Canada Atlantique' : 'Dieppe, New Brunswick · Atlantic Canada Headquarters'}
             </span>
 
             <h1 className="text-4xl sm:text-6xl xl:text-7xl font-display font-light text-white tracking-[-0.035em] leading-[1.06]">
@@ -152,10 +180,10 @@ const About: React.FC = () => {
       <section className="py-16 md:py-24 relative border-b border-white/[0.08]">
         <div className="container mx-auto px-4 md:px-6 max-w-7xl">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-            {TrustMetrics.map((metric, idx) => (
+            {trustMetrics.map((metric, idx) => (
               <div 
                 key={idx}
-                className="bg-slate-900/40 backdrop-blur-md rounded-sm border border-slate-800 p-6 rounded-2xl border border-white/[0.08] text-center space-y-2"
+                className="bg-slate-900/40 backdrop-blur-md rounded-2xl border border-white/[0.08] p-6 text-center space-y-2"
               >
                 <div className="text-3xl sm:text-4xl font-extrabold font-mono text-white tracking-tight">
                   {metric.value}
@@ -177,21 +205,23 @@ const About: React.FC = () => {
         <div className="container mx-auto px-4 md:px-6 max-w-7xl">
           <div className="max-w-3xl mb-16 space-y-3">
             <span className="text-xs font-mono font-medium uppercase tracking-wider text-cyan-400">
-              Our Principles
+              {isFr ? 'Nos Principes Directeurs' : 'Our Principles'}
             </span>
             <h2 className="text-3xl md:text-5xl font-extrabold tracking-linear-tight text-slate-100">
-              Engineering-First Values
+              {isFr ? 'Une Rigueur d’Ingénierie avant Tout' : 'Engineering-First Values'}
             </h2>
             <p className="text-sm md:text-base text-[#8A8F98]">
-              How we defend critical infrastructure across New Brunswick, Nova Scotia, Prince Edward Island, and Newfoundland.
+              {isFr
+                ? 'Comment nous modernisons et protégeons les entreprises au Nouveau-Brunswick, en Nouvelle-Écosse, à l’Île-du-Prince-Édouard et à Terre-Neuve.'
+                : 'How we defend critical infrastructure across New Brunswick, Nova Scotia, Prince Edward Island, and Newfoundland.'}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {OperatingPrinciples.map((principle) => (
+            {operatingPrinciples.map((principle) => (
               <div 
                 key={principle.number}
-                className="bg-slate-900/40 backdrop-blur-md rounded-sm border border-slate-800 rounded-2xl p-6 md:p-8 border border-white/[0.08] space-y-4"
+                className="bg-slate-900/40 backdrop-blur-md rounded-2xl p-6 md:p-8 border border-white/[0.08] space-y-4"
               >
                 <div className="flex items-center justify-between">
                   <div className="w-10 h-10 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center">
@@ -241,60 +271,34 @@ const About: React.FC = () => {
             <table className="w-full text-left text-xs md:text-sm border-collapse min-w-[700px]">
               <thead>
                 <tr className="border-b border-white/10 bg-white/[0.02]">
-                  <th className="p-4 md:p-5 font-mono text-gray-400 font-medium uppercase">Dimension</th>
-                  <th className="p-4 md:p-5 font-mono text-white font-bold uppercase bg-cyan-500/10 border-x border-cyan-500/20">
-                    Oakivo Solutions (Agile Boutique)
+                  <th className="p-4 md:p-5 font-mono text-gray-400 font-medium uppercase">
+                    {isFr ? 'Critère' : 'Dimension'}
                   </th>
-                  <th className="p-4 md:p-5 font-mono text-gray-400 font-medium uppercase">Legacy Consultancies (Big 4)</th>
-                  <th className="p-4 md:p-5 font-mono text-gray-400 font-medium uppercase">Commodity MSPs & IT Shops</th>
+                  <th className="p-4 md:p-5 font-mono text-white font-bold uppercase bg-cyan-500/10 border-x border-cyan-500/20">
+                    {isFr ? 'Oakivo Solutions (Cabinet Agile)' : 'Oakivo Solutions (Agile Boutique)'}
+                  </th>
+                  <th className="p-4 md:p-5 font-mono text-gray-400 font-medium uppercase">
+                    {isFr ? 'Grands Cabinets (Big 4)' : 'Legacy Consultancies (Big 4)'}
+                  </th>
+                  <th className="p-4 md:p-5 font-mono text-gray-400 font-medium uppercase">
+                    {isFr ? 'Fournisseurs TI Standard' : 'Commodity MSPs & IT Shops'}
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/[0.06] text-gray-300">
-                <tr>
-                  <td className="p-4 md:p-5 font-semibold text-white">Client Engagement & Personal Touch</td>
-                  <td className="p-4 md:p-5 text-white font-bold bg-cyan-500/5 border-x border-cyan-500/20 flex items-center gap-2">
-                    <CheckCircle2 size={16} className="text-cyan-400 shrink-0" />
-                    <span>Direct access to senior founders in Atlantic Standard Time. Bilingual, dedicated accountability.</span>
-                  </td>
-                  <td className="p-4 md:p-5 text-gray-400">Sold by partners, handed off to junior consultants who learn on your dime.</td>
-                  <td className="p-4 md:p-5 text-gray-400">Anonymous ticket queue, rigid call-center routing.</td>
-                </tr>
-                <tr>
-                  <td className="p-4 md:p-5 font-semibold text-white">Odoo ERP & Digital Transformation</td>
-                  <td className="p-4 md:p-5 text-white font-bold bg-cyan-500/5 border-x border-cyan-500/20 flex items-center gap-2">
-                    <CheckCircle2 size={16} className="text-cyan-400 shrink-0" />
-                    <span>Turnkey implementation, clean data migrations, customized to your exact operations in weeks.</span>
-                  </td>
-                  <td className="p-4 md:p-5 text-gray-400">Massive SAP/NetSuite bloated 18-month projects with 7-figure budgets.</td>
-                  <td className="p-4 md:p-5 text-gray-400">Zero ERP capability; purely install commodity desktop apps.</td>
-                </tr>
-                <tr>
-                  <td className="p-4 md:p-5 font-semibold text-white">Automation & Revenue Engineering</td>
-                  <td className="p-4 md:p-5 text-white font-bold bg-cyan-500/5 border-x border-cyan-500/20 flex items-center gap-2">
-                    <CheckCircle2 size={16} className="text-cyan-400 shrink-0" />
-                    <span>Cross-system bots, automated invoicing, order sync, and CRM pipelines paying for themselves.</span>
-                  </td>
-                  <td className="p-4 md:p-5 text-gray-400">Lengthy advisory memos and strategy decks with no hands-on code.</td>
-                  <td className="p-4 md:p-5 text-gray-400">Basic printer setups and password resets; no workflow automations.</td>
-                </tr>
-                <tr>
-                  <td className="p-4 md:p-5 font-semibold text-white">Speed to Measurable Value</td>
-                  <td className="p-4 md:p-5 text-white font-bold bg-cyan-500/5 border-x border-cyan-500/20 flex items-center gap-2">
-                    <CheckCircle2 size={16} className="text-cyan-400 shrink-0" />
-                    <span>Live automations in 2 to 4 weeks; full ERP deployments in under 90 days.</span>
-                  </td>
-                  <td className="p-4 md:p-5 text-gray-400">6 to 18 months before any software actually goes into production.</td>
-                  <td className="p-4 md:p-5 text-gray-400">Reactive repairs; never drives strategic business momentum.</td>
-                </tr>
-                <tr>
-                  <td className="p-4 md:p-5 font-semibold text-white">Compliance, PIPEDA & Cloud Security</td>
-                  <td className="p-4 md:p-5 text-white font-bold bg-cyan-500/5 border-x border-cyan-500/20 flex items-center gap-2">
-                    <CheckCircle2 size={16} className="text-cyan-400 shrink-0" />
-                    <span>Built-in Canadian data residency, automated security controls, and pain-free audits.</span>
-                  </td>
-                  <td className="p-4 md:p-5 text-gray-400">High-overhead governance binders that gather dust on executive desks.</td>
-                  <td className="p-4 md:p-5 text-gray-400">Off-the-shelf antivirus with unmonitored security gaps.</td>
-                </tr>
+                {boutiqueComparison.map((row) => (
+                  <tr key={row.parameter}>
+                    <td className="p-4 md:p-5 font-semibold text-white">{row.parameter}</td>
+                    <td className="p-4 md:p-5 text-white font-bold bg-cyan-500/5 border-x border-cyan-500/20">
+                      <div className="flex items-center gap-2">
+                        <CheckCircle2 size={16} className="text-cyan-400 shrink-0" />
+                        <span>{row.oakivo}</span>
+                      </div>
+                    </td>
+                    <td className="p-4 md:p-5 text-gray-400">{row.bigConsulting}</td>
+                    <td className="p-4 md:p-5 text-gray-400">{row.commodityMSP}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>

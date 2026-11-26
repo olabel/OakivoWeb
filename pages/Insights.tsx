@@ -86,8 +86,11 @@ const Insights: React.FC = () => {
         if (activeTab && activeTab.keywords.length > 0) {
           const searchable = (
             post.title + ' ' +
+            (post.titleFr || '') + ' ' +
             post.category + ' ' +
+            (post.categoryFr || '') + ' ' +
             post.excerpt + ' ' +
+            (post.excerptFr || '') + ' ' +
             (post.complianceStandards?.join(' ') || '')
           ).toLowerCase();
           const matchesCategory = activeTab.keywords.some(kw => searchable.includes(kw));
@@ -100,10 +103,14 @@ const Insights: React.FC = () => {
         const q = searchQuery.toLowerCase().trim();
         const searchable = (
           post.title + ' ' +
+          (post.titleFr || '') + ' ' +
           post.excerpt + ' ' +
+          (post.excerptFr || '') + ' ' +
           post.category + ' ' +
+          (post.categoryFr || '') + ' ' +
           (post.complianceStandards?.join(' ') || '') + ' ' +
-          (post.author || '')
+          (post.author || '') + ' ' +
+          (post.authorFr || '')
         ).toLowerCase();
         if (!searchable.includes(q)) return false;
       }
@@ -301,7 +308,7 @@ const Insights: React.FC = () => {
                         </div>
 
                         <div className="pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs font-mono">
-                          <span className="text-slate-500">{featuredPost.author}</span>
+                          <span className="text-slate-500">{(isFr && featuredPost.authorFr) ? featuredPost.authorFr : featuredPost.author}</span>
                           <span className="inline-flex items-center gap-1.5 text-cyan-400 group-hover:translate-x-1 transition-transform font-medium">
                             <span>{isFr ? 'Lire l’analyse' : 'Read briefing'}</span>
                             <ArrowRight size={13} />
@@ -376,7 +383,7 @@ const Insights: React.FC = () => {
                         {/* Quiet Footer */}
                         <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs font-mono">
                           <span className="text-slate-500 text-[11px] truncate max-w-[140px]">
-                            {post.author}
+                            {(isFr && post.authorFr) ? post.authorFr : post.author}
                           </span>
                           <span className="inline-flex items-center gap-1 text-cyan-400 group-hover:translate-x-1 transition-transform font-medium">
                             <span>{isFr ? 'Lire' : 'Read'}</span>

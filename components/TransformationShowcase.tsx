@@ -129,11 +129,11 @@ export const TransformationShowcase: React.FC = () => {
     {
       id: 'web',
       num: '03',
-      nameEn: 'Creative Web Design',
-      nameFr: 'Conception Web Créative',
+      nameEn: 'Digital Experiences',
+      nameFr: 'Expériences Numériques',
       icon: Palette,
-      taglineEn: 'Fast, bespoke websites that win customer trust and convert visitors.',
-      taglineFr: 'Des sites web rapides et sur mesure qui renforcent votre autorité.',
+      taglineEn: 'Fast, bespoke digital experiences that win customer trust and convert visitors.',
+      taglineFr: 'Des expériences numériques rapides et sur mesure qui renforcent votre autorité.',
       timeframeEn: 'Launch in 3 to 5 weeks',
       timeframeFr: 'Lancement en 3 à 5 semaines',
       beforeTitleEn: 'The Outdated Impression',
@@ -144,19 +144,19 @@ export const TransformationShowcase: React.FC = () => {
         'Generic styling that looks indistinguishable from low-cost competitors'
       ],
       beforeItemsFr: [
-        'Site web vieillissant mettant 5+ secondes à charger sur mobile',
+        'Plateforme vieillissante mettant 5+ secondes à charger sur mobile',
         'Faible visibilité sur Google et quasi-absence sur votre marché régional',
         'Apparence générique qui ne vous distingue pas de concurrents bas de gamme'
       ],
       afterTitleEn: 'The Oakivo Transformed State',
       afterTitleFr: 'L’État Transformé avec Oakivo',
       afterItemsEn: [
-        'Bespoke, brand-aligned visual design that commands immediate executive credibility',
+        'Bespoke, brand-aligned digital experience that commands immediate executive credibility',
         'Blazing-fast load speeds with modern responsive mobile architecture',
         'Google technical SEO & inquiry pipelines funnelling leads directly into your inbox'
       ],
       afterItemsFr: [
-        'Design visuel unique qui assoit immédiatement votre crédibilité professionnelle',
+        'Expérience numérique unique qui assoit immédiatement votre crédibilité professionnelle',
         'Vitesse de chargement fulgurante et expérience mobile irréprochable',
         'Référencement technique Google et formulaires connectés directement à votre boîte courriel'
       ],
@@ -168,7 +168,7 @@ export const TransformationShowcase: React.FC = () => {
       ],
       deliverablesFr: [
         'Direction artistique & typographie sur mesure',
-        'Développement web mobile-first réactif',
+        'Développement mobile-first réactif',
         'Référencement technique SEO & métadonnées',
         'Formulaires de contact reliés'
       ]

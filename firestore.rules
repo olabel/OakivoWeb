@@ -46,10 +46,11 @@ service cloud.firestore {
       allow read, delete: if request.auth != null;
     }
 
-    // Real-time automated security scans
+    // Real-time automated security scans (Authenticated write only)
     match /security_scans/{scanId} {
       allow read: if true;
-      allow create, update: if isValidId(scanId) &&
+      allow create, update: if request.auth != null &&
+        isValidId(scanId) &&
         request.resource.data.target is string &&
         request.resource.data.target.size() <= 256 &&
         request.resource.data.timestamp is string &&
@@ -57,10 +58,11 @@ service cloud.firestore {
       allow delete: if request.auth != null;
     }
 
-    // Real-time automated incident remediations
+    // Real-time automated incident remediations (Authenticated write only)
     match /incident_remediations/{remediationId} {
       allow read: if true;
-      allow create, update: if isValidId(remediationId) &&
+      allow create, update: if request.auth != null &&
+        isValidId(remediationId) &&
         request.resource.data.title is string &&
         request.resource.data.title.size() <= 256 &&
         request.resource.data.timestamp is string &&

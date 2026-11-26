@@ -353,7 +353,7 @@ const ComplianceMatrix: React.FC = () => {
 
                         <div className="mt-4 pt-4 border-t border-slate-800/60 flex items-center justify-between text-xs font-mono text-slate-400">
                           <span>Status: Audit-Ready</span>
-                          <Link to="/schedule" className="text-cyan-400 hover:underline">
+                          <Link to="/booking" className="text-cyan-400 hover:underline">
                             {isFr ? "Consulter un Architecte →" : "Consult Architect →"}
                           </Link>
                         </div>

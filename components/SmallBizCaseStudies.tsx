@@ -30,8 +30,8 @@ export const SmallBizCaseStudies: React.FC = () => {
         : 'Instant quote drafting from your bill of materials and price sheet, with 1-click mobile approval before final dispatch to customers.',
       realisticExpectations: [
         { val: '< 45s', label: isFr ? 'Délai de brouillon de devis' : 'Draft quote generated (was 3 days)' },
-        { val: '8 to 12h', label: isFr ? 'Heures administratives économisées / sem' : 'Weekly admin desk hours saved' },
-        { val: '2 à 4', label: isFr ? 'Contrats supplémentaires gagnés / mois' : 'Additional high-margin bids won / mo' }
+        { val: isFr ? '8 à 12h' : '8 to 12h', label: isFr ? 'Heures administratives économisées / sem' : 'Weekly admin desk hours saved' },
+        { val: isFr ? '2 à 4' : '2 to 4', label: isFr ? 'Contrats supplémentaires gagnés / mois' : 'Additional high-margin bids won / mo' }
       ],
       stackArchitecture: isFr
         ? 'Passerelle API Devis + Analyseur CAO/BOM + Synchronisation ERP/QuickBooks + Sas de Validation Mobile'
@@ -58,7 +58,7 @@ export const SmallBizCaseStudies: React.FC = () => {
       realisticExpectations: [
         { val: '20 min', label: isFr ? 'Temps de saisie matinale (au lieu de 3h)' : 'Morning order processing (was 3+ hours)' },
         { val: '90%', label: isFr ? 'Diminution des erreurs de frappe' : 'Fewer order typing & quantity errors' },
-        { val: '8 to 14h', label: isFr ? 'Heures de bureau économisées / sem' : 'Weekly office hours reclaimed' }
+        { val: isFr ? '8 à 14h' : '8 to 14h', label: isFr ? 'Heures de bureau économisées / sem' : 'Weekly office hours reclaimed' }
       ],
       stackArchitecture: isFr
         ? 'Analyseur de Documents PDF + Sas de Contrôle Intégré + Synchronisation Odoo / ERP + Impression d’Entrepôt'
@@ -84,8 +84,8 @@ export const SmallBizCaseStudies: React.FC = () => {
         : '24/7 calendar booking, smart 2-way SMS reminder sequences, and digital intake questionnaires hosted strictly within Canadian sovereign cloud regions.',
       realisticExpectations: [
         { val: '< 4%', label: isFr ? 'Taux d’absence visé (était 14%)' : 'Target no-show rate (down from 12-15%)' },
-        { val: '10 to 14h', label: isFr ? 'Heures de téléphone sauvées / sem' : 'Weekly phone-tag hours reclaimed' },
-        { val: '100%', label: isFr ? 'Souveraineté des données canadiennes' : 'Canadian data sovereignty (ca-central-1)' }
+        { val: isFr ? '10 à 14h' : '10 to 14h', label: isFr ? 'Heures de téléphone sauvées / sem' : 'Weekly phone-tag hours reclaimed' }
+        ,{ val: '100%', label: isFr ? 'Souveraineté des données canadiennes' : 'Canadian data sovereignty (ca-central-1)' }
       ],
       stackArchitecture: isFr
         ? 'Moteur de Prise de RDV + Passerelle SMS Bilingue + Chiffrement KMS Canadien + Intégration Logiciel Clinique'
@@ -124,11 +124,11 @@ export const SmallBizCaseStudies: React.FC = () => {
           </p>
 
           <div className="mt-4 flex flex-wrap items-center gap-3 text-xs font-mono text-[#7c8581]">
-            <span className="text-[#23c694] font-medium">14-Day Delivery Sprint</span>
+            <span className="text-[#23c694] font-medium">{isFr ? 'Sprint de livraison en 14 jours' : '14-Day Delivery Sprint'}</span>
             <span className="text-[#1e2d27]" aria-hidden="true">·</span>
-            <span>30-Day Risk-Free Pilot Milestone</span>
+            <span>{isFr ? 'Jalon pilote de 30 jours sans risque' : '30-Day Risk-Free Pilot Milestone'}</span>
             <span className="text-[#1e2d27]" aria-hidden="true">·</span>
-            <span>Tested in Sandbox First</span>
+            <span>{isFr ? 'Testé d’abord en environnement bac à sable' : 'Tested in Sandbox First'}</span>
           </div>
         </div>
 

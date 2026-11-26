@@ -92,6 +92,7 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ className = '', on
   // Inline lead capture states
   const [reportEmail, setReportEmail] = useState('');
   const [reportCompany, setReportCompany] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [isSendingReport, setIsSendingReport] = useState(false);
   const [reportSent, setReportSent] = useState(false);
 
@@ -177,7 +178,12 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ className = '', on
 
   const handleSendReport = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!reportEmail || !reportEmail.includes('@')) {
+    if (honeypot) {
+      setReportSent(true);
+      return;
+    }
+    const emailTrimmed = reportEmail.trim().toLowerCase();
+    if (!emailTrimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailTrimmed)) {
       toast.error(isFr ? 'Veuillez saisir une adresse courriel valide' : 'Please provide a valid business email');
       return;
     }
@@ -185,7 +191,7 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ className = '', on
     setIsSendingReport(true);
     try {
       await db.saveEntry('lead', {
-        email: reportEmail.trim(),
+        email: emailTrimmed,
         company: reportCompany.trim() || 'Not specified',
         inquiryType: 'ROI Calculator Customized Report',
         teamSize,
@@ -197,7 +203,7 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ className = '', on
         threeYearTotal: `$${results.threeYearTotal.toLocaleString()} CAD`,
         source: 'Interactive Automation ROI Calculator',
         submittedAt: new Date().toISOString()
-      });
+      }, { language });
 
       setReportSent(true);
       toast.success(
@@ -566,6 +572,16 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ className = '', on
           <div className="pt-2 border-t border-slate-800/80 space-y-3">
             {!reportSent ? (
               <form onSubmit={handleSendReport} className="space-y-2">
+                <input
+                  type="text"
+                  name="b_company_suite"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                  className="hidden"
+                  aria-hidden="true"
+                />
                 <label className="text-[11px] font-mono text-cyan-400 block font-semibold">
                   {isFr ? 'Recevoir cette synthèse détaillée par courriel :' : 'Email Me This Custom Calculation Summary:'}
                 </label>

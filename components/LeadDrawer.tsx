@@ -80,7 +80,7 @@ const LeadDrawer: React.FC<LeadDrawerProps> = ({ isOpen, onClose, defaultTopic }
         ...formData,
         type: 'DIGITAL_TRANSFORMATION_DISCOVERY',
         submittedAt: new Date().toISOString()
-      });
+      }, { language });
 
       setStatus('success');
     } catch (err) {
@@ -237,12 +237,24 @@ const LeadDrawer: React.FC<LeadDrawerProps> = ({ isOpen, onClose, defaultTopic }
                       onChange={(e) => setFormData({ ...formData, focusArea: e.target.value })}
                       className="w-full bg-[#070a09] border border-[#1e2d27] focus:border-[#23c694] rounded-xl px-4 py-3 text-xs text-white focus:outline-none transition-colors cursor-pointer"
                     >
-                      <option value="AI Speed-to-Lead & Lead Capture (< 90s)">Speed-to-Lead Under 90s (Sales Engine)</option>
-                      <option value="Automated Quote Resurrection & Revival">Automated Quote Resurrection & Drafting</option>
-                      <option value="Zero-Typing Receipt & Invoice Sync">Zero-Typing Invoices & Bookkeeping</option>
-                      <option value="24/7 AI Lead & Appointment Booker">24/7 AI Lead Scheduling & SMS Responder</option>
-                      <option value="Executive Advisory & Applied Systems Deployment">Executive Advisory & Applied Systems Deployment</option>
-                      <option value="Modern ERP Implementation & Migration">Modern ERP & Composable Architecture</option>
+                      <option value="Speed-to-Lead & Lead Capture (< 90s)">
+                        {isFr ? 'Vitesse de Réponse < 90s (Moteur de Ventes)' : 'Speed-to-Lead Under 90s (Sales Engine)'}
+                      </option>
+                      <option value="Automated Quote Resurrection & Revival">
+                        {isFr ? 'Relance Automatisée & Rédaction de Devis' : 'Automated Quote Resurrection & Drafting'}
+                      </option>
+                      <option value="Zero-Typing Receipt & Invoice Sync">
+                        {isFr ? 'Facturation & Reçus Zéro Saisie' : 'Zero-Typing Invoices & Bookkeeping'}
+                      </option>
+                      <option value="Digital Experiences & Web Software Studio">
+                        {isFr ? 'Expériences Numériques & Studio Logiciel' : 'Digital Experiences & Web Software Studio'}
+                      </option>
+                      <option value="Executive Advisory & Applied Systems Deployment">
+                        {isFr ? 'Conseil Exécutif & Déploiement Appliqué' : 'Executive Advisory & Applied Systems Deployment'}
+                      </option>
+                      <option value="Modern ERP Implementation & Migration">
+                        {isFr ? 'ERP Moderne & Architecture Modulaire' : 'Modern ERP & Composable Architecture'}
+                      </option>
                     </select>
                   </div>
 

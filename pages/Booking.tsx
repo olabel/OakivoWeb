@@ -54,9 +54,9 @@ const getConsultationTopics = (isFr: boolean): ConsultationOption[] => [
     icon: 'zap'
   },
   {
-    id: 'creative_web_design',
-    title: isFr ? 'Conception Web Créative & Visibilité' : 'Creative Website Design & Digital Exposure',
-    desc: isFr ? 'Créer un site web sur mesure, ultra-rapide et optimisé pour le référencement qui attire et convertit les clients qualifiés.' : 'Build a custom, blazing-fast, and SEO-optimized website that gives your company serious credibility and wins clients.',
+    id: 'digital_experiences_studio',
+    title: isFr ? 'Expériences Numériques & Studio Web' : 'High-Impact Digital Experiences & Web Studio',
+    desc: isFr ? 'Concevoir des expériences numériques sur mesure, ultra-fluides et optimisées pour la conversion qui fidélisent vos clients.' : 'Design custom, high-converting digital experiences and web portals that elevate your market presence and win clients.',
     icon: 'palette'
   },
   {
@@ -94,9 +94,9 @@ export const Booking: React.FC = () => {
   const meetingFormats = useMemo(() => getMeetingFormats(isFr), [isFr]);
 
   const langDict = translations[language] || translations['en'];
-  const bData = langDict?.booking || translations['en'].booking || {
+  const bData = {
     hero_title: isFr ? "Appel Découverte & Stratégie de 30 Minutes." : "30-Minute Discovery & Strategy Call.",
-    hero_subtitle: isFr ? "Sélectionnez un créneau pratique pour échanger directement avec nos fondateurs seniors. Sans pression commerciale." : "Choose a time that works for you. You'll speak directly with our senior founders to explore your bottlenecks, software needs, or website goals.",
+    hero_subtitle: isFr ? "Sélectionnez un créneau pratique pour échanger directement avec nos fondateurs seniors. Sans pression commerciale." : "Choose a time that works for you. You'll speak directly with our senior founders to explore your bottlenecks, software needs, or digital experience goals.",
     success_title: isFr ? "Appel Découverte Confirmé." : "Discovery Call Confirmed.",
     success_message: isFr ? "Une invitation d'agenda avec les détails de la réunion a été envoyée à votre courriel professionnel." : "A calendar invitation with meeting details has been sent to your work email."
   };
@@ -104,36 +104,9 @@ export const Booking: React.FC = () => {
   // Multi-step progression (1: Focus & Format, 2: Date & Time, 3: Organization Dossier, 4: Confirmed)
   const [currentStep, setCurrentStep] = useState<number>(1);
 
-  // Step 1 State: Scope & Format
-  const [selectedFocus, setSelectedFocus] = useState<string>('cloud_cspm');
-  const [meetingFormat, setMeetingFormat] = useState<string>('google_meet');
-  const [timezone, setTimezone] = useState<string>('AST');
-
-  // Step 2 State: Calendar & Timeslots
-  const [selectedDate, setSelectedDate] = useState<string | null>(null);
-  const [selectedTime, setSelectedTime] = useState<string | null>(null);
-  const [monthOffset, setMonthOffset] = useState<number>(0);
-
-  // Step 3 State: Client Dossier
-  const [form, setForm] = useState({
-    name: '',
-    email: '',
-    company: '',
-    teamSize: '20-100 employees',
-    cloudProvider: 'Multi-Cloud (AWS + Azure/GCP)',
-    urgency: 'Standard (Within 2 Weeks)',
-    bottleneck: '',
-  });
-
-  // Anti-bot Honeypot
-  const [honeypot, setHoneypot] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [errorMessage, setErrorMessage] = useState('');
-  const [bookingConfirmationCode, setBookingConfirmationCode] = useState<string>('');
-
-  // Dynamically generate the next 28 days of business dates
+  // Dynamically generate the next 24 business dates
   const availableDates = useMemo(() => {
-    const dates: { dayName: string; monthName: string; dayNum: number; fullDate: string; isWeekend: boolean }[] = [];
+    const dates: { dayName: string; monthName: string; dayNum: number; fullDate: string; displayDate: string; isoDate: string; isWeekend: boolean }[] = [];
     const base = new Date();
     // Offset days starting tomorrow
     base.setDate(base.getDate() + 1);
@@ -147,11 +120,16 @@ export const Booking: React.FC = () => {
       const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
 
       if (!isWeekend) {
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
         dates.push({
           dayName: d.toLocaleDateString(language === 'fr' ? 'fr-CA' : 'en-CA', { weekday: 'short' }),
           monthName: d.toLocaleDateString(language === 'fr' ? 'fr-CA' : 'en-CA', { month: 'short' }),
           dayNum: d.getDate(),
           fullDate: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+          displayDate: d.toLocaleDateString(language === 'fr' ? 'fr-CA' : 'en-CA', { month: 'short', day: 'numeric', year: 'numeric' }),
+          isoDate: `${yyyy}-${mm}-${dd}`,
           isWeekend: false,
         });
         count++;
@@ -160,6 +138,34 @@ export const Booking: React.FC = () => {
     }
     return dates;
   }, [language]);
+
+  // Step 1 State: Scope & Format (Initialized to valid topic)
+  const [selectedFocus, setSelectedFocus] = useState<string>('modern_erp_operations');
+  const [meetingFormat, setMeetingFormat] = useState<string>('google_meet');
+  const [timezone, setTimezone] = useState<string>('AST');
+
+  // Step 2 State: Calendar & Timeslots (pre-select first business day so Continue is active immediately)
+  const [selectedDate, setSelectedDate] = useState<string | null>(() => availableDates[0]?.fullDate || null);
+  const [selectedTime, setSelectedTime] = useState<string | null>('10:15 AM');
+  const [monthOffset, setMonthOffset] = useState<number>(0);
+
+  // Step 3 State: Client Dossier
+  const [form, setForm] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    company: '',
+    teamSize: '20-100 employees',
+    cloudProvider: 'Multi-Cloud (AWS + Azure/GCP)',
+    urgency: 'Standard (Within 2 Weeks)',
+    bottleneck: '',
+  });
+
+  // Anti-bot Honeypot
+  const [honeypot, setHoneypot] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
+  const [bookingConfirmationCode, setBookingConfirmationCode] = useState<string>('');
 
   // Paginate dates by groups of 6
   const pagedDates = useMemo(() => {
@@ -179,84 +185,156 @@ export const Booking: React.FC = () => {
       return;
     }
 
-    if (!form.name || !form.email || !form.company || !form.bottleneck) {
-      setErrorMessage(isFr ? 'Veuillez renseigner votre nom, courriel professionnel, organisation et une brève description de votre défi technique.' : 'Please provide your name, work email, organization, and a brief description of your technical challenge.');
+    if (!form.name.trim() || !form.email.trim() || !form.company.trim() || !form.bottleneck.trim()) {
+      setErrorMessage(isFr ? 'Veuillez renseigner votre nom, courriel professionnel, organisation et une brève description de vos besoins.' : 'Please provide your name, work email, organization, and a brief description of your technical challenge.');
+      return;
+    }
+
+    // Strict work email validation
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      setErrorMessage(isFr ? 'Veuillez saisir une adresse courriel professionnelle valide (ex. nom@entreprise.ca).' : 'Please enter a valid work email address (e.g. name@company.ca).');
+      return;
+    }
+
+    // If meeting format is phone, phone number is mandatory with at least 7 digits
+    if (meetingFormat === 'phone' && form.phone.replace(/\D/g, '').length < 7) {
+      setErrorMessage(isFr ? 'Veuillez renseigner un numéro de téléphone direct valide pour un appel téléphonique.' : 'Please provide a valid direct phone number for phone consultations.');
       return;
     }
 
     setIsSubmitting(true);
     setErrorMessage('');
 
-    const generatedCode = `OAK-SEC-${Math.floor(100000 + Math.random() * 900000)}`;
+    const generatedCode = `OAK-${Math.floor(100000 + Math.random() * 900000)}`;
+    const matchedDateObj = availableDates.find(d => d.fullDate === selectedDate) || availableDates[0];
+    const effectiveDate = matchedDateObj ? (isFr ? matchedDateObj.displayDate : matchedDateObj.fullDate) : 'Upcoming Business Day';
+    const effectiveTime = selectedTime || '10:15 AM';
+    const resolvedFocusLabel = consultationTopics.find(c => c.id === selectedFocus)?.title || selectedFocus;
+    const resolvedFormatLabel = meetingFormats.find(m => m.id === meetingFormat)?.label || meetingFormat;
 
     const submissionPayload = {
       ...form,
-      selectedDate: selectedDate || availableDates[0]?.fullDate,
-      selectedTime: selectedTime || '10:15 AM',
+      name: form.name.trim(),
+      email: form.email.trim().toLowerCase(),
+      phone: form.phone.trim() || 'N/A',
+      company: form.company.trim(),
+      bottleneck: form.bottleneck.trim(),
+      selectedDate: effectiveDate,
+      selectedTime: effectiveTime,
       timezone,
-      consultationFocus: consultationTopics.find(c => c.id === selectedFocus)?.title || selectedFocus,
-      meetingFormat: meetingFormats.find(m => m.id === meetingFormat)?.label || meetingFormat,
+      consultationFocus: resolvedFocusLabel,
+      meetingFormat: resolvedFormatLabel,
       confirmationCode: generatedCode,
-      type: '30_MIN_SECURITY_AUDIT_BOOKING',
+      type: '30_MIN_DISCOVERY_BOOKING',
       submittedAt: new Date().toISOString(),
     };
 
     try {
-      // 1. Persist to Firebase Firestore
-      await db.saveEntry('lead', submissionPayload);
+      // 1. Persist to Firebase Firestore without triggering duplicate generic notify-form email
+      await db.saveEntry('lead', submissionPayload, { skipAutoNotify: true, language });
 
-      // 2. Direct server-side 3rd-party email delivery to olabel@gmail.com
-      try {
-        await fetch('/api/book-audit', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            name: form.name,
-            email: form.email,
-            company: form.company,
-            teamSize: form.teamSize,
-            cloudProvider: form.cloudProvider,
-            urgency: form.urgency,
-            message: form.bottleneck,
-            selectedDate: submissionPayload.selectedDate,
-            selectedTime: submissionPayload.selectedTime,
-            timezone,
-            consultationFocus: submissionPayload.consultationFocus,
-            meetingFormat: submissionPayload.meetingFormat,
-          })
-        });
-      } catch (postErr) {
-        console.warn("Direct book-audit dispatch caught, fallback preserved:", postErr);
+      // 2. Specialized /api/book-audit dispatcher handles internal alert + bilingual client confirmation
+      const res = await fetch('/api/book-audit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim().toLowerCase(),
+          phone: form.phone.trim(),
+          company: form.company.trim(),
+          teamSize: form.teamSize,
+          cloudProvider: form.cloudProvider,
+          urgency: form.urgency,
+          message: form.bottleneck.trim(),
+          selectedDate: effectiveDate,
+          selectedTime: effectiveTime,
+          timezone,
+          consultationFocus: resolvedFocusLabel,
+          meetingFormat: resolvedFormatLabel,
+          language,
+        })
+      });
+
+      if (!res.ok) {
+        const errBody = await res.json().catch(() => ({}));
+        throw new Error(errBody.error || `Request failed with status ${res.status}`);
       }
 
       setBookingConfirmationCode(generatedCode);
       setCurrentStep(4);
-      toast.success(language === 'fr' ? 'Consultation Confirmée !' : 'Executive Consultation Confirmed', {
-        description: language === 'fr' ? 'Une invitation d\'agenda et un briefing technique ont été envoyés.' : 'Calendar dossier and briefing dispatched to your work email and our senior architect.'
+      toast.success(isFr ? 'Session Confirmée !' : 'Discovery Call Confirmed', {
+        description: isFr ? 'Une invitation et un récapitulatif ont été envoyés à votre courriel.' : 'Confirmation dossier dispatched to your work email and our senior team.'
       });
-    } catch (err) {
+    } catch (err: any) {
       console.error("Booking Error:", err);
-      setErrorMessage(isFr ? 'Une erreur réseau est survenue lors de la réservation de votre créneau. Veuillez réessayer ou nous contacter directement.' : 'A network error occurred while securing your consultation slot. Please try again or reach out to us directly.');
-      toast.error(isFr ? 'Un problème est survenu lors de la planification' : 'Scheduling Encountered an Issue', { 
-        description: isFr ? 'Veuillez réessayer ou envoyer un courriel à hello@oakivo.com.' : 'Please retry or email hello@oakivo.com directly.' 
+      setErrorMessage(
+        isFr
+          ? 'Impossible d’envoyer la demande pour le moment. Veuillez réessayer ou écrire directement à hello@oakivo.com.'
+          : 'Unable to dispatch booking request right now. Please try again or email hello@oakivo.com directly.'
+      );
+      toast.error(isFr ? 'Erreur de réservation' : 'Scheduling Error', {
+        description: isFr ? 'Veuillez vérifier vos informations et réessayer.' : 'Please verify your details and try again.'
       });
     } finally {
       setIsSubmitting(false);
     }
   };
 
+  // Compute exact 30-minute UTC interval for Google Calendar & .ics export
+  const calendarWindow = useMemo(() => {
+    const tzHoursOffset: Record<string, number> = {
+      AST: -4,
+      EST: -5,
+      CST: -6,
+      MST: -7,
+      PST: -8,
+      UTC: 0,
+    };
+    const matchedDateObj = availableDates.find(d => d.fullDate === selectedDate) || availableDates[0];
+    const [year, month, day] = matchedDateObj
+      ? matchedDateObj.isoDate.split('-').map(Number)
+      : [new Date().getFullYear(), new Date().getMonth() + 1, new Date().getDate() + 1];
+
+    const timeStr = selectedTime || '10:15 AM';
+    const timeMatch = timeStr.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+    let hour = 10;
+    let minute = 15;
+    if (timeMatch) {
+      hour = parseInt(timeMatch[1], 10);
+      minute = parseInt(timeMatch[2], 10);
+      const meridiem = timeMatch[3].toUpperCase();
+      if (meridiem === 'PM' && hour !== 12) hour += 12;
+      if (meridiem === 'AM' && hour === 12) hour = 0;
+    }
+
+    const offsetHrs = tzHoursOffset[timezone] ?? -4;
+    const startMs = Date.UTC(year, month - 1, day, hour - offsetHrs, minute, 0);
+    const endMs = startMs + 30 * 60 * 1000;
+    const fmtUtc = (ms: number) => new Date(ms).toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+    return {
+      startUtc: fmtUtc(startMs),
+      endUtc: fmtUtc(endMs),
+    };
+  }, [availableDates, selectedDate, selectedTime, timezone]);
+
   // Generate Google Calendar Link
   const googleCalendarUrl = useMemo(() => {
+    const focusLabel = consultationTopics.find(c => c.id === selectedFocus)?.title || selectedFocus;
+    const formatLabel = meetingFormats.find(m => m.id === meetingFormat)?.label || meetingFormat;
     const title = encodeURIComponent(isFr ? `Session Découverte Oakivo (${form.company || 'Entreprise'})` : `Oakivo Discovery & Strategy Call (${form.company || 'Enterprise'})`);
     const details = encodeURIComponent(
-      `Oakivo Solutions Confidential Discovery Session\n\nClient: ${form.name} (${form.company})\nFocus: ${selectedFocus}\nFormat: ${meetingFormat}\nTimezone: ${timezone}\n\nAssigned: Senior Partner Team\nOakivo Solutions Inc. (Dieppe, NB)\nInquiries: hello@oakivo.com`
+      isFr
+        ? `Session Découverte Confidentielle - Oakivo Solutions\n\nClient : ${form.name} (${form.company})\nThème : ${focusLabel}\nFormat : ${formatLabel}\nFuseau : ${timezone}\n\nOakivo Solutions Inc. (Dieppe, N.-B.) • hello@oakivo.com`
+        : `Oakivo Solutions Confidential Discovery Session\n\nClient: ${form.name} (${form.company})\nFocus: ${focusLabel}\nFormat: ${formatLabel}\nTimezone: ${timezone}\n\nAssigned: Senior Partner Team\nOakivo Solutions Inc. (Dieppe, NB)\nInquiries: hello@oakivo.com`
     );
-    const location = encodeURIComponent('Secure Video Link (Dispatched via email)');
-    return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&details=${details}&location=${location}`;
-  }, [form, selectedFocus, meetingFormat, timezone, isFr]);
+    const location = encodeURIComponent(formatLabel || 'Google Meet');
+    return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${calendarWindow.startUtc}/${calendarWindow.endUtc}&details=${details}&location=${location}`;
+  }, [form, selectedFocus, meetingFormat, timezone, isFr, calendarWindow, consultationTopics, meetingFormats]);
 
   // Generate downloadable .ics iCalendar file
   const downloadIcsFile = () => {
+    const focusLabel = consultationTopics.find(c => c.id === selectedFocus)?.title || selectedFocus;
+    const formatLabel = meetingFormats.find(m => m.id === meetingFormat)?.label || meetingFormat;
     const icsContent = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
@@ -266,21 +344,25 @@ export const Booking: React.FC = () => {
       'BEGIN:VEVENT',
       `UID:${bookingConfirmationCode || 'OAK-BOOKING'}@oakivo.com`,
       `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z`,
-      `SUMMARY:Oakivo Discovery & Strategy Call - ${form.company || 'Enterprise'}`,
-      `DESCRIPTION:Confidential consultation with Oakivo Senior Founders.\\nFocus: ${selectedFocus}\\nFormat: ${meetingFormat}\\nTimezone: ${timezone}`,
-      'LOCATION:Secure Video Link',
+      `DTSTART:${calendarWindow.startUtc}`,
+      `DTEND:${calendarWindow.endUtc}`,
+      `SUMMARY:${isFr ? 'Session Découverte Oakivo' : 'Oakivo Discovery & Strategy Call'} - ${form.company || 'Enterprise'}`,
+      `DESCRIPTION:${isFr ? 'Consultation confidentielle avec l’équipe associée Oakivo.' : 'Confidential consultation with Oakivo Senior Partners.'}\\nFocus: ${focusLabel}\\nFormat: ${formatLabel}\\nTimezone: ${timezone}`,
+      `LOCATION:${formatLabel}`,
       'STATUS:CONFIRMED',
       'END:VEVENT',
       'END:VCALENDAR'
     ].join('\r\n');
 
     const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+    const url = window.URL.createObjectURL(blob);
     const link = document.createElement('a');
-    link.href = window.URL.createObjectURL(blob);
+    link.href = url;
     link.setAttribute('download', `Oakivo-Discovery-${bookingConfirmationCode || 'Confirmation'}.ics`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
     toast.success(isFr ? 'Fichier calendrier (.ics) téléchargé' : 'Calendar file (.ics) downloaded');
   };
 
@@ -288,8 +370,8 @@ export const Booking: React.FC = () => {
     <>
       <SEO 
         title={isFr ? "Réserver un Appel Découverte de 30 Minutes | Oakivo Solutions" : "Book a 30-Minute Discovery & Strategy Call | Oakivo Solutions"}
-        description={isFr ? "Réservez un échange sans engagement de 30 minutes avec nos fondateurs seniors. Discutons de vos besoins ERP, d'automatisation, de site web ou de sécurité infonuagique." : "Schedule a free 30-minute discovery call with senior founders. Explore your ERP bottlenecks, workflow automations, bespoke website goals, or Canadian cloud security."}
-        keywords="Book discovery call, Modern ERP Atlantic Canada, Workflow Automation Moncton, Creative Website Design Halifax, Canadian Cloud Security"
+        description={isFr ? "Réservez un échange sans engagement de 30 minutes avec nos fondateurs seniors. Discutons de vos besoins ERP, d'automatisation, d'expériences numériques ou de sécurité infonuagique." : "Schedule a free 30-minute discovery call with senior founders. Explore your ERP bottlenecks, workflow automations, digital experience goals, or Canadian cloud security."}
+        keywords="Book discovery call, Modern ERP Atlantic Canada, Workflow Automation Moncton, Digital Experiences Halifax, Canadian Cloud Security"
         canonical="/booking"
       />
 
@@ -301,18 +383,15 @@ export const Booking: React.FC = () => {
           <div className="inline-flex items-center gap-2 bg-slate-900/90 border border-cyan-500/30 px-4 py-1.5 rounded-full mb-6 shadow-lg shadow-cyan-950/40">
             <Terminal size={14} className="text-cyan-400" />
             <span className="text-[11px] font-mono text-cyan-300 font-semibold uppercase tracking-wider">
-              {language === 'fr' ? 'Consultation Technique Privée' : 'Senior DevSecOps Advisory Desk'}
+              {isFr ? 'Session Stratégique & Découverte' : 'Senior Partner Discovery Desk'}
             </span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-100 mb-4 leading-tight">
-            {language === 'fr' ? 'Réserver Votre Audit d\'Architecture' : 'Executive Security Architecture Audit'}
+            {bData.hero_title}
           </h1>
           <p className="text-sm md:text-base text-slate-400 font-normal leading-relaxed max-w-2xl mx-auto">
-            {language === 'fr' 
-              ? 'Échange technique direct de 30 minutes avec un architecte DevSecOps senior. Analyse confidentielle de vos pipelines, de votre posture cloud et de votre conformité réglementaire.'
-              : 'Direct 30-minute technical evaluation with a senior DevSecOps architect. Non-promotional, confidential review of your cloud infrastructure, CI/CD gating, and compliance roadmaps.'
-            }
+            {bData.hero_subtitle}
           </p>
 
           {/* Trust Highlights */}
@@ -323,11 +402,11 @@ export const Booking: React.FC = () => {
             </div>
             <div className="flex items-center gap-2">
               <Lock size={15} className="text-cyan-400" />
-              <span>{isFr ? 'Stockage Zéro-Trace des Données' : 'Zero-Trace Data Storage'}</span>
+              <span>{isFr ? 'Résidence des Données au Canada' : 'Canadian Data Residency'}</span>
             </div>
             <div className="flex items-center gap-2">
               <Building2 size={15} className="text-blue-400" />
-              <span>{isFr ? 'Siège Régional à Dieppe, NB' : 'Dieppe, NB Regional HQ'}</span>
+              <span>{isFr ? 'Siège Régional à Dieppe, N.-B.' : 'Dieppe, NB Regional HQ'}</span>
             </div>
           </div>
         </div>
@@ -341,10 +420,10 @@ export const Booking: React.FC = () => {
           <div className="max-w-4xl mx-auto mb-10">
             <div className="grid grid-cols-4 gap-2 sm:gap-4 relative">
               {[
-                { num: 1, title: language === 'fr' ? 'Objectif' : 'Focus Area', subtitle: 'Step 1' },
-                { num: 2, title: language === 'fr' ? 'Créneau' : 'Date & Time', subtitle: 'Step 2' },
-                { num: 3, title: language === 'fr' ? 'Dossier' : 'Architecture', subtitle: 'Step 3' },
-                { num: 4, title: language === 'fr' ? 'Confirmé' : 'Confirmed', subtitle: 'Step 4' },
+                { num: 1, title: isFr ? 'Objectif' : 'Focus Area', subtitle: isFr ? 'Étape 1' : 'Step 1' },
+                { num: 2, title: isFr ? 'Créneau' : 'Date & Time', subtitle: isFr ? 'Étape 2' : 'Step 2' },
+                { num: 3, title: isFr ? 'Dossier' : 'Details', subtitle: isFr ? 'Étape 3' : 'Step 3' },
+                { num: 4, title: isFr ? 'Confirmé' : 'Confirmed', subtitle: isFr ? 'Étape 4' : 'Step 4' },
               ].map((s) => {
                 const isActive = currentStep === s.num;
                 const isPassed = currentStep > s.num;
@@ -399,12 +478,12 @@ export const Booking: React.FC = () => {
                       <Video size={22} />
                     </div>
                     <h2 className="text-xl font-bold text-white tracking-tight">
-                      {language === 'fr' ? 'Session d\'Audit 30-Min' : '30-Min Architecture Evaluation'}
+                      {isFr ? 'Session Découverte 30 Min' : '30-Min Discovery Session'}
                     </h2>
                     <p className="text-xs text-slate-400 mt-1 font-light leading-relaxed">
-                      {language === 'fr' 
-                        ? 'Session technique privée pour décideurs et équipes DevOps/Sécurité.'
-                        : 'Senior-level engineering briefing focused on actionable remediation.'
+                      {isFr 
+                        ? 'Session stratégique directe axée sur des gains opérationnels rapides.'
+                        : 'Senior partner briefing focused on clear, actionable operational next steps.'
                       }
                     </p>
                   </div>
@@ -425,7 +504,7 @@ export const Booking: React.FC = () => {
                     </div>
                     <div className="flex items-center gap-3">
                       <ShieldCheck size={16} className="text-emerald-400 shrink-0" />
-                      <span><strong>{isFr ? 'Intervenant :' : 'Lead:'}</strong> {isFr ? 'Architecte DevSecOps Senior' : 'Senior DevSecOps Architect'}</span>
+                      <span><strong>{isFr ? 'Intervenant :' : 'Lead:'}</strong> {isFr ? 'Associé Senior (Dieppe, N.-B.)' : 'Senior Partner (Dieppe, NB)'}</span>
                     </div>
                   </div>
 
@@ -449,7 +528,7 @@ export const Booking: React.FC = () => {
                       </span>
                       <p className="text-xs font-bold text-white flex items-center gap-2">
                         <CalendarCheck size={14} className="text-cyan-400" />
-                        {selectedDate} {isFr ? 'à' : 'at'} {selectedTime} ({timezone})
+                        {(isFr ? availableDates.find(d => d.fullDate === selectedDate)?.displayDate : selectedDate) || selectedDate} {isFr ? 'à' : 'at'} {selectedTime} ({timezone})
                       </p>
                     </div>
                   )}
@@ -676,10 +755,10 @@ export const Booking: React.FC = () => {
                         <div className="flex items-center justify-between">
                           <h4 className="text-[11px] font-mono uppercase text-slate-400 font-semibold flex items-center gap-2">
                             <Clock size={13} className="text-cyan-400" />
-                            <span>{selectedDate ? (isFr ? `Créneaux pour le ${selectedDate}` : `Timeslots for ${selectedDate}`) : (isFr ? 'Créneaux Disponibles' : 'Available Timeslots')}</span>
+                            <span>{selectedDate ? (isFr ? `Créneaux pour le ${availableDates.find(d => d.fullDate === selectedDate)?.displayDate || selectedDate}` : `Timeslots for ${selectedDate}`) : (isFr ? 'Créneaux Disponibles' : 'Available Timeslots')}</span>
                           </h4>
                           <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950/40 border border-emerald-500/30 px-2 py-0.5 rounded-full">
-                            {isFr ? 'Architecte en Service' : 'Active Architect On Duty'}
+                            {isFr ? 'Associé Disponible' : 'Senior Partner Available'}
                           </span>
                         </div>
 
@@ -836,8 +915,32 @@ export const Booking: React.FC = () => {
                           </div>
                         </div>
 
-                        {/* Company & Team Size */}
+                        {/* Phone Number & Company */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <div>
+                            <label className="text-[11px] font-mono uppercase text-slate-300 block mb-1.5 font-semibold">
+                              {meetingFormat === 'phone' 
+                                ? (isFr ? 'Numéro de Téléphone Direct *' : 'Direct Phone Number *')
+                                : (isFr ? 'Téléphone Direct (Optionnel)' : 'Direct Phone (Optional)')}
+                            </label>
+                            <div className="relative">
+                              <PhoneCall size={14} className="absolute left-3.5 top-3.5 text-slate-500" />
+                              <input
+                                type="tel"
+                                required={meetingFormat === 'phone'}
+                                value={form.phone}
+                                onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                                placeholder={isFr ? "+1 (506) 555-0199" : "+1 (506) 555-0199"}
+                                className="w-full bg-slate-900 border border-slate-800 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500"
+                              />
+                            </div>
+                            {meetingFormat === 'phone' && (
+                              <p className="text-[10px] text-cyan-400 mt-1 font-mono">
+                                {isFr ? 'Requis pour l\'appel téléphonique direct.' : 'Required for direct telephone consultations.'}
+                              </p>
+                            )}
+                          </div>
+
                           <div>
                             <label className="text-[11px] font-mono uppercase text-slate-300 block mb-1.5 font-semibold">
                               {isFr ? 'Organisation / Entreprise *' : 'Organization / Company *'}
@@ -854,7 +957,10 @@ export const Booking: React.FC = () => {
                               />
                             </div>
                           </div>
+                        </div>
 
+                        {/* Team Size & Primary Cloud Environment */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           <div>
                             <label className="text-[11px] font-mono uppercase text-slate-300 block mb-1.5 font-semibold">
                               {isFr ? 'Taille de l\'Équipe' : 'Team Size'}
@@ -870,10 +976,7 @@ export const Booking: React.FC = () => {
                               <option value="500+ enterprise">{isFr ? '500+ Grande Entreprise / Secteur Public' : '500+ Enterprise / Public Sector'}</option>
                             </select>
                           </div>
-                        </div>
 
-                        {/* Cloud Infrastructure & Urgency */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           <div>
                             <label className="text-[11px] font-mono uppercase text-slate-300 block mb-1.5 font-semibold">
                               {isFr ? 'Environnement Cloud Principal' : 'Primary Cloud Environment'}
@@ -889,21 +992,22 @@ export const Booking: React.FC = () => {
                               />
                             </div>
                           </div>
+                        </div>
 
-                          <div>
-                            <label className="text-[11px] font-mono uppercase text-slate-300 block mb-1.5 font-semibold">
-                              {isFr ? 'Échéance / Urgence' : 'Timeline / Urgency'}
-                            </label>
-                            <select
-                              value={form.urgency}
-                              onChange={(e) => setForm({ ...form, urgency: e.target.value })}
-                              className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-500 font-mono"
-                            >
-                              <option value="Immediate (Active Audit/Remediation)">{isFr ? 'Immédiat (Audit actif / Remédiation urgente)' : 'Immediate (Active Audit / Remediation Needed)'}</option>
-                              <option value="Standard (Within 2 Weeks)">{isFr ? 'Standard (Dans les 2 prochaines semaines)' : 'Standard (Within Next 2 Weeks)'}</option>
-                              <option value="Strategic Planning (Next Quarter)">{isFr ? 'Planification Stratégique (Budget prochain trimestre)' : 'Strategic Planning (Next Quarter Budget)'}</option>
-                            </select>
-                          </div>
+                        {/* Timeline / Urgency */}
+                        <div>
+                          <label className="text-[11px] font-mono uppercase text-slate-300 block mb-1.5 font-semibold">
+                            {isFr ? 'Échéance / Urgence' : 'Timeline / Urgency'}
+                          </label>
+                          <select
+                            value={form.urgency}
+                            onChange={(e) => setForm({ ...form, urgency: e.target.value })}
+                            className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-500 font-mono"
+                          >
+                            <option value="Immediate (Active Audit/Remediation)">{isFr ? 'Immédiat (Audit actif / Remédiation urgente)' : 'Immediate (Active Audit / Remediation Needed)'}</option>
+                            <option value="Standard (Within 2 Weeks)">{isFr ? 'Standard (Dans les 2 prochaines semaines)' : 'Standard (Within Next 2 Weeks)'}</option>
+                            <option value="Strategic Planning (Next Quarter)">{isFr ? 'Planification Stratégique (Budget prochain trimestre)' : 'Strategic Planning (Next Quarter Budget)'}</option>
+                          </select>
                         </div>
 
                         {/* Challenge / Bottleneck */}
@@ -944,11 +1048,11 @@ export const Booking: React.FC = () => {
                             className="px-6 py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:opacity-50 text-slate-950 font-bold text-xs font-mono flex items-center justify-center gap-2 transition-all shadow-lg shadow-cyan-500/20 cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-400"
                           >
                             {isSubmitting ? (
-                              <span className="animate-pulse">{isFr ? 'Réservation du créneau en cours...' : 'Securing Architecture Slot...'}</span>
+                              <span className="animate-pulse">{isFr ? 'Confirmation du créneau...' : 'Confirming Discovery Slot...'}</span>
                             ) : (
                               <>
                                 <Sparkles size={14} />
-                                <span>{language === 'fr' ? 'Confirmer la Consultation Privée' : 'Confirm Executive Security Consultation'}</span>
+                                <span>{isFr ? 'Confirmer l’Appel Découverte' : 'Confirm Discovery Session'}</span>
                               </>
                             )}
                           </button>
@@ -989,15 +1093,15 @@ export const Booking: React.FC = () => {
                             <p className="text-sm font-mono font-bold text-cyan-400">{bookingConfirmationCode}</p>
                           </div>
                           <div className="text-right">
-                            <span className="text-[10px] font-mono text-slate-500 uppercase">{isFr ? 'Architecte Référent' : 'Consultation Lead'}</span>
-                            <p className="text-xs font-semibold text-white">{isFr ? 'Architecte DevSecOps Senior' : 'Senior DevSecOps Architect'}</p>
+                            <span className="text-[10px] font-mono text-slate-500 uppercase">{isFr ? 'Intervenant Assigné' : 'Consultation Lead'}</span>
+                            <p className="text-xs font-semibold text-white">{isFr ? 'Associé Senior (Dieppe, N.-B.)' : 'Senior Partner (Dieppe, NB)'}</p>
                           </div>
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                           <div>
                             <span className="text-slate-500 block text-[11px]">{isFr ? 'Créneau de la Réunion' : 'Appointment Slot'}</span>
-                            <span className="font-semibold text-white">{selectedDate} {isFr ? 'à' : 'at'} {selectedTime} ({timezone})</span>
+                            <span className="font-semibold text-white">{(isFr ? availableDates.find(d => d.fullDate === selectedDate)?.displayDate : selectedDate) || selectedDate} {isFr ? 'à' : 'at'} {selectedTime} ({timezone})</span>
                           </div>
                           <div>
                             <span className="text-slate-500 block text-[11px]">{isFr ? 'Canal de Réunion' : 'Meeting Channel'}</span>
@@ -1044,9 +1148,9 @@ export const Booking: React.FC = () => {
                           <span>{isFr ? 'Préparation Recommandée pour Optimiser la Session' : 'Recommended Preparation for Maximum Value'}</span>
                         </p>
                         <ul className="space-y-1 list-disc list-inside text-slate-300 font-light text-[11px]">
-                          <li>{isFr ? 'Avoir un schéma d\'architecture général ou la liste de vos fournisseurs cloud (AWS/Azure/GCP).' : 'Have a high-level architecture diagram or cloud provider list ready (AWS/Azure/GCP).'}</li>
-                          <li>{isFr ? 'Lister vos obligations de conformité à venir (SOC 2, ISO 27001, LPRPDE, Loi C-26, FedRAMP).' : 'List any upcoming compliance obligations (SOC 2, ISO 27001, PIPEDA, FedRAMP).'}</li>
-                          <li>{isFr ? 'Examiner vos règles de contrôle d\'accès d\'équipe et vos pipelines de déploiement CI/CD.' : 'Review team access control patterns and CI/CD deployment pipelines.'}</li>
+                          <li>{isFr ? 'Identifiez les principaux outils ou tableurs que votre équipe souhaite remplacer ou relier.' : 'Have a quick list of core software tools or spreadsheets your team wants to streamline.'}</li>
+                          <li>{isFr ? 'Notez vos priorités de croissance, vos cibles d’expériences numériques ou vos exigences de conformité (LPRPDE, Loi 25, SOC 2).' : 'Note key growth targets, digital experience priorities, or compliance requirements (SOC 2, PIPEDA, Law 25).'}</li>
+                          <li>{isFr ? 'Invitez les décideurs clés qui bénéficieraient d’une démonstration ou feuille de route directe.' : 'Include any operational leads who would benefit from a practical architecture roadmap.'}</li>
                         </ul>
                       </div>
 
@@ -1056,11 +1160,13 @@ export const Booking: React.FC = () => {
                           type="button"
                           onClick={() => {
                             setCurrentStep(1);
-                            setSelectedDate(null);
-                            setSelectedTime(null);
+                            setMonthOffset(0);
+                            setSelectedDate(availableDates[0]?.fullDate || null);
+                            setSelectedTime('10:15 AM');
                             setForm({
                               name: '',
                               email: '',
+                              phone: '',
                               company: '',
                               teamSize: '20-100 employees',
                               cloudProvider: 'Multi-Cloud (AWS + Azure/GCP)',
@@ -1070,7 +1176,7 @@ export const Booking: React.FC = () => {
                           }}
                           className="text-xs font-mono text-slate-400 hover:text-white transition-colors cursor-pointer"
                         >
-                          {isFr ? 'Planifier une autre consultation technique' : 'Schedule another technical consultation'}
+                          {isFr ? 'Planifier une autre session découverte' : 'Schedule another discovery consultation'}
                         </button>
                       </div>
                     </motion.div>

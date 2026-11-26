@@ -10,76 +10,104 @@ import { db } from '../utils/database';
 import { useLanguage } from '../context/LanguageContext';
 import { SuccessModal } from '../components/SuccessModal';
 
-const faqs = [
+const getFaqs = (isFr: boolean) => [
   {
-    question: 'Why choose Oakivo over big consulting firms or commodity IT shops?',
-    answer: 'Big national firms sell with senior partners, hand you off to junior staff, and charge six-figure retainers for slide decks. Local IT shops only fix hardware and reset passwords. Oakivo gives you direct, hands-on access to senior founders who build modern ERP systems, automate your invoicing, craft high-converting websites, and lock down cloud security—with measurable results in weeks.'
+    question: isFr
+      ? 'Pourquoi choisir Oakivo plutôt qu’un grand cabinet conseil ou un technicien informatique classique ?'
+      : 'Why choose Oakivo over big consulting firms or commodity IT shops?',
+    answer: isFr
+      ? 'Les grands cabinets vendent avec des associés seniors mais vous confient à des profils juniors à prix d’or. Les dépanneurs locaux se limitent au matériel. Oakivo vous offre un accès direct aux fondateurs qui bâtissent des ERP modernes, automatisent votre facturation, conçoivent des expériences numériques performantes et sécurisent votre infrastructure — avec des résultats mesurables en quelques semaines.'
+      : 'Big national firms sell with senior partners, hand you off to junior staff, and charge six-figure retainers for slide decks. Local IT shops only fix hardware and reset passwords. Oakivo gives you direct, hands-on access to senior founders who build modern ERP systems, automate your invoicing, craft high-converting digital experiences, and lock down cloud security—with measurable results in weeks.'
   },
   {
-    question: 'Will modernizing our software or automating workflows disrupt our daily sales?',
-    answer: 'No. We configure, customize, and test all ERP modules, automated workflow bridges, and web designs in isolated sandbox environments. Historical data is safely migrated, and go-live is executed with zero downtime to your daily operations.'
+    question: isFr
+      ? 'La modernisation de nos outils va-t-elle perturber nos ventes quotidiennes ?'
+      : 'Will modernizing our software or automating workflows disrupt our daily sales?',
+    answer: isFr
+      ? 'Non. Nous configurons et testons tous vos modules ERP, automatisations et expériences numériques dans des bacs à sable isolés. Les données historiques sont migrées en toute sécurité sans interruption de service.'
+      : 'No. We configure, customize, and test all ERP modules, automated workflow bridges, and digital experiences in isolated sandbox environments. Historical data is safely migrated, and go-live is executed with zero downtime to your daily operations.'
   },
   {
-    question: 'How does the free 30-minute discovery call work?',
-    answer: 'It is a friendly, confidential conversation directly with our senior founders in Atlantic Standard Time. We review your current bottlenecks, software stack, or web goals. If we are a great fit, we outline a plain-English roadmap with clear costs and timelines. Zero sales pressure.'
+    question: isFr
+      ? 'Comment se déroule l’appel découverte gratuit de 30 minutes ?'
+      : 'How does the free 30-minute discovery call work?',
+    answer: isFr
+      ? 'C’est un échange confidentiel et direct avec nos fondateurs seniors à l’heure de l’Atlantique. Nous analysons vos blocages actuels, vos logiciels ou vos objectifs numériques, puis vous présentons une feuille de route claire avec coûts et échéanciers nets. Zéro pression commerciale.'
+      : 'It is a friendly, confidential conversation directly with our senior founders in Atlantic Standard Time. We review your current bottlenecks, software stack, or digital experience goals. If we are a great fit, we outline a plain-English roadmap with clear costs and timelines. Zero sales pressure.'
   },
   {
-    question: 'Where is our business and customer data stored?',
-    answer: 'Strictly on Canadian soil. All primary databases, automated backups, and file storage reside in certified Canadian sovereign cloud regions (AWS ca-central-1 or Azure Canada Central), fully compliant with PIPEDA, Law 25, and SOC 2.'
+    question: isFr
+      ? 'Où sont hébergées nos données d’entreprise et celles de nos clients ?'
+      : 'Where is our business and customer data stored?',
+    answer: isFr
+      ? 'Strictement sur le sol canadien. Toutes les bases de données et sauvegardes résident dans des régions cloud souveraines canadiennes certifiées (AWS ca-central-1 ou Azure Canada Central), conformes à la LPRPDE, à la Loi 25 et à SOC 2.'
+      : 'Strictly on Canadian soil. All primary databases, automated backups, and file storage reside in certified Canadian sovereign cloud regions (AWS ca-central-1 or Azure Canada Central), fully compliant with PIPEDA, Law 25, and SOC 2.'
   }
 ];
 
-const PILLARS = [
+const getPillars = (isFr: boolean) => [
   {
     id: 'Modern ERP & Operations',
-    title: 'Modern ERP & Operations',
-    subtitle: 'Consolidate spreadsheets, Odoo/ERPNext, inventory & accounting',
+    title: isFr ? 'ERP Moderne & Opérations' : 'Modern ERP & Operations',
+    subtitle: isFr ? 'Unifier tableurs, Odoo/ERPNext, stocks et comptabilité' : 'Consolidate spreadsheets, Odoo/ERPNext, inventory & accounting',
     icon: Building2
   },
   {
     id: 'Workflow & Billing Automation',
-    title: 'Workflow Automation',
-    subtitle: 'Quote-to-cash, automated invoicing upon fulfillment, payment syncing',
+    title: isFr ? 'Automatisation des Flux' : 'Workflow Automation',
+    subtitle: isFr ? 'Devis-facturation, synchronisation des paiements et stocks' : 'Quote-to-cash, automated invoicing upon fulfillment, payment syncing',
     icon: Zap
   },
   {
-    id: 'Creative Web Design & Exposure',
-    title: 'Creative Web Design',
-    subtitle: 'High-converting custom web apps, client self-service portals, SEO',
+    id: 'Digital Experiences & Web Studio',
+    title: isFr ? 'Expériences Numériques & Studio Web' : 'Digital Experiences & Web Studio',
+    subtitle: isFr ? 'Portails clients sur mesure, SEO régional et haute conversion' : 'High-converting custom digital portals, performance SEO, web apps',
     icon: Globe
   },
   {
     id: 'Sovereign Cloud & Security',
-    title: 'Cloud Security & Compliance',
-    subtitle: 'Canadian data residency, SOC 2, Law 25, PIPEDA, Zero-Trust defense',
+    title: isFr ? 'Sécurité Cloud & Conformité' : 'Cloud Security & Compliance',
+    subtitle: isFr ? 'Résidence canadienne, SOC 2, Loi 25, LPRPDE et Zéro Confiance' : 'Canadian data residency, SOC 2, Law 25, PIPEDA, Zero-Trust defense',
     icon: ShieldCheck
   }
 ];
 
-const TIMELINES = [
-  'Immediate (< 2 weeks)',
-  'Within 30 Days',
-  '1–3 Months',
-  'Exploratory / Planning'
+const getTimelines = (isFr: boolean) => [
+  { id: 'Immediate (< 2 weeks)', label: isFr ? 'Immédiat (< 2 semaines)' : 'Immediate (< 2 weeks)' },
+  { id: 'Within 30 Days', label: isFr ? 'D’ici 30 jours' : 'Within 30 Days' },
+  { id: '1–3 Months', label: isFr ? '1 à 3 mois' : '1–3 Months' },
+  { id: 'Exploratory / Planning', label: isFr ? 'Exploratoire / Planification' : 'Exploratory / Planning' }
 ];
 
-const TEAM_SIZES = [
-  '1–10 employees',
-  '11–50 employees',
-  '51–200 employees',
-  '200+ employees'
+const getTeamSizes = (isFr: boolean) => [
+  { id: '1–10 employees', label: isFr ? '1–10 employés' : '1–10 employees' },
+  { id: '11–50 employees', label: isFr ? '11–50 employés' : '11–50 employees' },
+  { id: '51–200 employees', label: isFr ? '51–200 employés' : '51–200 employees' },
+  { id: '200+ employees', label: isFr ? '200+ employés' : '200+ employees' }
 ];
 
-const PROMPT_SUGGESTIONS = [
-  "We want to automate our invoices & order fulfillment without manual data entry.",
-  "Looking to replace legacy accounting/ERP spreadsheets with a unified system.",
-  "Need an ultra-fast, high-converting website redesign and custom client portal.",
-  "Looking for an audit of our Canadian cloud security and Law 25 / PIPEDA compliance."
-];
+const getPromptSuggestions = (isFr: boolean) => isFr
+  ? [
+      'Nous souhaitons automatiser la facturation et le traitement des commandes sans ressaisie.',
+      'Nous voulons remplacer nos tableurs et logiciels comptables dispersés par un système unifié.',
+      'Nous cherchons une expérience numérique rapide avec portail client sur mesure.',
+      'Nous avons besoin d’un audit de sécurité infonuagique au Canada (Loi 25 / LPRPDE).'
+    ]
+  : [
+      'We want to automate our invoices & order fulfillment without manual data entry.',
+      'Looking to replace legacy accounting/ERP spreadsheets with a unified system.',
+      'Need an ultra-fast, high-converting digital experience redesign and custom client portal.',
+      'Looking for an audit of our Canadian cloud security and Law 25 / PIPEDA compliance.'
+    ];
 
 const Contact: React.FC = () => {
   const { language } = useLanguage();
   const isFr = language === 'fr';
+  const faqs = getFaqs(isFr);
+  const PILLARS = getPillars(isFr);
+  const TIMELINES = getTimelines(isFr);
+  const TEAM_SIZES = getTeamSizes(isFr);
+  const PROMPT_SUGGESTIONS = getPromptSuggestions(isFr);
 
   const [formState, setFormState] = useState({
     name: '',
@@ -94,6 +122,7 @@ const Contact: React.FC = () => {
   
   const [honeypot, setHoneypot] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [validationError, setValidationError] = useState('');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [astTime, setAstTime] = useState('');
 
@@ -101,66 +130,53 @@ const Contact: React.FC = () => {
     const updateTime = () => {
       try {
         const now = new Date();
-        const formatted = new Intl.DateTimeFormat('en-CA', {
+        const formatted = new Intl.DateTimeFormat(isFr ? 'fr-CA' : 'en-CA', {
           timeZone: 'America/Moncton',
           hour: '2-digit',
           minute: '2-digit',
           second: '2-digit',
-          hour12: true
+          hour12: !isFr
         }).format(now);
         setAstTime(formatted);
       } catch {
-        setAstTime('Atlantic Time (AST)');
+        setAstTime(isFr ? 'Heure de l’Atlantique (HNA)' : 'Atlantic Time (AST)');
       }
     };
     updateTime();
     const interval = setInterval(updateTime, 1000);
     return () => clearInterval(interval);
-  }, []);
+  }, [isFr]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (honeypot) {
-      // Bot detected via honeypot: silently simulate success
       setStatus('success');
       return;
     }
 
+    if (!formState.name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formState.email.trim()) || !formState.message.trim()) {
+      setValidationError(isFr ? 'Veuillez renseigner un nom, un courriel professionnel valide et votre message.' : 'Please enter your name, a valid work email address, and your message.');
+      return;
+    }
+
+    setValidationError('');
     setStatus('submitting');
     
     try {
-      // 1. Save to persistent Firestore
-      const entry = await db.saveEntry('lead', { 
-        ...formState, 
-        source: 'Contact Us Interactive Page',
-        submittedAt: new Date().toISOString()
-      });
-
-      // 2. Dispatch executive notification to olabel@gmail.com and hello@oakivo.com
-      try {
-        await fetch('/api/notify-form', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            type: 'lead',
-            entryId: entry?.id || 'LEAD-' + Date.now(),
-            data: {
-              Name: formState.name,
-              Email: formState.email,
-              Phone: formState.phone || 'Not provided',
-              Company: formState.company || 'Not provided',
-              Pillar: formState.inquiryType,
-              Timeline: formState.timeline,
-              TeamSize: formState.teamSize,
-              Message: formState.message,
-              Source: 'Contact Us Interactive Page'
-            }
-          })
-        });
-      } catch (notifyErr) {
-        console.warn('Backend notification dispatch warning:', notifyErr);
-      }
-
+      await db.saveEntry(
+        'lead',
+        {
+          ...formState,
+          name: formState.name.trim(),
+          email: formState.email.trim().toLowerCase(),
+          phone: formState.phone.trim() || 'Not provided',
+          company: formState.company.trim() || 'Not provided',
+          message: formState.message.trim(),
+          source: 'Contact Us Interactive Page',
+          submittedAt: new Date().toISOString()
+        },
+        { language }
+      );
       setStatus('success');
     } catch (err) {
       console.error('Contact submission error:', err);
@@ -185,6 +201,7 @@ const Contact: React.FC = () => {
 
   const handleModalClose = () => {
     setStatus('idle');
+    setValidationError('');
     setFormState({
       name: '',
       email: '',
@@ -209,9 +226,13 @@ const Contact: React.FC = () => {
       />
 
       <SEO 
-        title="Contact Oakivo | Modern Software, ERP & Web Design in Atlantic Canada"
-        description="Connect with Oakivo. Direct senior founder advice on modern ERP implementations, workflow automation, custom web design, and Canadian cloud security."
-        keywords="Contact Oakivo, Modern ERP Atlantic Canada, Business Automation Dieppe, Creative Web Design Moncton, Cloud Security Canada"
+        title={isFr
+          ? "Contacter Oakivo | Logiciels Modernes, ERP & Expériences Numériques au Canada Atlantique"
+          : "Contact Oakivo | Modern Software, ERP & Digital Experiences in Atlantic Canada"}
+        description={isFr
+          ? "Échangez avec Oakivo. Conseil direct des fondateurs pour votre ERP moderne, automatisation de processus, expériences numériques et sécurité cloud au Canada."
+          : "Connect with Oakivo. Direct senior founder advice on modern ERP implementations, workflow automation, digital experiences, and Canadian cloud security."}
+        keywords="Contact Oakivo, Modern ERP Atlantic Canada, Business Automation Dieppe, Digital Experiences Moncton, Cloud Security Canada"
         canonical="/contact"
       />
 
@@ -232,8 +253,8 @@ const Contact: React.FC = () => {
             
             <p className="text-sm sm:text-base text-slate-400 font-light leading-relaxed max-w-2xl">
               {isFr
-                ? 'Que vous souhaitiez unifier vos logiciels internes, automatiser vos devis et factures, concevoir un site web performant ou auditer votre sécurité cloud, nos associés sont à votre écoute.'
-                : 'Whether you need to unify your operational software, automate tedious billing busywork, build a high-converting digital portal, or lock down cloud security—we’re ready to help.'}
+                ? 'Que vous souhaitiez unifier vos logiciels internes, automatiser vos devis et factures, concevoir une expérience numérique performante ou auditer votre sécurité cloud, nos associés sont à votre écoute.'
+                : 'Whether you need to unify your operational software, automate tedious billing busywork, build a high-converting digital experience, or lock down cloud security—we’re ready to help.'}
             </p>
 
             {/* Live Operational Status Strip */}
@@ -276,7 +297,7 @@ const Contact: React.FC = () => {
                   {/* Step 1: Interactive Pillar Selection */}
                   <div className="space-y-3">
                     <label className="text-xs font-mono font-medium text-slate-300 block uppercase tracking-wider">
-                      1. Select Your Primary Area of Focus <span className="text-cyan-400">*</span>
+                      {isFr ? '1. Choisissez Votre Priorité Principale' : '1. Select Your Primary Area of Focus'} <span className="text-cyan-400">*</span>
                     </label>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -308,32 +329,32 @@ const Contact: React.FC = () => {
                   {/* Step 2: Contact Details */}
                   <div className="space-y-4 pt-2">
                     <label className="text-xs font-mono font-medium text-slate-300 block uppercase tracking-wider">
-                      2. Your Contact Information <span className="text-cyan-400">*</span>
+                      {isFr ? '2. Vos Coordonnées' : '2. Your Contact Information'} <span className="text-cyan-400">*</span>
                     </label>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1">
-                        <span className="text-[11px] font-mono text-slate-400">Full Name</span>
+                        <span className="text-[11px] font-mono text-slate-400">{isFr ? 'Nom complet' : 'Full Name'}</span>
                         <input
                           type="text"
                           name="name"
                           required
                           value={formState.name}
                           onChange={handleChange}
-                          placeholder="e.g. Marc Leblanc"
+                          placeholder={isFr ? 'ex. Marc Leblanc' : 'e.g. Marc Leblanc'}
                           className="w-full bg-slate-950/80 border border-white/[0.08] focus:border-cyan-400/80 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none transition-colors"
                         />
                       </div>
 
                       <div className="space-y-1">
-                        <span className="text-[11px] font-mono text-slate-400">Work Email</span>
+                        <span className="text-[11px] font-mono text-slate-400">{isFr ? 'Courriel professionnel' : 'Work Email'}</span>
                         <input
                           type="email"
                           name="email"
                           required
                           value={formState.email}
                           onChange={handleChange}
-                          placeholder="e.g. marc@organization.ca"
+                          placeholder={isFr ? 'ex. marc@entreprise.ca' : 'e.g. marc@organization.ca'}
                           className="w-full bg-slate-950/80 border border-white/[0.08] focus:border-cyan-400/80 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none transition-colors"
                         />
                       </div>
@@ -341,25 +362,25 @@ const Contact: React.FC = () => {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1">
-                        <span className="text-[11px] font-mono text-slate-400">Phone (Optional)</span>
+                        <span className="text-[11px] font-mono text-slate-400">{isFr ? 'Téléphone (Optionnel)' : 'Phone (Optional)'}</span>
                         <input
                           type="tel"
                           name="phone"
                           value={formState.phone}
                           onChange={handleChange}
-                          placeholder="e.g. 506-800-2440"
+                          placeholder="+1 (506) 800-2440"
                           className="w-full bg-slate-950/80 border border-white/[0.08] focus:border-cyan-400/80 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none transition-colors"
                         />
                       </div>
 
                       <div className="space-y-1">
-                        <span className="text-[11px] font-mono text-slate-400">Company / Organization</span>
+                        <span className="text-[11px] font-mono text-slate-400">{isFr ? 'Entreprise / Organisation' : 'Company / Organization'}</span>
                         <input
                           type="text"
                           name="company"
                           value={formState.company}
                           onChange={handleChange}
-                          placeholder="e.g. Atlantic Seafood & Logistics"
+                          placeholder={isFr ? 'ex. Logistique Atlantique' : 'e.g. Atlantic Seafood & Logistics'}
                           className="w-full bg-slate-950/80 border border-white/[0.08] focus:border-cyan-400/80 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none transition-colors"
                         />
                       </div>
@@ -369,44 +390,44 @@ const Contact: React.FC = () => {
                   {/* Step 3: Interactive Parameters (Timeline & Team Size) */}
                   <div className="space-y-3 pt-2">
                     <label className="text-xs font-mono font-medium text-slate-300 block uppercase tracking-wider">
-                      3. Project Timeline & Team Size
+                      {isFr ? '3. Échéancier & Taille de l’Équipe' : '3. Project Timeline & Team Size'}
                     </label>
 
                     <div className="space-y-2">
-                      <span className="text-[11px] font-mono text-slate-400 block">Target Timeline</span>
+                      <span className="text-[11px] font-mono text-slate-400 block">{isFr ? 'Échéancier visé' : 'Target Timeline'}</span>
                       <div className="flex flex-wrap gap-2">
                         {TIMELINES.map((t) => (
                           <button
-                            key={t}
+                            key={t.id}
                             type="button"
-                            onClick={() => setFormState(prev => ({ ...prev, timeline: t }))}
+                            onClick={() => setFormState(prev => ({ ...prev, timeline: t.id }))}
                             className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer ${
-                              formState.timeline === t
+                              formState.timeline === t.id
                                 ? 'bg-cyan-500 text-slate-950 font-bold'
                                 : 'bg-slate-950 border border-white/[0.08] text-slate-400 hover:text-white hover:border-white/20'
                             }`}
                           >
-                            {t}
+                            {t.label}
                           </button>
                         ))}
                       </div>
                     </div>
 
                     <div className="space-y-2 pt-1">
-                      <span className="text-[11px] font-mono text-slate-400 block">Organization Scale</span>
+                      <span className="text-[11px] font-mono text-slate-400 block">{isFr ? 'Taille de l’organisation' : 'Organization Scale'}</span>
                       <div className="flex flex-wrap gap-2">
                         {TEAM_SIZES.map((s) => (
                           <button
-                            key={s}
+                            key={s.id}
                             type="button"
-                            onClick={() => setFormState(prev => ({ ...prev, teamSize: s }))}
+                            onClick={() => setFormState(prev => ({ ...prev, teamSize: s.id }))}
                             className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer ${
-                              formState.teamSize === s
+                              formState.teamSize === s.id
                                 ? 'bg-cyan-500 text-slate-950 font-bold'
                                 : 'bg-slate-950 border border-white/[0.08] text-slate-400 hover:text-white hover:border-white/20'
                             }`}
                           >
-                            {s}
+                            {s.label}
                           </button>
                         ))}
                       </div>
@@ -417,7 +438,7 @@ const Contact: React.FC = () => {
                   <div className="space-y-3 pt-2">
                     <div className="flex items-center justify-between">
                       <label className="text-xs font-mono font-medium text-slate-300 block uppercase tracking-wider">
-                        4. What Challenge Can We Help Solve? <span className="text-cyan-400">*</span>
+                        {isFr ? '4. Quel Défi Souhaitez-Vous Résoudre ?' : '4. What Challenge Can We Help Solve?'} <span className="text-cyan-400">*</span>
                       </label>
                       <span className="text-[10px] font-mono text-slate-500">
                         {formState.message.length} / 1000
@@ -426,7 +447,9 @@ const Contact: React.FC = () => {
 
                     {/* Quick Suggestions */}
                     <div className="space-y-1.5">
-                      <span className="text-[11px] font-mono text-slate-500 block">Need a quick starting point? Click one:</span>
+                      <span className="text-[11px] font-mono text-slate-500 block">
+                        {isFr ? 'Besoin d’un point de départ rapide ? Cliquez ci-dessous :' : 'Need a quick starting point? Click one:'}
+                      </span>
                       <div className="flex flex-wrap gap-1.5">
                         {PROMPT_SUGGESTIONS.map((prompt, idx) => (
                           <button
@@ -448,14 +471,24 @@ const Contact: React.FC = () => {
                       maxLength={1000}
                       value={formState.message}
                       onChange={handleChange}
-                      placeholder="Tell us about your current software bottlenecks, spreadsheet silos, web redesign goals, or compliance targets..."
+                      placeholder={isFr
+                        ? 'Décrivez vos freins logiciels, vos tableurs dispersés, vos cibles d’expérience numérique ou vos objectifs de conformité...'
+                        : 'Tell us about your current software bottlenecks, spreadsheet silos, digital experience goals, or compliance targets...'}
                       className="w-full bg-slate-950/80 border border-white/[0.08] focus:border-cyan-400/80 rounded-xl px-3.5 py-3 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none transition-colors resize-none"
                     />
                   </div>
 
+                  {validationError && (
+                    <p className="text-xs text-amber-400 font-medium bg-amber-400/10 border border-amber-400/20 p-3 rounded-lg">
+                      {validationError}
+                    </p>
+                  )}
+
                   {status === 'error' && (
                     <p className="text-xs text-rose-400 font-medium bg-rose-400/10 border border-rose-400/20 p-3 rounded-lg">
-                      An error occurred while dispatching your request. Please email us directly at <a href="mailto:hello@oakivo.com" className="underline font-bold">hello@oakivo.com</a> or call 506-899-4941.
+                      {isFr
+                        ? <>Une erreur est survenue lors de l’envoi. Écrivez directement à <a href="mailto:hello@oakivo.com" className="underline font-bold">hello@oakivo.com</a> ou appelez le +1 (506) 800-2440.</>
+                        : <>An error occurred while dispatching your request. Please email us directly at <a href="mailto:hello@oakivo.com" className="underline font-bold">hello@oakivo.com</a> or call +1 (506) 800-2440.</>}
                     </p>
                   )}
 
@@ -467,18 +500,20 @@ const Contact: React.FC = () => {
                     {status === 'submitting' ? (
                       <>
                         <Loader2 size={15} className="animate-spin text-slate-950" />
-                        <span>Sending Request to Founders...</span>
+                        <span>{isFr ? 'Envoi en cours aux fondateurs...' : 'Sending Request to Founders...'}</span>
                       </>
                     ) : (
                       <>
                         <Send size={14} />
-                        <span>Submit Inquiry to Senior Partners</span>
+                        <span>{isFr ? 'Transmettre aux Associés Seniors' : 'Submit Inquiry to Senior Partners'}</span>
                       </>
                     )}
                   </button>
                   
                   <p className="text-center text-[11px] text-slate-500 font-mono">
-                    Protected by TLS 1.3 encryption. Data stored strictly in Canadian cloud regions. Zero spam guarantee.
+                    {isFr
+                      ? 'Protégé par chiffrement TLS 1.3. Données hébergées strictement au Canada. Garantie sans pourriel.'
+                      : 'Protected by TLS 1.3 encryption. Data stored strictly in Canadian cloud regions. Zero spam guarantee.'}
                   </p>
                 </form>
 
@@ -492,22 +527,24 @@ const Contact: React.FC = () => {
               <div className="bg-gradient-to-br from-cyan-950/20 to-slate-900/40 border border-cyan-500/20 rounded-2xl p-6 space-y-4">
                 <div className="flex items-center gap-2 text-xs font-mono font-bold text-cyan-400 uppercase tracking-wider">
                   <Calendar size={15} />
-                  <span>Prefer an Instant Video Call?</span>
+                  <span>{isFr ? 'Vous préférez un appel vidéo direct ?' : 'Prefer an Instant Video Call?'}</span>
                 </div>
 
                 <h3 className="text-lg font-display font-bold text-white leading-snug">
-                  Schedule a 30-Minute Architecture Discovery
+                  {isFr ? 'Planifier un Appel Découverte (30 Min)' : 'Schedule a 30-Minute Architecture Discovery'}
                 </h3>
 
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  Skip the email back-and-forth. Pick an open slot directly on our founders' calendar for a confidential Google Meet or phone consultation.
+                  {isFr
+                    ? 'Évitez les allers-retours par courriel. Réservez directement un créneau dans l’agenda de nos fondateurs pour une consultation Google Meet ou téléphonique confidentielle.'
+                    : 'Skip the email back-and-forth. Pick an open slot directly on our founders\' calendar for a confidential Google Meet or phone consultation.'}
                 </p>
 
                 <Link
                   to="/booking"
                   className="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-md shadow-cyan-500/20 cursor-pointer"
                 >
-                  <span>Select Date & Time on Calendar</span>
+                  <span>{isFr ? 'Choisir une Date et Heure' : 'Select Date & Time on Calendar'}</span>
                   <ArrowRight size={13} />
                 </Link>
               </div>
@@ -515,24 +552,24 @@ const Contact: React.FC = () => {
               {/* Direct Contact Details */}
               <div className="bg-slate-900/40 border border-white/[0.08] rounded-2xl p-6 space-y-4">
                 <h3 className="text-sm font-mono font-bold text-white uppercase tracking-wider">
-                  Direct Regional Coordinates
+                  {isFr ? 'Coordonnées Régionales Directes' : 'Direct Regional Coordinates'}
                 </h3>
                 
                 <div className="space-y-3.5 text-xs">
                   <div className="flex items-start gap-3">
                     <MapPin size={16} className="text-cyan-400 shrink-0 mt-0.5" />
                     <div>
-                      <span className="font-semibold text-white block">Dieppe, New Brunswick</span>
-                      <span className="text-slate-400 block">Serving NB, NS, PEI, and NL enterprises</span>
+                      <span className="font-semibold text-white block">{isFr ? 'Dieppe, Nouveau-Brunswick' : 'Dieppe, New Brunswick'}</span>
+                      <span className="text-slate-400 block">{isFr ? 'Au service des entreprises du N.-B., N.-É., Î.-P.-É. et T.-N.-L.' : 'Serving NB, NS, PEI, and NL enterprises'}</span>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-3">
                     <Phone size={16} className="text-cyan-400 shrink-0 mt-0.5" />
                     <div>
-                      <span className="font-semibold text-white block">Direct Line</span>
-                      <a href="tel:5068994941" className="text-slate-300 hover:text-cyan-400 transition-colors">
-                        506-899-4941
+                      <span className="font-semibold text-white block">{isFr ? 'Ligne Directe' : 'Direct Line'}</span>
+                      <a href="tel:+15068002440" className="text-slate-300 hover:text-cyan-400 transition-colors">
+                        +1 (506) 800-2440
                       </a>
                     </div>
                   </div>
@@ -540,7 +577,7 @@ const Contact: React.FC = () => {
                   <div className="flex items-start gap-3">
                     <Mail size={16} className="text-cyan-400 shrink-0 mt-0.5" />
                     <div>
-                      <span className="font-semibold text-white block">Executive Email</span>
+                      <span className="font-semibold text-white block">{isFr ? 'Courriel Direction' : 'Executive Email'}</span>
                       <a href="mailto:hello@oakivo.com" className="text-slate-300 hover:text-cyan-400 transition-colors">
                         hello@oakivo.com
                       </a>
@@ -553,7 +590,7 @@ const Contact: React.FC = () => {
               <div className="bg-slate-900/40 border border-white/[0.08] rounded-2xl p-6 space-y-3">
                 <div className="flex items-center gap-2 text-xs font-mono font-bold text-slate-400 uppercase tracking-wider mb-2">
                   <HelpCircle size={15} className="text-cyan-400" />
-                  <span>Frequently Asked Questions</span>
+                  <span>{isFr ? 'Questions Fréquentes' : 'Frequently Asked Questions'}</span>
                 </div>
 
                 <div className="space-y-2.5">

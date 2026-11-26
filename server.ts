@@ -76,8 +76,16 @@ async function startServer() {
       const isHoneypotTriggered = Boolean(
         req.body?.b_company_suite || 
         req.body?.website_hp ||
+        req.body?.b_office_phone ||
+        req.body?.b_security_code ||
+        req.body?.audit_honeypot_code ||
+        req.body?.hp_check ||
         req.body?.data?.b_company_suite ||
-        req.body?.data?.website_hp
+        req.body?.data?.website_hp ||
+        req.body?.data?.b_office_phone ||
+        req.body?.data?.b_security_code ||
+        req.body?.data?.audit_honeypot_code ||
+        req.body?.data?.hp_check
       );
 
       if (isHoneypotTriggered) {
@@ -459,6 +467,7 @@ async function startServer() {
     consultationFocus: string;
     meetingFormat: string;
     clientNotes?: string;
+    language?: 'en' | 'fr';
   }) => {
     const {
       clientName,
@@ -469,50 +478,83 @@ async function startServer() {
       timezone,
       consultationFocus,
       meetingFormat,
+      language = 'en',
     } = params;
 
-    const subject = `Confirmation: Your DevSecOps Architecture Audit with Oakivo Solutions`;
+    const isFr = language === 'fr';
+    const focusLower = (consultationFocus || '').toLowerCase();
+    const isSecurityFocus = focusLower.includes('cloud') || focusLower.includes('security') || focusLower.includes('sécurité') || focusLower.includes('devsecops');
+
+    const subject = isFr
+      ? `Confirmation : Votre Session Découverte avec Oakivo Solutions (${clientCompany})`
+      : `Confirmation: Your Discovery & Strategy Session with Oakivo Solutions`;
+
+    const agendaSteps = isFr
+      ? (isSecurityFocus
+        ? [
+            { title: 'Cartographie Rapide', desc: 'Revue de votre empreinte infonuagique (AWS, Azure, GCP), contrôles d’accès et résidence des données canadiennes.' },
+            { title: 'Évaluation Conformité & Risques', desc: 'Analyse ciblée par rapport aux normes LPRPDE, Loi 25, SOC 2 Type II et Loi C-26.' },
+            { title: 'Feuille de Route Concrète', desc: 'Recommandations pragmatiques à fort ROI sans perturber vos équipes.' },
+          ]
+        : [
+            { title: 'Diagnostic des Flux', desc: 'Revue de vos processus actuels (ERP, facturation, portails ou expériences numériques) et identification des gains rapides.' },
+            { title: 'Architecture & Portée', desc: 'Alignement technique entre vos systèmes existants et des modules pragmatiques livrables rapidement.' },
+            { title: 'Feuille de Route Transparente', desc: 'Plan d’action clair avec jalons, coûts fixes et retour sur investissement estimé.' },
+          ])
+      : (isSecurityFocus
+        ? [
+            { title: 'Rapid Topology Mapping', desc: 'Review of your multi-cloud footprint (AWS, GCP, Azure), access controls, and Canadian data residency.' },
+            { title: 'Risk & Compliance Review', desc: 'High-level check against SOC 2, PIPEDA, Law 25, ISO 27001, and zero-trust posture.' },
+            { title: 'Actionable Roadmap', desc: 'Pragmatic hardening recommendations without slowing down your engineering or staff velocity.' },
+          ]
+        : [
+            { title: 'Workflow & Friction Mapping', desc: 'Focused review of your current operations (ERP, billing workflows, or digital experience goals) to spot quick wins.' },
+            { title: 'Pragmatic Scope & Fit', desc: 'Clear alignment on how clean software modules or automation bridges integrate with zero disruption.' },
+            { title: 'Transparent Action Plan', desc: 'Plain-English implementation milestones, clear pricing, and projected operational ROI.' },
+          ]);
+
     const text = `
-Hello ${clientName},
+${isFr ? 'Bonjour' : 'Hello'} ${clientName},
 
-Thank you for requesting a 30-minute DevSecOps Architecture Consultation with Oakivo Solutions Inc.
+${isFr
+  ? 'Merci d’avoir planifié une session découverte stratégique de 30 minutes avec Oakivo Solutions Inc.'
+  : 'Thank you for booking a 30-minute Discovery & Strategy Session with Oakivo Solutions Inc.'}
 
-Your consultation has been confirmed and assigned to our Principal Cloud Security Architecture team.
+${isFr
+  ? 'Votre créneau est confirmé et assigné à notre équipe de direction technique à Dieppe.'
+  : 'Your session has been confirmed and assigned directly to our senior partner team in Dieppe.'}
 
-YOUR SESSION DETAILS:
+${isFr ? 'DÉTAILS DE VOTRE SESSION :' : 'YOUR SESSION DETAILS:'}
 ---------------------
-Date: ${selectedDate}
-Time: ${selectedTime} (${timezone || 'AST'})
-Company / Organization: ${clientCompany}
-Consultation Focus: ${consultationFocus || 'DevSecOps & Cloud Security Architecture'}
-Meeting Format: ${meetingFormat || 'Google Meet (Encrypted Video Link)'}
+${isFr ? 'Date :' : 'Date:'} ${selectedDate}
+${isFr ? 'Heure :' : 'Time:'} ${selectedTime} (${timezone || 'AST'})
+${isFr ? 'Organisation :' : 'Organization:'} ${clientCompany}
+${isFr ? 'Thème principal :' : 'Consultation Focus:'} ${consultationFocus || (isFr ? 'Stratégie & Architecture Numérique' : 'Strategy & Systems Architecture')}
+${isFr ? 'Format :' : 'Meeting Format:'} ${meetingFormat || 'Google Meet'}
 
-WHAT TO EXPECT DURING YOUR 30-MINUTE SESSION:
-1. Rapid Topology Mapping: Review of your multi-cloud footprint (AWS, GCP, Azure), container pipelines (Docker, Kubernetes), and CI/CD security gating.
-2. Threat Vector & Compliance Gap Review: High-level check against SOC 2, HIPAA, ISO 27001, and zero-trust cloud posture.
-3. Actionable Hardening Roadmap: Direct tactical recommendations to strengthen pipeline security without slowing down your engineering velocity.
+${isFr ? 'AU PROGRAMME DE CES 30 MINUTES :' : 'WHAT TO EXPECT DURING YOUR 30 MINUTES:'}
+1. ${agendaSteps[0].title}: ${agendaSteps[0].desc}
+2. ${agendaSteps[1].title}: ${agendaSteps[1].desc}
+3. ${agendaSteps[2].title}: ${agendaSteps[2].desc}
 
-HELPFUL PREPARATION (OPTIONAL):
-Having high-level architectural schematics or an inventory of your primary cloud services and CI/CD tools (e.g. GitHub Actions, GitLab, ArgoCD) ready will help maximize our discussion.
+${isFr ? 'BESOIN D’AJUSTER VOTRE HORAIRE OU D’INVITER DES COLLÈGUES ?' : 'NEED TO ADJUST YOUR SCHEDULE OR INVITE COLLEAGUES?'}
+${isFr ? 'Répondez directement à ce courriel ou écrivez-nous à hello@oakivo.com.' : 'Simply reply directly to this email or reach us at hello@oakivo.com.'}
 
-NEED TO ADJUST YOUR SCHEDULE OR INVITE COLLEAGUES?
-Simply reply directly to this email or reach us at hello@oakivo.com.
+${isFr ? 'Cordialement,' : 'Best regards,'}
 
-Best regards,
-
-Principal Security Architecture Team
+${isFr ? 'L’Équipe Associée Senior' : 'Senior Partner & Architecture Team'}
 Oakivo Solutions Inc.
 Dieppe, New Brunswick (Atlantic Canada)
-https://oakivo.com
+https://www.oakivo.com
     `.trim();
 
     const html = `
 <!DOCTYPE html>
-<html lang="en">
+<html lang="${isFr ? 'fr' : 'en'}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Consultation Confirmation - Oakivo Solutions</title>
+  <title>${escapeHtml(subject)}</title>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #1e293b; background-color: #f8fafc; margin: 0; padding: 24px; }
     .wrapper { max-width: 620px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
@@ -542,53 +584,59 @@ https://oakivo.com
 <body>
   <div class="wrapper">
     <div class="header">
-      <div class="status-pill">Consultation Confirmed</div>
-      <h1 class="title">DevSecOps Architecture Audit</h1>
-      <p class="subtitle">Oakivo Solutions Inc. • Atlantic Canada Cybersecurity Command</p>
+      <div class="status-pill">${isFr ? 'Session Confirmée' : 'Consultation Confirmed'}</div>
+      <h1 class="title">${isFr ? 'Session Découverte & Stratégie' : 'Discovery & Strategy Session'}</h1>
+      <p class="subtitle">Oakivo Solutions Inc. • Dieppe, New Brunswick (Atlantic Canada)</p>
     </div>
     <div class="body">
-      <div class="greeting">Hello ${escapeHtml(clientName)},</div>
+      <div class="greeting">${isFr ? 'Bonjour' : 'Hello'} ${escapeHtml(clientName)},</div>
       <p class="lead-text">
-        Thank you for booking a 30-minute DevSecOps Architecture Consultation with Oakivo Solutions. Your request has been confirmed and assigned to our Principal Cloud Security Architecture team.
+        ${isFr
+          ? 'Merci d’avoir réservé une session découverte de 30 minutes avec Oakivo Solutions. Votre créneau est confirmé et assigné à notre équipe associée senior à Dieppe.'
+          : 'Thank you for booking a 30-minute Discovery & Strategy Consultation with Oakivo Solutions. Your request has been confirmed and assigned directly to our senior partner team.'}
       </p>
 
       <div class="card-session">
-        <div class="card-session-title">Your Session Details</div>
+        <div class="card-session-title">${isFr ? 'Détails de Votre Session' : 'Your Session Details'}</div>
         <table class="session-grid">
-          <tr><td class="prop">Scheduled Date:</td><td class="val" style="color: #0284c7;">${escapeHtml(selectedDate)}</td></tr>
-          <tr><td class="prop">Scheduled Time:</td><td class="val" style="color: #0284c7;">${escapeHtml(selectedTime)} (${escapeHtml(timezone || 'AST')})</td></tr>
-          <tr><td class="prop">Organization:</td><td class="val">${escapeHtml(clientCompany)}</td></tr>
-          <tr><td class="prop">Session Focus:</td><td class="val">${escapeHtml(consultationFocus || 'Architecture Security Audit')}</td></tr>
-          <tr><td class="prop">Format:</td><td class="val">${escapeHtml(meetingFormat || 'Google Meet (Encrypted Video Link)')}</td></tr>
+          <tr><td class="prop">${isFr ? 'Date prévue :' : 'Scheduled Date:'}</td><td class="val" style="color: #0284c7;">${escapeHtml(selectedDate)}</td></tr>
+          <tr><td class="prop">${isFr ? 'Heure prévue :' : 'Scheduled Time:'}</td><td class="val" style="color: #0284c7;">${escapeHtml(selectedTime)} (${escapeHtml(timezone || 'AST')})</td></tr>
+          <tr><td class="prop">${isFr ? 'Organisation :' : 'Organization:'}</td><td class="val">${escapeHtml(clientCompany)}</td></tr>
+          <tr><td class="prop">${isFr ? 'Thème principal :' : 'Session Focus:'}</td><td class="val">${escapeHtml(consultationFocus || (isFr ? 'Architecture & Opérations' : 'Operations & Architecture Strategy'))}</td></tr>
+          <tr><td class="prop">${isFr ? 'Format :' : 'Format:'}</td><td class="val">${escapeHtml(meetingFormat || 'Google Meet')}</td></tr>
         </table>
       </div>
 
-      <div class="section-title">What to Expect During Your 30 Minutes</div>
+      <div class="section-title">${isFr ? 'Au Programme de Ces 30 Minutes' : 'What to Expect During Your 30 Minutes'}</div>
       
       <div class="step-item">
         <div class="step-num">1</div>
-        <div class="step-text"><strong>Rapid Topology Mapping:</strong> We examine your multi-cloud footprint (AWS, GCP, Azure), container pipelines (Docker, Kubernetes), and CI/CD security gating.</div>
+        <div class="step-text"><strong>${escapeHtml(agendaSteps[0].title)}:</strong> ${escapeHtml(agendaSteps[0].desc)}</div>
       </div>
       <div class="step-item">
         <div class="step-num">2</div>
-        <div class="step-text"><strong>Threat Vector &amp; Compliance Gap Review:</strong> High-level check against SOC 2, HIPAA, ISO 27001, and zero-trust cloud posture.</div>
+        <div class="step-text"><strong>${escapeHtml(agendaSteps[1].title)}:</strong> ${escapeHtml(agendaSteps[1].desc)}</div>
       </div>
       <div class="step-item">
         <div class="step-num">3</div>
-        <div class="step-text"><strong>Actionable Hardening Roadmap:</strong> Direct tactical recommendations to strengthen pipeline security without slowing down your engineering velocity.</div>
+        <div class="step-text"><strong>${escapeHtml(agendaSteps[2].title)}:</strong> ${escapeHtml(agendaSteps[2].desc)}</div>
       </div>
 
       <div class="prep-box">
-        <strong>💡 Preparation Tip:</strong> Having a high-level diagram or inventory of your cloud services and CI/CD tools (e.g. GitHub Actions, GitLab, ArgoCD) ready helps maximize our discussion.
+        <strong>${isFr ? 'Préparation utile (optionnelle) :' : 'Optional Preparation Tip:'}</strong> ${isFr
+          ? 'Avoir sous la main la liste de vos principaux outils actuels (ERP, tableurs, facturation ou portails web) nous permettra de cibler les meilleurs leviers dès les premières minutes.'
+          : 'Having a brief list of your core current tools (ERP, spreadsheets, billing stack, or cloud providers) ready helps us focus immediately on highest-value improvements.'}
       </div>
 
       <p style="font-size: 13px; color: #64748b; margin: 24px 0 0 0;">
-        Need to adjust your time or invite team members? Simply reply directly to this email or reach us at <a href="mailto:hello@oakivo.com" style="color: #0284c7; text-decoration: underline;">hello@oakivo.com</a>.
+        ${isFr
+          ? 'Besoin de modifier votre plage horaire ou d’inviter des collègues ? Répondez simplement à ce courriel ou écrivez à'
+          : 'Need to adjust your time or invite team members? Simply reply directly to this email or reach us at'} <a href="mailto:hello@oakivo.com" style="color: #0284c7; text-decoration: underline;">hello@oakivo.com</a>.
       </p>
     </div>
     <div class="footer">
-      <div><strong>Oakivo Solutions Inc.</strong> • Dieppe, New Brunswick (Atlantic Canada)</div>
-      <div style="margin-top: 4px; font-size: 11px; color: #475569;">Enterprise DevSecOps • Cloud Infrastructure Security • Compliance Automation</div>
+      <div><strong>Oakivo Solutions Inc.</strong> • Dieppe, New Brunswick (<a href="https://www.oakivo.com">www.oakivo.com</a>)</div>
+      <div style="margin-top: 4px; font-size: 11px; color: #475569;">Modern ERP • Workflow Automation • Digital Experiences • Sovereign Cloud Security</div>
     </div>
   </div>
 </body>
@@ -758,15 +806,15 @@ ${isFr
 - ${isFr ? 'Gestion des identités Zéro-Trust et rotation automatisée des identifiants' : 'Zero Trust IAM matrices, tokenized APIs, and automated secret lifecycle'}
 
 ${isFr ? 'Consultez nos dernières publications :' : 'Explore our latest publications:'}
-https://oakivo.com/insights
+https://www.oakivo.com/insights
 
-${isFr ? 'Besoin d’un audit immédiat de votre posture cloud ? Planifiez une session de 30 minutes avec nos architectes :' : 'Need an immediate review of your cloud posture? Schedule a 30-minute session with our principal architects:'}
-https://oakivo.com/schedule
+${isFr ? 'Besoin d’un échange immédiat avec nos fondateurs ? Planifiez une session découverte de 30 minutes :' : 'Need an immediate review with our founders? Schedule a 30-minute discovery session:'}
+https://www.oakivo.com/booking
 
 ${isFr ? 'Cordialement,' : 'Best regards,'}
-${isFr ? 'L’Équipe d’Ingénierie & Recherche' : 'Security Architecture & Intelligence Team'}
+${isFr ? 'L’Équipe d’Ingénierie & Recherche' : 'Architecture & Research Team'}
 Oakivo Solutions Inc. • Dieppe, New Brunswick (Atlantic Canada)
-https://oakivo.com
+https://www.oakivo.com
       `.trim();
 
       html = `
@@ -823,7 +871,7 @@ https://oakivo.com
           ? 'Nos architectes principaux offrent des sessions de diagnostic de 30 minutes sans frais pour évaluer votre posture multi-cloud.' 
           : 'Our principal DevSecOps architects conduct 30-minute diagnostic reviews to benchmark your current multi-cloud security posture.'}
         <div style="margin-top: 12px;">
-          <a href="https://oakivo.com/schedule" class="btn-action" style="color:#070a0f !important;">${isFr ? 'Réserver une Session' : 'Schedule 30-Min Audit'}</a>
+          <a href="https://www.oakivo.com/booking" class="btn-action" style="color:#070a0f !important;">${isFr ? 'Réserver une Session' : 'Schedule 30-Min Discovery'}</a>
         </div>
       </div>
 
@@ -864,7 +912,7 @@ ${isFr ? 'Prochaines étapes :' : 'Next Steps:'}
 ${isFr ? 'Cordialement,' : 'Best regards,'}
 ${isFr ? 'L’Équipe Talent & Ingénierie' : 'Talent & Engineering Leadership'}
 Oakivo Solutions Inc. • Dieppe, New Brunswick
-https://oakivo.com/careers
+https://www.oakivo.com/careers
       `.trim();
 
       html = `
@@ -935,7 +983,7 @@ ${isFr ? 'Pour toute urgence de sécurité opérationnelle, vous pouvez nous éc
 ${isFr ? 'Cordialement,' : 'Best regards,'}
 ${isFr ? 'L’Équipe d’Architecture Principale' : 'Principal Security Architecture Desk'}
 Oakivo Solutions Inc. • Dieppe, New Brunswick
-https://oakivo.com
+https://www.oakivo.com
       `.trim();
 
       html = `
@@ -1128,6 +1176,7 @@ https://oakivo.com
       const { 
         name, 
         email, 
+        phone,
         company, 
         message, 
         bottleneck, 
@@ -1140,15 +1189,18 @@ https://oakivo.com
         consultationFocus, 
         meetingFormat, 
         cloudProvider, 
-        teamSize 
+        teamSize,
+        language = 'en',
       } = req.body;
       
       const clientName = req.body.clientName || name || 'Enterprise Client';
       const clientEmail = req.body.clientEmail || email;
+      const clientPhone = req.body.phone || phone || 'N/A';
       const clientCompany = req.body.clientCompany || company || 'N/A';
       const clientNotes = req.body.clientNotes || message || bottleneck || 'No specific notes provided.';
       const selectedDate = bodySelectedDate || date || 'Pending';
       const selectedTime = bodySelectedTime || time || 'Pending';
+      const resolvedLang: 'en' | 'fr' = language === 'fr' ? 'fr' : 'en';
       
       if (!clientEmail || (!clientName && !clientCompany)) {
         return res.status(400).json({ error: 'Name and email are required.' });
@@ -1159,17 +1211,19 @@ https://oakivo.com
         return res.status(400).json({ error: 'Invalid email format.' });
       }
 
-      const formattedSubject = `[Oakivo Schedule] Security Architecture Consultation - ${clientCompany} (${clientName})`;
+      const formattedSubject = `[Oakivo Discovery] Strategy Session - ${clientCompany} (${clientName})`;
       
       const textContent = `
-NEW EXECUTIVE APPOINTMENT SCHEDULED
-====================================
+NEW DISCOVERY & STRATEGY SESSION SCHEDULED
+==========================================
 Recipient: olabel@gmail.com
-Status: Confirmed & Logged to Firebase
+Status: Confirmed & Logged
+Language: ${resolvedLang.toUpperCase()}
 
 Client Information:
 • Name: ${clientName}
 • Work Email: ${clientEmail}
+• Phone: ${clientPhone}
 • Company: ${clientCompany}
 • Team Size: ${teamSize || 'N/A'}
 • Cloud Infrastructure: ${cloudProvider || 'N/A'}
@@ -1177,14 +1231,14 @@ Client Information:
 Appointment Details:
 • Scheduled Date: ${selectedDate || 'Pending confirmation'}
 • Scheduled Time: ${selectedTime || 'Pending confirmation'} (${timezone || 'AST'})
-• Format: ${meetingFormat || 'Google Meet (Encrypted HD)'}
-• Focus Area: ${consultationFocus || 'Architecture Security Audit'}
+• Format: ${meetingFormat || 'Google Meet'}
+• Focus Area: ${consultationFocus || 'Operations & Systems Architecture'}
 • Urgency: ${urgency || 'Normal'}
 
-Engineering Notes & Security Bottlenecks:
+Notes & Priorities:
 ${clientNotes}
 
-Assigned Lead: Senior DevSecOps Architect (Dieppe, NB)
+Assigned Lead: Senior Partner Team (Dieppe, NB)
 Timestamp: ${new Date().toISOString()}
       `.trim();
 
@@ -1211,15 +1265,16 @@ Timestamp: ${new Date().toISOString()}
 <body>
   <div class="card">
     <div class="header">
-      <div class="badge">Appointment Scheduled</div>
-      <h1 class="title">Security Consultation Briefing</h1>
-      <p style="margin: 4px 0 0 0; font-size: 13px; color: #94a3b8;">Oakivo Solutions DevSecOps Architecture Desk</p>
+      <div class="badge">Discovery Session Scheduled</div>
+      <h1 class="title">Consultation Briefing</h1>
+      <p style="margin: 4px 0 0 0; font-size: 13px; color: #94a3b8;">Oakivo Solutions Advisory Desk • ${resolvedLang.toUpperCase()}</p>
     </div>
     <div class="body">
       <div class="section-title">Client Profile</div>
       <table class="grid">
         <tr><td class="label">Full Name:</td><td class="value">${escapeHtml(clientName)}</td></tr>
         <tr><td class="label">Work Email:</td><td class="value"><a href="mailto:${escapeHtml(clientEmail)}" style="color:#0284c7;">${escapeHtml(clientEmail)}</a></td></tr>
+        <tr><td class="label">Phone:</td><td class="value">${escapeHtml(clientPhone)}</td></tr>
         <tr><td class="label">Company / Org:</td><td class="value">${escapeHtml(clientCompany)}</td></tr>
         <tr><td class="label">Team Size:</td><td class="value">${escapeHtml(teamSize || 'Unspecified')}</td></tr>
         <tr><td class="label">Cloud Environment:</td><td class="value">${escapeHtml(cloudProvider || 'Unspecified')}</td></tr>
@@ -1229,12 +1284,12 @@ Timestamp: ${new Date().toISOString()}
       <table class="grid">
         <tr><td class="label">Proposed Date:</td><td class="value" style="color:#06b6d4;">${escapeHtml(selectedDate || 'Pending')}</td></tr>
         <tr><td class="label">Proposed Time:</td><td class="value" style="color:#06b6d4;">${escapeHtml(selectedTime || 'Pending')} (${escapeHtml(timezone || 'AST')})</td></tr>
-        <tr><td class="label">Session Focus:</td><td class="value">${escapeHtml(consultationFocus || 'Architecture Security Audit')}</td></tr>
-        <tr><td class="label">Meeting Channel:</td><td class="value">${escapeHtml(meetingFormat || 'Google Meet (Encrypted HD)')}</td></tr>
+        <tr><td class="label">Session Focus:</td><td class="value">${escapeHtml(consultationFocus || 'Operations & Systems Architecture')}</td></tr>
+        <tr><td class="label">Meeting Channel:</td><td class="value">${escapeHtml(meetingFormat || 'Google Meet')}</td></tr>
         <tr><td class="label">Priority / Urgency:</td><td class="value">${escapeHtml(urgency || 'Normal')}</td></tr>
       </table>
 
-      <div class="section-title">Infrastructure Notes & Challenge</div>
+      <div class="section-title">Notes & Priorities</div>
       <div class="notes-box">${escapeHtml(clientNotes)}</div>
     </div>
     <div class="footer">
@@ -1259,6 +1314,7 @@ Timestamp: ${new Date().toISOString()}
           selectedDate,
           selectedTime,
           consultationFocus,
+          language: resolvedLang,
         }
       });
 
@@ -1273,11 +1329,14 @@ Timestamp: ${new Date().toISOString()}
         consultationFocus,
         meetingFormat,
         clientNotes,
+        language: resolvedLang,
       });
 
       res.json({ 
         success: true, 
-        message: 'Your consultation has been prioritized and dispatched to our engineering team.',
+        message: resolvedLang === 'fr'
+          ? 'Votre session découverte a été priorisée et transmise à notre équipe.'
+          : 'Your consultation has been prioritized and dispatched to our engineering team.',
         adminDelivery,
         clientDelivery,
       });
@@ -1639,7 +1698,7 @@ Timestamp: ${new Date().toISOString()}
         ? "Vous devez répondre en français. " 
         : "You must reply in English. ";
 
-      const systemGuardrail = "You are a warm, knowledgeable, human technology advisor for Oakivo Solutions Inc., a boutique software engineering and creative studio based in Dieppe, New Brunswick (Atlantic Canada). Oakivo specializes in four core areas: (1) Modern ERP & Clean Operations (single source of truth replacing spreadsheets and silos in under 90 days), (2) Business Workflow & Billing Automation (quote-to-cash, instant invoicing upon fulfillment, payment reconciliation), (3) Creative Website Design & Brand Digital Exposure (bespoke, blazing-fast, memorable websites designed to build digital presence and convert visitors into clients), and (4) Sovereign Cloud & Practical Security (Zero Trust, 99.99% uptime, and 24/7 compliance proof for SOC 2, PIPEDA, Law 25). Speak in a natural, friendly, down-to-earth human voice without corporate AI buzzwords. Direct clients toward booking a free, no-pressure 30-minute Discovery Call with senior founders. Never use the word 'Bulletproof' as it is a local competitor's name. Do not emphasize 'Odoo' specifically unless the client brings it up. Keep answers concise, clear, and practical.";
+      const systemGuardrail = "You are a warm, knowledgeable, human technology advisor for Oakivo Solutions Inc., a boutique software engineering and digital studio based in Dieppe, New Brunswick (Atlantic Canada). Oakivo specializes in four core areas: (1) Modern ERP & Clean Operations (single source of truth replacing spreadsheets and silos in under 90 days), (2) Business Workflow & Billing Automation (quote-to-cash, instant invoicing upon fulfillment, payment reconciliation), (3) High-Impact Digital Experiences & Web Studio (bespoke, blazing-fast digital experiences and web portals designed to build digital presence and convert visitors into clients), and (4) Sovereign Cloud & Practical Security (Zero Trust, 99.99% uptime, and 24/7 compliance proof for SOC 2, PIPEDA, Law 25). Speak in a natural, friendly, down-to-earth human voice without corporate AI buzzwords. Direct clients toward booking a free, no-pressure 30-minute Discovery Call with senior founders. Never use the word 'Bulletproof' as it is a local competitor's name. Do not emphasize 'Odoo' specifically unless the client brings it up. Keep answers concise, clear, and practical.";
 
       const response = await ai.models.generateContent({
         model: "gemini-2.5-flash",
@@ -1692,9 +1751,9 @@ Timestamp: ${new Date().toISOString()}
   xmlns:content="http://purl.org/rss/1.0/modules/content/"
   xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
-    <title>Oakivo Insights | Modern ERP, Workflow Automation, Creative Web Design &amp; Cloud Security</title>
+    <title>Oakivo Insights | Modern ERP, Workflow Automation, Digital Experiences &amp; Cloud Security</title>
     <link>${siteUrl}/insights</link>
-    <description>Authoritative research on modern ERP architectures, quote-to-cash workflow automations, creative website design &amp; digital exposure, Canadian healthcare data sovereignty, SOC 2 compliance, and cloud security by Oakivo Solutions.</description>
+    <description>Authoritative research on modern ERP architectures, quote-to-cash workflow automations, high-impact digital experiences, Canadian healthcare data sovereignty, SOC 2 compliance, and cloud security by Oakivo Solutions.</description>
     <language>en-ca</language>
     <copyright>Copyright ${new Date().getFullYear()} Oakivo Solutions Inc. All rights reserved.</copyright>
     <managingEditor>hello@oakivo.com (Oakivo Editorial Team)</managingEditor>

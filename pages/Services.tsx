@@ -12,104 +12,159 @@ import RoiCalculator from '../components/RoiCalculator';
 import IntersectionAnimatedCard from '../components/IntersectionAnimatedCard';
 
 const Services: React.FC = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const isFr = language === 'fr';
 
   const corePillars = [
     {
       id: 'ai-sales-cost-automation',
-      title: 'AI Growth & Cost-Reduction Micro-Systems',
-      tagline: 'Under 90s Speed-to-Lead & 15h Reclaimed Weekly',
+      title: isFr ? 'Micro-Systèmes de Croissance & Réduction des Coûts' : 'Commercial Growth & Cost-Reduction Micro-Systems',
+      tagline: isFr ? 'Réponse en < 90s & 15h récupérées par semaine' : 'Under 90s Speed-to-Lead & 15h Reclaimed Weekly',
       icon: <Sparkles size={28} className="text-emerald-400" />,
-      headline: 'Multiply Inbound Sales & Slash Repetitive Busywork.',
-      problem: 'Inbound leads lost during busy job hours, un-followed cold quotes, and 15+ hours lost to manual receipt typing.',
-      capabilities: [
+      headline: isFr ? 'Multipliez vos ventes entrantes et éliminez la double saisie.' : 'Multiply Inbound Sales & Slash Repetitive Busywork.',
+      problem: isFr
+        ? 'Prospects perdus pendant les heures occupées, devis oubliés et 15+ heures hebdomadaires gaspillées à ressaisir factures et reçus.'
+        : 'Inbound leads lost during busy job hours, un-followed cold quotes, and 15+ hours lost to manual receipt typing.',
+      capabilities: isFr ? [
+        'Qualification automatisée et prise de rendez-vous en moins de 90 secondes',
+        'Campagnes automatisées de relance des soumissions en attente à 3, 7 et 14 jours',
+        'Extraction de factures et reçus directement vers QuickBooks, Xero ou Odoo',
+        'Garantie « L’automatisation prépare, l’humain valide » : validation en 1 clic'
+      ] : [
         'Under-90-second speed-to-lead automated qualification and calendar booking',
         'Automated quote resurrection campaigns that revive stalled estimates after 3, 7, and 14 days',
         'Zero-typing invoice & receipt extraction directly into QuickBooks, Xero, or Odoo',
-        'The "AI Prepares, Humans Approve" guarantee: 100% owner control with 1-click approvals'
+        'The "Automation Prepares, Humans Approve" guarantee: 100% owner control with 1-click approvals'
       ],
-      outcomeMetric: '+$42k Revived Quotes',
-      outcomeDesc: 'Average resurrected deal value and 14+ hours saved weekly with a fixed 14-day deployment sprint.'
+      outcomeMetric: isFr ? '+42 k$ de Devis Récupérés' : '+$42k Revived Quotes',
+      outcomeDesc: isFr
+        ? 'Valeur moyenne des mandats récupérés et 14+ heures économisées par semaine en cycle fixe de 14 jours.'
+        : 'Average resurrected deal value and 14+ hours saved weekly with a fixed 14-day deployment cycle.'
     },
     {
       id: 'modern-erp-transformation',
-      title: 'Modern ERP & Operations Modernization',
-      tagline: 'Single Source of Truth & Operational Flow',
+      title: isFr ? 'ERP Moderne & Modernisation Opérationnelle' : 'Modern ERP & Operations Modernization',
+      tagline: isFr ? 'Source unique de vérité & fluidité opérationnelle' : 'Single Source of Truth & Operational Flow',
       icon: <Database size={28} className="text-cyan-400" />,
-      headline: 'Replace Disjointed Systems with One Unified Business Engine.',
-      problem: 'Disconnected spreadsheets, outdated software, and manual silos bleed administrative hours and cause shipping and billing errors.',
-      capabilities: [
+      headline: isFr ? 'Remplacez les silos par un moteur d’entreprise unifié.' : 'Replace Disjointed Systems with One Unified Business Engine.',
+      problem: isFr
+        ? 'Des tableurs déconnectés et logiciels obsolètes qui provoquent des erreurs de livraison, de stock et de facturation.'
+        : 'Disconnected spreadsheets, outdated software, and manual silos bleed administrative hours and cause shipping and billing errors.',
+      capabilities: isFr ? [
+        'Déploiement Odoo / ERP moderne clé en main, personnalisation et migration propre',
+        'CRM, ventes, inventaire, comptabilité, facturation et expédition unifiés',
+        'Connecteurs bancaires canadiens, passerelles de paiement et transporteurs',
+        'Direction directe par les fondateurs, formation pratique et zéro arrêt de service'
+      ] : [
         'Turnkey modern ERP implementation, module customization & data migration',
         'Integrated CRM, Sales, Inventory, Accounting, Invoicing & Dispatch',
         'Canadian banking, payment gateway & carrier API integrations',
         'Direct founder leadership, hands-on team training & zero operational downtime'
       ],
-      outcomeMetric: '60% Less Admin Overhead',
-      outcomeDesc: 'Unified end-to-end business operations, eliminating double-entry and synchronizing all departments.'
+      outcomeMetric: isFr ? '-60 % Charge Administrative' : '60% Less Admin Overhead',
+      outcomeDesc: isFr
+        ? 'Opérations unifiées de bout en bout éliminant la double saisie entre tous les services.'
+        : 'Unified end-to-end business operations, eliminating double-entry and synchronizing all departments.'
     },
     {
       id: 'workflow-revenue-automation',
-      title: 'Workflow & Revenue Automation',
-      tagline: 'Accelerated Cash Flow & Hands-Free Pipelines',
+      title: isFr ? 'Automatisation des Flux & Trésorerie' : 'Workflow & Revenue Automation',
+      tagline: isFr ? 'Encaissements accélérés & pipelines fiables' : 'Accelerated Cash Flow & Hands-Free Pipelines',
       icon: <Zap size={28} className="text-amber-400" />,
-      headline: 'Turn Manual Hand-Offs into Hands-Free Revenue Boosters.',
-      problem: 'Manual quote-to-cash handoffs, delayed invoicing, and disconnected inventory lead to missed sales, slow collections, and cash flow strain.',
-      capabilities: [
+      headline: isFr ? 'Transformez vos relances manuelles en revenus fluides.' : 'Turn Manual Hand-Offs into Hands-Free Revenue Boosters.',
+      problem: isFr
+        ? 'Délais entre commande et facturation, inventaires désynchronisés et suivi bancaire manuel.'
+        : 'Manual quote-to-cash handoffs, delayed invoicing, and disconnected inventory lead to missed sales, slow collections, and cash flow strain.',
+      capabilities: isFr ? [
+        'Pipelines automatisés devis-facturation et rapprochement bancaire instantané',
+        'Synchronisation en temps réel des stocks entre entrepôts et canaux de vente',
+        'Journalisation des tournées de livraison et notifications clients automatiques',
+        'Validation déterministe des données éliminant les erreurs humaines'
+      ] : [
         'Automated quote-to-cash and instant invoice reconciliation pipelines',
         'Real-time inventory synchronization across warehouse hubs and sales channels',
         'Automated route dispatch logging and customer status alerts',
         'Self-healing data validation pipelines that eliminate human error'
       ],
-      outcomeMetric: 'Accelerated Cash Flow',
-      outcomeDesc: 'Eliminated invoicing bottlenecks and manual double-entry, accelerating order-to-cash cycles.'
+      outcomeMetric: isFr ? 'Trésorerie Accélérée' : 'Accelerated Cash Flow',
+      outcomeDesc: isFr
+        ? 'Suppression des goulots de facturation et accélération du cycle commande-encaissement.'
+        : 'Eliminated invoicing bottlenecks and manual double-entry, accelerating order-to-cash cycles.'
     },
     {
       id: 'cloud-architecture-devops',
-      title: 'Cloud Architecture & DevOps Modernization',
-      tagline: 'Resilient Multi-Cloud & Fast Software Delivery',
+      title: isFr ? 'Architecture Cloud & DevOps Souverain' : 'Cloud Architecture & DevOps Modernization',
+      tagline: isFr ? 'Multi-cloud résilient & livraisons sécurisées' : 'Resilient Multi-Cloud & Fast Software Delivery',
       icon: <Server size={28} className="text-emerald-400" />,
-      headline: 'Resilient Cloud Infrastructure Built for Scale.',
-      problem: 'Fragile server environments, unmonitored cloud spending, and slow deployment cycles drag down business velocity.',
-      capabilities: [
+      headline: isFr ? 'Une infrastructure infonuagique bâtie pour la croissance.' : 'Resilient Cloud Infrastructure Built for Scale.',
+      problem: isFr
+        ? 'Serveurs fragiles, coûts cloud non maîtrisés et cycles de mise en production lents.'
+        : 'Fragile server environments, unmonitored cloud spending, and slow deployment cycles drag down business velocity.',
+      capabilities: isFr ? [
+        'Architecture et migration vers un cloud souverain canadien (AWS ca-central-1, Azure)',
+        'Pipelines CI/CD automatisés (GitHub Actions, GitLab) sans temps d’arrêt',
+        'Infrastructure-as-Code déclarative (Terraform / OpenTofu) anti-dérive',
+        'Haute disponibilité avec SLA de 99,99 % en exploitation continue'
+      ] : [
         'Canadian sovereign cloud architecture design and migration (AWS, Azure)',
         'Automated CI/CD pipelines (GitHub Actions, GitLab) for zero-downtime releases',
         'Declarative Infrastructure-as-Code (Terraform / OpenTofu) with drift detection',
         'High-availability cloud clustering with 99.99% operational uptime'
       ],
-      outcomeMetric: '99.99% Cloud Uptime',
-      outcomeDesc: 'Reliable, scalable cloud environments with 2x faster release velocity and Canadian data sovereignty.'
+      outcomeMetric: isFr ? '99,99 % Disponibilité Cloud' : '99.99% Cloud Uptime',
+      outcomeDesc: isFr
+        ? 'Environnements fiables avec vélocité doublée et résidence souveraine au Canada.'
+        : 'Reliable, scalable cloud environments with 2x faster release velocity and Canadian data sovereignty.'
     },
     {
       id: 'creative-web-design',
-      title: 'Creative Website Design & Digital Exposure',
-      tagline: 'Custom Web Design · Brand Digital Exposure · High Conversion',
+      title: isFr ? 'Expériences Numériques & Visibilité de Marque' : 'Digital Experiences & Brand Exposure',
+      tagline: isFr ? 'Expériences sur mesure · Autorité de marque · Conversion' : 'Custom Experiences · Brand Exposure · High Conversion',
       icon: <Palette size={28} className="text-cyan-400" />,
-      headline: 'A Website That Gives Your Company Undeniable Digital Presence.',
-      problem: 'Outdated websites that look like template clones, take 6 seconds to load, fail to rank on search engines, and leak potential clients to competitors.',
-      capabilities: [
-        'Bespoke, brand-aligned visual design that commands immediate authority',
-        'Blazing-fast mobile and desktop load speeds built on modern tech stacks',
+      headline: isFr ? 'Une expérience numérique qui confère une autorité immédiate.' : 'Digital Experiences That Give Your Enterprise Undeniable Presence.',
+      problem: isFr
+        ? 'Des plateformes génériques lentes à charger, mal référencées sur Google et qui laissent filer vos prospects.'
+        : 'Outdated digital properties that look like template clones, take 6 seconds to load, fail to rank on search engines, and leak potential clients.',
+      capabilities: isFr ? [
+        'Direction artistique sur mesure alignée à votre marque et inspirant confiance',
+        'Temps de chargement inférieurs à la seconde sur mobile et ordinateur',
+        'SEO technique, données structurées Schema.org et visibilité Google locale',
+        'Capture directe des demandes connectée à votre CRM et vos agendas'
+      ] : [
+        'Bespoke, brand-aligned digital experience design that commands immediate authority',
+        'Blazing-fast mobile and desktop load speeds built on modern engineering stacks',
         'On-page technical SEO, rich schema metadata, and Google search readiness',
-        'Direct inquiry pipelines connecting customer forms to your CRM or inbox'
+        'Direct inquiry pipelines connecting customer journeys to your CRM or inbox'
       ],
-      outcomeMetric: 'High-Impact Web Presence',
-      outcomeDesc: 'Custom-designed websites that turn cold search visitors into qualified phone calls, quote requests, and client bookings.'
+      outcomeMetric: isFr ? 'Présence Numérique d’Élite' : 'High-Impact Brand Presence',
+      outcomeDesc: isFr
+        ? 'Des expériences numériques conçues pour convertir le trafic organique en appels, soumissions et mandats.'
+        : 'Custom-crafted digital experiences that turn cold search visitors into qualified phone calls, quote requests, and client bookings.'
     },
     {
       id: 'compliance-security-assurance',
-      title: 'Enterprise Cybersecurity & Practical Compliance',
-      tagline: 'Continuous Zero Trust Protection & Automated Proof',
+      title: isFr ? 'Cybersécurité & Conformité Continue' : 'Enterprise Cybersecurity & Practical Compliance',
+      tagline: isFr ? 'Protection Zéro Confiance & preuves automatisées' : 'Continuous Zero Trust Protection & Automated Proof',
       icon: <ShieldCheck size={28} className="text-cyan-400" />,
-      headline: 'Enterprise-Grade Peace of Mind Without the Bureaucracy.',
-      problem: 'Unmonitored security gaps, ransomware threats, or panic over upcoming SOC 2, PIPEDA, Law 25 audits stalling contracts.',
-      capabilities: [
+      headline: isFr ? 'Sérénité corporative sans bureaucratie superflue.' : 'Enterprise-Grade Peace of Mind Without the Bureaucracy.',
+      problem: isFr
+        ? 'Failles non surveillées, risques de rançongiciel ou blocage commercial face aux questionnaires SOC 2, LPRPDE et Loi 25.'
+        : 'Unmonitored security gaps, ransomware threats, or panic over upcoming SOC 2, PIPEDA, Law 25 audits stalling contracts.',
+      capabilities: isFr ? [
+        'Gestion continue de posture cloud (CSPM) avec collecte de preuves 24/7',
+        'Garanties strictes de résidence des données au Canada (AWS ca-central-1, Azure Canada)',
+        'Gouvernance d’identité Zéro Confiance et rotation automatique des accès',
+        'Plans de remédiation clairs satisfaisant audits corporatifs et cyberassureurs'
+      ] : [
         'Automated Cloud Security Posture Management (CSPM) with 24/7 continuous evidence',
         'Canadian sovereign data residency guarantees (AWS ca-central-1, Azure Canada)',
         'Granular Zero Trust identity governance and automated credential rotation',
         'Plain-English remediation blueprints that satisfy enterprise vendor audits & cyber insurance'
       ],
-      outcomeMetric: 'Continuous 24/7 Proof',
-      outcomeDesc: 'Continuous automated compliance evidence generation replacing chaotic manual spreadsheet gathering.'
+      outcomeMetric: isFr ? 'Preuves Continues 24/7' : 'Continuous 24/7 Proof',
+      outcomeDesc: isFr
+        ? 'Génération automatisée des preuves d’audit remplaçant les collectes manuelles en urgence.'
+        : 'Continuous automated compliance evidence generation replacing chaotic manual spreadsheet gathering.'
     }
   ];
 
@@ -137,9 +192,13 @@ const Services: React.FC = () => {
   return (
     <>
       <SEO 
-        title="Modern ERP, Workflow Automation & Creative Web Design | Oakivo Solutions"
-        description="Modernize operations with clean ERP implementations, automated quote-to-cash workflows, creative custom websites, and sovereign cloud security for Canadian businesses."
-        keywords="Modern ERP Atlantic Canada, Business Workflow Automation, Creative Website Design Moncton, High Converting Web Design Halifax, Cloud Architecture Dieppe, SOC 2 compliance Canada"
+        title={isFr
+          ? 'ERP Moderne, Automatisation & Expériences Numériques | Oakivo Solutions'
+          : 'Modern ERP, Workflow Automation & Digital Experiences | Oakivo Solutions'}
+        description={isFr
+          ? 'Modernisez vos opérations avec nos déploiements ERP, l’automatisation devis-facturation, des expériences numériques sur mesure et le cloud souverain canadien.'
+          : 'Modernize operations with clean ERP implementations, automated quote-to-cash workflows, high-impact digital experiences, and sovereign cloud security for Canadian businesses.'}
+        keywords="Modern ERP Atlantic Canada, Business Workflow Automation, Digital Experiences Moncton, High Converting Digital Experiences Halifax, Cloud Architecture Dieppe, SOC 2 compliance Canada"
         canonical="/services"
       />
 
@@ -226,7 +285,7 @@ const Services: React.FC = () => {
 
                       <div className="p-4 rounded-xl bg-black/40 border border-white/[0.06] space-y-1.5">
                         <span className="text-[10px] font-mono font-semibold text-amber-400 uppercase tracking-wider block">
-                          Common Operational Risk
+                          {isFr ? 'Risque Opérationnel Fréquent' : 'Common Operational Risk'}
                         </span>
                         <p className="text-xs md:text-sm text-gray-300 leading-relaxed">
                           {pillar.problem}
@@ -238,7 +297,7 @@ const Services: React.FC = () => {
                     <div className="lg:col-span-7 space-y-6 lg:pl-6 lg:border-l lg:border-white/[0.08]">
                       <div>
                         <h4 className="text-xs font-mono font-medium uppercase tracking-wider text-[#8A8F98] mb-4">
-                          What Oakivo Engineers Implement
+                          {isFr ? 'Ce que les Ingénieurs Oakivo Déploient' : 'What Oakivo Engineers Implement'}
                         </h4>
                         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                           {pillar.capabilities.map((cap, i) => (
@@ -253,7 +312,7 @@ const Services: React.FC = () => {
                       <div className="p-5 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                         <div>
                           <span className="text-[10px] font-mono text-cyan-400 font-bold uppercase tracking-wider block">
-                            Real Business Result
+                            {isFr ? 'Résultat Mesurable' : 'Real Business Result'}
                           </span>
                           <p className="text-xs md:text-sm text-gray-200 mt-0.5">
                             {pillar.outcomeDesc}

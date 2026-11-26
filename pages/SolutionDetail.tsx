@@ -259,9 +259,9 @@ const solutionsMapEn: Record<string, SolutionData> = {
     ]
   },
   'creative-web-design': {
-    title: 'Creative Website Design & Brand Digital Exposure',
-    subtitle: 'Stand out from generic cookie-cutter sites with a bespoke, lightning-fast digital storefront.',
-    description: 'We craft distinctive, modern websites engineered to turn casual visitors into committed clients. Blazing performance, search engine dominance, and direct automated lead integration straight into your workflow.',
+    title: 'Digital Experiences & Brand Visibility Studio',
+    subtitle: 'Stand out from generic cookie-cutter sites with a bespoke, lightning-fast digital experience.',
+    description: 'We craft distinctive, modern digital experiences engineered to turn casual visitors into committed clients. Blazing performance, search engine authority, and direct automated lead integration straight into your workflow.',
     icon: Palette,
     benefits: [
       'Bespoke, human visual identity designed specifically for your brand',
@@ -272,18 +272,18 @@ const solutionsMapEn: Record<string, SolutionData> = {
     useCase: {
       client: 'Atlantic Clean Energy Ventures',
       location: 'Moncton, New Brunswick',
-      challenge: 'An outdated, slow template website failed to communicate technical credibility, losing bids to regional competitors.',
-      outcome: 'Designed a high-conversion, responsive digital platform with automated consultation intake, tripling high-intent client inquiries in 60 days.',
+      challenge: 'An outdated, slow template presence failed to communicate technical credibility, losing bids to regional competitors.',
+      outcome: 'Designed a high-conversion, responsive digital experience with automated consultation intake, tripling high-intent client inquiries in 60 days.',
       hoursSaved: '3x qualified inbound lead volume'
     },
     faq: [
       {
         question: 'Do you use generic WordPress templates or page builders?',
-        answer: 'Never. We build custom, bespoke React/TypeScript websites with pristine performance, zero bloat, and full ownership for your team.'
+        answer: 'Never. We engineer custom React/TypeScript digital experiences with pristine performance, zero bloat, and full ownership for your team.'
       },
       {
-        question: 'Will our website integrate with our existing CRM and invoicing tools?',
-        answer: 'Yes. Every website we build connects directly with your preferred email desks, calendars, CRM, and accounting pipelines.'
+        question: 'Will our digital platform integrate with our existing CRM and invoicing tools?',
+        answer: 'Yes. Every digital experience we build connects directly with your preferred email desks, calendars, CRM, and accounting pipelines.'
       }
     ]
   }
@@ -520,9 +520,9 @@ const solutionsMapFr: Record<string, SolutionData> = {
     ]
   },
   'creative-web-design': {
-    title: 'Conception Web Créative & Visibilité Numérique',
-    subtitle: 'Distinguez-vous des sites génériques avec une vitrine numérique sur mesure et ultra-rapide.',
-    description: 'Nous concevons des sites web remarquables et modernes, pensés pour convertir les visiteurs en clients fidèles. Performance éclair, référencement naturel régional dominant et capture automatisée de prospects reliée directement à vos outils de gestion.',
+    title: 'Expériences Numériques & Visibilité Stratégique',
+    subtitle: 'Distinguez-vous des modèles génériques avec une expérience numérique sur mesure et ultra-rapide.',
+    description: 'Nous concevons des expériences numériques remarquables et modernes, pensées pour convertir les visiteurs en clients fidèles. Performance éclair, référencement naturel régional dominant et capture automatisée de prospects reliée directement à vos outils de gestion.',
     icon: Palette,
     benefits: [
       'Identité visuelle humaine et sur mesure, pensée pour votre marque',
@@ -533,18 +533,18 @@ const solutionsMapFr: Record<string, SolutionData> = {
     useCase: {
       client: 'Atlantic Clean Energy Ventures',
       location: 'Moncton, Nouveau-Brunswick',
-      challenge: 'Un site vieillissant et lent ne parvenait pas à inspirer confiance aux donneurs d\'ordres institutionnels.',
-      outcome: 'Conception d\'une plateforme web réactive et percutante avec prise de contact qualifiée, triplant les demandes entrantes en 60 jours.',
+      challenge: 'Une présence numérique vieillissante et lente ne parvenait pas à inspirer confiance aux donneurs d’ordres institutionnels.',
+      outcome: 'Conception d’une expérience numérique réactive et percutante avec prise de contact qualifiée, triplant les demandes entrantes en 60 jours.',
       hoursSaved: 'Volume de prospects qualifiés multiplié par 3'
     },
     faq: [
       {
         question: 'Utilisez-vous des modèles génériques WordPress ?',
-        answer: 'Jamais. Nous développons des architectures web sur mesure en React/TypeScript sans surplus de code, rapides et dont vous détenez l\'entière propriété.'
+        answer: 'Jamais. Nous développons des expériences numériques sur mesure en React/TypeScript sans surplus de code, rapides et dont vous détenez l’entière propriété.'
       },
       {
-        question: 'Le site sera-t-il connecté à nos outils de facturation et CRM existants ?',
-        answer: 'Oui. Chaque site que nous concevons est directement relié à vos boîtes courriels, agendas, CRM et circuits comptables.'
+        question: 'La plateforme sera-t-elle connectée à nos outils de facturation et CRM existants ?',
+        answer: 'Oui. Chaque expérience numérique que nous concevons est directement reliée à vos boîtes courriels, agendas, CRM et circuits comptables.'
       }
     ]
   }

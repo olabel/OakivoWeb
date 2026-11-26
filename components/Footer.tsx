@@ -84,8 +84,8 @@ const Footer: React.FC = () => {
               </div>
               <div className="flex items-center gap-2">
                 <Mail size={13} className="text-[#23c694] shrink-0" />
-                <a href="mailto:founders@oakivo.ca" className="hover:text-[#23c694] transition-colors">
-                  founders@oakivo.ca
+                <a href="mailto:hello@oakivo.com" className="hover:text-[#23c694] transition-colors">
+                  hello@oakivo.com
                 </a>
               </div>
               <div className="flex items-center gap-2">
@@ -184,7 +184,7 @@ const Footer: React.FC = () => {
                     className="text-xs md:text-sm text-[#23c694] font-medium hover:text-[#85e1bf] transition-colors flex items-center gap-1.5 cursor-pointer"
                   >
                     <Calculator size={13} />
-                    <span>{isFr ? 'Audit d’Éligibilité IA (60s)' : '60-Second AI Audit'}</span>
+                    <span>{isFr ? 'Audit Opérationnel (60s)' : '60-Second Operational Audit'}</span>
                     <span className="text-[10px] font-mono text-[#23c694] px-1.5 py-0.5 rounded-full bg-[#0f5e4a]/30 border border-[#23c694]/40">Live</span>
                   </button>
                 </li>

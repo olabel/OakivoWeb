@@ -86,6 +86,7 @@ const SEO: React.FC<SEOProps> = ({
     '@type': 'WebSite',
     'name': 'Oakivo Solutions',
     'url': siteUrl,
+    'inLanguage': ['en-CA', 'fr-CA'],
     'description': 'Modern ERP, deterministic workflow automation, high-impact digital experiences, and enterprise cloud cybersecurity for growing Canadian enterprises.',
     'publisher': {
       '@type': 'Organization',
@@ -107,7 +108,7 @@ const SEO: React.FC<SEOProps> = ({
       {
         '@type': 'ListItem',
         'position': 1,
-        'name': 'Home',
+        'name': language === 'fr' ? 'Accueil' : 'Home',
         'item': siteUrl
       },
       ...pathParts.map((part, index) => ({
@@ -145,7 +146,7 @@ const SEO: React.FC<SEOProps> = ({
       {!noindex && (
         <>
           <link rel="alternate" hrefLang="en-CA" href={fullUrl} />
-          <link rel="alternate" hrefLang="fr-CA" href={`${fullUrl}?lang=fr`} />
+          <link rel="alternate" hrefLang="fr-CA" href={fullUrl.includes('?') ? `${fullUrl}&lang=fr` : `${fullUrl}?lang=fr`} />
           <link rel="alternate" hrefLang="x-default" href={fullUrl} />
           <link rel="alternate" type="text/plain" href={`${siteUrl}/llms.txt`} title="LLM Knowledge Graph" />
         </>

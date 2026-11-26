@@ -4,7 +4,55 @@
  */
 
 import { collection, addDoc, getDocs, updateDoc, deleteDoc, doc, query, orderBy, setDoc, onSnapshot, limit } from 'firebase/firestore';
-import { db as firestoreDb } from './firebase';
+import { db as firestoreDb, auth } from './firebase';
+
+export enum OperationType {
+  CREATE = 'create',
+  UPDATE = 'update',
+  DELETE = 'delete',
+  LIST = 'list',
+  GET = 'get',
+  WRITE = 'write',
+}
+
+export interface FirestoreErrorInfo {
+  error: string;
+  operationType: OperationType;
+  path: string | null;
+  authInfo: {
+    userId?: string | null;
+    email?: string | null;
+    emailVerified?: boolean | null;
+    isAnonymous?: boolean | null;
+    tenantId?: string | null;
+    providerInfo?: {
+      providerId?: string | null;
+      email?: string | null;
+    }[];
+  };
+}
+
+export function handleFirestoreError(error: unknown, operationType: OperationType, path: string | null): never {
+  const errInfo: FirestoreErrorInfo = {
+    error: error instanceof Error ? error.message : String(error),
+    authInfo: {
+      userId: auth.currentUser?.uid,
+      email: auth.currentUser?.email,
+      emailVerified: auth.currentUser?.emailVerified,
+      isAnonymous: auth.currentUser?.isAnonymous,
+      tenantId: auth.currentUser?.tenantId,
+      providerInfo:
+        auth.currentUser?.providerData?.map((provider) => ({
+          providerId: provider.providerId,
+          email: provider.email,
+        })) || [],
+    },
+    operationType,
+    path,
+  };
+  console.error('Firestore Error: ', JSON.stringify(errInfo));
+  throw new Error(JSON.stringify(errInfo));
+}
 
 export interface DatabaseEntry {
   id: string;
@@ -56,12 +104,17 @@ class OakivoDatabase {
     return collection(firestoreDb, 'entries');
   }
 
-  public async saveEntry(type: DatabaseEntry['type'], data: any): Promise<DatabaseEntry> {
+  public async saveEntry(
+    type: DatabaseEntry['type'],
+    data: any,
+    options?: { skipAutoNotify?: boolean; language?: 'en' | 'fr' }
+  ): Promise<DatabaseEntry> {
     const fallbackId = `entry_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`;
+    const enrichedData = options?.language && !data?.language ? { ...data, language: options.language } : data;
     const entryData = {
       createdAt: new Date().toISOString(),
       type,
-      data,
+      data: enrichedData,
       status: 'new' as const
     };
     
@@ -72,43 +125,52 @@ class OakivoDatabase {
       const docRef = await addDoc(this.getCollection(), entryData);
       resolvedId = docRef.id;
     } catch (firebaseError) {
-      console.warn("Notice: Client Firestore write was skipped or blocked by client environment. Proceeding with reliable backend API persistence:", firebaseError);
+      console.warn("Notice: Client Firestore write was skipped or blocked by client environment. Proceeding with backend API persistence:", firebaseError);
     }
 
-    // 2. Trigger Email Notification & Backend Persistence (Guaranteed Awaited)
-    try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 8000);
+    // 2. Trigger Email Notification & Backend Persistence unless caller handles specialized endpoint (e.g. /api/book-audit)
+    if (!options?.skipAutoNotify) {
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 8000);
 
-      const response = await fetch('/api/notify-form', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type, data, entryId: resolvedId }),
-        signal: controller.signal
-      });
-      clearTimeout(timeoutId);
+        const response = await fetch('/api/notify-form', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ type, data: enrichedData, entryId: resolvedId }),
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
 
-      if (!response.ok) {
-        console.warn(`[API] /api/notify-form returned status ${response.status}`);
+        if (!response.ok) {
+          console.warn(`[API] /api/notify-form returned status ${response.status}`);
+        }
+      } catch (e) {
+        console.error("Failed to dispatch notification to /api/notify-form:", e);
       }
-    } catch (e) {
-      console.error("Failed to dispatch notification to /api/notify-form:", e);
     }
 
     return { id: resolvedId, ...entryData } as DatabaseEntry;
   }
 
   public async getAllEntries(): Promise<DatabaseEntry[]> {
-    const q = query(this.getCollection(), orderBy('createdAt', 'desc'));
-    const snapshot = await getDocs(q);
-    return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as DatabaseEntry));
+    try {
+      const q = query(this.getCollection(), orderBy('createdAt', 'desc'));
+      const snapshot = await getDocs(q);
+      return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as DatabaseEntry));
+    } catch (error) {
+      handleFirestoreError(error, OperationType.LIST, 'entries');
+    }
   }
 
   public async updateStatus(id: string, status: DatabaseEntry['status']) {
-    const docRef = doc(firestoreDb, 'entries', id);
-    await updateDoc(docRef, { status });
+    try {
+      const docRef = doc(firestoreDb, 'entries', id);
+      await updateDoc(docRef, { status });
+    } catch (error) {
+      handleFirestoreError(error, OperationType.UPDATE, `entries/${id}`);
+    }
   }
-
 
   public async getInsights(): Promise<any[]> {
     try {
@@ -116,7 +178,7 @@ class OakivoDatabase {
       const snapshot = await getDocs(q);
       return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
     } catch (error) {
-      console.warn("Could not load insights from Firebase (might not exist yet).", error);
+      console.warn("Could not load insights from Firebase (falling back to static bundle):", error);
       return [];
     }
   }
@@ -124,29 +186,50 @@ class OakivoDatabase {
   public async saveInsight(insight: any): Promise<void> {
     const { id, ...data } = insight;
     const safeId = id || data.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-    const docRef = doc(firestoreDb, 'insights', safeId);
-    await setDoc(docRef, data);
+    try {
+      const docRef = doc(firestoreDb, 'insights', safeId);
+      await setDoc(docRef, data);
+    } catch (error) {
+      handleFirestoreError(error, OperationType.WRITE, `insights/${safeId}`);
+    }
   }
 
   public async deleteInsight(id: string): Promise<void> {
-    const docRef = doc(firestoreDb, 'insights', id);
-    await deleteDoc(docRef);
+    try {
+      const docRef = doc(firestoreDb, 'insights', id);
+      await deleteDoc(docRef);
+    } catch (error) {
+      handleFirestoreError(error, OperationType.DELETE, `insights/${id}`);
+    }
   }
 
   public async deleteEntry(id: string) {
-    const docRef = doc(firestoreDb, 'entries', id);
-    await deleteDoc(docRef);
+    try {
+      const docRef = doc(firestoreDb, 'entries', id);
+      await deleteDoc(docRef);
+    } catch (error) {
+      handleFirestoreError(error, OperationType.DELETE, `entries/${id}`);
+    }
   }
 
-  public async subscribeToNewsletter(email: string, source: string = 'insights_footer'): Promise<{ success: boolean; id: string }> {
+  public async subscribeToNewsletter(
+    email: string,
+    source: string = 'insights_footer',
+    language: 'en' | 'fr' = 'en'
+  ): Promise<{ success: boolean; id: string }> {
     const cleanEmail = email.trim().toLowerCase();
     
-    // Save to entries collection (which also notifies via /api/notify-form)
-    const entry = await this.saveEntry('subscriber', {
-      email: cleanEmail,
-      source,
-      subscribedAt: new Date().toISOString()
-    });
+    // Save to entries collection (which notifies via /api/notify-form with language)
+    const entry = await this.saveEntry(
+      'subscriber',
+      {
+        email: cleanEmail,
+        source,
+        language,
+        subscribedAt: new Date().toISOString()
+      },
+      { language }
+    );
 
     // Also persist directly into dedicated subscribers collection
     try {
@@ -173,17 +256,17 @@ class OakivoDatabase {
         if (!snapshot.empty) {
           const scans = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as SecurityScan));
           callback(scans);
-        } else {
-          // Initialize with seed data if empty
-          this.seedInitialSecurityData().then(() => {
-            // Snapshot will re-trigger
-          }).catch(err => {
+        } else if (auth.currentUser) {
+          // Initialize with seed data only when authenticated
+          this.seedInitialSecurityData().catch(err => {
             console.warn("Auto-seeding scans failed:", err);
             callback(DEFAULT_SECURITY_SCANS);
           });
+        } else {
+          callback(DEFAULT_SECURITY_SCANS);
         }
       }, (err) => {
-        console.warn("Security scans subscription error, using cached telemetry:", err);
+        console.warn("Security scans subscription notice, using cached telemetry:", err);
         callback(DEFAULT_SECURITY_SCANS);
       });
     } catch (e) {
@@ -200,16 +283,16 @@ class OakivoDatabase {
         if (!snapshot.empty) {
           const items = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as IncidentRemediation));
           callback(items);
-        } else {
-          this.seedInitialSecurityData().then(() => {
-            // Snapshot will re-trigger
-          }).catch(err => {
+        } else if (auth.currentUser) {
+          this.seedInitialSecurityData().catch(err => {
             console.warn("Auto-seeding remediations failed:", err);
             callback(DEFAULT_INCIDENT_REMEDIATIONS);
           });
+        } else {
+          callback(DEFAULT_INCIDENT_REMEDIATIONS);
         }
       }, (err) => {
-        console.warn("Incident remediations subscription error, using cached telemetry:", err);
+        console.warn("Incident remediations subscription notice, using cached telemetry:", err);
         callback(DEFAULT_INCIDENT_REMEDIATIONS);
       });
     } catch (e) {
@@ -242,11 +325,13 @@ class OakivoDatabase {
       }
     };
 
-    try {
-      const docRef = doc(firestoreDb, 'security_scans', scanId);
-      await setDoc(docRef, scanData);
-    } catch (err) {
-      console.warn("Could not persist scan to Firestore, returning local result:", err);
+    if (auth.currentUser) {
+      try {
+        const docRef = doc(firestoreDb, 'security_scans', scanId);
+        await setDoc(docRef, scanData);
+      } catch (err) {
+        console.warn("Could not persist scan to Firestore, returning local result:", err);
+      }
     }
 
     return { id: scanId, ...scanData };
@@ -254,16 +339,19 @@ class OakivoDatabase {
 
   public async recordIncidentRemediation(incident: Omit<IncidentRemediation, 'id'>): Promise<IncidentRemediation> {
     const incidentId = `inc_${Date.now()}`;
-    try {
-      const docRef = doc(firestoreDb, 'incident_remediations', incidentId);
-      await setDoc(docRef, incident);
-    } catch (err) {
-      console.warn("Could not persist remediation to Firestore:", err);
+    if (auth.currentUser) {
+      try {
+        const docRef = doc(firestoreDb, 'incident_remediations', incidentId);
+        await setDoc(docRef, incident);
+      } catch (err) {
+        console.warn("Could not persist remediation to Firestore:", err);
+      }
     }
     return { id: incidentId, ...incident };
   }
 
   public async seedInitialSecurityData(): Promise<void> {
+    if (!auth.currentUser) return;
     try {
       const scansRef = collection(firestoreDb, 'security_scans');
       const scansSnap = await getDocs(query(scansRef, limit(1)));

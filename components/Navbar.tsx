@@ -157,7 +157,7 @@ export const Navbar: React.FC = () => {
 
             {/* Reviewed Executive Call to Action */}
             <Link
-              to="/contact"
+              to="/booking"
               className="nova-outline-btn text-xs font-mono tracking-wider uppercase py-2 px-5"
             >
               <span>{isFr ? 'Prendre Rendez-vous' : 'Book Consultation'}</span>
@@ -228,7 +228,7 @@ export const Navbar: React.FC = () => {
 
             <div className="pt-4 border-t border-[#1e2d27]">
               <Link
-                to="/contact"
+                to="/booking"
                 onClick={() => setIsOpen(false)}
                 className="w-full flex items-center justify-center gap-2 py-3 rounded-full bg-white text-black font-mono font-semibold text-xs uppercase tracking-wider hover:bg-[#23c694] transition-colors"
               >

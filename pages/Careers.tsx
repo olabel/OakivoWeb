@@ -7,36 +7,39 @@ import { db } from '../utils/database';
 import SEO from '../components/SEO';
 import { toast } from 'sonner';
 
-const openRoles = [
+const getOpenRoles = (isFr: boolean) => [
   {
-    title: "Senior DevSecOps Engineer",
-    department: "Engineering",
-    location: "Halifax, NS (Hybrid)",
-    type: "Full-Time"
+    title: isFr ? 'Ingénieur DevSecOps Senior' : 'Senior DevSecOps Engineer',
+    department: isFr ? 'Ingénierie' : 'Engineering',
+    location: isFr ? 'Halifax, N.-É. (Hybride)' : 'Halifax, NS (Hybrid)',
+    type: isFr ? 'Temps Plein' : 'Full-Time'
   },
   {
-    title: "Cloud Compliance Architect",
-    department: "Security & Governance",
-    location: "Moncton, NB (Remote)",
-    type: "Full-Time"
+    title: isFr ? 'Architecte Conformité Cloud' : 'Cloud Compliance Architect',
+    department: isFr ? 'Sécurité & Gouvernance' : 'Security & Governance',
+    location: isFr ? 'Dieppe / Moncton, N.-B. (Télétravail)' : 'Dieppe / Moncton, NB (Remote)',
+    type: isFr ? 'Temps Plein' : 'Full-Time'
   },
   {
-    title: "Strategic Account Executive",
-    department: "Sales",
-    location: "St. John's, NL",
-    type: "Full-Time"
+    title: isFr ? 'Responsable Stratégique Comptes Entreprises' : 'Strategic Account Executive',
+    department: isFr ? 'Croissance & Conseils' : 'Advisory',
+    location: isFr ? "St. John's, T.-N.-L." : "St. John's, NL",
+    type: isFr ? 'Temps Plein' : 'Full-Time'
   }
 ];
 
 const Careers: React.FC = () => {
   const { language } = useLanguage();
+  const isFr = language === 'fr';
   const careersData = translations[language].careers;
+  const openRoles = getOpenRoles(isFr);
   const [formState, setFormState] = useState({
     name: '',
     email: '',
     linkedin: '',
     message: ''
   });
+  const [honeypot, setHoneypot] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
 
   const icons = [
@@ -48,20 +51,41 @@ const Careers: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formState.email || !formState.name) return;
+    if (honeypot) {
+      setStatus('success');
+      return;
+    }
+    if (!formState.email.trim() || !formState.name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formState.email.trim())) {
+      toast.error(isFr ? 'Courriel invalide' : 'Invalid Email', {
+        description: isFr ? 'Veuillez saisir un nom complet et une adresse courriel valide.' : 'Please provide your full name and a valid email address.'
+      });
+      return;
+    }
     setStatus('submitting');
     
     try {
-      // Save to Firebase (this automatically triggers the email notification)
-      await db.saveEntry('applicant', formState);
+      await db.saveEntry(
+        'applicant',
+        {
+          name: formState.name.trim(),
+          email: formState.email.trim().toLowerCase(),
+          linkedin: formState.linkedin.trim(),
+          message: formState.message.trim()
+        },
+        { language }
+      );
 
       setStatus('success');
       setFormState({ name: '', email: '', linkedin: '', message: '' });
-      toast.success('Application Submitted', { description: 'Our technical recruiting team will review your profile.' });
+      toast.success(isFr ? 'Candidature envoyée' : 'Application Submitted', {
+        description: isFr ? 'Notre équipe technique examinera votre profil.' : 'Our technical recruiting team will review your profile.'
+      });
     } catch (err) {
       console.error("Applicant capture error:", err);
       setStatus('error');
-      toast.error('Submission Failed', { description: 'Please try again.' });
+      toast.error(isFr ? 'Échec de l’envoi' : 'Submission Failed', {
+        description: isFr ? 'Veuillez réessayer.' : 'Please try again.'
+      });
     }
   };
 
@@ -72,8 +96,10 @@ const Careers: React.FC = () => {
   return (
     <>
       <SEO 
-        title="DevSecOps & Cloud Security Careers | Oakivo Atlantic Canada"
-        description="Join Oakivo's elite team of DevSecOps engineers and cloud security specialists building advanced compliance and process automation solutions in Atlantic Canada."
+        title={isFr ? 'Carrières en Ingénierie & Sécurité Cloud | Oakivo Canada Atlantique' : 'DevSecOps & Cloud Security Careers | Oakivo Atlantic Canada'}
+        description={isFr
+          ? "Rejoignez l'équipe d'ingénieurs DevSecOps, de concepteurs d'expériences numériques et d'architectes cloud d'Oakivo au Canada atlantique."
+          : "Join Oakivo's elite team of DevSecOps engineers and cloud security specialists building advanced compliance and process automation solutions in Atlantic Canada."}
         canonical="/careers"
       />
 
@@ -88,7 +114,7 @@ const Careers: React.FC = () => {
           >
             <Sparkles size={14} className="text-cyan-400" />
             <span className="text-[10px] font-mono text-cyan-400 font-bold uppercase tracking-widest">
-              Grow With Us
+              {isFr ? 'Grandir Avec Nous' : 'Grow With Us'}
             </span>
           </motion.div>
           <motion.h1 
@@ -118,13 +144,15 @@ const Careers: React.FC = () => {
             <div className="space-y-16">
               <div>
                 <div className="inline-flex items-center gap-2 text-cyan-400 font-mono font-bold uppercase tracking-widest text-xs mb-6">
-                  <ShieldCheck size={16} /> Our Core Values
+                  <ShieldCheck size={16} /> {isFr ? 'Nos Valeurs Fondamentales' : 'Our Core Values'}
                 </div>
                 <h2 className="text-3xl md:text-4xl font-display font-extrabold text-white mb-4">
-                  Grounded, practical automation craftsmanship.
+                  {isFr ? 'Un savoir-faire d’automatisation pragmatique et rigoureux.' : 'Grounded, practical automation craftsmanship.'}
                 </h2>
                 <p className="text-slate-400 font-light leading-relaxed mb-10">
-                  We are building Atlantic Canada's premier DevSecOps engineering firm. We value deep technical execution over corporate posturing.
+                  {isFr
+                    ? 'Nous bâtissons la firme d’ingénierie et d’automatisation de référence au Canada atlantique. Nous valorisons l’exécution technique concrète plutôt que la bureaucratie.'
+                    : "We are building Atlantic Canada's premier DevSecOps engineering firm. We value deep technical execution over corporate posturing."}
                 </p>
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -142,7 +170,7 @@ const Careers: React.FC = () => {
 
               <div>
                 <div className="inline-flex items-center gap-2 text-cyan-400 font-mono font-bold uppercase tracking-widest text-xs mb-6">
-                  <Briefcase size={16} /> Open Positions
+                  <Briefcase size={16} /> {isFr ? 'Postes Ouverts' : 'Open Positions'}
                 </div>
                 <div className="space-y-4">
                   {openRoles.map((role, idx) => (
@@ -178,27 +206,46 @@ const Careers: React.FC = () => {
                   <div className="w-16 h-16 bg-cyan-500/10 border border-cyan-500/20 rounded-2xl flex items-center justify-center mx-auto mb-6">
                     <CheckCircle2 size={32} className="text-cyan-400" />
                   </div>
-                  <h4 className="text-xl font-display font-bold text-white">Application Received</h4>
+                  <h4 className="text-xl font-display font-bold text-white">
+                    {isFr ? 'Candidature Reçue' : 'Application Received'}
+                  </h4>
                   <p className="text-sm text-slate-400 font-light max-w-xs mx-auto">
-                    Our technical recruiting team will review your profile and reach out shortly.
+                    {isFr
+                      ? 'Notre équipe de recrutement technique analysera votre profil et vous contactera sous peu.'
+                      : 'Our technical recruiting team will review your profile and reach out shortly.'}
                   </p>
                   <button 
                     onClick={() => setStatus('idle')} 
                     className="mt-6 px-8 py-3 rounded-xl border border-slate-700 text-white text-sm font-mono font-bold hover:bg-slate-800 transition-colors"
                   >
-                    Submit Another
+                    {isFr ? 'Envoyer une autre candidature' : 'Submit Another'}
                   </button>
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
+                  <input
+                    type="text"
+                    name="b_company_suite"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                    className="hidden"
+                    aria-hidden="true"
+                  />
+
                   {status === 'error' && (
                     <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-sm font-mono">
-                      There was a problem submitting your application. Please try again.
+                      {isFr
+                        ? 'Une erreur est survenue lors de l’envoi de votre candidature. Veuillez réessayer.'
+                        : 'There was a problem submitting your application. Please try again.'}
                     </div>
                   )}
 
                   <div className="space-y-1.5">
-                    <label htmlFor="name" className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">Full Name *</label>
+                    <label htmlFor="name" className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">
+                      {isFr ? 'Nom Complet *' : 'Full Name *'}
+                    </label>
                     <input 
                       id="name"
                       type="text" 
@@ -207,11 +254,13 @@ const Careers: React.FC = () => {
                       value={formState.name} 
                       onChange={handleChange} 
                       className="w-full bg-slate-950/50 border border-slate-800 rounded-xl p-4 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors" 
-                      placeholder="Marcus Vance" 
+                      placeholder={isFr ? 'Marc Tremblay' : 'Marcus Vance'} 
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label htmlFor="email" className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">Work Email *</label>
+                    <label htmlFor="email" className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">
+                      {isFr ? 'Courriel Professionnel *' : 'Work Email *'}
+                    </label>
                     <input 
                       id="email"
                       type="email" 
@@ -220,11 +269,13 @@ const Careers: React.FC = () => {
                       value={formState.email} 
                       onChange={handleChange} 
                       className="w-full bg-slate-950/50 border border-slate-800 rounded-xl p-4 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors" 
-                      placeholder="m.vance@company.ca" 
+                      placeholder={isFr ? 'm.tremblay@entreprise.ca' : 'm.vance@company.ca'} 
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label htmlFor="linkedin" className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">LinkedIn / Portfolio URL</label>
+                    <label htmlFor="linkedin" className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">
+                      {isFr ? 'URL LinkedIn / Portfolio' : 'LinkedIn / Portfolio URL'}
+                    </label>
                     <input 
                       id="linkedin"
                       type="url" 
@@ -236,7 +287,9 @@ const Careers: React.FC = () => {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label htmlFor="message" className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">Background Summary</label>
+                    <label htmlFor="message" className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">
+                      {isFr ? 'Résumé de Votre Parcours' : 'Background Summary'}
+                    </label>
                     <textarea 
                       id="message"
                       name="message" 
@@ -244,7 +297,7 @@ const Careers: React.FC = () => {
                       value={formState.message} 
                       onChange={handleChange} 
                       className="w-full bg-slate-950/50 border border-slate-800 rounded-xl p-4 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors resize-none" 
-                      placeholder="Briefly introduce your experience in software engineering..." 
+                      placeholder={isFr ? 'Présentez brièvement votre expérience en ingénierie logicielle...' : 'Briefly introduce your experience in software engineering...'} 
                     />
                   </div>
                   <button 
