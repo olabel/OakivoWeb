@@ -4,7 +4,8 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Shield, ChevronRight, AlertTriangle, CheckCircle, ShieldAlert, ArrowRight, Activity, Server, Lock, Loader2, Mail, User, Building } from 'lucide-react';
 import SEO from '../components/SEO';
 import { db } from '../utils/database';
-import { useNavigate } from 'react-router-dom';
+import { analytics } from '../utils/analytics';
+import { Link, useNavigate } from 'react-router-dom';
 import { useLanguage, translations } from '../context/LanguageContext';
 
 const QUESTION_ICONS = [
@@ -56,17 +57,26 @@ const RiskCalculator: React.FC = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   const handleSelectOption = (score: number) => {
-    setAnswers(prev => ({ ...prev, [currentStep]: score }));
+    const next = { ...answers, [currentStep]: score };
+    setAnswers(next);
 
     if (currentStep < questions.length - 1) {
       setTimeout(() => setCurrentStep(prev => prev + 1), 350);
     } else {
-      setTimeout(() => calculateResults(), 350);
+      setTimeout(() => calculateResults(next), 350);
     }
   };
 
-  const calculateResults = () => {
+  const calculateResults = (finalAnswers?: Record<number, number>) => {
     setIsAnalyzing(true);
+    const ans = finalAnswers || answers;
+    const rawTotal = Object.values(ans).reduce((a, b) => a + b, 0);
+    const maxPossible = Math.max(10, questions.length * 10);
+    const finalPct = Math.round((rawTotal / maxPossible) * 100);
+    analytics.trackEvent('diagnostic_completed', {
+      tool: 'risk_calculator',
+      score: finalPct
+    });
     setTimeout(() => {
       setIsAnalyzing(false);
       setShowResults(true);
@@ -304,7 +314,7 @@ const RiskCalculator: React.FC = () => {
                     {isFr ? 'Maturité :' : 'Maturity:'} <span className={colorClass}>{maturityLevel}</span>
                   </h3>
 
-                  <p className="text-slate-300 font-normal mb-8 max-w-sm">
+                  <p className="text-slate-300 font-normal mb-6 max-w-sm">
                     {percentage < 50
                       ? (isFr
                         ? 'Votre infrastructure présente des vulnérabilités importantes face aux menaces modernes. Une remédiation architecturale rapide est recommandée.'
@@ -313,6 +323,14 @@ const RiskCalculator: React.FC = () => {
                         ? 'Vous disposez d’une base solide, mais des écarts subsistent en matière d’automatisation et de vérification Zéro Confiance.'
                         : 'You have established a strong baseline, but critical gaps in automation and zero-trust verification remain.')}
                   </p>
+
+                  <Link
+                    to={`/booking?focus=sovereign_cloud_security&source=risk-calculator&score=${percentage}`}
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 font-mono text-xs font-bold transition-colors"
+                  >
+                    <span>{isFr ? 'Planifier un Appel de Remédiation (30 min)' : 'Schedule 30-Min Remediation Call'}</span>
+                    <ArrowRight size={14} />
+                  </Link>
                 </div>
 
                 {/* Lead Form Column */}

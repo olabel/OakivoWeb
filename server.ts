@@ -1650,6 +1650,102 @@ Timestamp: ${new Date().toISOString()}
     res.json({ success: true, message: 'Email audit logs cleared successfully.' });
   });
 
+  // Executive Insight Briefing Broadcast Endpoint (Admin Only)
+  app.post('/api/broadcast-insight', formLimiter, requireAdminAuth, async (req, res) => {
+    try {
+      const { insightId, language = 'en' } = req.body || {};
+      if (!insightId || typeof insightId !== 'string') {
+        return res.status(400).json({ error: 'Valid insightId is required.' });
+      }
+
+      const post = insightsData.find((p: any) => p.id === insightId);
+      if (!post) {
+        return res.status(404).json({ error: 'Insight article not found.' });
+      }
+
+      const isFr = language === 'fr';
+      const title = isFr && post.titleFr ? post.titleFr : post.title;
+      const excerpt = isFr && post.excerptFr ? post.excerptFr : post.excerpt;
+      const category = isFr && post.categoryFr ? post.categoryFr : post.category;
+      const articleUrl = `https://www.oakivo.com/insights/${post.id}?utm_source=newsletter&utm_medium=email&utm_campaign=insight-${post.id}${isFr ? '&lang=fr' : ''}`;
+      const graderUrl = `https://www.oakivo.com/compliance-grader?utm_source=newsletter&utm_medium=email&utm_campaign=insight-${post.id}${isFr ? '&lang=fr' : ''}`;
+      const bookingUrl = `https://www.oakivo.com/booking?focus=sovereign_cloud_security&source=newsletter-${post.id}&utm_source=newsletter&utm_medium=email&utm_campaign=insight-${post.id}${isFr ? '&lang=fr' : ''}`;
+
+      const subject = isFr
+        ? `[Briefing Oakivo] ${title}`
+        : `[Oakivo Briefing] ${title}`;
+
+      const safeTitle = escapeHtml(title);
+      const safeExcerpt = escapeHtml(excerpt);
+      const safeCategory = escapeHtml(category);
+
+      const html = `
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.65; color: #0f172a; background-color: #f8fafc; margin: 0; padding: 24px; }
+    .card { max-width: 620px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden; }
+    .header { background: #030504; color: #ffffff; padding: 28px 32px; border-bottom: 2px solid #23c694; }
+    .eyebrow { color: #23c694; font-family: monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; }
+    .title { margin: 10px 0 0 0; font-size: 22px; font-weight: 700; color: #ffffff; line-height: 1.3; }
+    .body { padding: 28px 32px; }
+    .cta-row { margin-top: 24px; }
+    .btn-primary { display: inline-block; background: #23c694; color: #030504; font-weight: 700; text-decoration: none; padding: 12px 20px; border-radius: 10px; font-size: 13px; margin-right: 10px; }
+    .btn-secondary { display: inline-block; background: #0f172a; color: #ffffff; font-weight: 600; text-decoration: none; padding: 12px 20px; border-radius: 10px; font-size: 13px; }
+    .footer { background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 16px 32px; font-size: 11px; color: #64748b; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <div class="eyebrow">${safeCategory} · Oakivo Research</div>
+      <h1 class="title">${safeTitle}</h1>
+    </div>
+    <div class="body">
+      <p style="font-size: 15px; color: #334155; margin-top: 0;">${safeExcerpt}</p>
+      <div class="cta-row">
+        <a href="${articleUrl}" class="btn-primary">${isFr ? 'Lire l’analyse complète →' : 'Read Full Briefing →'}</a>
+        <a href="${bookingUrl}" class="btn-secondary">${isFr ? 'Planifier un Appel (30 min)' : 'Book 30-Min Discovery Call'}</a>
+      </div>
+      <p style="font-size: 12px; color: #64748b; margin-top: 20px;">
+        ${isFr ? 'Diagnostic rapide :' : 'Self-serve diagnostic:'} <a href="${graderUrl}" style="color: #0284c7;">${isFr ? 'Évaluateur de conformité Loi 25 & SOC 2' : 'Canadian Law 25 & SOC 2 Grader'}</a>
+      </p>
+    </div>
+    <div class="footer">
+      Oakivo Solutions Inc. · Dieppe, New Brunswick, Canada · hello@oakivo.com
+    </div>
+  </div>
+</body>
+</html>`.trim();
+
+      const text = `${title}\n\n${excerpt}\n\nRead full briefing: ${articleUrl}\nCompliance Grader: ${graderUrl}\nBook Discovery Call: ${bookingUrl}\n\nOakivo Solutions Inc. (Dieppe, NB)`;
+
+      const delivery = await sendThirdPartyEmail({
+        type: 'lead_notification',
+        subject,
+        text,
+        html,
+        metadata: {
+          type: 'INSIGHT_BRIEFING_BROADCAST',
+          insightId: post.id,
+          language,
+          triggeredBy: (req as any).adminUser?.email || 'admin'
+        }
+      });
+
+      return res.json({
+        success: true,
+        insightId: post.id,
+        language,
+        delivery
+      });
+    } catch (err: any) {
+      console.error('Failed to broadcast insight briefing:', err);
+      return res.status(500).json({ error: 'Failed to dispatch briefing broadcast.', details: err?.message });
+    }
+  });
+
   // Chat API Endpoint
   app.post('/api/chat', chatLimiter, async (req, res) => {
     try {
@@ -1777,6 +1873,45 @@ Timestamp: ${new Date().toISOString()}
     res.header('Content-Type', 'application/xml; charset=utf-8');
     res.header('Cache-Control', 'public, max-age=3600');
     res.send(rssFeed);
+  });
+
+  app.get('/feed.json', (req, res) => {
+    const siteUrl = 'https://www.oakivo.com';
+    const jsonFeed = {
+      version: 'https://jsonfeed.org/version/1.1',
+      title: 'Oakivo Insights | Modern ERP, Workflow Automation, Digital Experiences & Sovereign Cloud',
+      home_page_url: `${siteUrl}/insights`,
+      feed_url: `${siteUrl}/feed.json`,
+      description: 'Executive research on modern ERP architectures, quote-to-cash workflow automations, bespoke digital experiences, Quebec Law 25, and sovereign cloud security by Oakivo Solutions.',
+      language: 'en-CA',
+      authors: [{ name: 'Oakivo Editorial Team', url: `${siteUrl}/about` }],
+      items: insightsData.map(post => {
+        const postUrl = `${siteUrl}/insights/${post.id}`;
+        const fullImageUrl = post.coverImage
+          ? post.coverImage.startsWith('http')
+            ? post.coverImage
+            : `${siteUrl}${post.coverImage.startsWith('/') ? '' : '/'}${post.coverImage}`
+          : undefined;
+        let isoDate = new Date().toISOString();
+        try {
+          isoDate = new Date(post.date).toISOString();
+        } catch {}
+        return {
+          id: postUrl,
+          url: postUrl,
+          title: post.title,
+          summary: post.excerpt,
+          content_text: post.content || post.excerpt,
+          ...(fullImageUrl ? { image: fullImageUrl } : {}),
+          date_published: isoDate,
+          authors: [{ name: post.author || 'Oakivo Research Group' }],
+          tags: [post.category]
+        };
+      })
+    };
+    res.header('Content-Type', 'application/feed+json; charset=utf-8');
+    res.header('Cache-Control', 'public, max-age=3600');
+    res.json(jsonFeed);
   });
   
   app.get('/sitemap.xml', (req, res) => {

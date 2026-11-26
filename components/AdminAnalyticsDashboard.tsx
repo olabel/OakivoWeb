@@ -14,24 +14,24 @@ import {
   Pie,
   Cell
 } from 'recharts';
-import { PageViewEvent } from '../utils/analytics';
-import { Globe, Users, Monitor } from 'lucide-react';
+import { PageViewEvent, AnalyticsSummary } from '../utils/analytics';
+import { Globe, Users, Monitor, Target, TrendingUp } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 interface AdminAnalyticsDashboardProps {
   events: PageViewEvent[];
+  summary?: AnalyticsSummary | null;
 }
 
 const COLORS = ['#0ea5e9', '#10b981', '#6366f1', '#f59e0b', '#8b5cf6'];
 
-const AdminAnalyticsDashboard: React.FC<AdminAnalyticsDashboardProps> = ({ events }) => {
+const AdminAnalyticsDashboard: React.FC<AdminAnalyticsDashboardProps> = ({ events, summary }) => {
   const { language } = useLanguage();
   const isFr = language === 'fr';
 
-  // Aggregate data for Visitor Growth (Line Chart) over the last 7 days (or based on available events)
+  // Aggregate data for Visitor Growth (Line Chart) over the last 7 days
   const growthDataMap = new Map<string, number>();
   
-  // Create a 7-day trailing window just in case
   for (let i = 6; i >= 0; i--) {
     const d = new Date();
     d.setDate(d.getDate() - i);
@@ -73,8 +73,92 @@ const AdminAnalyticsDashboard: React.FC<AdminAnalyticsDashboardProps> = ({ event
 
   const deviceData = Array.from(deviceMap.entries()).map(([name, value]) => ({ name, value }));
 
+  const utmBreakdown = summary?.utmBreakdown || [];
+
   return (
     <div className="space-y-8 mt-8">
+      {/* 0. Funnel Conversion Telemetry & UTM Attribution */}
+      {summary && (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div className="lg:col-span-5 bg-white p-8 rounded-3xl border border-gray-100 shadow-sm space-y-5">
+            <div className="flex items-center gap-2 text-slate-900 font-display font-bold text-lg">
+              <TrendingUp size={20} className="text-emerald-500" />
+              {isFr ? 'Entonnoir Diagnostics → Rendez-vous' : 'Diagnostic-to-Booking Funnel'}
+            </div>
+            <div className="grid grid-cols-3 gap-3">
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                <span className="text-[10px] font-mono uppercase text-slate-500 block">
+                  {isFr ? 'Démarrés' : 'Started'}
+                </span>
+                <span className="text-2xl font-bold font-display text-oakivo-primary mt-1 block">
+                  {summary.diagnosticStarts ?? 0}
+                </span>
+              </div>
+              <div className="p-4 rounded-2xl bg-cyan-50/70 border border-cyan-100">
+                <span className="text-[10px] font-mono uppercase text-cyan-700 block">
+                  {isFr ? 'Complétés' : 'Completed'}
+                </span>
+                <span className="text-2xl font-bold font-display text-cyan-900 mt-1 block">
+                  {summary.diagnosticCompletions ?? 0}
+                </span>
+              </div>
+              <div className="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-100">
+                <span className="text-[10px] font-mono uppercase text-emerald-700 block">
+                  {isFr ? 'Confirmés' : 'Bookings'}
+                </span>
+                <span className="text-2xl font-bold font-display text-emerald-900 mt-1 block">
+                  {summary.bookingConversions ?? 0}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 bg-white p-8 rounded-3xl border border-gray-100 shadow-sm space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2 text-slate-900 font-display font-bold text-lg">
+                <Target size={20} className="text-cyan-500" />
+                {isFr ? 'Attribution des Campagnes UTM' : 'UTM Campaign Attribution'}
+              </div>
+              <span className="text-[10px] font-mono text-gray-400 uppercase">
+                {utmBreakdown.length} {isFr ? 'Campagnes' : 'Campaigns'}
+              </span>
+            </div>
+            {utmBreakdown.length === 0 ? (
+              <p className="text-xs text-gray-500 font-mono py-4">
+                {isFr
+                  ? 'Aucune visite étiquetée UTM enregistrée pour le moment. Utilisez le générateur UTM ci-dessous.'
+                  : 'No tagged UTM visits recorded yet. Use the UTM Campaign Link Builder below to tag outbound links.'}
+              </p>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs font-mono">
+                  <thead>
+                    <tr className="text-gray-400 uppercase text-[9px] border-b border-gray-100">
+                      <th className="pb-2">{isFr ? 'Campagne' : 'Campaign'}</th>
+                      <th className="pb-2">{isFr ? 'Source / Médium' : 'Source / Medium'}</th>
+                      <th className="pb-2 text-right">{isFr ? 'Visites' : 'Visits'}</th>
+                      <th className="pb-2 text-right">{isFr ? 'Conv.' : 'Conv.'}</th>
+                      <th className="pb-2 text-right">{isFr ? 'Taux' : 'Rate'}</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-100">
+                    {utmBreakdown.slice(0, 6).map((row, idx) => (
+                      <tr key={idx}>
+                        <td className="py-2.5 font-bold text-oakivo-primary">{row.campaign}</td>
+                        <td className="py-2.5 text-gray-600">{row.source} / {row.medium}</td>
+                        <td className="py-2.5 text-right">{row.visits}</td>
+                        <td className="py-2.5 text-right font-bold text-emerald-600">{row.conversions}</td>
+                        <td className="py-2.5 text-right font-bold text-cyan-700">{row.conversionRate}%</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* 1. Visitor Growth Line Chart */}
       <div className="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm">
         <div className="flex items-center gap-2 text-slate-900 font-display font-bold text-lg mb-6">

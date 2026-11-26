@@ -5,6 +5,7 @@
 
 import { collection, addDoc, getDocs, updateDoc, deleteDoc, doc, query, orderBy, setDoc, onSnapshot, limit } from 'firebase/firestore';
 import { db as firestoreDb, auth } from './firebase';
+import { getStoredUtmAttribution, analytics } from './analytics';
 
 export enum OperationType {
   CREATE = 'create',
@@ -110,7 +111,13 @@ class OakivoDatabase {
     options?: { skipAutoNotify?: boolean; language?: 'en' | 'fr' }
   ): Promise<DatabaseEntry> {
     const fallbackId = `entry_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`;
-    const enrichedData = options?.language && !data?.language ? { ...data, language: options.language } : data;
+    const storedUtm = getStoredUtmAttribution();
+    const hasUtm = Boolean(storedUtm.utmSource || storedUtm.utmCampaign || storedUtm.utmMedium);
+    const enrichedData = {
+      ...(data || {}),
+      ...(options?.language && !data?.language ? { language: options.language } : {}),
+      ...(hasUtm ? { utmAttribution: storedUtm } : {})
+    };
     const entryData = {
       createdAt: new Date().toISOString(),
       type,
@@ -127,6 +134,12 @@ class OakivoDatabase {
     } catch (firebaseError) {
       console.warn("Notice: Client Firestore write was skipped or blocked by client environment. Proceeding with backend API persistence:", firebaseError);
     }
+
+    // Track conversion event with UTM context
+    analytics.trackEvent(type === 'subscriber' ? 'newsletter_subscribed' : 'lead_submitted', {
+      entryType: type,
+      leadSource: String(enrichedData?.source || enrichedData?.type || 'form').slice(0, 64)
+    }).catch(() => {});
 
     // 2. Trigger Email Notification & Backend Persistence unless caller handles specialized endpoint (e.g. /api/book-audit)
     if (!options?.skipAutoNotify) {

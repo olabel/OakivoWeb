@@ -10,7 +10,9 @@ import {
   Search,
   X,
   ArrowRight,
-  BookOpen
+  BookOpen,
+  Rss,
+  ShieldCheck
 } from 'lucide-react';
 
 interface CategoryTab {
@@ -169,11 +171,39 @@ const Insights: React.FC = () => {
               {isFr ? 'Analyses & Rapports Techniques' : 'Engineering Insights & Strategic Briefings'}
             </h1>
 
-            <p className="text-sm sm:text-base text-slate-400 font-light leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-400 font-light leading-relaxed mb-5">
               {isFr
                 ? 'Recherche appliquée sur les architectures ERP modernes, l’automatisation des flux, le platform engineering et la souveraineté des données.'
                 : 'Authoritative analysis on composable ERP backbones, autonomous agentic workflows, platform growth engineering, and sovereign cloud security.'}
             </p>
+
+            {/* Syndication Feeds & Diagnostic Quick-Links */}
+            <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono">
+              <a
+                href="/rss.xml"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/70 border border-white/[0.08] text-slate-300 hover:border-cyan-400/50 hover:text-cyan-300 transition-colors"
+              >
+                <Rss size={12} className="text-cyan-400" />
+                <span>RSS 2.0</span>
+              </a>
+              <a
+                href="/feed.json"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/70 border border-white/[0.08] text-slate-300 hover:border-cyan-400/50 hover:text-cyan-300 transition-colors"
+              >
+                <span>JSON Feed</span>
+              </a>
+              <Link
+                to="/compliance-grader"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 hover:bg-cyan-500/20 transition-colors"
+              >
+                <ShieldCheck size={12} />
+                <span>{isFr ? 'Évaluateur Loi 25 / LPRPDE' : 'Law 25 & Compliance Grader'}</span>
+              </Link>
+            </div>
           </header>
 
           {/* Minimalist Filter & Search Bar */}

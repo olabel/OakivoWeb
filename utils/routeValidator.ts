@@ -1,4 +1,5 @@
 import { insightsData } from '../content/insights';
+import { CANADIAN_CITY_SLUGS } from './localBusinessSchema';
 
 export interface RouteCheckResult {
   valid: boolean;
@@ -62,13 +63,17 @@ export const VALID_LOCATIONS = new Set([
   'nova-scotia',
   'prince-edward-island',
   'newfoundland-labrador',
+  'quebec',
+  'ontario',
   'alberta',
-  'ontario'
+  'british-columbia',
+  ...CANADIAN_CITY_SLUGS
 ]);
 
 export const VALID_FRAMEWORKS = new Set([
   'bill-c26',
   'pipeda',
+  'law-25',
   'soc2',
   'iso27001',
   'hipaa',
@@ -83,7 +88,10 @@ export const VALID_PROVIDERS = new Set(['aws', 'azure', 'gcp', 'kubernetes']);
 export const VALID_COMPLIANCE_SPECIAL_SLUGS = new Set([
   'bill-c26-critical-cyber-systems',
   'pipeda-canadian-data-sovereignty',
-  'soc2-audit-readiness-canada'
+  'soc2-audit-readiness-canada',
+  'loi-25',
+  'quebec-law-25',
+  'loi-25-quebec-hebergement-souverain'
 ]);
 
 /**

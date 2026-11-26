@@ -3,13 +3,14 @@ import { ShieldCheck, CheckCircle2, AlertTriangle, ArrowRight, RotateCcw, Lock, 
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { useLanguage } from '../context/LanguageContext';
+import { analytics } from '../utils/analytics';
 
 export const ComplianceGrader: React.FC = () => {
   const { language } = useLanguage();
   const isFr = language === 'fr';
 
   const [answers, setAnswers] = useState<Record<string, number>>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [trackedCompletion, setTrackedCompletion] = useState(false);
 
   const questions = [
     {
@@ -71,7 +72,18 @@ export const ComplianceGrader: React.FC = () => {
   };
 
   const handleSelect = (qId: string, pts: number) => {
-    setAnswers(prev => ({ ...prev, [qId]: pts }));
+    const nextAnswers = { ...answers, [qId]: pts };
+    setAnswers(nextAnswers);
+    if (!trackedCompletion && Object.keys(nextAnswers).length === questions.length) {
+      const score = Object.values(nextAnswers).reduce((acc, curr) => acc + curr, 0);
+      const resultTier = getTier(score);
+      setTrackedCompletion(true);
+      analytics.trackEvent('diagnostic_completed', {
+        tool: 'compliance_grader',
+        score,
+        grade: resultTier.grade
+      });
+    }
   };
 
   const tier = getTier(totalScore);
@@ -99,6 +111,15 @@ export const ComplianceGrader: React.FC = () => {
                 ? 'Évaluez en 2 minutes votre exposition aux exigences fédérales (LPRPDE), québécoises (Loi 25) et aux audits SOC 2 Type II de vos clients corporatifs.' 
                 : 'Benchmark your cloud security, Canadian data residency, and audit posture in 2 minutes against federal PIPEDA, Law 25, and enterprise SOC 2 standards.'}
             </p>
+            <div className="pt-1 flex flex-wrap justify-center gap-3 text-[11px] font-mono">
+              <Link to="/compliance/law-25" className="text-cyan-400 hover:text-cyan-300 underline">
+                {isFr ? 'Guide Architecture Loi 25 Québec →' : 'Quebec Law 25 Architecture Guide →'}
+              </Link>
+              <span className="text-slate-600">•</span>
+              <Link to="/compliance/bill-c26" className="text-slate-400 hover:text-white underline">
+                {isFr ? 'Projet de loi C-26 →' : 'Bill C-26 Blueprint →'}
+              </Link>
+            </div>
           </div>
 
           <div className="space-y-8">
@@ -151,7 +172,7 @@ export const ComplianceGrader: React.FC = () => {
 
               <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link
-                  to="/booking"
+                  to={`/booking?focus=sovereign_cloud_security&source=compliance-grader&score=${totalScore}&grade=${tier.grade}`}
                   className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-mono font-bold text-xs uppercase tracking-wider transition-colors shadow-lg shadow-cyan-500/20"
                 >
                   <span>{isFr ? 'Planifier une Remise à Niveau' : 'Schedule Hardening Architecture Review'}</span>
@@ -159,8 +180,8 @@ export const ComplianceGrader: React.FC = () => {
                 </Link>
                 <button
                   type="button"
-                  onClick={() => setAnswers({})}
-                  className="px-5 py-3.5 rounded-xl bg-slate-900 text-slate-300 hover:text-white font-mono text-xs transition-colors flex items-center gap-2"
+                  onClick={() => { setAnswers({}); setTrackedCompletion(false); }}
+                  className="px-5 py-3.5 rounded-xl bg-slate-900 text-slate-300 hover:text-white font-mono text-xs transition-colors flex items-center gap-2 cursor-pointer"
                 >
                   <RotateCcw size={13} />
                   <span>{isFr ? 'Réinitialiser le Test' : 'Reset Diagnostic'}</span>

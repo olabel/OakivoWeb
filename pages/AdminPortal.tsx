@@ -10,13 +10,15 @@ import {
   Shield, Trash2, CheckCircle, Clock, Search, Download, LayoutDashboard, Mail, 
   Users, Briefcase, Lock, AlertCircle, Eye, X, Terminal, Code, Fingerprint, 
   BarChart3, Globe, TrendingUp, Search as SearchIcon, 
-  CheckCircle2, RefreshCw, Zap, Activity, LogOut
+  CheckCircle2, RefreshCw, Zap, Activity, LogOut, Copy, Send, Rss, Link2
 } from 'lucide-react';
 import Button from '../components/Button';
 import Logo from '../components/Logo';
 import SEO from '../components/SEO';
 import AdminAnalyticsDashboard from '../components/AdminAnalyticsDashboard';
 import EmailAuditLogSection from '../components/EmailAuditLogSection';
+import { insightsData } from '../content/insights';
+import { CANADIAN_CITY_SLUGS } from '../utils/localBusinessSchema';
 
 const ADMIN_EMAILS = ['olabel@gmail.com', 'hello@oakivo.com', 'contact@oakivo.com', 'admin@oakivo.com'];
 const isAdminUser = (u: User | null): boolean => {
@@ -56,6 +58,67 @@ const AdminPortal: React.FC = () => {
   const [emailStatus, setEmailStatus] = useState<any>(null);
   const [isTestingEmail, setIsTestingEmail] = useState(false);
   const [testEmailResult, setTestEmailResult] = useState<string | null>(null);
+
+  // UTM Campaign Link Builder State
+  const [utmDest, setUtmDest] = useState('/compliance-grader');
+  const [utmSource, setUtmSource] = useState('linkedin');
+  const [utmMedium, setUtmMedium] = useState('social');
+  const [utmCampaign, setUtmCampaign] = useState('q4-law25-outbound');
+  const [utmLang, setUtmLang] = useState<'en' | 'fr'>('en');
+
+  // Insights LinkedIn Syndication & Resend Broadcast State
+  const [selectedInsightId, setSelectedInsightId] = useState<string>(() => insightsData[0]?.id || '');
+  const [broadcastLang, setBroadcastLang] = useState<'en' | 'fr'>('en');
+  const [isBroadcasting, setIsBroadcasting] = useState(false);
+
+  const builtUtmUrl = (() => {
+    const base = `https://www.oakivo.com${utmDest.startsWith('/') ? utmDest : '/' + utmDest}`;
+    const [pathOnly, hashPart] = base.split('#');
+    const params = new URLSearchParams();
+    if (utmSource.trim()) params.set('utm_source', utmSource.trim());
+    if (utmMedium.trim()) params.set('utm_medium', utmMedium.trim());
+    if (utmCampaign.trim()) params.set('utm_campaign', utmCampaign.trim());
+    if (utmLang === 'fr') params.set('lang', 'fr');
+    const qs = params.toString();
+    return `${pathOnly}${qs ? `?${qs}` : ''}${hashPart ? `#${hashPart}` : ''}`;
+  })();
+
+  const copyTextToClipboard = async (value: string, label: string) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      toast.success(isFr ? `Copié : ${label}` : `Copied ${label}`);
+    } catch {
+      toast.error(isFr ? 'Impossible de copier' : 'Clipboard copy unavailable');
+    }
+  };
+
+  const handleBroadcastInsight = async () => {
+    if (!selectedInsightId) return;
+    setIsBroadcasting(true);
+    try {
+      const token = await auth.currentUser?.getIdToken();
+      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+      if (token) headers['Authorization'] = `Bearer ${token}`;
+
+      const res = await fetch('/api/broadcast-insight', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ insightId: selectedInsightId, language: broadcastLang })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'Broadcast dispatch failed');
+      }
+      toast.success(
+        isFr ? 'Briefing envoyé via Resend !' : 'Executive Briefing Dispatched via Resend',
+        { description: `${selectedInsightId} (${broadcastLang.toUpperCase()})` }
+      );
+    } catch (err: any) {
+      toast.error(isFr ? 'Erreur d’envoi' : 'Broadcast Failed', { description: err?.message });
+    } finally {
+      setIsBroadcasting(false);
+    }
+  };
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
@@ -702,7 +765,99 @@ const AdminPortal: React.FC = () => {
                 {isFr ? 'Générer Données de Simulation de Trafic' : 'Generate Traffic Simulation Data'}
               </Button>
             </div>
-            <AdminAnalyticsDashboard events={recentPageViews} />
+            <AdminAnalyticsDashboard events={recentPageViews} summary={analyticsSummary} />
+
+            {/* Interactive UTM Campaign Link Builder */}
+            <div className="bg-white rounded-[32px] p-8 border border-gray-100 shadow-sm space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-gray-100">
+                <div>
+                  <h3 className="text-lg font-display font-bold text-oakivo-primary flex items-center gap-2">
+                    <Link2 size={18} className="text-[#23c694]" /> {isFr ? 'Générateur de Liens UTM de Campagne' : 'UTM Campaign Link Builder'}
+                  </h3>
+                  <p className="text-xs text-gray-500 mt-1">
+                    {isFr
+                      ? 'Générez des liens traçables pour LinkedIn, Google Ads, infolettres et partenaires régionaux.'
+                      : 'Tag outbound LinkedIn posts, Google Ads, and partner referrals to track funnel ROI.'}
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div>
+                  <label className="text-[10px] font-mono uppercase text-gray-500 block mb-1.5">Destination</label>
+                  <select
+                    value={utmDest}
+                    onChange={(e) => setUtmDest(e.target.value)}
+                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2.5 text-xs font-mono text-slate-900"
+                  >
+                    <option value="/compliance-grader">/compliance-grader</option>
+                    <option value="/risk-calculator">/risk-calculator</option>
+                    <option value="/services#roi-calculator">/services#roi-calculator</option>
+                    <option value="/compliance/law-25">/compliance/law-25</option>
+                    <option value="/locations/moncton">/locations/moncton</option>
+                    <option value="/locations/halifax">/locations/halifax</option>
+                    <option value="/locations/montreal">/locations/montreal</option>
+                    <option value="/booking">/booking</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="text-[10px] font-mono uppercase text-gray-500 block mb-1.5">utm_source</label>
+                  <input
+                    type="text"
+                    value={utmSource}
+                    onChange={(e) => setUtmSource(e.target.value)}
+                    placeholder="linkedin"
+                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2.5 text-xs font-mono text-slate-900"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-[10px] font-mono uppercase text-gray-500 block mb-1.5">utm_medium</label>
+                  <input
+                    type="text"
+                    value={utmMedium}
+                    onChange={(e) => setUtmMedium(e.target.value)}
+                    placeholder="social"
+                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2.5 text-xs font-mono text-slate-900"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-[10px] font-mono uppercase text-gray-500 block mb-1.5">utm_campaign</label>
+                  <input
+                    type="text"
+                    value={utmCampaign}
+                    onChange={(e) => setUtmCampaign(e.target.value)}
+                    placeholder="q4-law25-outbound"
+                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2.5 text-xs font-mono text-slate-900"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-[10px] font-mono uppercase text-gray-500 block mb-1.5">Language</label>
+                  <select
+                    value={utmLang}
+                    onChange={(e) => setUtmLang(e.target.value as 'en' | 'fr')}
+                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2.5 text-xs font-mono text-slate-900"
+                  >
+                    <option value="en">English (en)</option>
+                    <option value="fr">Français (?lang=fr)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 p-4 rounded-2xl bg-slate-950 text-cyan-300 font-mono text-xs">
+                <span className="truncate flex-1 select-all">{builtUtmUrl}</span>
+                <button
+                  type="button"
+                  onClick={() => copyTextToClipboard(builtUtmUrl, 'UTM URL')}
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#23c694] text-black font-bold text-xs cursor-pointer shrink-0"
+                >
+                  <Copy size={13} /> {isFr ? 'Copier le Lien' : 'Copy Tagged URL'}
+                </button>
+              </div>
+            </div>
 
             {/* Live Visitor Feed */}
             <div className="bg-white rounded-[32px] p-8 border border-gray-100 shadow-sm space-y-6">
@@ -743,56 +898,168 @@ const AdminPortal: React.FC = () => {
           </div>
         )}
 
-        {/* TAB 3: SEO HEALTH & AUDIT */}
-        
-            {activeTab === 'insights' && (
-              <div className="bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-2xl">
-                <div className="flex justify-between items-center mb-6 border-b border-slate-800 pb-4">
-                  <div>
-                    <h2 className="text-2xl font-bold text-white flex items-center gap-3">
-                      <Terminal className="text-cyan-400" /> {isFr ? 'Éditeur de Contenu et Renseignements' : 'Content Editor'}
-                    </h2>
-                    <p className="text-slate-400 mt-2 font-mono text-sm">
-                      {isFr ? 'Créer et publier des analyses de sécurité sur /insights.' : 'Create and publish security insights to /insights.'}
-                    </p>
-                  </div>
-                  <Link to="/insights" className="px-4 py-2 bg-slate-800 text-white rounded-lg hover:bg-slate-700 font-mono text-xs inline-block">
-                    {isFr ? 'Voir la Page Publique' : 'View Live Page'}
-                  </Link>
-                </div>
-                
-                <div className="bg-slate-950 p-6 rounded-2xl border border-slate-800">
-                  <div className="flex items-start gap-4">
-                    <AlertCircle className="text-cyan-500 mt-1 flex-shrink-0" />
+        {/* TAB 3: INSIGHTS SYNDICATION & RESEND BROADCAST */}
+            {activeTab === 'insights' && (() => {
+              const activePost = insightsData.find(p => p.id === selectedInsightId) || insightsData[0];
+              const postTitle = activePost ? (broadcastLang === 'fr' && activePost.titleFr ? activePost.titleFr : activePost.title) : '';
+              const postExcerpt = activePost ? (broadcastLang === 'fr' && activePost.excerptFr ? activePost.excerptFr : activePost.excerpt) : '';
+              const postUrl = activePost
+                ? `https://www.oakivo.com/insights/${activePost.id}?utm_source=linkedin&utm_medium=organic&utm_campaign=insight-${activePost.id}${broadcastLang === 'fr' ? '&lang=fr' : ''}`
+                : 'https://www.oakivo.com/insights';
+              const linkedinSnippet = activePost
+                ? (broadcastLang === 'fr'
+                  ? `${postTitle}\n\n${postExcerpt}\n\nLire l’analyse complète → ${postUrl}\nÉvaluez votre conformité Loi 25 / SOC 2 en 2 minutes → https://www.oakivo.com/compliance-grader?utm_source=linkedin&utm_medium=organic&utm_campaign=insight-${activePost.id}&lang=fr`
+                  : `${postTitle}\n\n${postExcerpt}\n\nRead the full technical briefing → ${postUrl}\nBenchmark your Canadian Law 25 & SOC 2 readiness → https://www.oakivo.com/compliance-grader?utm_source=linkedin&utm_medium=organic&utm_campaign=insight-${activePost.id}`)
+                : '';
+
+              return (
+                <div className="bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-2xl space-y-8">
+                  <div className="flex flex-wrap justify-between items-center gap-4 border-b border-slate-800 pb-6">
                     <div>
-                      <h3 className="text-white font-bold mb-2">
-                        {isFr ? 'Comment mettre à jour le contenu :' : 'How to update content:'}
-                      </h3>
-                      <p className="text-slate-400 text-sm leading-relaxed mb-4">
-                        {isFr 
-                          ? 'Nous avons conçu une architecture headless pour vos articles. Pour ajouter ou modifier des publications au format Markdown, mettez simplement à jour le tableau JSON dans '
-                          : 'We have designed a headless structure for your articles. To add or modify articles with rich Markdown formatting, simply update the JSON array in '
-                        }
-                        <code className="text-cyan-400">content/insights.ts</code>.
-                        {isFr 
-                          ? ' L\'application génère automatiquement une mise en page éditoriale de prestige.'
-                          : ' The application automatically renders this on the frontend into a world-class magazine layout.'
-                        }
+                      <h2 className="text-2xl font-bold text-white flex items-center gap-3">
+                        <Rss className="text-[#23c694]" /> {isFr ? 'Syndication & Diffusion Exécutive' : 'Insights Syndication & Broadcast Studio'}
+                      </h2>
+                      <p className="text-slate-400 mt-1 font-mono text-xs">
+                        {insightsData.length} {isFr ? 'briefings prêts pour RSS, JSON Feed, LinkedIn & Resend.' : 'briefings indexed across RSS 2.0, JSON Feed 1.1, LinkedIn & Resend.'}
                       </p>
-                      <p className="text-slate-400 text-sm leading-relaxed mb-4">
-                        {isFr
-                          ? 'Si vous préférez publier des articles via la base de données, utilisez la console Firebase Firestore pour insérer des documents dans la collection insights. Le frontend interroge Firebase en priorité avant d\'utiliser les données statiques.'
-                          : 'If you prefer to push articles via the database, you can use the Firebase Firestore console to add documents to the insights collection. The frontend is already wired to pull from Firebase first, and fall back to the static file if none exist!'
-                        }
-                      </p>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={() => copyTextToClipboard('https://www.oakivo.com/rss.xml', 'RSS Feed URL')}
+                        className="px-3.5 py-2 bg-slate-800 text-cyan-300 rounded-lg hover:bg-slate-700 font-mono text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <Copy size={12} /> Copy /rss.xml
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => copyTextToClipboard('https://www.oakivo.com/feed.json', 'JSON Feed URL')}
+                        className="px-3.5 py-2 bg-slate-800 text-emerald-300 rounded-lg hover:bg-slate-700 font-mono text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <Copy size={12} /> Copy /feed.json
+                      </button>
+                      <Link to="/insights" className="px-4 py-2 bg-slate-800 text-white rounded-lg hover:bg-slate-700 font-mono text-xs inline-block">
+                        {isFr ? 'Voir /insights' : 'View Live Page'}
+                      </Link>
+                    </div>
+                  </div>
+
+                  {/* Select Insight + Language + LinkedIn Post Generator + Resend Broadcast */}
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div className="lg:col-span-5 bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-4">
+                      <div>
+                        <label className="text-[11px] font-mono uppercase text-slate-400 block mb-2">
+                          {isFr ? 'Sélectionner un Briefing' : 'Select Briefing Article'}
+                        </label>
+                        <select
+                          value={selectedInsightId}
+                          onChange={(e) => setSelectedInsightId(e.target.value)}
+                          className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-xs text-white font-mono"
+                        >
+                          {insightsData.map(p => (
+                            <option key={p.id} value={p.id}>
+                              [{p.category}] {p.title}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="text-[11px] font-mono uppercase text-slate-400 block mb-2">
+                          {isFr ? 'Langue de Diffusion' : 'Distribution Language'}
+                        </label>
+                        <div className="flex gap-2">
+                          {(['en', 'fr'] as const).map(langOpt => (
+                            <button
+                              key={langOpt}
+                              type="button"
+                              onClick={() => setBroadcastLang(langOpt)}
+                              className={`flex-1 py-2 rounded-lg text-xs font-mono font-bold uppercase cursor-pointer border ${
+                                broadcastLang === langOpt
+                                  ? 'bg-[#23c694] text-black border-[#23c694]'
+                                  : 'bg-slate-900 text-slate-300 border-slate-700'
+                              }`}
+                            >
+                              {langOpt === 'en' ? 'English' : 'Français'}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="pt-2 space-y-2">
+                        <button
+                          type="button"
+                          onClick={handleBroadcastInsight}
+                          disabled={isBroadcasting}
+                          className="w-full py-3 rounded-xl bg-[#23c694] hover:bg-[#3ad7a6] text-black font-mono font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                        >
+                          <Send size={14} />
+                          <span>
+                            {isBroadcasting
+                              ? (isFr ? 'Expédition via Resend...' : 'Dispatching via Resend...')
+                              : (isFr ? 'Envoyer Briefing Exécutif (Resend)' : 'Dispatch Executive Briefing via Resend')}
+                          </span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="lg:col-span-7 bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-4">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-mono uppercase text-cyan-400 font-bold">
+                          {isFr ? 'Post LinkedIn Exécutif Prêt à Publier' : 'Ready-to-Post LinkedIn Executive Digest'}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => copyTextToClipboard(linkedinSnippet, 'LinkedIn Digest')}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-cyan-300 text-xs font-mono cursor-pointer"
+                        >
+                          <Copy size={12} /> {isFr ? 'Copier Texte LinkedIn' : 'Copy LinkedIn Post'}
+                        </button>
+                      </div>
+                      <pre className="whitespace-pre-wrap text-xs text-slate-300 font-sans bg-slate-900/70 border border-slate-800 rounded-xl p-4 leading-relaxed">
+                        {linkedinSnippet}
+                      </pre>
                     </div>
                   </div>
                 </div>
-              </div>
-            )}
-  
+              );
+            })()}
+
             {activeTab === 'seo' && (
           <div className="space-y-10">
+            {/* Sitemap & Hyper-Local LocalBusiness Schema Coverage */}
+            <div className="bg-white rounded-[32px] p-8 border border-gray-100 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-xs font-mono uppercase text-emerald-600 font-bold">
+                  <Globe size={14} />
+                  <span>{isFr ? 'Indexation Google & Schémas LocalBusiness Actifs' : 'Google Search Console & Hyper-Local Schema Coverage'}</span>
+                </div>
+                <h3 className="text-xl font-display font-bold text-oakivo-primary">
+                  {CANADIAN_CITY_SLUGS.length} {isFr ? 'Villes Canadiennes · Schémas LocalBusiness + Loi 25 Québec' : 'Canadian Cities · Programmatic LocalBusiness JSON-LD + Law 25'}
+                </h3>
+                <p className="text-xs text-gray-500 font-mono">
+                  https://www.oakivo.com/sitemap.xml · /rss.xml · /feed.json
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => copyTextToClipboard('https://www.oakivo.com/sitemap.xml', 'Sitemap URL')}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-oakivo-primary text-white font-mono text-xs font-bold hover:opacity-90 transition-opacity cursor-pointer"
+                >
+                  <Copy size={13} /> {isFr ? 'Copier Sitemap URL' : 'Copy Sitemap URL'}
+                </button>
+                <a
+                  href="/sitemap.xml"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gray-100 text-slate-800 font-mono text-xs font-bold hover:bg-gray-200 transition-colors"
+                >
+                  {isFr ? 'Ouvrir sitemap.xml' : 'Inspect sitemap.xml'}
+                </a>
+              </div>
+            </div>
+
             {/* Health Score Overview */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm flex items-center gap-6">

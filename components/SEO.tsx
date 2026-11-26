@@ -2,12 +2,14 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
+import { buildCityLocalBusinessSchema } from '../utils/localBusinessSchema';
 
 interface SEOProps {
   title: string;
   description: string;
   canonical?: string;
   schema?: Record<string, any> | Record<string, any>[];
+  localBusinessCity?: string;
   type?: 'website' | 'article' | 'profile';
   keywords?: string;
   image?: string;
@@ -20,6 +22,7 @@ const SEO: React.FC<SEOProps> = ({
   description, 
   canonical, 
   schema, 
+  localBusinessCity,
   type = 'website',
   keywords,
   image = '/og-image.png',
@@ -52,7 +55,10 @@ const SEO: React.FC<SEOProps> = ({
       { '@type': 'AdministrativeArea', 'name': 'New Brunswick' },
       { '@type': 'AdministrativeArea', 'name': 'Nova Scotia' },
       { '@type': 'AdministrativeArea', 'name': 'Prince Edward Island' },
-      { '@type': 'AdministrativeArea', 'name': 'Newfoundland and Labrador' }
+      { '@type': 'AdministrativeArea', 'name': 'Newfoundland and Labrador' },
+      { '@type': 'AdministrativeArea', 'name': 'Quebec' },
+      { '@type': 'AdministrativeArea', 'name': 'Ontario' },
+      { '@type': 'AdministrativeArea', 'name': 'Alberta' }
     ],
     'serviceType': [
       'Modern ERP Implementation & Clean Operations',
@@ -124,6 +130,9 @@ const SEO: React.FC<SEOProps> = ({
     const userSchemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
     const allSchemas: any[] = [organizationSchema, websiteSchema];
     if (breadcrumbSchema) allSchemas.push(breadcrumbSchema);
+    if (localBusinessCity) {
+      allSchemas.push(buildCityLocalBusinessSchema(localBusinessCity, language));
+    }
     allSchemas.push(...userSchemas);
 
     return allSchemas.map((s, idx) => (

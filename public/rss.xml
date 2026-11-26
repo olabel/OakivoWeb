@@ -11,7 +11,7 @@
     <copyright>Copyright 2026 Oakivo Solutions Inc. All rights reserved.</copyright>
     <managingEditor>hello@oakivo.com (Oakivo Editorial Team)</managingEditor>
     <webMaster>hello@oakivo.com (Oakivo Webmaster)</webMaster>
-    <lastBuildDate>Thu, 26 Nov 2026 17:30:35 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 26 Nov 2026 19:12:35 GMT</lastBuildDate>
     <atom:link href="https://www.oakivo.com/rss.xml" rel="self" type="application/rss+xml" />
     <item>
       <title><![CDATA[Deterministic Systems vs. Stochastic Agents: Why 74% of Enterprise Automation Pilots Stall at Proof-of-Concept, and the Architectural Shift to Event-Driven State Machines]]></title>

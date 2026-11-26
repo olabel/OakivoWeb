@@ -3,17 +3,19 @@ import {
   ArrowRight, ShieldCheck, Zap, Layers, CheckCircle2, 
   Sparkles, RefreshCw, Clock, ArrowUpRight, GitBranch, Database, Activity, Terminal, Shield, Server, Lock, Palette
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { NavRoute } from '../types';
 import SEO from '../components/SEO';
 import { useLanguage } from '../context/LanguageContext';
 import DownloadBrochureButton from '../components/DownloadBrochureButton';
 import RoiCalculator from '../components/RoiCalculator';
 import IntersectionAnimatedCard from '../components/IntersectionAnimatedCard';
+import { analytics } from '../utils/analytics';
 
 const Services: React.FC = () => {
   const { t, language } = useLanguage();
   const isFr = language === 'fr';
+  const navigate = useNavigate();
 
   const corePillars = [
     {
@@ -337,7 +339,18 @@ const Services: React.FC = () => {
       {/* Interactive ROI & Automation Savings Calculator */}
       <section className="py-20 md:py-28 px-4 md:px-6 bg-[#070A0F] border-b border-white/[0.08] relative">
         <div className="container mx-auto max-w-7xl">
-          <RoiCalculator />
+          <RoiCalculator
+            onCtaClick={(savingsData) => {
+              analytics.trackEvent('diagnostic_completed', {
+                tool: 'roi_calculator',
+                savings: savingsData.annualSavings,
+                hours: savingsData.hoursSaved
+              });
+              navigate(
+                `/booking?focus=modern_erp_operations&source=roi-calculator&savings=${savingsData.annualSavings}&hours=${savingsData.hoursSaved}`
+              );
+            }}
+          />
         </div>
       </section>
 

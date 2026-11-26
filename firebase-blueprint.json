@@ -53,7 +53,11 @@
         "device": { "type": "string", "enum": ["Desktop", "Mobile", "Tablet"] },
         "location": { "type": "string" },
         "durationSeconds": { "type": "number" },
-        "sessionId": { "type": "string" }
+        "sessionId": { "type": "string" },
+        "utmSource": { "type": "string" },
+        "utmMedium": { "type": "string" },
+        "utmCampaign": { "type": "string" },
+        "utmContent": { "type": "string" }
       },
       "required": ["path", "timestamp", "sessionId"]
     },

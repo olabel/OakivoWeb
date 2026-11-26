@@ -1,0 +1,407 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Oakivo Insights | Modern ERP, Workflow Automation, Digital Experiences & Sovereign Cloud",
+  "home_page_url": "https://www.oakivo.com/insights",
+  "feed_url": "https://www.oakivo.com/feed.json",
+  "description": "Executive research on modern ERP architectures, quote-to-cash workflow automations, bespoke digital experiences, Quebec Law 25, and sovereign cloud security by Oakivo Solutions.",
+  "language": "en-CA",
+  "authors": [
+    {
+      "name": "Oakivo Editorial Team",
+      "url": "https://www.oakivo.com/about"
+    }
+  ],
+  "items": [
+    {
+      "id": "https://www.oakivo.com/insights/deterministic-systems-vs-stochastic-agents-enterprise-automation-2026",
+      "url": "https://www.oakivo.com/insights/deterministic-systems-vs-stochastic-agents-enterprise-automation-2026",
+      "title": "Deterministic Systems vs. Stochastic Agents: Why 74% of Enterprise Automation Pilots Stall at Proof-of-Concept, and the Architectural Shift to Event-Driven State Machines",
+      "summary": "Enterprise leadership in 2026 is confronting the hangover of generative buzz: 74% of corporate autonomous agent deployments fail to reach production due to compounding probabilistic drift, lack of deterministic state control, and regulatory exposure under PIPEDA and Quebec Law 25. Here is the operational analysis from KPMG and Gartner benchmarks, alongside three Canadian mid-market case studies demonstrating how event-driven state machines, human authorization air-gaps, and domestic sovereign enclaves deliver verified operating yield without unmitigated risk.",
+      "content_text": "Enterprise leadership in 2026 is confronting the hangover of generative buzz: 74% of corporate autonomous agent deployments fail to reach production due to compounding probabilistic drift, lack of deterministic state control, and regulatory exposure under PIPEDA and Quebec Law 25. Here is the operational analysis from KPMG and Gartner benchmarks, alongside three Canadian mid-market case studies demonstrating how event-driven state machines, human authorization air-gaps, and domestic sovereign enclaves deliver verified operating yield without unmitigated risk.",
+      "image": "https://www.oakivo.com/images/insights/deterministic-state-machines-enterprise-2026.jpg",
+      "date_published": "2026-10-22T00:00:00.000Z",
+      "authors": [
+        {
+          "name": "Oakivo Executive Systems Practice & KPMG-Benchmarked Engineering Group"
+        }
+      ],
+      "tags": [
+        "Executive Strategy & Applied Automation"
+      ]
+    },
+    {
+      "id": "https://www.oakivo.com/insights/practical-automation-guide-canadian-small-business-2026",
+      "url": "https://www.oakivo.com/insights/practical-automation-guide-canadian-small-business-2026",
+      "title": "The Practical Guide to Automation for Small Businesses in Canada: How Real SMBs Grow Sales, Cut Costs, and Protect Data Without Risky Overhauls",
+      "summary": "From Moncton to Montreal and Vancouver, Canadian small business operators are caught between rising wage pressures, bilingual operational demands, and tedious paperwork backlogs. Here is the unvarnished operational roadmap showing how practical micro-automations help Canadian contractors, distributors, and clinics win more bids, reclaim 12+ weekly hours, and maintain sovereign PIPEDA compliance—without enterprise price tags.",
+      "content_text": "From Moncton to Montreal and Vancouver, Canadian small business operators are caught between rising wage pressures, bilingual operational demands, and tedious paperwork backlogs. Here is the unvarnished operational roadmap showing how practical micro-automations help Canadian contractors, distributors, and clinics win more bids, reclaim 12+ weekly hours, and maintain sovereign PIPEDA compliance—without enterprise price tags.",
+      "image": "https://www.oakivo.com/images/insights/small-business-ai-automation-trends-2026.jpg",
+      "date_published": "2026-10-21T00:00:00.000Z",
+      "authors": [
+        {
+          "name": "Oakivo Applied Engineering Team"
+        }
+      ],
+      "tags": [
+        "Small Business & Canadian Automation"
+      ]
+    },
+    {
+      "id": "https://www.oakivo.com/insights/small-business-ai-automation-trends-invisible-plumbing-2026",
+      "url": "https://www.oakivo.com/insights/small-business-ai-automation-trends-invisible-plumbing-2026",
+      "title": "The Quiet Automation Revolution: Why the Real AI Trend for Small Business Isn’t Chatbots, but 'Invisible Plumbing'",
+      "summary": "Forget science-fiction chatbots, complex prompt engineering, and six-month consulting overhauls. The defining breakthrough in small business automation for 2026 is simple, quiet, and deeply practical: embedding lightweight micro-automations directly into the tools you already use every day—turning 20-second voice notes into invoices, auto-matching supplier receipts, and delivering accurate customer quotes in three minutes flat.",
+      "content_text": "Forget science-fiction chatbots, complex prompt engineering, and six-month consulting overhauls. The defining breakthrough in small business automation for 2026 is simple, quiet, and deeply practical: embedding lightweight micro-automations directly into the tools you already use every day—turning 20-second voice notes into invoices, auto-matching supplier receipts, and delivering accurate customer quotes in three minutes flat.",
+      "image": "https://www.oakivo.com/images/insights/small-business-ai-automation-trends-2026.jpg",
+      "date_published": "2026-10-19T00:00:00.000Z",
+      "authors": [
+        {
+          "name": "Ahmed Bello & Oakivo Architecture Team"
+        }
+      ],
+      "tags": [
+        "Small Business & Workflow Automation"
+      ]
+    },
+    {
+      "id": "https://www.oakivo.com/insights/managing-automation-chaos-ai-prepares-humans-approve-2026",
+      "url": "https://www.oakivo.com/insights/managing-automation-chaos-ai-prepares-humans-approve-2026",
+      "title": "Managing Automation Chaos & Unchecked Autonomy: Why the Golden Rule 'AI Prepares, Humans Approve' Is the Only Enterprise Standard That Survives Production",
+      "summary": "As enterprises rush to deploy autonomous agents, operational leaders are confronting an uncomfortable reality: unchecked autonomy creates silent ledger drift, customer-facing hallucinations, and massive reconciliation debt. Here is the operational blueprint behind Oakivo’s ironclad rule for mid-market systems: AI prepares the data, drafts the action, and surfaces anomalies—while a qualified human maintains the irrevocable commit key.",
+      "content_text": "As enterprises rush to deploy autonomous agents, operational leaders are confronting an uncomfortable reality: unchecked autonomy creates silent ledger drift, customer-facing hallucinations, and massive reconciliation debt. Here is the operational blueprint behind Oakivo’s ironclad rule for mid-market systems: AI prepares the data, drafts the action, and surfaces anomalies—while a qualified human maintains the irrevocable commit key.",
+      "image": "https://www.oakivo.com/images/insights/managing-automation-chaos-human-approval-2026.jpg",
+      "date_published": "2026-10-07T00:00:00.000Z",
+      "authors": [
+        {
+          "name": "Ahmed Bello & Oakivo Architecture Team"
+        }
+      ],
+      "tags": [
+        "Modern ERP & Automation"
+      ]
+    },
+    {
+      "id": "https://www.oakivo.com/insights/the-business-owners-guide-to-workflow-automation-and-modern-erp-2026",
+      "url": "https://www.oakivo.com/insights/the-business-owners-guide-to-workflow-automation-and-modern-erp-2026",
+      "title": "The Business Owner’s Pragmatic Guide to Workflow Automation & Modern ERP: How Mid-Market Leaders Reclaim 25+ Hours Weekly in Billing, Inventory, and Dispatch in Under 90 Days",
+      "summary": "Most business owners are caught in a painful trap: either drown in 40-tab Excel spreadsheets and manual double-entry, or risk hundreds of thousands of dollars on bloated Big-4 enterprise software projects. In 2026, forward-thinking Canadian owners are choosing a third path: pragmatic workflow automation and composable Odoo ERP delivered in under 90 days. Here is the exact blueprint to eliminate administrative drag, accelerate cash collection, and scale operations without adding headcount.",
+      "content_text": "Most business owners are caught in a painful trap: either drown in 40-tab Excel spreadsheets and manual double-entry, or risk hundreds of thousands of dollars on bloated Big-4 enterprise software projects. In 2026, forward-thinking Canadian owners are choosing a third path: pragmatic workflow automation and composable Odoo ERP delivered in under 90 days. Here is the exact blueprint to eliminate administrative drag, accelerate cash collection, and scale operations without adding headcount.",
+      "image": "https://www.oakivo.com/images/insights/practical-business-owner-workflow-automation-erp-2026.jpg",
+      "date_published": "2026-10-06T00:00:00.000Z",
+      "authors": [
+        {
+          "name": "Oakivo Executive Engineering Lab"
+        }
+      ],
+      "tags": [
+        "Business Strategy & ERP Modernization"
+      ]
+    },
+    {
+      "id": "https://www.oakivo.com/insights/platform-engineering-for-digital-marketing-2026",
+      "url": "https://www.oakivo.com/insights/platform-engineering-for-digital-marketing-2026",
+      "title": "Platform Engineering for Digital Marketing: How High-Growth Companies Turn Cloud Infrastructure and Edge SEO into Compounding Customer Acquisition",
+      "summary": "Traditional marketing departments are paralyzed by slow engineering backlogs, while engineers fight against messy third-party marketing tags that destroy Core Web Vitals. In 2026, the high-performance remedy is Platform Engineering for Growth: building self-service digital experience engines, edge-rendered Generative Engine Optimization (GEO), and server-side event streaming that scale revenue without code bloat.",
+      "content_text": "Traditional marketing departments are paralyzed by slow engineering backlogs, while engineers fight against messy third-party marketing tags that destroy Core Web Vitals. In 2026, the high-performance remedy is Platform Engineering for Growth: building self-service digital experience engines, edge-rendered Generative Engine Optimization (GEO), and server-side event streaming that scale revenue without code bloat.",
+      "image": "https://www.oakivo.com/images/insights/platform-engineering-for-digital-marketing-2026.jpg",
+      "date_published": "2026-10-01T00:00:00.000Z",
+      "authors": [
+        {
+          "name": "Oakivo Growth & Infrastructure Lab"
+        }
+      ],
+      "tags": [
+        "Platform Engineering & Growth"
+      ]
+    },
+    {
+      "id": "https://www.oakivo.com/insights/composable-erp-agentic-workflows-web-portals-2026",
+      "url": "https://www.oakivo.com/insights/composable-erp-agentic-workflows-web-portals-2026",
+      "title": "The Composable Enterprise Stack: Why Forward-Thinking Companies Are Marrying Headless ERP, Agentic Workflows, and High-Converting Web Portals in 2026",
+      "summary": "Across the US and Canada, mid-market businesses are abandoning monolithic, seven-figure ERP lock-in. A deeply practical, practitioner's guide to the triple convergence: pairing modular headless ERP backbones with autonomous agentic workflows and bespoke, high-converting digital portals that turn operational friction into compounding revenue.",
+      "content_text": "Across the US and Canada, mid-market businesses are abandoning monolithic, seven-figure ERP lock-in. A deeply practical, practitioner's guide to the triple convergence: pairing modular headless ERP backbones with autonomous agentic workflows and bespoke, high-converting digital portals that turn operational friction into compounding revenue.",
+      "image": "https://www.oakivo.com/images/insights/composable-erp-agentic-workflows-2026.jpg",
+      "date_published": "2026-10-01T00:00:00.000Z",
+      "authors": [
+        {
+          "name": "Oakivo Applied Research Group"
+        }
+      ],
+      "tags": [
+        "Modern ERP & Automation"
+      ]
+    },
+    {
+      "id": "https://www.oakivo.com/insights/canadian-healthcare-data-sovereignty-2026",
+      "url": "https://www.oakivo.com/insights/canadian-healthcare-data-sovereignty-2026",
+      "title": "Canadian Healthcare Data Sovereignty: What Every Clinic, Hospital Network, and Health-Tech Founder Needs to Know in 2026",
+      "summary": "Navigating PHIPA, Law 25, provincial health information acts, and the US CLOUD Act doesn't require a 30-person legal department. A plain-English, deeply practical guide on where patient data can live, how cross-provincial rules actually work, and the exact cloud architecture needed to stay fully compliant without slowing your software down.",
+      "content_text": "Navigating PHIPA, Law 25, provincial health information acts, and the US CLOUD Act doesn't require a 30-person legal department. A plain-English, deeply practical guide on where patient data can live, how cross-provincial rules actually work, and the exact cloud architecture needed to stay fully compliant without slowing your software down.",
+      "image": "https://www.oakivo.com/images/insights/canadian-healthcare-data-sovereignty-2026.jpg",
+      "date_published": "2026-09-30T00:00:00.000Z",
+      "authors": [
+        {
+          "name": "Oakivo Applied Research Group"
+        }
+      ],
+      "tags": [
+        "Healthcare & Compliance"
+      ]
+    },
+    {
+      "id": "https://www.oakivo.com/insights/mcp-shadow-agent-governance-2026",
+      "url": "https://www.oakivo.com/insights/mcp-shadow-agent-governance-2026",
+      "title": "Model Context Protocol (MCP) & Shadow Agent Governance: The 2026 Enterprise Blueprint for Autonomous Tool Security",
+      "summary": "As enterprises connect frontier AI models directly to production databases, code repositories, and ERP pipelines via Model Context Protocol (MCP), a severe security frontier emerges. An in-depth analysis of Tool Poisoning, Schema Inversion, and Context Bleed—with an engineering blueprint for zero-trust MCP proxy gateways, cryptographic tool attestation, and OSFI B-13 alignment.",
+      "content_text": "As enterprises connect frontier AI models directly to production databases, code repositories, and ERP pipelines via Model Context Protocol (MCP), a severe security frontier emerges. An in-depth analysis of Tool Poisoning, Schema Inversion, and Context Bleed—with an engineering blueprint for zero-trust MCP proxy gateways, cryptographic tool attestation, and OSFI B-13 alignment.",
+      "image": "https://www.oakivo.com/images/insights/mcp-agentic-governance-2026.jpg",
+      "date_published": "2026-09-25T00:00:00.000Z",
+      "authors": [
+        {
+          "name": "Oakivo Applied Security Research Group"
+        }
+      ],
+      "tags": [
+        "AI Architecture & Governance"
+      ]
+    },
+    {
+      "id": "https://www.oakivo.com/insights/autonomous-ai-agent-fleet-security-2026",
+      "url": "https://www.oakivo.com/insights/autonomous-ai-agent-fleet-security-2026",
+      "title": "Securing Autonomous AI Fleets: Confidential Computing, Ephemeral Tokens, and Zero-Trust Guardrails",
+      "summary": "As enterprises transition from passive chat interfaces to autonomous agent swarms executing multi-step production workflows, conventional API security crumbles. An engineering blueprint for hardware-enforced confidential computing, deterministic authorization boundaries, and kernel-level eBPF isolation.",
+      "content_text": "As enterprises transition from passive chat interfaces to autonomous agent swarms executing multi-step production workflows, conventional API security crumbles. An engineering blueprint for hardware-enforced confidential computing, deterministic authorization boundaries, and kernel-level eBPF isolation.",
+      "image": "https://www.oakivo.com/images/insights/autonomous-ai-agent-fleet-security-2026.jpg",
+      "date_published": "2026-09-14T00:00:00.000Z",
+      "authors": [
+        {
+          "name": "Oakivo Applied Security Research Group"
+        }
+      ],
+      "tags": [
+        "AI Architecture & Governance"
+      ]
+    },
+    {
+      "id": "https://www.oakivo.com/insights/ai-governance-eu-act-2026",
+      "url": "https://www.oakivo.com/insights/ai-governance-eu-act-2026",
+      "title": "AI Governance and the EU AI Act: Navigating the New Regulatory Frontier",
+      "summary": "A strategic briefing on how multinational enterprises must operationalize compliance with the EU AI Act across their machine learning pipelines.",
+      "content_text": "A strategic briefing on how multinational enterprises must operationalize compliance with the EU AI Act across their machine learning pipelines.",
+      "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1200",
+      "date_published": "2026-09-09T00:00:00.000Z",
+      "authors": [
+        {
+          "name": "Oakivo Policy & Governance"
+        }
+      ],
+      "tags": [
+        "AI Governance"
+      ]
+    },
+    {
+      "id": "https://www.oakivo.com/insights/cnapp-ebpf-runtime-security",
+      "url": "https://www.oakivo.com/insights/cnapp-ebpf-runtime-security",
+      "title": "The Evolution of Cloud-Native Security: Harnessing eBPF for Deep Runtime Visibility",
+      "summary": "How extended Berkeley Packet Filter (eBPF) is revolutionizing Cloud-Native Application Protection Platforms (CNAPP) by providing zero-instrumentation observability.",
+      "content_text": "How extended Berkeley Packet Filter (eBPF) is revolutionizing Cloud-Native Application Protection Platforms (CNAPP) by providing zero-instrumentation observability.",
+      "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1200",
+      "date_published": "2026-09-08T00:00:00.000Z",
+      "authors": [
+        {
+          "name": "Oakivo Infrastructure Security"
+        }
+      ],
+      "tags": [
+        "Cloud Architecture"
+      ]
+    },
+    {
+      "id": "https://www.oakivo.com/insights/ai-in-devsecops",
+      "url": "https://www.oakivo.com/insights/ai-in-devsecops",
+      "title": "Autonomous Threat Modeling: Generative AI as a Force Multiplier in DevSecOps",
+      "summary": "An executive analysis of how large language models and autonomous agents are restructuring infrastructure-as-code validation and threat matrix generation.",
+      "content_text": "An executive analysis of how large language models and autonomous agents are restructuring infrastructure-as-code validation and threat matrix generation.",
+      "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1200",
+      "date_published": "2026-09-08T00:00:00.000Z",
+      "authors": [
+        {
+          "name": "Oakivo Research Group"
+        }
+      ],
+      "tags": [
+        "AI & Automation"
+      ]
+    },
+    {
+      "id": "https://www.oakivo.com/insights/zero-trust-architecture-2026",
+      "url": "https://www.oakivo.com/insights/zero-trust-architecture-2026",
+      "title": "Operationalizing Zero-Trust: Beyond the Network Perimeter",
+      "summary": "A strategic blueprint for implementing Zero-Trust architecture across distributed microservices and ephemeral cloud workloads.",
+      "content_text": "A strategic blueprint for implementing Zero-Trust architecture across distributed microservices and ephemeral cloud workloads.",
+      "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1200",
+      "date_published": "2026-09-01T00:00:00.000Z",
+      "authors": [
+        {
+          "name": "Oakivo Architecture Practice"
+        }
+      ],
+      "tags": [
+        "Cloud Security"
+      ]
+    },
+    {
+      "id": "https://www.oakivo.com/insights/soc2-compliance-automation",
+      "url": "https://www.oakivo.com/insights/soc2-compliance-automation",
+      "title": "SOC 2 Type II Audit Readiness Checklist Canada: Continuous CI/CD Compliance Blueprint",
+      "summary": "A complete SOC 2 Type II audit readiness checklist and engineering blueprint for Canadian SaaS and enterprise teams. Automate continuous evidence collection, eliminate audit panic, and satisfy Canadian auditor criteria with Policy-as-Code.",
+      "content_text": "A complete SOC 2 Type II audit readiness checklist and engineering blueprint for Canadian SaaS and enterprise teams. Automate continuous evidence collection, eliminate audit panic, and satisfy Canadian auditor criteria with Policy-as-Code.",
+      "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1200",
+      "date_published": "2026-08-15T00:00:00.000Z",
+      "authors": [
+        {
+          "name": "Oakivo Compliance & Audit Strategy"
+        }
+      ],
+      "tags": [
+        "Compliance & DevSecOps"
+      ]
+    },
+    {
+      "id": "https://www.oakivo.com/insights/pipeda-data-residency-aws",
+      "url": "https://www.oakivo.com/insights/pipeda-data-residency-aws",
+      "title": "PIPEDA vs. HIPAA Cloud Storage Architecture: Canadian Data Sovereignty & Cross-Border Compliance",
+      "summary": "In-depth engineering breakdown of PIPEDA vs. HIPAA cloud storage architecture. Learn how Canadian enterprises enforce cryptographic sovereignty, manage AWS Customer Managed Keys (CMKs), and prevent cross-border data leakage.",
+      "content_text": "In-depth engineering breakdown of PIPEDA vs. HIPAA cloud storage architecture. Learn how Canadian enterprises enforce cryptographic sovereignty, manage AWS Customer Managed Keys (CMKs), and prevent cross-border data leakage.",
+      "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1200",
+      "date_published": "2026-07-22T00:00:00.000Z",
+      "authors": [
+        {
+          "name": "Oakivo Architecture Practice"
+        }
+      ],
+      "tags": [
+        "Architecture & Law"
+      ]
+    },
+    {
+      "id": "https://www.oakivo.com/insights/k8s-posture-management",
+      "url": "https://www.oakivo.com/insights/k8s-posture-management",
+      "title": "Terraform AWS EKS Hardening Consultant Blueprint: Kubernetes Security & CIS Benchmarks (Calgary, Toronto, Halifax)",
+      "summary": "Complete Terraform AWS EKS hardening blueprint from Oakivo's certified Kubernetes consultants. Lockdown control planes, automate Kyverno admission controls, and implement zero-trust pod network policies across Canadian clusters.",
+      "content_text": "Complete Terraform AWS EKS hardening blueprint from Oakivo's certified Kubernetes consultants. Lockdown control planes, automate Kyverno admission controls, and implement zero-trust pod network policies across Canadian clusters.",
+      "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1200",
+      "date_published": "2026-06-10T00:00:00.000Z",
+      "authors": [
+        {
+          "name": "Oakivo Infrastructure Security"
+        }
+      ],
+      "tags": [
+        "Container Security"
+      ]
+    },
+    {
+      "id": "https://www.oakivo.com/insights/cyber-resilience-genai-era",
+      "url": "https://www.oakivo.com/insights/cyber-resilience-genai-era",
+      "title": "Cyber Resilience in the Age of GenAI: The Boardroom Imperative",
+      "summary": "Why traditional perimeter security is failing against AI-generated attack vectors and how executives are restructuring their defense mechanisms.",
+      "content_text": "Why traditional perimeter security is failing against AI-generated attack vectors and how executives are restructuring their defense mechanisms.",
+      "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1200",
+      "date_published": "2026-09-05T00:00:00.000Z",
+      "authors": [
+        {
+          "name": "Oakivo Executive Strategy"
+        }
+      ],
+      "tags": [
+        "Strategic Risk & AI"
+      ]
+    },
+    {
+      "id": "https://www.oakivo.com/insights/supply-chain-cyber-risk",
+      "url": "https://www.oakivo.com/insights/supply-chain-cyber-risk",
+      "title": "Securing the Digital Supply Chain: Vendor Risk Management in the Cloud Era",
+      "summary": "A comprehensive framework for auditing and securing third-party API integrations, SaaS vendors, and open-source dependencies.",
+      "content_text": "A comprehensive framework for auditing and securing third-party API integrations, SaaS vendors, and open-source dependencies.",
+      "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1200",
+      "date_published": "2026-08-28T00:00:00.000Z",
+      "authors": [
+        {
+          "name": "Oakivo Compliance & Audit Strategy"
+        }
+      ],
+      "tags": [
+        "Supply Chain Risk"
+      ]
+    },
+    {
+      "id": "https://www.oakivo.com/insights/quantum-safe-cryptography-ciso",
+      "url": "https://www.oakivo.com/insights/quantum-safe-cryptography-ciso",
+      "title": "Quantum-Safe Cryptography: A CISO's Timeline for Post-Quantum Migration",
+      "summary": "Strategic imperatives for transitioning enterprise cryptographic infrastructure to NIST-approved post-quantum algorithms before Q-Day.",
+      "content_text": "Strategic imperatives for transitioning enterprise cryptographic infrastructure to NIST-approved post-quantum algorithms before Q-Day.",
+      "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1200",
+      "date_published": "2026-08-10T00:00:00.000Z",
+      "authors": [
+        {
+          "name": "Oakivo Research Group"
+        }
+      ],
+      "tags": [
+        "Cryptography & Future Tech"
+      ]
+    },
+    {
+      "id": "https://www.oakivo.com/insights/atlantic-canada-critical-infrastructure-zero-trust",
+      "url": "https://www.oakivo.com/insights/atlantic-canada-critical-infrastructure-zero-trust",
+      "title": "Securing the Eastern Seaboard: Zero-Trust for Atlantic Canada's Critical Infrastructure",
+      "summary": "An architectural blueprint for defending offshore energy grids, transatlantic cable hubs, and maritime logistics networks against state-sponsored disruption.",
+      "content_text": "An architectural blueprint for defending offshore energy grids, transatlantic cable hubs, and maritime logistics networks against state-sponsored disruption.",
+      "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1200",
+      "date_published": "2026-09-09T00:00:00.000Z",
+      "authors": [
+        {
+          "name": "Oakivo Maritime Security Practice"
+        }
+      ],
+      "tags": [
+        "Critical Infrastructure"
+      ]
+    },
+    {
+      "id": "https://www.oakivo.com/insights/data-residency-health-tech-atlantic-canada",
+      "url": "https://www.oakivo.com/insights/data-residency-health-tech-atlantic-canada",
+      "title": "Navigating Data Sovereignty: Cloud Architectures for Atlantic Canada's Health-Tech Sector",
+      "summary": "How emerging health-tech firms in Nova Scotia and Newfoundland can architect globally scalable cloud pipelines while strictly adhering to PHIA and PIPEDA.",
+      "content_text": "How emerging health-tech firms in Nova Scotia and Newfoundland can architect globally scalable cloud pipelines while strictly adhering to PHIA and PIPEDA.",
+      "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1200",
+      "date_published": "2026-09-08T00:00:00.000Z",
+      "authors": [
+        {
+          "name": "Oakivo Compliance & Data Sovereignty"
+        }
+      ],
+      "tags": [
+        "Health-Tech & Compliance"
+      ]
+    },
+    {
+      "id": "https://www.oakivo.com/insights/bill-c26-compliance-roadmap",
+      "url": "https://www.oakivo.com/insights/bill-c26-compliance-roadmap",
+      "title": "Bill C-26 Critical Cyber Systems Compliance Roadmap: Preparing Canadian Infrastructure for CCSPA Mandates",
+      "summary": "The executive and engineering compliance roadmap for Canada's Bill C-26 (Critical Cyber Systems Protection Act). Step-by-step guidance for federally regulated energy, telecommunications, transport, and banking sectors.",
+      "content_text": "The executive and engineering compliance roadmap for Canada's Bill C-26 (Critical Cyber Systems Protection Act). Step-by-step guidance for federally regulated energy, telecommunications, transport, and banking sectors.",
+      "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1200",
+      "date_published": "2026-09-12T00:00:00.000Z",
+      "authors": [
+        {
+          "name": "Oakivo Critical Infrastructure Practice"
+        }
+      ],
+      "tags": [
+        "Regulatory Compliance"
+      ]
+    }
+  ]
+}

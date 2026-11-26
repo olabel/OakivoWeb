@@ -203,6 +203,88 @@ const FRAMEWORK_DATA: Record<string, FrameworkDetails> = {
       }
     ]
   },
+  'law-25': {
+    id: 'law-25',
+    name: 'Loi 25 du Québec (Law 25) — Architecture Cloud Souveraine & EFVP',
+    shortName: 'Loi 25 / Law 25',
+    regulator: 'Commission d’accès à l’information du Québec (CAI)',
+    badge: 'Conformité Québécoise & Résidence Souveraine ca-central-1',
+    jurisdiction: 'Québec & Entreprises desservant des résidents du Québec',
+    penaltyText: 'Sanctions administratives jusqu’à 10 M$ CAD et amendes pénales jusqu’à 25 M$ CAD ou 4 % du chiffre d’affaires mondial (art. 90.1 et 91 Loi 25).',
+    executiveSummary: 'La Loi 25 du Québec impose des obligations strictes en matière de gouvernance des renseignements personnels : évaluation des facteurs relatifs à la vie privée (EFVP / PIA) avant tout transfert hors Québec, chiffrement avec clés gérées par le client (CMK), anonymisation vérifiable, journalisation des incidents pour la CAI et consentement granulaire par défaut.',
+    targetAudience: 'PME québécoises, SaaS B2B à Montréal et Québec, cliniques privées, institutions financières, commerce en ligne et organisations canadiennes traitant des données de résidents québécois.',
+    urgencyDriver: 'Entrée en vigueur complète des sanctions pénales de la CAI (jusqu’à 25 M$ CAD), portabilité des données et audits fournisseurs exigeant la résidence souveraine au Canada.',
+    coreRequirements: [
+      {
+        title: 'Résidence Souveraine à Montréal (AWS ca-central-1)',
+        desc: 'Verrouillage Terraform/OpenTofu garantissant que bases de données, journaux applicatifs et sauvegardes demeurent strictement à Montréal (ca-central-1) ou au Canada.'
+      },
+      {
+        title: 'Chiffrement CMK / HSM & Souveraineté des Clés',
+        desc: 'Clés de chiffrement gérées exclusivement par votre organisation (Customer Managed Keys), neutralisant les risques d’accès extraterritorial (US CLOUD Act).'
+      },
+      {
+        title: 'Dossier Technique pour EFVP (PIA) & Transferts Hors Québec',
+        desc: 'Cartographie automatisée des flux de données, pseudonymisation des journaux CI/CD et preuves d’architecture prêtes pour l’évaluation des facteurs relatifs à la vie privée.'
+      },
+      {
+        title: 'Journalisation Immuable & Avis d’Incident CAI (72 h)',
+        desc: 'Télémétrie continue détectant tout accès anormal aux renseignements personnels avec registre d’incidents automatisé conforme aux attentes de la CAI.'
+      }
+    ],
+    technicalBlueprint: [
+      {
+        phase: 'Phase 01',
+        title: 'Cartographie Renseignements Personnels & Verrouillage Montréal',
+        deliverables: [
+          'Inventaire des champs nominatifs dans ERP, CRM, bases RDS et compartiments S3',
+          'Politiques SCP / Terraform bloquant toute création de ressource hors ca-central-1 (Montréal)',
+          'Séparation stricte des environnements de test avec données synthétiques anonymisées'
+        ]
+      },
+      {
+        phase: 'Phase 02',
+        title: 'Souveraineté Cryptographique & Anonymisation',
+        deliverables: [
+          'Chiffrement AES-256 avec clés KMS gérées par le client et rotation automatisée',
+          'Pseudonymisation et masquage automatique des PII dans les journaux applicatifs',
+          'Contrôle d’accès Zéro Confiance (RBAC + MFA matériel) pour le personnel technique'
+        ]
+      },
+      {
+        phase: 'Phase 03',
+        title: 'Gouvernance Consentement, Portabilité & Effacement',
+        deliverables: [
+          'Architecture API de droit d’accès, rectification et portabilité en format structuré',
+          'Pipelines de destruction et d’anonymisation irréversible en fin de rétention',
+          'Registre automatisé des accès privilégiés et sous-traitants infonuagiques'
+        ]
+      },
+      {
+        phase: 'Phase 04',
+        title: 'Livrable EFVP & Préparation Audit CAI',
+        deliverables: [
+          'Dossier d’architecture sécurité prêt à joindre à vos EFVP corporatives',
+          'Détection continue de dérive de configuration (CSPM) sans saisie manuelle',
+          'Simulation de réponse à incident de confidentialité et registre CAI'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: 'L’hébergement dans AWS ca-central-1 (Montréal) aide-t-il pour la Loi 25 ?',
+        answer: 'Oui. Déployer vos charges applicatives, bases de données et sauvegardes dans AWS ca-central-1 à Montréal avec clés KMS gérées par le client réduit considérablement votre exposition aux transferts hors Québec et facilite la réussite de vos évaluations des facteurs relatifs à la vie privée (EFVP).'
+      },
+      {
+        question: 'Quelles sont les amendes prévues par la Loi 25 du Québec ?',
+        answer: 'La Commission d’accès à l’information (CAI) peut imposer des sanctions administratives pécuniaires allant jusqu’à 10 M$ CAD (ou 2 % du chiffre d’affaires mondial) et des amendes pénales pouvant atteindre 25 M$ CAD (ou 4 % du chiffre d’affaires mondial).'
+      },
+      {
+        question: 'Oakivo accompagne-t-il les entreprises québécoises entièrement en français ?',
+        answer: 'Oui. Notre équipe bilingue basée à Dieppe (N.-B.) livre l’architecture, la documentation EFVP, les tableaux de bord et la formation des équipes directement en français et en anglais.'
+      }
+    ]
+  },
   'soc2': {
     id: 'soc2',
     name: 'SOC 2 Type II Continuous Audit Readiness & DevSecOps Automation',
@@ -809,7 +891,9 @@ const ComplianceSEO: React.FC = () => {
         frameworkKey = parsedFw;
       } else if (parsedFw.includes('c26') || parsedFw.includes('ccspa')) {
         frameworkKey = 'bill-c26';
-      } else if (parsedFw.includes('pipeda') || parsedFw.includes('law25')) {
+      } else if (parsedFw.includes('law-25') || parsedFw.includes('law25') || parsedFw.includes('loi-25') || parsedFw.includes('loi25')) {
+        frameworkKey = 'law-25';
+      } else if (parsedFw.includes('pipeda')) {
         frameworkKey = 'pipeda';
       } else if (parsedFw.includes('soc2')) {
         frameworkKey = 'soc2';
@@ -835,7 +919,9 @@ const ComplianceSEO: React.FC = () => {
         frameworkKey = lowerSlug;
       } else if (lowerSlug.includes('c26') || lowerSlug.includes('ccspa') || lowerSlug.includes('critical-cyber')) {
         frameworkKey = 'bill-c26';
-      } else if (lowerSlug.includes('pipeda') || lowerSlug.includes('law-25') || lowerSlug.includes('privacy')) {
+      } else if (lowerSlug.includes('law-25') || lowerSlug.includes('law25') || lowerSlug.includes('loi-25') || lowerSlug.includes('loi25')) {
+        frameworkKey = 'law-25';
+      } else if (lowerSlug.includes('pipeda') || lowerSlug.includes('privacy')) {
         frameworkKey = 'pipeda';
       } else if (lowerSlug.includes('soc2') || lowerSlug.includes('soc-2') || lowerSlug.includes('audit-readiness')) {
         frameworkKey = 'soc2';
@@ -854,6 +940,8 @@ const ComplianceSEO: React.FC = () => {
       }
     }
   }
+
+  const isFr = language === 'fr';
 
   const framework = frameworkKey ? FRAMEWORK_DATA[frameworkKey] : null;
 
@@ -941,16 +1029,16 @@ const ComplianceSEO: React.FC = () => {
         <div className="border-b border-slate-800/80 bg-slate-950/60 backdrop-blur-md pt-28 pb-4 px-6 sticky top-0 z-30">
           <div className="container mx-auto max-w-6xl flex items-center justify-between text-xs font-mono text-slate-400">
             <div className="flex items-center gap-2 overflow-x-auto whitespace-nowrap py-1">
-              <Link to="/" className="hover:text-cyan-400 transition-colors">Home</Link>
+              <Link to="/" className="hover:text-cyan-400 transition-colors">{isFr ? 'Accueil' : 'Home'}</Link>
               <span>/</span>
-              <Link to="/compliance-matrix" className="hover:text-cyan-400 transition-colors">Compliance Matrix</Link>
+              <Link to="/compliance-matrix" className="hover:text-cyan-400 transition-colors">{isFr ? 'Matrice de Conformité' : 'Compliance Matrix'}</Link>
               <span>/</span>
               <span className="text-cyan-400 font-semibold">{framework.shortName} {providerName ? `• ${providerName}` : ''}</span>
             </div>
 
             {/* Framework Switcher Chips */}
             <div className="hidden md:flex items-center gap-2">
-              <span className="text-slate-500">Frameworks:</span>
+              <span className="text-slate-500">{isFr ? 'Référentiels :' : 'Frameworks:'}</span>
               <Link 
                 to="/compliance/bill-c26" 
                 className={`px-2.5 py-1 rounded-md transition-colors ${framework.id === 'bill-c26' ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30' : 'hover:bg-slate-800 text-slate-400'}`}
@@ -958,10 +1046,16 @@ const ComplianceSEO: React.FC = () => {
                 Bill C-26
               </Link>
               <Link 
+                to="/compliance/law-25" 
+                className={`px-2.5 py-1 rounded-md transition-colors ${framework.id === 'law-25' ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30' : 'hover:bg-slate-800 text-slate-400'}`}
+              >
+                Loi 25 / Law 25
+              </Link>
+              <Link 
                 to="/compliance/pipeda" 
                 className={`px-2.5 py-1 rounded-md transition-colors ${framework.id === 'pipeda' ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30' : 'hover:bg-slate-800 text-slate-400'}`}
               >
-                PIPEDA / Law 25
+                PIPEDA
               </Link>
               <Link 
                 to="/compliance/soc2" 
@@ -1037,18 +1131,18 @@ const ComplianceSEO: React.FC = () => {
             {/* Primary Action Buttons */}
             <div className="flex flex-wrap gap-4 items-center">
               <button
-                onClick={() => navigate('/booking')}
-                className="px-8 py-4 rounded-xl bg-cyan-400 text-slate-950 font-bold font-mono text-sm hover:bg-cyan-300 transition-colors flex items-center gap-3 shadow-lg shadow-cyan-500/20"
+                onClick={() => navigate(`/booking?focus=sovereign_cloud_security&source=compliance-${framework.id}`)}
+                className="px-8 py-4 rounded-xl bg-cyan-400 text-slate-950 font-bold font-mono text-sm hover:bg-cyan-300 transition-colors flex items-center gap-3 shadow-lg shadow-cyan-500/20 cursor-pointer"
               >
-                SCHEDULE 30-MIN AUDIT REVIEW
+                {isFr ? 'PLANIFIER UNE REVUE D’AUDIT (30 MIN)' : 'SCHEDULE 30-MIN AUDIT REVIEW'}
                 <ArrowRight size={16} />
               </button>
               <Link
-                to="/risk-calculator"
+                to="/compliance-grader"
                 className="px-6 py-4 rounded-xl bg-slate-900 text-slate-200 border border-slate-800 font-mono text-sm hover:bg-slate-800 hover:text-white transition-colors flex items-center gap-2"
               >
                 <Cpu size={16} className="text-cyan-400" />
-                Calculate Breach Risk Score
+                {isFr ? 'Évaluer Mon Score Loi 25 / LPRPDE' : 'Run Compliance Readiness Grader'}
               </Link>
             </div>
           </div>
@@ -1219,23 +1313,26 @@ const ComplianceSEO: React.FC = () => {
         <section className="py-16 px-6 border-t border-slate-900 bg-slate-950/80">
           <div className="container mx-auto max-w-5xl text-center">
             <div className="inline-flex items-center gap-2 text-xs font-mono text-cyan-400 uppercase tracking-widest mb-3">
-              <MapPin size={14} /> Local Canadian Engineering Hubs
+              <MapPin size={14} /> {isFr ? 'Pôles d’Ingénierie Canadiens' : 'Local Canadian Engineering Hubs'}
             </div>
             <h3 className="text-2xl font-display font-bold text-white mb-6">
-              Providing On-the-Ground DevSecOps Across Canada
+              {isFr ? 'Ingénierie DevSecOps Bilingue Partout au Canada' : 'Providing On-the-Ground DevSecOps Across Canada'}
             </h3>
             <div className="flex flex-wrap justify-center gap-3">
               <Link to="/locations/new-brunswick" className="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-mono text-slate-300 hover:border-cyan-400 hover:text-white transition-colors">
-                Dieppe / Moncton, NB (Headquarters)
+                Dieppe / Moncton, NB ({isFr ? 'Siège Social' : 'Headquarters'})
               </Link>
-              <Link to="/locations/alberta" className="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-mono text-slate-300 hover:border-cyan-400 hover:text-white transition-colors">
-                Calgary & Edmonton, AB (Energy & AWS West)
-              </Link>
-              <Link to="/locations/ontario" className="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-mono text-slate-300 hover:border-cyan-400 hover:text-white transition-colors">
-                Toronto & Waterloo, ON (Fintech & Banking)
+              <Link to="/locations/quebec" className="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-mono text-slate-300 hover:border-cyan-400 hover:text-white transition-colors">
+                Montréal &amp; Québec, QC (Loi 25 &amp; AWS ca-central-1)
               </Link>
               <Link to="/locations/nova-scotia" className="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-mono text-slate-300 hover:border-cyan-400 hover:text-white transition-colors">
-                Halifax, NS (Marine & SaaS Hub)
+                Halifax, NS ({isFr ? 'Pôle Maritime & SaaS' : 'Marine & SaaS Hub'})
+              </Link>
+              <Link to="/locations/ontario" className="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-mono text-slate-300 hover:border-cyan-400 hover:text-white transition-colors">
+                Toronto &amp; Ottawa, ON ({isFr ? 'Finance & Secteur Public' : 'Fintech & Public Sector'})
+              </Link>
+              <Link to="/locations/alberta" className="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-mono text-slate-300 hover:border-cyan-400 hover:text-white transition-colors">
+                Calgary &amp; Edmonton, AB ({isFr ? 'Énergie & AWS Ouest' : 'Energy & AWS West'})
               </Link>
             </div>
           </div>
@@ -1248,31 +1345,35 @@ const ComplianceSEO: React.FC = () => {
 
             <div className="relative z-10 text-center max-w-2xl mx-auto">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 font-mono text-xs uppercase tracking-wider mb-6 border border-cyan-500/20">
-                <FileCheck size={14} /> Guaranteed Audit Readiness
+                <FileCheck size={14} /> {isFr ? 'Préparation d’Audit Garantie' : 'Guaranteed Audit Readiness'}
               </div>
 
               <h2 className="text-3xl md:text-5xl font-display font-bold text-white mb-6 leading-tight">
-                Achieve Complete {framework.shortName} Compliance Without Pipeline Friction
+                {isFr
+                  ? `Atteignez la Conformité ${framework.shortName} Sans Friction Opérationnelle`
+                  : `Achieve Complete ${framework.shortName} Compliance Without Pipeline Friction`}
               </h2>
 
               <p className="text-slate-300 font-light text-base md:text-lg mb-8 leading-relaxed">
-                Connect with an Oakivo Principal DevSecOps Architect for an actionable 30-minute infrastructure review. We map your current cloud topology directly against Canadian statutory requirements.
+                {isFr
+                  ? 'Échangez 30 minutes avec un associé architecte Oakivo. Nous cartographions votre infrastructure cloud selon les exigences canadiennes et québécoises.'
+                  : 'Connect with an Oakivo Principal DevSecOps Architect for an actionable 30-minute infrastructure review. We map your current cloud topology directly against Canadian statutory requirements.'}
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <button
-                  onClick={() => navigate('/booking')}
-                  className="w-full sm:w-auto px-8 py-4 rounded-xl bg-cyan-400 text-slate-950 font-bold font-mono text-sm hover:bg-cyan-300 transition-colors flex items-center justify-center gap-3 shadow-lg shadow-cyan-500/25"
+                  onClick={() => navigate(`/booking?focus=sovereign_cloud_security&source=compliance-${framework.id}`)}
+                  className="w-full sm:w-auto px-8 py-4 rounded-xl bg-cyan-400 text-slate-950 font-bold font-mono text-sm hover:bg-cyan-300 transition-colors flex items-center justify-center gap-3 shadow-lg shadow-cyan-500/25 cursor-pointer"
                 >
-                  SCHEDULE 30-MIN AUDIT REVIEW
+                  {isFr ? 'PLANIFIER UNE REVUE D’AUDIT (30 MIN)' : 'SCHEDULE 30-MIN AUDIT REVIEW'}
                   <ArrowRight size={16} />
                 </button>
-                <button
-                  onClick={() => navigate('/contact')}
+                <Link
+                  to="/compliance-grader"
                   className="w-full sm:w-auto px-8 py-4 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 font-mono text-sm hover:bg-slate-800 hover:text-white transition-colors"
                 >
-                  Request Architecture Checklist
-                </button>
+                  {isFr ? 'Lancer l’Évaluateur de Conformité' : 'Run Readiness Grader'}
+                </Link>
               </div>
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs font-mono text-slate-400">

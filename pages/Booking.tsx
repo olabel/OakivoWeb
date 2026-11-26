@@ -1,6 +1,7 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { toast } from 'sonner';
+import { useSearchParams } from 'react-router-dom';
 import { 
   Calendar as CalendarIcon, 
   Clock, 
@@ -32,6 +33,7 @@ import { useLanguage, translations } from '../context/LanguageContext';
 import SEO from '../components/SEO';
 import Section from '../components/Section';
 import { db } from '../utils/database';
+import { analytics, getStoredUtmAttribution } from '../utils/analytics';
 
 interface ConsultationOption {
   id: string;
@@ -139,8 +141,22 @@ export const Booking: React.FC = () => {
     return dates;
   }, [language]);
 
-  // Step 1 State: Scope & Format (Initialized to valid topic)
-  const [selectedFocus, setSelectedFocus] = useState<string>('modern_erp_operations');
+  const [searchParams] = useSearchParams();
+  const diagnosticSource = searchParams.get('source') || '';
+  const diagnosticScore = searchParams.get('score') || '';
+  const diagnosticGrade = searchParams.get('grade') || '';
+  const diagnosticSavings = searchParams.get('savings') || '';
+  const diagnosticHours = searchParams.get('hours') || '';
+  const urlFocusParam = searchParams.get('focus') || '';
+
+  // Step 1 State: Scope & Format (Initialized to valid topic or URL focus param)
+  const validFocusIds = useMemo(
+    () => new Set(['modern_erp_operations', 'workflow_billing_automation', 'digital_experiences_studio', 'sovereign_cloud_security']),
+    []
+  );
+  const [selectedFocus, setSelectedFocus] = useState<string>(() =>
+    validFocusIds.has(urlFocusParam) ? urlFocusParam : 'modern_erp_operations'
+  );
   const [meetingFormat, setMeetingFormat] = useState<string>('google_meet');
   const [timezone, setTimezone] = useState<string>('AST');
 
@@ -160,6 +176,20 @@ export const Booking: React.FC = () => {
     urgency: 'Standard (Within 2 Weeks)',
     bottleneck: '',
   });
+
+  // Preload diagnostic summary from URL query params when coming from Calculators/Grader/Location hubs
+  useEffect(() => {
+    if (urlFocusParam && validFocusIds.has(urlFocusParam)) {
+      setSelectedFocus(urlFocusParam);
+    }
+    if (diagnosticSource && !form.bottleneck) {
+      const parts: string[] = [`Diagnostic source: ${diagnosticSource}`];
+      if (diagnosticScore) parts.push(`Score: ${diagnosticScore}/100${diagnosticGrade ? ` (Grade ${diagnosticGrade})` : ''}`);
+      if (diagnosticSavings) parts.push(`Estimated annual recovery: $${Number(diagnosticSavings).toLocaleString()} CAD/yr`);
+      if (diagnosticHours) parts.push(`Manual hours reclaimed: ${Number(diagnosticHours).toLocaleString()} hrs/yr`);
+      setForm(prev => (prev.bottleneck ? prev : { ...prev, bottleneck: parts.join(' | ') }));
+    }
+  }, [urlFocusParam, diagnosticSource, diagnosticScore, diagnosticGrade, diagnosticSavings, diagnosticHours, validFocusIds]);
 
   // Anti-bot Honeypot
   const [honeypot, setHoneypot] = useState('');
@@ -225,6 +255,11 @@ export const Booking: React.FC = () => {
       consultationFocus: resolvedFocusLabel,
       meetingFormat: resolvedFormatLabel,
       confirmationCode: generatedCode,
+      diagnosticSource: diagnosticSource || 'direct',
+      ...(diagnosticScore ? { diagnosticScore } : {}),
+      ...(diagnosticGrade ? { diagnosticGrade } : {}),
+      ...(diagnosticSavings ? { diagnosticSavings } : {}),
+      utmAttribution: getStoredUtmAttribution(),
       type: '30_MIN_DISCOVERY_BOOKING',
       submittedAt: new Date().toISOString(),
     };
@@ -251,6 +286,7 @@ export const Booking: React.FC = () => {
           timezone,
           consultationFocus: resolvedFocusLabel,
           meetingFormat: resolvedFormatLabel,
+          diagnosticSource: diagnosticSource || undefined,
           language,
         })
       });
@@ -259,6 +295,11 @@ export const Booking: React.FC = () => {
         const errBody = await res.json().catch(() => ({}));
         throw new Error(errBody.error || `Request failed with status ${res.status}`);
       }
+
+      analytics.trackEvent('booking_confirmed', {
+        focus: selectedFocus,
+        source: diagnosticSource || 'direct'
+      });
 
       setBookingConfirmationCode(generatedCode);
       setCurrentStep(4);
@@ -562,6 +603,20 @@ export const Booking: React.FC = () => {
                       transition={{ duration: 0.2 }}
                       className="space-y-6"
                     >
+                      {diagnosticSource && (
+                        <div className="p-3.5 rounded-2xl bg-emerald-950/30 border border-emerald-500/40 flex flex-wrap items-center justify-between gap-2 text-xs">
+                          <div className="flex items-center gap-2 text-emerald-300 font-mono">
+                            <Sparkles size={14} className="shrink-0" />
+                            <span>
+                              {isFr ? 'Contexte diagnostique préchargé :' : 'Diagnostic Context Loaded:'}{' '}
+                              <strong className="text-white">{diagnosticSource}</strong>
+                              {diagnosticScore ? ` · ${diagnosticScore}/100` : ''}
+                              {diagnosticSavings ? ` · $${Number(diagnosticSavings).toLocaleString()} CAD/yr` : ''}
+                            </span>
+                          </div>
+                        </div>
+                      )}
+
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
                           <h3 className="text-lg font-bold text-white">

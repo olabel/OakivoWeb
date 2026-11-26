@@ -8,6 +8,7 @@ import DynamicHero from '../components/DynamicHero';
 import CoreDisciplines from '../components/CoreDisciplines';
 import HumanInTheLoopPrinciple from '../components/HumanInTheLoopPrinciple';
 import SmallBizCaseStudies from '../components/SmallBizCaseStudies';
+import DiagnosticStrip from '../components/DiagnosticStrip';
 import SmallBizFaq from '../components/SmallBizFaq';
 import { useLanguage } from '../context/LanguageContext';
 import { db } from '../utils/database';
@@ -141,6 +142,9 @@ export const Home: React.FC = () => {
 
       {/* 4. Tested Operational Blueprints with Photography */}
       <SmallBizCaseStudies />
+
+      {/* 4b. Self-Serve Diagnostics & Evaluators for Cold Traffic */}
+      <DiagnosticStrip />
 
       {/* 5. Streamlined Founder Partnership & Low-Form Executive Console */}
       <section id="contact" className="py-24 bg-[#000000] border-t border-[#1e2d27]/70 relative">

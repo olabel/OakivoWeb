@@ -164,6 +164,7 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ className = '', on
         hoursSaved: results.annualHoursSaved,
         teamSize
       });
+      return;
     }
 
     window.dispatchEvent(new CustomEvent('open-lead-drawer', {

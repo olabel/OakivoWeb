@@ -1,6 +1,15 @@
 import { collection, addDoc, getDocs, query, orderBy, limit } from 'firebase/firestore';
 import { db } from './firebase';
 
+export interface UtmAttribution {
+  utmSource?: string;
+  utmMedium?: string;
+  utmCampaign?: string;
+  utmContent?: string;
+  landingPath?: string;
+  capturedAt?: string;
+}
+
 export interface PageViewEvent {
   id: string;
   path: string;
@@ -12,6 +21,12 @@ export interface PageViewEvent {
   location: string;
   durationSeconds: number;
   sessionId?: string;
+  type?: string;
+  eventName?: string;
+  utmSource?: string;
+  utmMedium?: string;
+  utmCampaign?: string;
+  utmContent?: string;
 }
 
 export interface SEOHealthMetric {
@@ -24,6 +39,15 @@ export interface SEOHealthMetric {
   issues: string[];
 }
 
+export interface UtmCampaignMetric {
+  campaign: string;
+  source: string;
+  medium: string;
+  visits: number;
+  conversions: number;
+  conversionRate: number;
+}
+
 export interface AnalyticsSummary {
   totalVisitors: number;
   activeVisitorsNow: number;
@@ -34,6 +58,57 @@ export interface AnalyticsSummary {
   trafficSources: { source: string; count: number; percentage: number }[];
   deviceBreakdown: { device: string; count: number; percentage: number }[];
   regionalVisitors: { region: string; count: number }[];
+  utmBreakdown: UtmCampaignMetric[];
+  diagnosticStarts: number;
+  diagnosticCompletions: number;
+  bookingConversions: number;
+}
+
+const UTM_STORAGE_KEY = 'oakivo_utm_attribution';
+
+export function captureUtmFromUrl(): UtmAttribution {
+  if (typeof window === 'undefined') return {};
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const utmSource = params.get('utm_source')?.trim();
+    const utmMedium = params.get('utm_medium')?.trim();
+    const utmCampaign = params.get('utm_campaign')?.trim();
+    const utmContent = params.get('utm_content')?.trim() || params.get('utm_term')?.trim();
+    const gclid = params.get('gclid')?.trim();
+    const liFatId = params.get('li_fat_id')?.trim();
+
+    if (utmSource || utmMedium || utmCampaign || utmContent || gclid || liFatId) {
+      const resolvedSource = utmSource || (gclid ? 'google_ads' : liFatId ? 'linkedin_ads' : 'campaign');
+      const attribution: UtmAttribution = {
+        utmSource: resolvedSource,
+        ...(utmMedium ? { utmMedium } : {}),
+        ...(utmCampaign ? { utmCampaign } : {}),
+        ...(utmContent ? { utmContent } : {}),
+        landingPath: window.location.pathname,
+        capturedAt: new Date().toISOString()
+      };
+      sessionStorage.setItem(UTM_STORAGE_KEY, JSON.stringify(attribution));
+      return attribution;
+    }
+
+    const stored = sessionStorage.getItem(UTM_STORAGE_KEY);
+    if (stored) {
+      return JSON.parse(stored) as UtmAttribution;
+    }
+  } catch {
+    // SessionStorage unavailable in restricted mode
+  }
+  return {};
+}
+
+export function getStoredUtmAttribution(): UtmAttribution {
+  if (typeof window === 'undefined') return {};
+  try {
+    const stored = sessionStorage.getItem(UTM_STORAGE_KEY);
+    return stored ? (JSON.parse(stored) as UtmAttribution) : {};
+  } catch {
+    return {};
+  }
 }
 
 class AnalyticsEngine {
@@ -70,12 +145,15 @@ class AnalyticsEngine {
 
   public async trackPageView(path: string, title?: string) {
     try {
+      const utm = captureUtmFromUrl();
       const width = window.innerWidth;
       const device: 'Desktop' | 'Mobile' | 'Tablet' = 
         width < 768 ? 'Mobile' : width < 1024 ? 'Tablet' : 'Desktop';
 
       let referrer = 'Direct';
-      if (document.referrer) {
+      if (utm.utmSource) {
+        referrer = utm.utmCampaign ? `${utm.utmSource} / ${utm.utmCampaign}` : utm.utmSource;
+      } else if (document.referrer) {
         try {
           referrer = new URL(document.referrer).hostname;
         } catch {
@@ -93,16 +171,21 @@ class AnalyticsEngine {
         resolvedRegion = 'Canada';
       }
 
-      const newEvent = {
-        path,
-        title: title || document.title || 'Oakivo Platform',
+      // Keep strictly <= 16 keys to satisfy firestore.rules analytics_events size check
+      const newEvent: Record<string, any> = {
+        path: String(path).slice(0, 250),
+        title: (title || document.title || 'Oakivo Platform').slice(0, 120),
         timestamp: new Date().toISOString(),
-        referrer: referrer || 'Direct',
+        referrer: (referrer || 'Direct').slice(0, 120),
         userAgent: navigator.userAgent.includes('Mobile') ? 'Mobile Browser' : 'Desktop Browser',
         device,
-        location: resolvedRegion,
+        location: resolvedRegion.slice(0, 80),
         durationSeconds: 0,
-        sessionId: this.getSessionId()
+        sessionId: this.getSessionId(),
+        ...(utm.utmSource ? { utmSource: utm.utmSource.slice(0, 64) } : {}),
+        ...(utm.utmMedium ? { utmMedium: utm.utmMedium.slice(0, 64) } : {}),
+        ...(utm.utmCampaign ? { utmCampaign: utm.utmCampaign.slice(0, 96) } : {}),
+        ...(utm.utmContent ? { utmContent: utm.utmContent.slice(0, 96) } : {})
       };
 
       await addDoc(this.getCollection(), newEvent);
@@ -113,19 +196,28 @@ class AnalyticsEngine {
 
   public async trackEvent(eventName: string, metadata: Record<string, any> = {}) {
     try {
-      const eventData = {
+      const utm = getStoredUtmAttribution();
+      const safeMetaEntries = Object.entries(metadata).slice(0, 5);
+      const safeMeta = Object.fromEntries(safeMetaEntries);
+
+      // Keep total keys <= 16 for firestore.rules
+      const eventData: Record<string, any> = {
         type: 'custom_event',
-        eventName,
-        path: window.location.pathname,
+        eventName: eventName.slice(0, 64),
+        path: window.location.pathname.slice(0, 250),
         timestamp: new Date().toISOString(),
         sessionId: this.getSessionId(),
-        ...metadata,
+        referrer: utm.utmSource ? `${utm.utmSource}${utm.utmCampaign ? ` / ${utm.utmCampaign}` : ''}` : 'Direct',
+        ...(utm.utmSource ? { utmSource: utm.utmSource.slice(0, 64) } : {}),
+        ...(utm.utmMedium ? { utmMedium: utm.utmMedium.slice(0, 64) } : {}),
+        ...(utm.utmCampaign ? { utmCampaign: utm.utmCampaign.slice(0, 96) } : {}),
+        ...safeMeta,
       };
 
       if (typeof window !== 'undefined') {
         const win = window as any;
         win.dataLayer = win.dataLayer || [];
-        win.dataLayer.push({ event: eventName, ...metadata, timestamp: eventData.timestamp });
+        win.dataLayer.push({ event: eventName, ...safeMeta, ...utm, timestamp: eventData.timestamp });
         window.dispatchEvent(new CustomEvent('oakivo_analytics_event', { detail: eventData }));
       }
 
@@ -141,26 +233,35 @@ class AnalyticsEngine {
 
   public async seedMockData() {
     console.log('Seeding baseline analytics sample...');
-    const paths = ['/', '/services', '/case-studies', '/contact', '/booking', '/insights'];
+    const paths = ['/', '/services', '/compliance-grader', '/risk-calculator', '/locations/moncton', '/locations/halifax', '/compliance/law-25', '/booking', '/insights'];
     const devices: ('Desktop' | 'Mobile' | 'Tablet')[] = ['Desktop', 'Desktop', 'Mobile', 'Tablet'];
-    const referrers = ['Direct', 'google.ca', 'linkedin.com', 'Internal Navigation'];
+    const campaigns = [
+      { source: 'linkedin', medium: 'organic', campaign: 'law25-quebec-audit' },
+      { source: 'google', medium: 'cpc', campaign: 'atlantic-erp-sprint' },
+      { source: 'newsletter', medium: 'email', campaign: 'insights-rss-digest' },
+      { source: 'google', medium: 'organic', campaign: 'moncton-halifax-local' }
+    ];
     const locations = ['America/Moncton', 'America/Toronto', 'America/Halifax', 'America/Edmonton'];
 
     for (let i = 0; i < 20; i++) {
       const d = new Date();
       d.setDate(d.getDate() - Math.floor(Math.random() * 7));
       d.setHours(Math.floor(Math.random() * 24));
+      const camp = campaigns[i % campaigns.length];
       
       const newEvent = {
         path: paths[Math.floor(Math.random() * paths.length)],
         title: 'Sampled Route',
         timestamp: d.toISOString(),
-        referrer: referrers[Math.floor(Math.random() * referrers.length)],
+        referrer: `${camp.source} / ${camp.campaign}`,
         userAgent: 'Browser Agent',
         device: devices[Math.floor(Math.random() * devices.length)],
         location: locations[Math.floor(Math.random() * locations.length)],
         durationSeconds: Math.floor(Math.random() * 140) + 20,
-        sessionId: 'sample_session_' + (i % 12)
+        sessionId: 'sample_session_' + (i % 12),
+        utmSource: camp.source,
+        utmMedium: camp.medium,
+        utmCampaign: camp.campaign
       };
 
       try {
@@ -181,16 +282,55 @@ class AnalyticsEngine {
     const locMap: Record<string, number> = {};
     const sessionCounts: Record<string, number> = {};
     const activeSessions = new Set<string>();
+    const utmMap: Record<string, { source: string; medium: string; campaign: string; visits: number; sessions: Set<string>; conversions: number }> = {};
 
     const nowMs = Date.now();
     const fiveMinsMs = 5 * 60 * 1000;
     const todayStr = new Date().toISOString().split('T')[0];
     let pageViewsToday = 0;
+    let diagnosticStarts = 0;
+    let diagnosticCompletions = 0;
+    let bookingConversions = 0;
 
     events.forEach(ev => {
-      pageMap[ev.path] = (pageMap[ev.path] || 0) + 1;
-      const refKey = ev.referrer || 'Direct';
+      if (ev.type === 'custom_event') {
+        if (ev.eventName === 'diagnostic_started') diagnosticStarts += 1;
+        if (ev.eventName === 'diagnostic_completed') diagnosticCompletions += 1;
+        if (ev.eventName === 'booking_confirmed' || ev.eventName === 'lead_submitted') bookingConversions += 1;
+      } else {
+        pageMap[ev.path] = (pageMap[ev.path] || 0) + 1;
+      }
+
+      const refKey = ev.utmSource
+        ? `${ev.utmSource}${ev.utmCampaign ? ` / ${ev.utmCampaign}` : ''}`
+        : ev.referrer || 'Direct';
       refMap[refKey] = (refMap[refKey] || 0) + 1;
+
+      if (ev.utmSource || ev.utmCampaign) {
+        const uKey = `${ev.utmSource || 'direct'}::${ev.utmMedium || 'none'}::${ev.utmCampaign || 'untagged'}`;
+        if (!utmMap[uKey]) {
+          utmMap[uKey] = {
+            source: ev.utmSource || 'direct',
+            medium: ev.utmMedium || 'organic',
+            campaign: ev.utmCampaign || 'untagged',
+            visits: 0,
+            sessions: new Set<string>(),
+            conversions: 0
+          };
+        }
+        if (ev.type !== 'custom_event') {
+          utmMap[uKey].visits += 1;
+        }
+        if (ev.sessionId) {
+          utmMap[uKey].sessions.add(ev.sessionId);
+        }
+        if (
+          ev.type === 'custom_event' &&
+          (ev.eventName === 'booking_confirmed' || ev.eventName === 'lead_submitted' || ev.eventName === 'diagnostic_completed')
+        ) {
+          utmMap[uKey].conversions += 1;
+        }
+      }
 
       if (ev.device && devMap[ev.device] !== undefined) {
         devMap[ev.device] += 1;
@@ -229,7 +369,7 @@ class AnalyticsEngine {
         percentage: Math.round((views / (totalViews || 1)) * 100)
       }))
       .sort((a, b) => b.views - a.views)
-      .slice(0, 5);
+      .slice(0, 6);
 
     const trafficSources = Object.entries(refMap)
       .map(([source, count]) => ({
@@ -238,7 +378,7 @@ class AnalyticsEngine {
         percentage: Math.round((count / (totalViews || 1)) * 100)
       }))
       .sort((a, b) => b.count - a.count)
-      .slice(0, 5);
+      .slice(0, 6);
 
     const deviceBreakdown = Object.entries(devMap)
       .map(([device, count]) => ({
@@ -252,6 +392,21 @@ class AnalyticsEngine {
       .sort((a, b) => b.count - a.count)
       .slice(0, 5);
 
+    const utmBreakdown: UtmCampaignMetric[] = Object.values(utmMap)
+      .map(item => {
+        const visits = Math.max(item.visits, item.sessions.size);
+        return {
+          campaign: item.campaign,
+          source: item.source,
+          medium: item.medium,
+          visits,
+          conversions: item.conversions,
+          conversionRate: visits > 0 ? Math.round((item.conversions / visits) * 1000) / 10 : 0
+        };
+      })
+      .sort((a, b) => b.visits - a.visits)
+      .slice(0, 10);
+
     const totalDuration = events.reduce((acc, curr) => acc + (curr.durationSeconds || 0), 0);
 
     return {
@@ -263,7 +418,11 @@ class AnalyticsEngine {
       topPages,
       trafficSources,
       deviceBreakdown,
-      regionalVisitors
+      regionalVisitors,
+      utmBreakdown,
+      diagnosticStarts,
+      diagnosticCompletions,
+      bookingConversions
     };
   }
 
@@ -279,40 +438,49 @@ class AnalyticsEngine {
         issues: ['Keywords present', 'H1 structured correctly', 'Fast LCP response']
       },
       {
-        page: '/services',
-        titleScore: 96,
-        metaScore: 92,
-        headingScore: 95,
-        openGraphScore: 90,
-        speedScore: 94,
-        issues: ['Structured schema verified', 'Canonical URL present']
-      },
-      {
-        page: '/case-studies',
-        titleScore: 94,
-        metaScore: 90,
-        headingScore: 92,
-        openGraphScore: 88,
-        speedScore: 91,
-        issues: ['High relevance keywords', 'Alt text on image media verified']
-      },
-      {
-        page: '/compliance-matrix',
+        page: '/locations/moncton',
         titleScore: 99,
-        metaScore: 96,
+        metaScore: 97,
         headingScore: 98,
         openGraphScore: 95,
         speedScore: 97,
-        issues: ['PIPEDA / SOC2 schema valid', 'HTTPS enforcement checked']
+        issues: ['LocalBusiness GeoCoordinates active', 'Bilingual EN/FR hreflang valid']
       },
       {
-        page: '/contact',
-        titleScore: 95,
-        metaScore: 94,
+        page: '/locations/halifax',
+        titleScore: 99,
+        metaScore: 96,
+        headingScore: 98,
+        openGraphScore: 94,
+        speedScore: 96,
+        issues: ['LocalBusiness JSON-LD verified', 'Canonical URL aligned']
+      },
+      {
+        page: '/compliance/law-25',
+        titleScore: 99,
+        metaScore: 97,
+        headingScore: 98,
+        openGraphScore: 96,
+        speedScore: 97,
+        issues: ['Quebec Law 25 / Loi 25 FAQPage schema active', 'Montreal ca-central-1 residency verified']
+      },
+      {
+        page: '/compliance-grader',
+        titleScore: 97,
+        metaScore: 95,
         headingScore: 96,
-        openGraphScore: 91,
-        speedScore: 98,
-        issues: ['SLA tracking tags active', 'Zero-spam intake form validated']
+        openGraphScore: 94,
+        speedScore: 97,
+        issues: ['Interactive diagnostic funnel connected to /booking', 'UTM attribution enabled']
+      },
+      {
+        page: '/services',
+        titleScore: 96,
+        metaScore: 94,
+        headingScore: 95,
+        openGraphScore: 92,
+        speedScore: 95,
+        issues: ['Structured schema verified', 'Interactive #roi-calculator anchor verified']
       }
     ];
   }

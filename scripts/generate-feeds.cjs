@@ -86,11 +86,45 @@ const buildRssXml = (selfFileName) => {
 </rss>`;
 };
 
-// Write public/rss.xml and public/feed.xml
+// Write public/rss.xml, public/feed.xml, and public/feed.json
 const publicDir = path.join(__dirname, '..', 'public');
 fs.writeFileSync(path.join(publicDir, 'rss.xml'), buildRssXml('rss.xml').trim(), 'utf8');
 fs.writeFileSync(path.join(publicDir, 'feed.xml'), buildRssXml('feed.xml').trim(), 'utf8');
-console.log('Successfully written public/rss.xml and public/feed.xml');
+
+const jsonFeed = {
+  version: 'https://jsonfeed.org/version/1.1',
+  title: 'Oakivo Insights | Modern ERP, Workflow Automation, Digital Experiences & Sovereign Cloud',
+  home_page_url: `${siteUrl}/insights`,
+  feed_url: `${siteUrl}/feed.json`,
+  description: 'Executive research on modern ERP architectures, quote-to-cash workflow automations, bespoke digital experiences, Quebec Law 25, and sovereign cloud security by Oakivo Solutions.',
+  language: 'en-CA',
+  authors: [{ name: 'Oakivo Editorial Team', url: `${siteUrl}/about` }],
+  items: insights.map(post => {
+    const postUrl = `${siteUrl}/insights/${post.id}`;
+    const fullImageUrl = post.coverImage.startsWith('http')
+      ? post.coverImage
+      : `${siteUrl}${post.coverImage.startsWith('/') ? '' : '/'}${post.coverImage}`;
+    let isoDate;
+    try {
+      isoDate = new Date(post.date).toISOString();
+    } catch {
+      isoDate = new Date().toISOString();
+    }
+    return {
+      id: postUrl,
+      url: postUrl,
+      title: post.title,
+      summary: post.excerpt,
+      content_text: post.excerpt,
+      image: fullImageUrl,
+      date_published: isoDate,
+      authors: [{ name: post.author || 'Oakivo Research Group' }],
+      tags: [post.category]
+    };
+  })
+};
+fs.writeFileSync(path.join(publicDir, 'feed.json'), JSON.stringify(jsonFeed, null, 2), 'utf8');
+console.log('Successfully written public/rss.xml, public/feed.xml, and public/feed.json');
 
 // 2. Generate Comprehensive Sitemap XML (Only Canonical, Indexable URLs - No Aliases)
 const coreRoutes = [
@@ -129,21 +163,44 @@ solutions.forEach(slug => {
   coreRoutes.push({ path: `/solutions/${slug}`, priority: '0.85', changefreq: 'weekly' });
 });
 
-// Provincial Hubs
+// Provincial Hubs & Hyper-Local Canadian Cities
 const locations = [
   'new-brunswick',
   'nova-scotia',
   'prince-edward-island',
   'newfoundland-labrador',
+  'quebec',
   'alberta',
-  'ontario'
+  'ontario',
+  'british-columbia',
+  // Individual Canadian City LocalBusiness Pages
+  'moncton',
+  'dieppe',
+  'fredericton',
+  'saint-john',
+  'miramichi',
+  'halifax',
+  'dartmouth',
+  'sydney',
+  'charlottetown',
+  'summerside',
+  'st-johns',
+  'corner-brook',
+  'montreal',
+  'quebec-city',
+  'toronto',
+  'ottawa',
+  'waterloo',
+  'calgary',
+  'edmonton',
+  'vancouver'
 ];
 locations.forEach(slug => {
   coreRoutes.push({ path: `/locations/${slug}`, priority: '0.85', changefreq: 'weekly' });
 });
 
 // Compliance Frameworks & Cloud Providers
-const frameworks = ['bill-c26', 'pipeda', 'soc2', 'iso27001', 'hipaa', 'pci-dss', 'gdpr', 'fedramp', 'cjis'];
+const frameworks = ['bill-c26', 'pipeda', 'law-25', 'soc2', 'iso27001', 'hipaa', 'pci-dss', 'gdpr', 'fedramp', 'cjis'];
 const providers = ['aws', 'azure', 'gcp', 'kubernetes'];
 
 frameworks.forEach(fw => {
@@ -153,10 +210,13 @@ frameworks.forEach(fw => {
   });
 });
 
-// Special Canadian Compliance Intent Pages
+// Special Canadian & Quebec Compliance Intent Pages
 coreRoutes.push({ path: '/compliance/bill-c26-critical-cyber-systems', priority: '0.9', changefreq: 'weekly' });
 coreRoutes.push({ path: '/compliance/pipeda-canadian-data-sovereignty', priority: '0.9', changefreq: 'weekly' });
 coreRoutes.push({ path: '/compliance/soc2-audit-readiness-canada', priority: '0.9', changefreq: 'weekly' });
+coreRoutes.push({ path: '/compliance/loi-25', priority: '0.9', changefreq: 'weekly' });
+coreRoutes.push({ path: '/compliance/quebec-law-25', priority: '0.9', changefreq: 'weekly' });
+coreRoutes.push({ path: '/compliance/loi-25-quebec-hebergement-souverain', priority: '0.9', changefreq: 'weekly' });
 
 const today = new Date().toISOString().split('T')[0];
 
