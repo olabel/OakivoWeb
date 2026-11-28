@@ -47,8 +47,9 @@ const Insights: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
   
   const initialCategory = searchParams.get('category') || 'all';
+  const initialQuery = searchParams.get('q') || '';
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(initialQuery);
 
   useEffect(() => {
     const fetchPosts = async () => {

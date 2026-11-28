@@ -126,6 +126,7 @@ const AppLayout = () => {
                 <Route path="/capabilities" element={<Navigate to="/services" replace />} />
                 <Route path="/expertise" element={<Navigate to="/services" replace />} />
                 <Route path="/case-studies" element={<CaseStudies />} />
+                <Route path="/case-studies/:id" element={<CaseStudies />} />
                 <Route path="/casestudies" element={<Navigate to="/case-studies" replace />} />
                 <Route path="/work" element={<Navigate to="/case-studies" replace />} />
                 <Route path="/contact" element={<Contact />} />

@@ -115,14 +115,14 @@ export const Home: React.FC = () => {
       {/* Dynamic SEO Meta */}
       <SEO 
         title={isFr 
-          ? "Oakivo | Automatisation Pratique, Ventes & Logiciels pour PME Canadiennes" 
-          : "Oakivo | Applied Automation, Sales Growth & Custom Software for Canadian SMBs"
+          ? "Oakivo | Automatisation IA, ERP & Sécurité Cloud Canada" 
+          : "Oakivo | Agentic AI Automation, ERP & Cloud Security Canada"
         }
         description={isFr
-          ? "Développez vos ventes, réduisez vos charges administratives, lancez de nouveaux logiciels et sécurisez vos données canadiennes avec nos micro-systèmes d’automatisation déterministe. Garantie pilote de 30 jours sans risque."
-          : "Increase sales, cut administrative overhead, launch custom digital experiences, and protect Canadian sovereign data with quiet applied automation. 14-day rapid sprints with our 30-day risk-free pilot guarantee."
+          ? "Automatisation déterministe des flux, ERP moderne, expériences numériques et sécurité cloud souveraine (Loi 25, LPRPDE, SOC 2) au Canada."
+          : "Agentic workflow automation, modern ERP, high-converting digital experiences, and sovereign Canadian cloud security (SOC 2, PIPEDA, Law 25) engineered in Canada."
         }
-        keywords="increase sales small business, save cost automation, reduce small business operating costs, launch new product MVP Canada, small business cyber security Canada, workflow automation small business, PIPEDA Law 25 compliance, digital experiences web studio, Atlantic Canada software developer"
+        keywords="agentic AI workflows Canada, MCP shadow agent governance, deterministic workflow automation, modern headless ERP, digital experiences studio, eBPF runtime security, zero trust cloud security, SOC 2 Type II Canada, PIPEDA Law 25 compliance"
       />
 
       {/* 1. Calm, Minimalist Hero Section (Faithful to Nova Intelligence design) */}

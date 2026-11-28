@@ -2,6 +2,8 @@ import express from 'express';
 import path from 'path';
 import fs from 'fs';
 import { insightsData } from './content/insights';
+import { caseStudiesData } from './content/caseStudies';
+import { CANADIAN_CITIES } from './utils/localBusinessSchema';
 import { validateRoute, VALID_SOLUTIONS, VALID_LOCATIONS, VALID_FRAMEWORKS, VALID_PROVIDERS, VALID_COMPLIANCE_SPECIAL_SLUGS } from './utils/routeValidator';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -1811,6 +1813,57 @@ Timestamp: ${new Date().toISOString()}
     }
   });
 
+  // Unified Feed Builder (Insights + Case Studies, newest-first)
+  const buildUnifiedFeedItems = () => {
+    const siteUrl = 'https://www.oakivo.com';
+    const resolveImg = (img?: string) => {
+      const src = img || '/og-image.png';
+      return src.startsWith('http://') || src.startsWith('https://')
+        ? src
+        : `${siteUrl}${src.startsWith('/') ? '' : '/'}${src}`;
+    };
+
+    const insightItems = insightsData.map((post) => ({
+      url: `${siteUrl}/insights/${post.id}`,
+      title: post.title,
+      excerpt: post.excerpt || '',
+      content: post.content || post.excerpt || '',
+      author: post.author || 'Oakivo Research Group',
+      date: post.date || '2026-10-01',
+      categories: [post.category || 'Engineering Insights'].filter(Boolean),
+      coverImage: resolveImg(post.coverImage)
+    }));
+
+    const caseStudyItems = caseStudiesData.map((cs) => {
+      const metricsSummary = cs.results.map((r) => `${r.metric} (${r.label})`).join(' · ');
+      const excerpt = `${cs.challenge} Key results: ${metricsSummary}.`;
+      const content = [
+        `Client: ${cs.client} (${cs.location}) | Sector: ${cs.industry}`,
+        `Challenge: ${cs.challenge}`,
+        `Architecture & Solution: ${cs.solution}`,
+        `Verified Outcomes: ${metricsSummary}`,
+        `Client Endorsement: "${cs.testimonial.quote}" — ${cs.testimonial.author}, ${cs.testimonial.role}`
+      ].join('\n\n');
+
+      return {
+        url: `${siteUrl}/case-studies/${cs.id}`,
+        title: `Case Study — ${cs.client}: ${cs.title}`,
+        excerpt,
+        content,
+        author: 'Oakivo Applied Systems Practice',
+        date: cs.date || '2026-10-01',
+        categories: ['Case Study', cs.industry, cs.location].filter(Boolean),
+        coverImage: resolveImg(cs.coverImage)
+      };
+    });
+
+    return [...insightItems, ...caseStudyItems].sort((a, b) => {
+      const tA = Date.parse(a.date) || 0;
+      const tB = Date.parse(b.date) || 0;
+      return tB - tA;
+    });
+  };
+
   // Automated XML Sitemap Generator & RSS Syndication
   app.get(['/rss.xml', '/feed.xml'], (req, res) => {
     const siteUrl = 'https://www.oakivo.com';
@@ -1818,34 +1871,33 @@ Timestamp: ${new Date().toISOString()}
     
     let rssItems = '';
     try {
-      // Use imported insightsData
-      insightsData.forEach(post => {
-        const postUrl = `${siteUrl}/insights/${post.id}`;
-        const pubDateStr = new Date(post.date).toUTCString();
-        const escapedContent = post.content ? post.content.replace(/]]>/g, ']]&gt;') : '';
-        const escapedExcerpt = post.excerpt ? post.excerpt.replace(/]]>/g, ']]&gt;') : '';
-        const fullImageUrl = post.coverImage
-          ? post.coverImage.startsWith('http')
-            ? post.coverImage
-            : `${siteUrl}${post.coverImage.startsWith('/') ? '' : '/'}${post.coverImage}`
-          : '';
-        const mimeType = fullImageUrl.toLowerCase().endsWith('.png')
+      const items = buildUnifiedFeedItems();
+      items.forEach(item => {
+        const pubDateStr = new Date(item.date).toUTCString();
+        const escapedContent = item.content.replace(/]]>/g, ']]&gt;');
+        const escapedExcerpt = item.excerpt.replace(/]]>/g, ']]&gt;');
+        const escapedTitle = item.title.replace(/]]>/g, ']]&gt;');
+        const mimeType = item.coverImage.toLowerCase().endsWith('.png')
           ? 'image/png'
-          : fullImageUrl.toLowerCase().endsWith('.webp')
+          : item.coverImage.toLowerCase().endsWith('.webp')
           ? 'image/webp'
           : 'image/jpeg';
+        const categoryXml = item.categories
+          .map(cat => `<category><![CDATA[${cat.replace(/]]>/g, ']]&gt;')}]]></category>`)
+          .join('\n      ');
         
         rssItems += `
     <item>
-      <title><![CDATA[${post.title}]]></title>
-      <link>${postUrl}</link>
-      <guid isPermaLink="true">${postUrl}</guid>
+      <title><![CDATA[${escapedTitle}]]></title>
+      <link>${item.url}</link>
+      <guid isPermaLink="true">${item.url}</guid>
       <pubDate>${pubDateStr}</pubDate>
-      <author><![CDATA[${post.author || 'Oakivo Research Group'}]]></author>
+      <author>hello@oakivo.com (${item.author.replace(/]]>/g, ']]&gt;')})</author>
+      <dc:creator><![CDATA[${item.author.replace(/]]>/g, ']]&gt;')}]]></dc:creator>
       <description><![CDATA[${escapedExcerpt}]]></description>
       <content:encoded><![CDATA[${escapedContent}]]></content:encoded>
-      ${fullImageUrl ? `<enclosure url="${fullImageUrl.replace(/&/g, '&amp;')}" type="${mimeType}" length="0" />` : ''}
-      <category><![CDATA[${post.category}]]></category>
+      <enclosure url="${item.coverImage.replace(/&/g, '&amp;')}" type="${mimeType}" length="0" />
+      ${categoryXml}
     </item>`;
       });
     } catch (e) {
@@ -1858,9 +1910,9 @@ Timestamp: ${new Date().toISOString()}
   xmlns:content="http://purl.org/rss/1.0/modules/content/"
   xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
-    <title>Oakivo Insights | Modern ERP, Workflow Automation, Digital Experiences &amp; Cloud Security</title>
+    <title>Oakivo Insights &amp; Case Studies | Agentic Automation, Modern ERP &amp; Sovereign Cloud</title>
     <link>${siteUrl}/insights</link>
-    <description>Authoritative research on modern ERP architectures, quote-to-cash workflow automations, high-impact digital experiences, Canadian healthcare data sovereignty, SOC 2 compliance, and cloud security by Oakivo Solutions.</description>
+    <description>Executive research briefings and verified Canadian case studies on agentic AI workflow governance, modern ERP architectures, digital experiences, Quebec Law 25, PIPEDA, and sovereign cloud security by Oakivo Solutions.</description>
     <language>en-ca</language>
     <copyright>Copyright ${new Date().getFullYear()} Oakivo Solutions Inc. All rights reserved.</copyright>
     <managingEditor>hello@oakivo.com (Oakivo Editorial Team)</managingEditor>
@@ -1877,35 +1929,30 @@ Timestamp: ${new Date().toISOString()}
 
   app.get('/feed.json', (req, res) => {
     const siteUrl = 'https://www.oakivo.com';
+    const items = buildUnifiedFeedItems();
     const jsonFeed = {
       version: 'https://jsonfeed.org/version/1.1',
-      title: 'Oakivo Insights | Modern ERP, Workflow Automation, Digital Experiences & Sovereign Cloud',
+      title: 'Oakivo Insights & Case Studies | Agentic Automation, Modern ERP & Sovereign Cloud',
       home_page_url: `${siteUrl}/insights`,
       feed_url: `${siteUrl}/feed.json`,
-      description: 'Executive research on modern ERP architectures, quote-to-cash workflow automations, bespoke digital experiences, Quebec Law 25, and sovereign cloud security by Oakivo Solutions.',
+      description: 'Executive research briefings and verified Canadian case studies on agentic AI workflow governance, modern ERP, digital experiences, Quebec Law 25, and sovereign cloud security by Oakivo Solutions.',
       language: 'en-CA',
       authors: [{ name: 'Oakivo Editorial Team', url: `${siteUrl}/about` }],
-      items: insightsData.map(post => {
-        const postUrl = `${siteUrl}/insights/${post.id}`;
-        const fullImageUrl = post.coverImage
-          ? post.coverImage.startsWith('http')
-            ? post.coverImage
-            : `${siteUrl}${post.coverImage.startsWith('/') ? '' : '/'}${post.coverImage}`
-          : undefined;
+      items: items.map(item => {
         let isoDate = new Date().toISOString();
         try {
-          isoDate = new Date(post.date).toISOString();
+          isoDate = new Date(item.date).toISOString();
         } catch {}
         return {
-          id: postUrl,
-          url: postUrl,
-          title: post.title,
-          summary: post.excerpt,
-          content_text: post.content || post.excerpt,
-          ...(fullImageUrl ? { image: fullImageUrl } : {}),
+          id: item.url,
+          url: item.url,
+          title: item.title,
+          summary: item.excerpt,
+          content_text: item.content,
+          image: item.coverImage,
           date_published: isoDate,
-          authors: [{ name: post.author || 'Oakivo Research Group' }],
-          tags: [post.category]
+          authors: [{ name: item.author }],
+          tags: item.categories
         };
       })
     };
@@ -1915,28 +1962,6 @@ Timestamp: ${new Date().toISOString()}
   });
   
   app.get('/sitemap.xml', (req, res) => {
-    const siteUrl = 'https://www.oakivo.com';
-    
-    let allRoutes: string[] = [];
-    try {
-      // App.tsx is at project root
-      const appTsxPath = fs.existsSync(path.join(process.cwd(), 'App.tsx'))
-        ? path.join(process.cwd(), 'App.tsx')
-        : path.join(process.cwd(), 'src', 'App.tsx');
-      const appTsxContent = fs.readFileSync(appTsxPath, 'utf8');
-      const routeRegex = /<Route[^>]*path=["']([^"']+)["'][^>]*>/g;
-      let match;
-      while ((match = routeRegex.exec(appTsxContent)) !== null) {
-        const routePath = match[1];
-        if (!routePath.includes('*') && !routePath.includes(':')) {
-           allRoutes.push(routePath);
-        }
-      }
-    } catch (e) {
-      console.error("Error generating dynamic routes from App.tsx", e);
-    }
-
-    // Core static canonical routes (no alias duplicates)
     const coreRoutes = [
       '/',
       '/services',
@@ -1956,15 +1981,11 @@ Timestamp: ${new Date().toISOString()}
       '/risk-calculator'
     ];
 
-    allRoutes = [...coreRoutes];
+    let allRoutes: string[] = [...coreRoutes];
 
-    // Dynamic solution pages (all 9 valid solutions)
     VALID_SOLUTIONS.forEach(slug => allRoutes.push(`/solutions/${slug}`));
-
-    // Dynamic location pages (all 6 valid Canadian regions)
     VALID_LOCATIONS.forEach(slug => allRoutes.push(`/locations/${slug}`));
 
-    // Dynamic compliance pages (all 9 frameworks + providers + special slugs)
     VALID_FRAMEWORKS.forEach(fw => {
       allRoutes.push(`/compliance/${fw}`);
       VALID_PROVIDERS.forEach(prov => {
@@ -1975,15 +1996,15 @@ Timestamp: ${new Date().toISOString()}
       allRoutes.push(`/compliance/${slug}`);
     });
 
-    // Dynamic insights/articles
-    try {
-      insightsData.forEach(post => {
-        allRoutes.push(`/insights/${post.id}`);
-      });
-    } catch(e) {}
+    insightsData.forEach(post => {
+      allRoutes.push(`/insights/${post.id}`);
+    });
+
+    caseStudiesData.forEach(cs => {
+      allRoutes.push(`/case-studies/${cs.id}`);
+    });
 
     allRoutes = [...new Set(allRoutes)];
-
     const currentDate = new Date().toISOString().split('T')[0];
     
     const sitemapUrls = allRoutes.map(route => {
@@ -1996,7 +2017,12 @@ Timestamp: ${new Date().toISOString()}
       } else if (route === '/insights' || route === '/services' || route === '/compliance-matrix') {
         priority = '0.9';
         changefreq = 'daily';
-      } else if (route.startsWith('/insights/') || route.startsWith('/solutions/') || route.startsWith('/locations/')) {
+      } else if (
+        route.startsWith('/insights/') ||
+        route.startsWith('/case-studies/') ||
+        route.startsWith('/solutions/') ||
+        route.startsWith('/locations/')
+      ) {
         priority = '0.85';
         changefreq = 'weekly';
       } else if (route.startsWith('/compliance/')) {
@@ -2035,9 +2061,190 @@ ${sitemapUrls}
     res.json({ status: 'ok', secure: true });
   });
 
+  // Route-aware SEO head + pre-hydration semantic HTML shell for crawlers (Dev & Prod)
+  const injectRouteSeoAndShell = (htmlTemplate: string, reqPath: string, origin: string) => {
+    const cleanPath = reqPath.split('?')[0].split('#')[0].trim() || '/';
+    const normalizedPath = cleanPath === '/' ? '/' : cleanPath.replace(/\/+$/, '');
+    const canonicalBase = 'https://www.oakivo.com';
+    const canonicalUrl = `${canonicalBase}${normalizedPath === '/' ? '/' : normalizedPath}`;
+
+    let title = 'Oakivo | Agentic AI Automation, ERP & Cloud Security Canada';
+    let description = 'Agentic workflow automation, modern ERP, high-converting digital experiences, and sovereign Canadian cloud security (SOC 2, PIPEDA, Law 25) engineered in Canada.';
+    let ogType = 'website';
+    let image = `${origin}/og-image.png`;
+    let noindex = normalizedPath === '/admin-portal' || normalizedPath === '/client-portal-demo';
+    let h1 = 'Agentic Workflow Automation, Modern ERP & Sovereign Cloud Security';
+    let summaryCopy = description;
+
+    const insightMatch = normalizedPath.match(/^\/insights\/([^/]+)$/);
+    const caseStudyMatch = normalizedPath.match(/^\/case-studies\/([^/]+)$/);
+    const locationMatch = normalizedPath.match(/^\/locations\/([^/]+)$/);
+    const complianceMatch = normalizedPath.match(/^\/compliance\/([^/]+)$/);
+    const solutionMatch = normalizedPath.match(/^\/solutions\/([^/]+)$/);
+
+    if (insightMatch) {
+      const post = insightsData.find((p) => p.id.toLowerCase() === decodeURIComponent(insightMatch[1]).toLowerCase());
+      if (post) {
+        title = `${post.title} | Oakivo Insights`;
+        description = (post.excerpt || description).slice(0, 160);
+        ogType = 'article';
+        h1 = post.title;
+        summaryCopy = post.excerpt || description;
+        if (post.coverImage) {
+          image = post.coverImage.startsWith('http') ? post.coverImage : `${origin}${post.coverImage.startsWith('/') ? '' : '/'}${post.coverImage}`;
+        }
+      }
+    } else if (caseStudyMatch) {
+      const cs = caseStudiesData.find((c) => c.id.toLowerCase() === decodeURIComponent(caseStudyMatch[1]).toLowerCase());
+      if (cs) {
+        title = `${cs.client}: ${cs.title} | Oakivo Case Study`;
+        description = cs.challenge.slice(0, 160);
+        ogType = 'article';
+        h1 = `${cs.client}: ${cs.title}`;
+        summaryCopy = `${cs.challenge} ${cs.solution}`;
+        if (cs.coverImage) {
+          image = `${origin}${cs.coverImage}`;
+        }
+      }
+    } else if (locationMatch) {
+      const slug = locationMatch[1].toLowerCase();
+      const city = CANADIAN_CITIES[slug];
+      if (city) {
+        title = `Workflow Automation, ERP & Cloud Security in ${city.city}, ${city.provinceCode} | Oakivo`;
+        description = `${city.economicFocusEn}. ${city.hubHighlightEn}`.slice(0, 160);
+        h1 = `Enterprise Automation, Digital Experiences & Sovereign Cloud in ${city.city}, ${city.provinceName}`;
+        summaryCopy = `${city.economicFocusEn}. ${city.hubHighlightEn}`;
+      } else {
+        const prettyLoc = slug.replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase());
+        title = `Enterprise Automation & Sovereign Cloud in ${prettyLoc} | Oakivo`;
+        h1 = `Applied Automation, Modern ERP & Cloud Security — ${prettyLoc}`;
+      }
+    } else if (complianceMatch) {
+      const fwSlug = complianceMatch[1].toUpperCase();
+      title = `${fwSlug} Cloud Compliance & Continuous Governance Canada | Oakivo`;
+      description = `Automate ${fwSlug} evidence collection, Policy-as-Code enforcement, and Canadian sovereign cloud residency (AWS ca-central-1) with Oakivo Solutions.`;
+      h1 = `${fwSlug} Cloud Compliance & Sovereign Governance Blueprint`;
+    } else if (solutionMatch) {
+      const solName = solutionMatch[1].replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase());
+      title = `${solName} Solutions for Canadian Enterprise | Oakivo`;
+      description = `Production-grade ${solName} architecture designed for Canadian enterprises—deterministic execution, zero-trust governance, and rapid 14-day deployment.`;
+      h1 = `${solName} — Turnkey Enterprise Architecture`;
+    } else if (normalizedPath === '/insights') {
+      title = 'Engineering Insights & Agentic AI Briefings | Oakivo';
+      description = 'Research briefings on agentic AI governance, MCP security, modern headless ERP, eBPF runtime security, and Canadian sovereign cloud architecture.';
+      h1 = 'Engineering Insights & Strategic Technology Briefings';
+    } else if (normalizedPath === '/case-studies') {
+      title = 'Enterprise Automation & Security Case Studies | Oakivo';
+      description = 'Verified Canadian deployments: SOC 2 Type II automation, Law 25 healthcare telemetry, QuickBooks ERP inventory sync, and fleet dispatch automation.';
+      h1 = 'Measurable Operational Wins for Canadian Enterprises';
+    } else if (normalizedPath === '/compliance-grader') {
+      title = 'Regulatory Compliance Readiness Grader | Oakivo Solutions';
+      description = 'Benchmark your cloud security against Bill C-26, OSFI B-13, SOC 2 Type II, PIPEDA / Law 25, and ISO 27001 with instant executive gap scoring.';
+      image = `${origin}/images/compliance-grader-hero.jpg`;
+      h1 = 'Canadian Regulatory Compliance Readiness Grader';
+    } else if (normalizedPath === '/compliance-matrix') {
+      title = 'Multi-Framework Cloud Compliance Matrix | Oakivo Solutions';
+      description = 'Compare Bill C-26, SOC 2 Type II, PIPEDA, Quebec Law 25, ISO 27001, and OSFI B-13 controls across AWS, Azure, GCP, and Kubernetes.';
+      h1 = 'Enterprise Multi-Framework Cloud Compliance Matrix';
+    } else if (normalizedPath === '/services') {
+      title = 'Enterprise Services: Automation, ERP & Cloud Security | Oakivo';
+      description = 'Four focused disciplines: Commercial Acceleration, Deterministic Workflow Automation, Digital Experiences Studio, and Sovereign Canadian Cloud Security.';
+      h1 = 'Enterprise Engineering Disciplines & Turnkey Systems';
+    } else if (normalizedPath === '/booking') {
+      title = 'Schedule a 30-Minute Discovery Call | Oakivo Solutions';
+      description = 'Book a free 30-minute engineering discovery session with Oakivo founders in Atlantic Canada to audit your workflow automation and security roadmap.';
+      h1 = 'Schedule a 30-Minute Executive Discovery Call';
+    }
+
+    const safeTitle = escapeHtml(title);
+    const safeDesc = escapeHtml(description);
+    const safeImage = escapeHtml(image);
+    const safeCanonical = escapeHtml(canonicalUrl);
+    const safeOgUrl = escapeHtml(`${origin}${normalizedPath === '/' ? '/' : normalizedPath}`);
+
+    const hreflangAlt = canonicalUrl.includes('?') ? `${canonicalUrl}&lang=fr` : `${canonicalUrl}?lang=fr`;
+    const headTags = `
+    <title>${safeTitle}</title>
+    <meta name="title" content="${safeTitle}" />
+    <meta name="description" content="${safeDesc}" />
+    ${noindex ? '<meta name="robots" content="noindex, nofollow" />' : `<link rel="canonical" href="${safeCanonical}" />
+    <link rel="alternate" hreflang="en-CA" href="${safeCanonical}" />
+    <link rel="alternate" hreflang="fr-CA" href="${escapeHtml(hreflangAlt)}" />
+    <link rel="alternate" hreflang="x-default" href="${safeCanonical}" />`}
+    <meta property="og:type" content="${ogType}" />
+    <meta property="og:site_name" content="Oakivo Solutions" />
+    <meta property="og:url" content="${safeCanonical}" />
+    <meta property="og:title" content="${safeTitle}" />
+    <meta property="og:description" content="${safeDesc}" />
+    <meta property="og:image" content="${safeImage}" />
+    <meta property="og:image:secure_url" content="${safeImage}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${safeTitle}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@oakivosolutions" />
+    <meta name="twitter:creator" content="@oakivosolutions" />
+    <meta name="twitter:url" content="${safeOgUrl}" />
+    <meta name="twitter:title" content="${safeTitle}" />
+    <meta name="twitter:description" content="${safeDesc}" />
+    <meta name="twitter:image" content="${safeImage}" />
+    <meta name="twitter:image:alt" content="${safeTitle}" />`;
+
+    let out = htmlTemplate;
+    out = out.replace(/<title>[\s\S]*?<\/title>/gi, '');
+    out = out.replace(/<meta[^>]*name=["']title["'][^>]*>/gi, '');
+    out = out.replace(/<meta[^>]*name=["']description["'][^>]*>/gi, '');
+    out = out.replace(/<link[^>]*rel=["']canonical["'][^>]*>/gi, '');
+    out = out.replace(/<link[^>]*hreflang=["'][^"']+["'][^>]*>/gi, '');
+    out = out.replace(/<meta[^>]*property=["']og:[^"']+["'][^>]*>/gi, '');
+    out = out.replace(/<meta[^>]*name=["']twitter:[^"']+["'][^>]*>/gi, '');
+    out = out.replace('</head>', `${headTags}\n  </head>`);
+
+    // Pre-hydration semantic summary inside #root (cleanly replaced by React createRoot on client mount)
+    const featuredLinks = insightsData.slice(0, 6).map(
+      (p) => `<li><a href="/insights/${escapeHtml(p.id)}">${escapeHtml(p.title)}</a></li>`
+    ).join('\n          ');
+    const csLinks = caseStudiesData.map(
+      (c) => `<li><a href="/case-studies/${escapeHtml(c.id)}">${escapeHtml(c.client)}: ${escapeHtml(c.title)}</a></li>`
+    ).join('\n          ');
+
+    const semanticShell = `<div id="root">
+      <div style="max-width:960px;margin:0 auto;padding:48px 24px;color:#e2e8f0;font-family:sans-serif;">
+        <header>
+          <nav aria-label="Primary Navigation">
+            <a href="/">Oakivo Solutions</a> | <a href="/services">Services</a> | <a href="/case-studies">Case Studies</a> | <a href="/insights">Insights</a> | <a href="/compliance-matrix">Compliance Matrix</a> | <a href="/compliance-grader">Compliance Grader</a> | <a href="/booking">Book Discovery Call</a>
+          </nav>
+        </header>
+        <main>
+          <h1>${escapeHtml(h1)}</h1>
+          <p>${escapeHtml(summaryCopy)}</p>
+          <section aria-label="Trending Engineering Briefings">
+            <h2>Engineering Insights &amp; Research</h2>
+            <ul>${featuredLinks}</ul>
+          </section>
+          <section aria-label="Verified Canadian Case Studies">
+            <h2>Enterprise Case Studies</h2>
+            <ul>${csLinks}</ul>
+          </section>
+        </main>
+        <footer>
+          <p>Oakivo Solutions Inc. · Dieppe, New Brunswick, Canada · <a href="/rss.xml">RSS Feed</a> · <a href="/feed.json">JSON Feed</a> · <a href="/sitemap.xml">Sitemap</a></p>
+        </footer>
+      </div>
+    </div>`;
+
+    out = out.replace(/<div id="root"><\/div>/i, semanticShell);
+    return out;
+  };
+
   // Vite middleware for development vs static serving in production
   if (process.env.NODE_ENV !== 'production') {
-    // In development mode, check route validity for non-asset GET/HEAD requests
+    const { createServer: createViteServer } = await import('vite');
+    const vite = await createViteServer({
+      server: { middlewareMode: true },
+      appType: 'spa',
+    });
+
     app.use((req, res, next) => {
       if (
         (req.method !== 'GET' && req.method !== 'HEAD') ||
@@ -2070,142 +2277,44 @@ ${sitemapUrls}
         }).send('404 Not Found');
       }
 
+      const indexHtmlPath = path.join(process.cwd(), 'index.html');
+      if (fs.existsSync(indexHtmlPath)) {
+        const rawHost = (req.headers['x-forwarded-host'] as string) || req.get('host') || 'www.oakivo.com';
+        const host = /^[a-zA-Z0-9.\-:]+$/.test(rawHost) ? rawHost : 'www.oakivo.com';
+        const proto = req.headers['x-forwarded-proto'] === 'http' ? 'http' : 'https';
+        const origin = `${proto}://${host}`;
+        const rawHtml = fs.readFileSync(indexHtmlPath, 'utf-8');
+        const seoHtml = injectRouteSeoAndShell(rawHtml, req.path, origin);
+        vite.transformIndexHtml(req.originalUrl, seoHtml)
+          .then((transformed) => {
+            res.status(200).set({
+              'Content-Type': 'text/html; charset=utf-8',
+              'Cache-Control': 'public, max-age=60, stale-while-revalidate=300'
+            }).send(transformed);
+          })
+          .catch((e) => {
+            vite.ssrFixStacktrace(e);
+            next(e);
+          });
+        return;
+      }
+
       next();
     });
 
-    const { createServer: createViteServer } = await import('vite');
-    const vite = await createViteServer({
-      server: { middlewareMode: true },
-      appType: 'spa',
-    });
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), 'dist');
-    app.use(express.static(distPath));
+    app.use(express.static(distPath, { index: false }));
 
-    // Dynamic OG meta tags for social crawlers on insights routes
-    app.get('/insights/:id', (req, res, next) => {
-      const insightId = req.params.id;
-      const post = insightsData.find((p: any) => p.id === insightId);
-      const indexPath = path.join(distPath, 'index.html');
-      if (post && fs.existsSync(indexPath)) {
-        let html = fs.readFileSync(indexPath, 'utf-8');
-        const rawHost = (req.headers['x-forwarded-host'] as string) || req.get('host') || 'www.oakivo.com';
-        // Validate host against strict RFC hostname characters to eliminate Host Header Injection
-        const host = /^[a-zA-Z0-9.\-:]+$/.test(rawHost) ? rawHost : 'www.oakivo.com';
-        const proto = req.headers['x-forwarded-proto'] === 'http' ? 'http' : 'https';
-        const origin = `${proto}://${host}`;
-        const title = escapeHtml(`${post.title} | Oakivo DevSecOps Insights`);
-        const description = escapeHtml(post.excerpt || 'Read the latest DevSecOps and cloud security insights from Oakivo Solutions in Atlantic Canada.');
-        
-        let image = post.coverImage || '/og-image.png';
-        if (!image.startsWith('http://') && !image.startsWith('https://')) {
-          // Absolute URL is strictly required by LinkedIn, Facebook, Twitter, Slack, and WhatsApp
-          image = `${origin}${image.startsWith('/') ? '' : '/'}${image}`;
-        }
-        const safeImage = escapeHtml(image);
-        const safeUrl = escapeHtml(`${origin}/insights/${post.id}`);
-
-        const ogTags = `
-          <title>${title}</title>
-          <meta name="title" content="${title}" />
-          <meta name="description" content="${description}" />
-          <meta name="author" content="Oakivo Solutions Inc." />
-          <meta property="og:type" content="article" />
-          <meta property="og:site_name" content="Oakivo Solutions Inc." />
-          <meta property="og:url" content="${safeUrl}" />
-          <meta property="og:title" content="${title}" />
-          <meta property="og:description" content="${description}" />
-          <meta property="og:image" content="${safeImage}" />
-          <meta property="og:image:secure_url" content="${safeImage}" />
-          <meta property="og:image:width" content="1200" />
-          <meta property="og:image:height" content="630" />
-          <meta property="og:image:alt" content="${title}" />
-          <meta name="twitter:card" content="summary_large_image" />
-          <meta name="twitter:site" content="@oakivosolutions" />
-          <meta name="twitter:creator" content="@oakivosolutions" />
-          <meta name="twitter:url" content="${safeUrl}" />
-          <meta name="twitter:title" content="${title}" />
-          <meta name="twitter:description" content="${description}" />
-          <meta name="twitter:image" content="${safeImage}" />
-          <meta name="twitter:image:alt" content="${title}" />`;
-
-        html = html.replace(/<meta property="og:.*?>/gi, '');
-        html = html.replace(/<meta name="twitter:.*?>/gi, '');
-        html = html.replace(/<title>.*?<\/title>/i, '');
-        html = html.replace('</head>', `${ogTags}\n</head>`);
-        return res.status(200).set({
-          'Content-Type': 'text/html',
-          'Cache-Control': 'no-cache, no-store, must-revalidate, max-age=0',
-          'Pragma': 'no-cache',
-          'Expires': '0'
-        }).send(html);
-      }
-      next();
-    });
-
-    // Dynamic OG meta tags for social crawlers on Compliance Readiness Grader
-    app.get(['/compliance-grader', '/compliance-readiness-grader'], (req, res, next) => {
-      const indexPath = path.join(distPath, 'index.html');
-      if (fs.existsSync(indexPath)) {
-        let html = fs.readFileSync(indexPath, 'utf-8');
-        const rawHost = (req.headers['x-forwarded-host'] as string) || req.get('host') || 'www.oakivo.com';
-        const host = /^[a-zA-Z0-9.\-:]+$/.test(rawHost) ? rawHost : 'www.oakivo.com';
-        const proto = req.headers['x-forwarded-proto'] === 'http' ? 'http' : 'https';
-        const origin = `${proto}://${host}`;
-        const title = escapeHtml('Regulatory Compliance Readiness Grader | Oakivo Solutions');
-        const description = escapeHtml('Benchmark your cloud security against Bill C-26, OSFI B-13, SOC 2 Type II, PIPEDA / Law 25, and ISO 27001. Instant multi-standard compliance scoring and executive gap analysis.');
-        const safeImage = escapeHtml(`${origin}/images/compliance-grader-hero.jpg`);
-        const safeUrl = escapeHtml(`${origin}/compliance-grader`);
-
-        const ogTags = `
-          <title>${title}</title>
-          <meta name="title" content="${title}" />
-          <meta name="description" content="${description}" />
-          <meta name="author" content="Oakivo Solutions Inc." />
-          <meta property="og:type" content="website" />
-          <meta property="og:site_name" content="Oakivo Solutions" />
-          <meta property="og:url" content="${safeUrl}" />
-          <meta property="og:title" content="${title}" />
-          <meta property="og:description" content="${description}" />
-          <meta property="og:image" content="${safeImage}" />
-          <meta property="og:image:secure_url" content="${safeImage}" />
-          <meta property="og:image:width" content="1200" />
-          <meta property="og:image:height" content="630" />
-          <meta property="og:image:alt" content="${title}" />
-          <meta name="twitter:card" content="summary_large_image" />
-          <meta name="twitter:site" content="@oakivosolutions" />
-          <meta name="twitter:creator" content="@oakivosolutions" />
-          <meta name="twitter:url" content="${safeUrl}" />
-          <meta name="twitter:title" content="${title}" />
-          <meta name="twitter:description" content="${description}" />
-          <meta name="twitter:image" content="${safeImage}" />
-          <meta name="twitter:image:alt" content="${title}" />`;
-
-        html = html.replace(/<meta property="og:.*?>/gi, '');
-        html = html.replace(/<meta name="twitter:.*?>/gi, '');
-        html = html.replace(/<title>.*?<\/title>/i, '');
-        html = html.replace('</head>', `${ogTags}\n</head>`);
-        return res.status(200).set({
-          'Content-Type': 'text/html',
-          'Cache-Control': 'no-cache, no-store, must-revalidate, max-age=0',
-          'Pragma': 'no-cache',
-          'Expires': '0'
-        }).send(html);
-      }
-      next();
-    });
-
-    // Catch-all SPA fallback with strict HTTP status code routing to eliminate Soft 404s
+    // Catch-all SPA fallback with per-route SEO head + HTTP status code enforcement
     app.get('*all', (req, res) => {
       const routeCheck = validateRoute(req.path);
 
-      // Handle 301 Permanent Redirects for aliases and legacy URLs
       if (routeCheck.redirectUrl) {
         return res.redirect(301, routeCheck.redirectUrl);
       }
 
-      // Handle Invalid / Non-existent routes -> Return true HTTP 404 Status with noindex
       if (!routeCheck.valid || routeCheck.statusCode === 404) {
         const notFoundPath = path.join(distPath, '404.html');
         if (fs.existsSync(notFoundPath)) {
@@ -2237,13 +2346,23 @@ ${sitemapUrls}
         }).send('404 Not Found');
       }
 
-      // Valid route -> HTTP 200 OK with SPA index.html
       const indexPath = path.join(distPath, 'index.html');
       if (fs.existsSync(indexPath)) {
-        res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate, max-age=0');
-        res.setHeader('Pragma', 'no-cache');
-        res.setHeader('Expires', '0');
-        res.sendFile(indexPath);
+        const rawHost = (req.headers['x-forwarded-host'] as string) || req.get('host') || 'www.oakivo.com';
+        const host = /^[a-zA-Z0-9.\-:]+$/.test(rawHost) ? rawHost : 'www.oakivo.com';
+        const proto = req.headers['x-forwarded-proto'] === 'http' ? 'http' : 'https';
+        const origin = `${proto}://${host}`;
+        const rawHtml = fs.readFileSync(indexPath, 'utf-8');
+        const seoHtml = injectRouteSeoAndShell(rawHtml, req.path, origin);
+        const isPrivatePortal = req.path.startsWith('/admin-portal') || req.path.startsWith('/client-portal-demo');
+
+        return res.status(200).set({
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': isPrivatePortal
+            ? 'no-cache, no-store, must-revalidate, max-age=0'
+            : 'public, max-age=300, stale-while-revalidate=3600',
+          ...(isPrivatePortal ? { 'X-Robots-Tag': 'noindex, nofollow' } : {})
+        }).send(seoHtml);
       } else {
         res.status(404).send('Application build not found. Please run build.');
       }

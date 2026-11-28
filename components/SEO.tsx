@@ -100,7 +100,7 @@ const SEO: React.FC<SEOProps> = ({
     },
     'potentialAction': {
       '@type': 'SearchAction',
-      'target': `${siteUrl}/?s={search_term_string}`,
+      'target': `${siteUrl}/insights?q={search_term_string}`,
       'query-input': 'required name=search_term_string'
     }
   };

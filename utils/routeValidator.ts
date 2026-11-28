@@ -1,4 +1,5 @@
 import { insightsData } from '../content/insights';
+import { caseStudiesData } from '../content/caseStudies';
 import { CANADIAN_CITY_SLUGS } from './localBusinessSchema';
 
 export interface RouteCheckResult {
@@ -130,6 +131,17 @@ export function validateRoute(rawPath: string): RouteCheckResult {
   // 3. Static routes
   if (VALID_STATIC_ROUTES.has(normalizedPath)) {
     return { valid: true, statusCode: 200 };
+  }
+
+  // 3b. Dynamic Case Studies: /case-studies/:id
+  const caseStudiesMatch = normalizedPath.match(/^\/case-studies\/([^/]+)$/);
+  if (caseStudiesMatch) {
+    const slug = decodeURIComponent(caseStudiesMatch[1]).trim().toLowerCase();
+    const exists = caseStudiesData.some(c => c.id.toLowerCase() === slug);
+    if (exists) {
+      return { valid: true, statusCode: 200 };
+    }
+    return { valid: false, statusCode: 404 };
   }
 
   // 4. Dynamic Insights: /insights/:id

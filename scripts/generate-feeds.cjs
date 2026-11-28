@@ -1,71 +1,141 @@
 const fs = require('fs');
 const path = require('path');
+const vm = require('vm');
+const esbuild = require('esbuild');
 
-// Extract insights directly from content/insights.ts
-const insightsFile = fs.readFileSync(path.join(__dirname, '..', 'content', 'insights.ts'), 'utf8');
-
-// Regex extraction for each insight item
-const insightBlocks = insightsFile.split(/\{\s*id:\s*['"]/g).slice(1);
-
-const insights = insightBlocks.map(block => {
-  const idMatch = block.match(/^([^'"]+)['"]/);
-  const titleMatch = block.match(/title:\s*(["'`])([\s\S]*?)\1\s*,/);
-  const excerptMatch = block.match(/excerpt:\s*(["'`])([\s\S]*?)\1\s*,/);
-  const authorMatch = block.match(/author:\s*(["'`])([\s\S]*?)\1\s*,/);
-  const dateMatch = block.match(/date:\s*(["'`])([\s\S]*?)\1\s*,/);
-  const categoryMatch = block.match(/category:\s*(["'`])([\s\S]*?)\1\s*,/);
-  const readTimeMatch = block.match(/readTime:\s*(["'`])([\s\S]*?)\1\s*,/);
-  const coverImageMatch = block.match(/coverImage:\s*(["'`])([\s\S]*?)\1\s*,/);
-
-  return {
-    id: idMatch ? idMatch[1] : '',
-    title: titleMatch ? titleMatch[2].trim() : '',
-    excerpt: excerptMatch ? excerptMatch[2].trim() : '',
-    author: authorMatch ? authorMatch[2].trim() : 'Oakivo Research Group',
-    date: dateMatch ? dateMatch[2].trim() : '2026-09-16',
-    category: categoryMatch ? categoryMatch[2].trim() : 'DevSecOps',
-    readTime: readTimeMatch ? readTimeMatch[2].trim() : '8 min read',
-    coverImage: coverImageMatch ? coverImageMatch[2].trim() : 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1200'
-  };
-}).filter(i => i.id && i.title);
-
-console.log(`Extracted ${insights.length} insight articles for RSS and Sitemap.`);
-
+const rootDir = path.join(__dirname, '..');
+const publicDir = path.join(rootDir, 'public');
 const siteUrl = 'https://www.oakivo.com';
 
-// 1. Generate RSS XML Feed Helper
-const buildRssXml = (selfFileName) => {
-  let rssItemsXml = '';
-  insights.forEach(post => {
-    const postUrl = `${siteUrl}/insights/${post.id}`;
-    const fullImageUrl = post.coverImage.startsWith('http')
-      ? post.coverImage
-      : `${siteUrl}${post.coverImage.startsWith('/') ? '' : '/'}${post.coverImage}`;
-    const mimeType = fullImageUrl.toLowerCase().endsWith('.png')
-      ? 'image/png'
-      : fullImageUrl.toLowerCase().endsWith('.webp')
-      ? 'image/webp'
-      : 'image/jpeg';
-
-    let pubDateStr;
-    try {
-      pubDateStr = new Date(post.date).toUTCString();
-    } catch {
-      pubDateStr = new Date().toUTCString();
-    }
-
-    rssItemsXml += `
-    <item>
-      <title><![CDATA[${post.title}]]></title>
-      <link>${postUrl}</link>
-      <guid isPermaLink="true">${postUrl}</guid>
-      <pubDate>${pubDateStr}</pubDate>
-      <author><![CDATA[${post.author}]]></author>
-      <description><![CDATA[${post.excerpt}]]></description>
-      <category><![CDATA[${post.category}]]></category>
-      <enclosure url="${fullImageUrl.replace(/&/g, '&amp;')}" type="${mimeType}" length="0" />
-    </item>`;
+function loadTsExports(relativePath) {
+  const fullPath = path.join(rootDir, relativePath);
+  const compiled = esbuild.buildSync({
+    entryPoints: [fullPath],
+    bundle: false,
+    platform: 'node',
+    format: 'cjs',
+    write: false,
+    loader: { '.ts': 'ts' }
   });
+  const code = compiled.outputFiles[0].text;
+  const moduleObj = { exports: {} };
+  const sandbox = {
+    module: moduleObj,
+    exports: moduleObj.exports,
+    require,
+    console
+  };
+  vm.runInNewContext(code, sandbox, { filename: fullPath });
+  return sandbox.module.exports;
+}
+
+const { insightsData = [] } = loadTsExports('content/insights.ts');
+const { caseStudiesData = [] } = loadTsExports('content/caseStudies.ts');
+
+const escapeCdata = (str = '') => String(str).replace(/]]>/g, ']]&gt;');
+const resolveImageUrl = (img) => {
+  const src = img || '/og-image.png';
+  if (src.startsWith('http://') || src.startsWith('https://')) return src;
+  return `${siteUrl}${src.startsWith('/') ? '' : '/'}${src}`;
+};
+const getImageMimeType = (url) => {
+  const lower = url.toLowerCase();
+  if (lower.endsWith('.png')) return 'image/png';
+  if (lower.endsWith('.webp')) return 'image/webp';
+  return 'image/jpeg';
+};
+
+// Normalize Insights into unified feed entries
+const insightFeedItems = insightsData
+  .filter((post) => post && post.id && post.title)
+  .map((post) => ({
+    kind: 'insight',
+    id: post.id,
+    url: `${siteUrl}/insights/${post.id}`,
+    title: post.title.trim(),
+    excerpt: (post.excerpt || '').trim(),
+    content: (post.content || post.excerpt || '').trim(),
+    author: (post.author || 'Oakivo Research Group').trim(),
+    date: post.date || '2026-10-01',
+    categories: [post.category || 'Engineering Insights'].filter(Boolean),
+    coverImage: resolveImageUrl(post.coverImage)
+  }));
+
+// Normalize Case Studies into unified feed entries
+const caseStudyFeedItems = caseStudiesData
+  .filter((cs) => cs && cs.id && cs.title)
+  .map((cs) => {
+    const metricsSummary = Array.isArray(cs.results)
+      ? cs.results.map((r) => `${r.metric} (${r.label})`).join(' · ')
+      : '';
+    const summary = `${cs.challenge} Key results: ${metricsSummary}.`;
+    const richBody = [
+      `Client: ${cs.client} (${cs.location}) | Sector: ${cs.industry}`,
+      `Challenge: ${cs.challenge}`,
+      `Architecture & Solution: ${cs.solution}`,
+      metricsSummary ? `Verified Outcomes: ${metricsSummary}` : '',
+      cs.testimonial?.quote
+        ? `Client Endorsement: "${cs.testimonial.quote}" — ${cs.testimonial.author}, ${cs.testimonial.role}`
+        : ''
+    ]
+      .filter(Boolean)
+      .join('\n\n');
+
+    return {
+      kind: 'case-study',
+      id: cs.id,
+      url: `${siteUrl}/case-studies/${cs.id}`,
+      title: `Case Study — ${cs.client}: ${cs.title}`,
+      excerpt: summary,
+      content: richBody,
+      author: 'Oakivo Applied Systems Practice',
+      date: cs.date || '2026-10-01',
+      categories: ['Case Study', cs.industry, cs.location].filter(Boolean),
+      coverImage: resolveImageUrl(cs.coverImage)
+    };
+  });
+
+// Combine and sort newest-first
+const allFeedItems = [...insightFeedItems, ...caseStudyFeedItems].sort((a, b) => {
+  const timeA = Date.parse(a.date) || 0;
+  const timeB = Date.parse(b.date) || 0;
+  return timeB - timeA;
+});
+
+console.log(
+  `Indexed ${insightFeedItems.length} insight articles and ${caseStudyFeedItems.length} case studies (${allFeedItems.length} total feed items).`
+);
+
+// 1. Build RSS 2.0 XML
+const buildRssXml = (selfFileName) => {
+  const rssItemsXml = allFeedItems
+    .map((item) => {
+      let pubDateStr;
+      try {
+        pubDateStr = new Date(item.date).toUTCString();
+      } catch {
+        pubDateStr = new Date().toUTCString();
+      }
+      const mimeType = getImageMimeType(item.coverImage);
+      const categoryXml = item.categories
+        .map((cat) => `<category><![CDATA[${escapeCdata(cat)}]]></category>`)
+        .join('\n      ');
+
+      return `
+    <item>
+      <title><![CDATA[${escapeCdata(item.title)}]]></title>
+      <link>${item.url}</link>
+      <guid isPermaLink="true">${item.url}</guid>
+      <pubDate>${pubDateStr}</pubDate>
+      <author>hello@oakivo.com (${escapeCdata(item.author)})</author>
+      <dc:creator><![CDATA[${escapeCdata(item.author)}]]></dc:creator>
+      <description><![CDATA[${escapeCdata(item.excerpt)}]]></description>
+      <content:encoded><![CDATA[${escapeCdata(item.content)}]]></content:encoded>
+      ${categoryXml}
+      <enclosure url="${item.coverImage.replace(/&/g, '&amp;')}" type="${mimeType}" length="0" />
+    </item>`;
+    })
+    .join('');
 
   return `<?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0" 
@@ -73,9 +143,9 @@ const buildRssXml = (selfFileName) => {
   xmlns:content="http://purl.org/rss/1.0/modules/content/"
   xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
-    <title>Oakivo Insights | Modern ERP, Workflow Automation, Digital Experiences &amp; Sovereign Cloud</title>
+    <title>Oakivo Insights &amp; Case Studies | Agentic Automation, Modern ERP &amp; Sovereign Cloud</title>
     <link>${siteUrl}/insights</link>
-    <description>Executive research on agentic commerce, modern ERP architectures, quote-to-cash workflow automations, bespoke digital experiences, Canadian healthcare data sovereignty, and cloud security by Oakivo Solutions.</description>
+    <description>Executive research briefings and verified Canadian case studies on agentic AI workflow governance, modern ERP architectures, digital experiences, Quebec Law 25, PIPEDA, and sovereign cloud security by Oakivo Solutions.</description>
     <language>en-ca</language>
     <copyright>Copyright ${new Date().getFullYear()} Oakivo Solutions Inc. All rights reserved.</copyright>
     <managingEditor>hello@oakivo.com (Oakivo Editorial Team)</managingEditor>
@@ -86,47 +156,43 @@ const buildRssXml = (selfFileName) => {
 </rss>`;
 };
 
-// Write public/rss.xml, public/feed.xml, and public/feed.json
-const publicDir = path.join(__dirname, '..', 'public');
 fs.writeFileSync(path.join(publicDir, 'rss.xml'), buildRssXml('rss.xml').trim(), 'utf8');
 fs.writeFileSync(path.join(publicDir, 'feed.xml'), buildRssXml('feed.xml').trim(), 'utf8');
 
+// 2. Build JSON Feed 1.1
 const jsonFeed = {
   version: 'https://jsonfeed.org/version/1.1',
-  title: 'Oakivo Insights | Modern ERP, Workflow Automation, Digital Experiences & Sovereign Cloud',
+  title: 'Oakivo Insights & Case Studies | Agentic Automation, Modern ERP & Sovereign Cloud',
   home_page_url: `${siteUrl}/insights`,
   feed_url: `${siteUrl}/feed.json`,
-  description: 'Executive research on modern ERP architectures, quote-to-cash workflow automations, bespoke digital experiences, Quebec Law 25, and sovereign cloud security by Oakivo Solutions.',
+  description: 'Executive research briefings and verified Canadian case studies on agentic AI workflow governance, modern ERP, digital experiences, Quebec Law 25, and sovereign cloud security by Oakivo Solutions.',
   language: 'en-CA',
   authors: [{ name: 'Oakivo Editorial Team', url: `${siteUrl}/about` }],
-  items: insights.map(post => {
-    const postUrl = `${siteUrl}/insights/${post.id}`;
-    const fullImageUrl = post.coverImage.startsWith('http')
-      ? post.coverImage
-      : `${siteUrl}${post.coverImage.startsWith('/') ? '' : '/'}${post.coverImage}`;
+  items: allFeedItems.map((item) => {
     let isoDate;
     try {
-      isoDate = new Date(post.date).toISOString();
+      isoDate = new Date(item.date).toISOString();
     } catch {
       isoDate = new Date().toISOString();
     }
     return {
-      id: postUrl,
-      url: postUrl,
-      title: post.title,
-      summary: post.excerpt,
-      content_text: post.excerpt,
-      image: fullImageUrl,
+      id: item.url,
+      url: item.url,
+      title: item.title,
+      summary: item.excerpt,
+      content_text: item.content,
+      image: item.coverImage,
       date_published: isoDate,
-      authors: [{ name: post.author || 'Oakivo Research Group' }],
-      tags: [post.category]
+      authors: [{ name: item.author }],
+      tags: item.categories
     };
   })
 };
+
 fs.writeFileSync(path.join(publicDir, 'feed.json'), JSON.stringify(jsonFeed, null, 2), 'utf8');
 console.log('Successfully written public/rss.xml, public/feed.xml, and public/feed.json');
 
-// 2. Generate Comprehensive Sitemap XML (Only Canonical, Indexable URLs - No Aliases)
+// 3. Generate Comprehensive Sitemap XML (Canonical, Indexable URLs Only)
 const coreRoutes = [
   { path: '/', priority: '1.0', changefreq: 'daily' },
   { path: '/services', priority: '0.9', changefreq: 'daily' },
@@ -146,7 +212,6 @@ const coreRoutes = [
   { path: '/insights', priority: '0.9', changefreq: 'daily' }
 ];
 
-// Dynamic Solution Detail Pages
 const solutions = [
   'cloud-security',
   'devsecops-automation',
@@ -159,11 +224,10 @@ const solutions = [
   'custom-report-automation',
   'creative-web-design'
 ];
-solutions.forEach(slug => {
+solutions.forEach((slug) => {
   coreRoutes.push({ path: `/solutions/${slug}`, priority: '0.85', changefreq: 'weekly' });
 });
 
-// Provincial Hubs & Hyper-Local Canadian Cities
 const locations = [
   'new-brunswick',
   'nova-scotia',
@@ -173,7 +237,6 @@ const locations = [
   'alberta',
   'ontario',
   'british-columbia',
-  // Individual Canadian City LocalBusiness Pages
   'moncton',
   'dieppe',
   'fredericton',
@@ -195,22 +258,20 @@ const locations = [
   'edmonton',
   'vancouver'
 ];
-locations.forEach(slug => {
+locations.forEach((slug) => {
   coreRoutes.push({ path: `/locations/${slug}`, priority: '0.85', changefreq: 'weekly' });
 });
 
-// Compliance Frameworks & Cloud Providers
 const frameworks = ['bill-c26', 'pipeda', 'law-25', 'soc2', 'iso27001', 'hipaa', 'pci-dss', 'gdpr', 'fedramp', 'cjis'];
 const providers = ['aws', 'azure', 'gcp', 'kubernetes'];
 
-frameworks.forEach(fw => {
+frameworks.forEach((fw) => {
   coreRoutes.push({ path: `/compliance/${fw}`, priority: '0.9', changefreq: 'weekly' });
-  providers.forEach(prov => {
+  providers.forEach((prov) => {
     coreRoutes.push({ path: `/compliance/${fw}-on-${prov}`, priority: '0.85', changefreq: 'weekly' });
   });
 });
 
-// Special Canadian & Quebec Compliance Intent Pages
 coreRoutes.push({ path: '/compliance/bill-c26-critical-cyber-systems', priority: '0.9', changefreq: 'weekly' });
 coreRoutes.push({ path: '/compliance/pipeda-canadian-data-sovereignty', priority: '0.9', changefreq: 'weekly' });
 coreRoutes.push({ path: '/compliance/soc2-audit-readiness-canada', priority: '0.9', changefreq: 'weekly' });
@@ -223,7 +284,7 @@ const today = new Date().toISOString().split('T')[0];
 let sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`;
 
-coreRoutes.forEach(r => {
+coreRoutes.forEach((r) => {
   sitemapXml += `
   <url>
     <loc>${siteUrl}${r.path}</loc>
@@ -233,11 +294,21 @@ coreRoutes.forEach(r => {
   </url>`;
 });
 
-insights.forEach(post => {
+insightFeedItems.forEach((post) => {
   sitemapXml += `
   <url>
-    <loc>${siteUrl}/insights/${post.id}</loc>
+    <loc>${post.url}</loc>
     <lastmod>${post.date || today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>`;
+});
+
+caseStudyFeedItems.forEach((cs) => {
+  sitemapXml += `
+  <url>
+    <loc>${cs.url}</loc>
+    <lastmod>${cs.date || today}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>`;
