@@ -81,24 +81,24 @@ export const translations: Record<Language, Record<string, any>> = {
       point3_title: "Compliance & Security Anxiety",
       point3_desc: "Enterprise clients, cyber insurers, and regulators require strict SOC 2, PIPEDA, and Law 25 compliance—terrifying business owners who fear endless paperwork.",
       point3_solution: "We engineer continuous compliance guardrails and Canadian cloud sovereignty directly into your workflows, making audits effortless and automatic.",
-      point3_stat: "Continuous audit readiness & zero compliance panic"
+      point3_stat: "Continuous audit readiness without last-minute scrambles"
     },
     arsenal: {
       badge: "The 4 Core Growth Pillars",
       title_main: "Digital Velocity. ",
       title_accent: "Built with Enterprise Rigor.",
-      subtitle: "Four modular pillars designed to modernize your operations, automate repetitive toil, accelerate revenue, and guarantee total peace of mind.",
+      subtitle: "Four modular pillars designed to modernize your operations, automate repetitive toil, design digital experiences, and protect your data.",
       pillar1_title: "Odoo ERP & Digital Transformation",
       pillar1_headline: "Replace Disjointed Systems with One Unified Business Engine.",
       pillar1_desc: "Outgrown your spreadsheets or legacy software? We deliver tailored Odoo ERP implementations (CRM, sales, inventory, accounting, and dispatch) customized to your exact operations without multi-million dollar bloat.",
       pillar1_feature1: "Custom Odoo ERP implementation, migration & module development.",
-      pillar1_feature2: "Seamless integration with Canadian banks, shipping APIs, and payment gateways.",
+      pillar1_feature2: "Direct integration with Canadian banks, shipping APIs, and payment gateways.",
       pillar1_feature3: "Direct founder guidance, team training, and zero daily operational downtime.",
       pillar1_tag: "Odoo ERP / Digital Transformation",
 
       pillar2_title: "Workflow & Revenue Automation",
-      pillar2_headline: "Turn Manual Hand-Offs into Hands-Free Revenue Boosters.",
-      pillar2_desc: "Eliminate manual double-entry, billing delays, and lost orders. We build deterministic, self-healing automated workflows that sync sales, orders, invoices, and dispatch across your entire stack.",
+      pillar2_headline: "Turn Manual Hand-Offs into Reliable Automated Pipelines.",
+      pillar2_desc: "Eliminate manual double-entry, billing delays, and lost orders. We build deterministic automated workflows that sync sales, orders, invoices, and dispatch across your entire stack.",
       pillar2_feature1: "Automated quote-to-cash and instant invoice reconciliation pipelines.",
       pillar2_feature2: "Real-time inventory synchronization across warehouses and sales channels.",
       pillar2_feature3: "Automated dispatch logging and instant client status notifications.",
@@ -136,7 +136,7 @@ export const translations: Record<Language, Record<string, any>> = {
       step3_num: "3",
       step3_title: "Step 3: Launch, Team Training & Local Support",
       step3_time: "Ongoing",
-      step3_desc: "We train your staff, execute seamless cutovers, and provide direct, senior bilingual support in Atlantic Standard Time. As your business grows, your systems scale smoothly alongside you."
+      step3_desc: "We train your staff, execute smooth cutovers, and provide direct, senior bilingual support in Atlantic Standard Time. As your business grows, your systems scale cleanly alongside you."
     },
     local_wedge: {
       badge: "The Atlantic Canada Boutique Advantage",
@@ -150,7 +150,7 @@ export const translations: Record<Language, Record<string, any>> = {
       title_main: "Engineered for Resilience. ",
       title_accent: "Proven in Production.",
       metric1_val: "0 Min",
-      metric1_title: "Audit Preparation Panic",
+      metric1_title: "Audit Prep Scramble",
       metric1_desc: "Continuous automated compliance evidence generation replaces chaotic manual spreadsheet gathering for SOC 2 and PIPEDA.",
       metric2_val: "2x",
       metric2_title: "Faster Safe Deployments",
@@ -181,7 +181,7 @@ export const translations: Record<Language, Record<string, any>> = {
       capabilities_headline: "What We Help You Solve",
       cap1_title: "Modern ERP & Unified Operations",
       cap1_body: "Bring your sales, inventory, accounting, and dispatch into one clean system so your team never has to re-type data across five spreadsheets again.",
-      cap2_title: "Hands-Free Workflow & Billing Automation",
+      cap2_title: "Automated Workflow & Billing",
       cap2_body: "Connect your tools so approved quotes instantly trigger invoices, sync warehouse stock, and reconcile bank payments without manual busywork.",
       cap3_title: "Digital Experiences & Brand Presence",
       cap3_body: "Stand out with a blazing-fast, custom-crafted digital experience that builds immediate credibility and turns casual visitors into qualified inquiries.",
@@ -230,7 +230,7 @@ export const translations: Record<Language, Record<string, any>> = {
       callout_title: "Ready to automate workflows and modernize your operations?",
       callout_desc: "Schedule a 30-minute discovery session with our senior team in Dieppe. We'll identify your highest-impact automation bottlenecks and outline a practical growth blueprint.",
       callout_btn: "Schedule 30-Minute Discovery Session",
-      brand_desc: "Oakivo Solutions Inc. is a high-touch digital transformation, Odoo ERP, workflow automation, and cloud engineering partner based in Dieppe, New Brunswick - empowering businesses across Atlantic Canada.",
+      brand_desc: "Oakivo Solutions Inc. is a senior digital transformation, Odoo ERP, workflow automation, and cloud engineering partner based in Dieppe, New Brunswick—serving businesses across Atlantic Canada.",
       badge_title: "Dieppe, NB & Atlantic Canada",
       badge_desc: "Bilingual, senior-level engineering and ERP implementation for organizations across New Brunswick, Nova Scotia, PEI, and Newfoundland.",
       focus_tag: "Atlantic Canada Digital Partner",
@@ -281,7 +281,7 @@ export const translations: Record<Language, Record<string, any>> = {
         { title: "Odoo ERP & Digital Transformation", desc: "Replace disconnected spreadsheets and legacy software with a unified Odoo ERP for CRM, sales, inventory, invoicing, and dispatch.", insight: "Single source of truth with up to 60% less administrative overhead.", magnet: "erp" },
         { title: "Workflow & Revenue Automation", desc: "Automate quote-to-cash handoffs, instant invoice reconciliation, and inventory sync to plug revenue leaks.", insight: "Accelerated cash flow and zero double-entry errors.", magnet: "automation" },
         { title: "Cloud Architecture & DevOps", desc: "Scalable AWS and Azure infrastructure with automated CI/CD deployment pipelines and Canadian data sovereignty.", insight: "2x faster release velocity with 99.99% cloud uptime.", magnet: "devsecops" },
-        { title: "Painless Compliance & Security", desc: "Continuous automated compliance evidence for SOC 2, PIPEDA, and Law 25 without distracting your core business.", insight: "24/7 continuous audit proof with zero pre-audit panic.", magnet: "cspm" }
+        { title: "Painless Compliance & Security", desc: "Continuous automated compliance evidence for SOC 2, PIPEDA, and Law 25 without distracting your core business.", insight: "24/7 continuous audit proof without pre-audit scrambles.", magnet: "cspm" }
       ],
       cta_title: "Ready to eliminate bottlenecks and automate your growth?",
       cta_text: "Connect with our founders and senior engineers for a 30-minute discovery review of your business operations.",
@@ -394,16 +394,16 @@ export const translations: Record<Language, Record<string, any>> = {
         num: "03",
         name: "Continuous Managed DevSecOps & SRE Oversight",
         duration: "Ongoing",
-        short_desc: "Continuous automated compliance monitoring, autonomous SRE self-healing runbooks, and direct AST support.",
+        short_desc: "Continuous automated compliance monitoring, automated SRE runbooks, and direct AST engineering support.",
         deliverables_title: "Key Deliverables & Artifacts:",
         deliverables: [
           "24/7/365 Continuous Cloud Security Posture Management (CSPM)",
-          "Autonomous event-driven threat isolation and key rotation",
+          "Automated event-driven threat isolation and key rotation",
           "Continuous cryptographic audit evidence archives",
           "Direct AST senior DevSecOps architect support from Dieppe, NB"
         ],
-        badge: "Autonomous Defense",
-        outcome: "Audits become push-button exercises; infrastructure self-heals at machine speed."
+        badge: "Continuous Operations",
+        outcome: "Audits become straightforward reviews; infrastructure recovers automatically within seconds."
       }
     },
     careers: {
@@ -413,7 +413,7 @@ export const translations: Record<Language, Record<string, any>> = {
         { title: "Precision Engineering", desc: "We write clean, automated code that replaces manual toil with deterministic guardrails." },
         { title: "Zero Bureaucracy", desc: "No red tape or endless slide decks. We deliver functional, production-ready systems." },
         { title: "Atlantic Authority", desc: "Proudly based in Dieppe, NB, serving as the premier cybersecurity partner for our region." },
-        { title: "Continuous Learning", desc: "Mastering bleeding-edge cloud technologies, Kubernetes internals, and SRE resilience." }
+        { title: "Continuous Learning", desc: "Mastering modern cloud architectures, Kubernetes internals, and SRE resilience." }
       ],
       apply_title: "Join Our Engineering Ranks",
       apply_text: "Are you a DevSecOps engineer, cloud architect, or security automation specialist looking to do world-class work in Atlantic Canada?",
@@ -593,10 +593,10 @@ export const translations: Record<Language, Record<string, any>> = {
       cloud_f2: "Kubernetes container orchestration & autoscaling",
       cloud_f3: "99.99% uptime guarantee with automated failover",
       cloud_f4: "Fractional SRE oversight and continuous infrastructure tuning",
-      sec_title: "Ironclad Data Sovereignty. 100% PIPEDA-Compliant, Zero Breach Anxiety.",
+      sec_title: "Canadian Data Sovereignty. 100% PIPEDA-Compliant Operations.",
       sec_subtitle: "PIPEDA-Compliant Cloud Architecture & Zero-Trust Security",
       sec_desc: "Embed automated vulnerability scanning and zero-trust access directly into your deployment pipeline.",
-      sec_impact: "PIPEDA Compliance & Zero Breach Exposure",
+      sec_impact: "PIPEDA Compliance & Verified Access Controls",
       sec_f1: "Automated vulnerability scanning in CI/CD deployment pipelines",
       sec_f2: "Zero-trust access control and micro-segmentation",
       sec_f3: "100% PIPEDA & Law 25 compliance on Canadian nodes",
@@ -606,7 +606,7 @@ export const translations: Record<Language, Record<string, any>> = {
       odoo_desc: "Streamline workflows and scale efficiently with a comprehensive Odoo ERP tailored to your operational needs.",
       odoo_impact: "Operational Efficiency & Growth Scalability",
       odoo_f1: "End-to-end Odoo ERP implementation and custom module development",
-      odoo_f2: "Seamless data migration from legacy accounting and CRM systems",
+      odoo_f2: "Clean data migration from legacy accounting and CRM systems",
       odoo_f3: "Automated inventory, sales, and HR workflows",
       odoo_f4: "Built-in security hardening for enterprise data protection"
     },
@@ -630,7 +630,7 @@ export const translations: Record<Language, Record<string, any>> = {
       pipeda_title: "PIPEDA & Law 25 Canadian Data Residency",
       pipeda_desc: "Strict domestic sovereign data residency (AWS ca-central-1, Azure Canada), Customer Managed Keys (CMK), and cross-border risk isolation.",
       soc2_title: "SOC 2 Type II Continuous Audit Automation",
-      soc2_desc: "Automated Policy-as-Code evidence collection, GitOps compliance gates, and zero-panic audit readiness for Canadian SaaS enterprises."
+      soc2_desc: "Automated Policy-as-Code evidence collection, GitOps compliance gates, and continuous audit readiness for Canadian SaaS enterprises."
     }
   },
   fr: {
@@ -736,7 +736,7 @@ export const translations: Record<Language, Record<string, any>> = {
 
       pillar4_title: "Cybersécurité Canadienne & Souveraineté Cloud",
       pillar4_headline: "Protection Conforme à la LPRPDE et à la Loi 25 Québécoise.",
-      pillar4_desc: "Protégez votre entreprise contre les rançongiciels et respectez les exigences de cyber-assurance et de confidentialité canadiennes sans panique.",
+      pillar4_desc: "Protégez votre entreprise contre les rançongiciels et respectez les exigences de cyberassurance et de confidentialité canadiennes sans stress inutile.",
       pillar4_feature1: "Résidence des données garantie au Canada (AWS ca-central-1 à Montréal).",
       pillar4_feature2: "Garantie absolue d'absence d'entraînement de modèles tiers sur vos données privées.",
       pillar4_feature3: "Sauvegardes chiffrées hors site et audits de posture de cybersécurité.",
@@ -772,7 +772,7 @@ export const translations: Record<Language, Record<string, any>> = {
       title_main: "Conçu pour la Résilience. ",
       title_accent: "Prouvé en Production.",
       metric1_val: "0 Min",
-      metric1_title: "De Panique Avant les Audits",
+      metric1_title: "De Préparation Manuelle en Urgence",
       metric1_desc: "La collecte continue et automatisée des preuves de conformité remplace la recherche manuelle chaotique dans les tableurs pour SOC 2 et LPRPDE.",
       metric2_val: "2x",
       metric2_title: "Déploiements Sécurisés Plus Rapides",
@@ -796,7 +796,7 @@ export const translations: Record<Language, Record<string, any>> = {
       security3_desc: "Architecturé rigoureusement dans les régions infonuagiques souveraines canadiennes (AWS ca-central-1, Azure Canada Central)."
     },
     landing: {
-      hero_headline: "Opérations Ultra-Fluides et Infonuagique Résiliente Ancrées dans la Souveraineté Canadienne.",
+      hero_headline: "Opérations Fiables et Infonuagique Résiliente Ancrées dans la Souveraineté Canadienne.",
       hero_subheadline: "Responsabilité directe des fondateurs seniors. Ingénierie 100% bilingue (FR/EN) à l'Heure de l'Atlantique. Zéro lourdeur de cabinet conseil.",
       strategic_headline: "Pourquoi Choisir un Atelier Dédié Plutôt qu'une Méga-Agence",
       strategic_body: "Les entreprises d'ici méritent mieux que de gros cabinets aux honoraires exorbitants ou de simples dépanneurs informatiques. Nous combinons rigueur technique et créativité : nous modernisons vos opérations avec un ERP propre, automatisons vos tâches administratives, concevons des expériences numériques qui convertissent vos visiteurs en clients et sécurisons vos données dès le premier jour.",
@@ -903,7 +903,7 @@ export const translations: Record<Language, Record<string, any>> = {
         { title: "ERP Moderne & Opérations Claires", desc: "Remplacez tableurs et outils disparates par un ERP unifié pour CRM, ventes, stocks, facturation et répartition.", insight: "Source unique de vérité et jusqu'à 60 % de charge administrative en moins.", magnet: "erp" },
         { title: "Automatisation des Flux & Revenus", desc: "Automatisez les transmissions devis-commandes-factures et la réconciliation pour supprimer les pertes de revenus.", insight: "Encaissement plus rapide et zéro erreur de double saisie.", magnet: "automation" },
         { title: "Expériences Numériques & Studio Web", desc: "Expériences numériques sur mesure à haute conversion, rapides et optimisées pour le référencement naturel régional.", insight: "Présence numérique marquante et génération de prospects qualifiés.", magnet: "web" },
-        { title: "Cybersécurité Cloud & Conformité", desc: "Génération continue automatisée des preuves de conformité (SOC 2, LPRPDE, Loi 25) sans perturber vos équipes.", insight: "Preuves d'audit 24/7 et zéro panique administrative.", magnet: "cspm" }
+        { title: "Cybersécurité Cloud & Conformité", desc: "Génération continue automatisée des preuves de conformité (SOC 2, LPRPDE, Loi 25) sans perturber vos équipes.", insight: "Preuves d'audit 24/7 et zéro préparation manuelle en urgence.", magnet: "cspm" }
       ],
       cta_title: "Prêt à supprimer les blocages et accélérer votre croissance ?",
       cta_text: "Échangez avec nos fondateurs et ingénieurs seniors pour un diagnostic de 30 minutes de vos processus d'affaires.",
@@ -1016,16 +1016,16 @@ export const translations: Record<Language, Record<string, any>> = {
         num: "03",
         name: "Supervision DevSecOps & SRE Continue",
         duration: "Continu",
-        short_desc: "Surveillance de conformité continue, scénarios d'auto-cicatrisation SRE et soutien direct en heure de l'Atlantique.",
+        short_desc: "Surveillance de conformité continue, scénarios automatisés SRE et soutien direct en heure de l'Atlantique.",
         deliverables_title: "Livrables Clés & Artefacts :",
         deliverables: [
           "Gestion continue de posture de sécurité infonuagique (CSPM) 24/7/365",
-          "Isolation autonome des menaces et rotation automatique des clés",
+          "Isolation automatisée des menaces et rotation des clés",
           "Archives cryptographiques de preuves d'audit générées en continu",
           "Soutien direct d'architectes DevSecOps seniors depuis Dieppe, N.-B."
         ],
-        badge: "Défense Autonome",
-        outcome: "Les audits deviennent un simple bouton; votre infrastructure s'auto-cicatrise à la vitesse machine."
+        badge: "Opérations Continues",
+        outcome: "Les audits se préparent en continu et l'infrastructure rétablit ses services automatiquement en quelques secondes."
       }
     },
     careers: {
@@ -1040,7 +1040,7 @@ export const translations: Record<Language, Record<string, any>> = {
       apply_title: "Rejoignez Nos Rangs d'Ingénierie",
       apply_text: "Êtes-vous un ingénieur DevSecOps, un architecte cloud ou un spécialiste en automatisation de sécurité désireux de réaliser un travail de classe mondiale au Canada atlantique ?",
       apply_btn: "Soumettre Mon Profil d'Ingénierie",
-      email_link: "carrieres@oakivo.com"
+      email_link: "careers@oakivo.com"
     },
     contact: {
       success_title: "Demande d'Audit de Sécurité Confirmée.",
@@ -1215,10 +1215,10 @@ export const translations: Record<Language, Record<string, any>> = {
       cloud_f2: "Orchestration et mise à l'échelle automatique des conteneurs Kubernetes",
       cloud_f3: "Garantie de disponibilité de 99,99% avec basculement automatisé",
       cloud_f4: "Supervision SRE fractionnaire et optimisation continue",
-      sec_title: "Souveraineté des Données Blindée. 100% Conforme LPRPDE, Zéro Anxiété de Violation.",
+      sec_title: "Souveraineté des Données au Canada. 100% Conforme LPRPDE.",
       sec_subtitle: "Architecture Cloud Conforme LPRPDE & Sécurité Zéro Confiance",
       sec_desc: "Intégrez la détection automatisée des vulnérabilités et l'accès zéro confiance directement dans votre pipeline de déploiement.",
-      sec_impact: "Conformité LPRPDE & Zéro Exposition aux Violations",
+      sec_impact: "Conformité LPRPDE & Contrôles d'Accès Vérifiés",
       sec_f1: "Détection des vulnérabilités automatisée dans les pipelines CI/CD",
       sec_f2: "Contrôle d'accès Zéro Confiance et micro-segmentation",
       sec_f3: "Conformité 100% LPRPDE et Loi 25 sur les nœuds canadiens",
@@ -1228,7 +1228,7 @@ export const translations: Record<Language, Record<string, any>> = {
       odoo_desc: "Rationalisez les flux de travail et évoluez efficacement grâce à un ERP Odoo complet et adapté à vos besoins opérationnels.",
       odoo_impact: "Efficacité Opérationnelle & Évolutivité de la Croissance",
       odoo_f1: "Implémentation ERP Odoo de bout en bout et développement de modules sur mesure",
-      odoo_f2: "Migration transparente des données depuis les anciens systèmes CRM et comptables",
+      odoo_f2: "Migration structurée des données depuis les anciens systèmes CRM et comptables",
       odoo_f3: "Automatisation des flux de travail des stocks, des ventes et des RH",
       odoo_f4: "Renforcement de la sécurité intégrée pour la protection des données d'entreprise"
     },
@@ -1252,7 +1252,7 @@ export const translations: Record<Language, Record<string, any>> = {
       pipeda_title: "LPRPDE & Loi 25 Résidence des Données Canadiennes",
       pipeda_desc: "Résidence stricte en sol canadien (AWS ca-central-1, Azure Canada), clés gérées par le client (CMK) et élimination des risques transfrontaliers.",
       soc2_title: "SOC 2 Type II Automatisation Continue d'Audit",
-      soc2_desc: "Collecte automatisée de preuves par politique-en-code, barrières GitOps et préparation d'audit 24/7 sans panique pour les entreprises technologiques canadiennes."
+      soc2_desc: "Collecte automatisée de preuves par politique-en-code, barrières GitOps et préparation d'audit continue 24/7 pour les entreprises technologiques canadiennes."
     }
   }
 };

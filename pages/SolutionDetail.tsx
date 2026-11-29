@@ -192,7 +192,7 @@ const solutionsMapEn: Record<string, SolutionData> = {
       'Automated evidence collection from cloud APIs, GitHub, and IAM providers',
       'Continuous compliance dashboards with real-time pass/fail control telemetry',
       'Pre-built audit packages aligned with SOC 2, Bill C-26, and ISO 27001',
-      'Seamless integration with compliance platforms including Vanta, Drata, and Sprinto'
+      'Direct API integration with compliance platforms including Vanta, Drata, and Sprinto'
     ],
     useCase: {
       client: 'Boreal Energy Logistics',

@@ -663,7 +663,7 @@ const AdminPortal: React.FC = () => {
                 </div>
                 <div className="text-4xl font-extrabold text-emerald-600 font-display flex items-center gap-3">
                   {analyticsSummary.activeVisitorsNow}
-                  <span className="w-3 h-3 bg-cyan-500 rounded-full animate-ping" />
+                  <span className="w-2 h-2 bg-cyan-500 rounded-full" />
                 </div>
                 <span className="text-[10px] text-gray-400 font-bold mt-2 block">
                   {isFr ? 'Télémétrie en direct' : 'Live Telemetry'}

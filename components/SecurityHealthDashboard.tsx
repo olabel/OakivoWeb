@@ -229,7 +229,7 @@ export const SecurityHealthDashboard: React.FC<SecurityHealthDashboardProps> = (
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
               Autonomous DevSecOps Engine Active
             </span>
             <span className="text-xs font-mono text-slate-400 flex items-center gap-1.5">

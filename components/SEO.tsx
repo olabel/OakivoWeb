@@ -44,7 +44,7 @@ const SEO: React.FC<SEOProps> = ({
     'url': siteUrl,
     'logo': `${siteUrl}/logo.png`,
     'image': fullImageUrl,
-    'description': 'Modern ERP implementations, hands-free business workflow automations, and enterprise cloud cybersecurity for growing Canadian businesses.',
+    'description': 'Modern ERP implementations, deterministic business workflow automations, digital experience engineering, and enterprise cloud cybersecurity for Canadian businesses.',
     'address': {
       '@type': 'PostalAddress',
       'addressLocality': 'Dieppe',
@@ -72,7 +72,7 @@ const SEO: React.FC<SEOProps> = ({
       'Modern ERP',
       'Deterministic Workflow Automation',
       'Human-in-the-Loop Validation Systems',
-      'Executive Validation Gate Paradigm',
+      'Human-in-the-Loop Validation Standard',
       'Digital Experience Engineering',
       'High-Impact Web Applications',
       'Enterprise Cybersecurity',

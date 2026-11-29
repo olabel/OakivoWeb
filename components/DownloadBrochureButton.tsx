@@ -196,7 +196,7 @@ const DownloadBrochureButton: React.FC<DownloadBrochureButtonProps> = ({
           </h2>
           <p style={{ fontSize: '10px', color: '#334155', lineHeight: '1.45', margin: '0' }}>
             {isFrench 
-              ? 'Oakivo Solutions Inc. est le cabinet d\'ingénierie DevSecOps de référence au Canada atlantique. Nous remplaçons les processus manuels fastidieux et la panique des audits annuels par du code déterministe, des barrières de sécurité CI/CD automatisées et des architectures infonuagiques Zéro Confiance auto-cicatrisantes.'
+              ? 'Oakivo Solutions Inc. est le cabinet d\'ingénierie DevSecOps et systèmes d\'entreprise au Canada atlantique. Nous remplaçons les processus manuels fastidieux et les préparations d\'audit en urgence par du code déterministe, des barrières CI/CD automatisées et des architectures infonuagiques Zéro Confiance.'
               : 'Oakivo Solutions Inc. is Atlantic Canada’s premier DevSecOps and cloud security engineering firm. We replace painful manual compliance toil and deployment bottlenecks with deterministic Infrastructure-as-Code, shift-left CI/CD guardrails, and autonomous zero-trust infrastructure.'}
           </p>
         </div>
@@ -254,7 +254,7 @@ const DownloadBrochureButton: React.FC<DownloadBrochureButtonProps> = ({
             <p style={{ fontSize: '9px', color: '#475569', lineHeight: '1.4', margin: '0 0 6px 0' }}>
               {isFrench 
                 ? 'Expériences numériques sur mesure à haute conversion, optimisation SEO locale et capture de prospects reliée directement à vos opérations.'
-                : 'Custom high-converting digital experiences, blazing speed, search engine exposure, and seamless automated lead capture connected to your backend.'}
+                : 'Custom high-converting digital experiences, sub-second page speeds, local search visibility, and direct lead capture connected to your backend.'}
             </p>
             <div style={{ fontSize: '8px', color: '#0369a1', fontWeight: '700', backgroundColor: '#f0f9ff', padding: '3px 6px', borderRadius: '3px' }}>
               ✓ {isFrench ? 'Présence numérique remarquable et taux de conversion supérieur' : 'Unforgettable brand exposure with verified visitor conversion'}
@@ -275,7 +275,7 @@ const DownloadBrochureButton: React.FC<DownloadBrochureButtonProps> = ({
                 : 'Continuous multi-cloud security, zero-trust IAM guardrails, sovereign Canadian data residency, and automated 24/7 audit evidence.'}
             </p>
             <div style={{ fontSize: '8px', color: '#0369a1', fontWeight: '700', backgroundColor: '#f0f9ff', padding: '3px 6px', borderRadius: '3px' }}>
-              ✓ {isFrench ? 'Résilience totale et conformité continue sans panique d\'audit' : 'Continuous audit readiness and uninterrupted operational uptime'}
+              ✓ {isFrench ? 'Résilience opérationnelle et conformité continue prête pour l\'audit' : 'Continuous audit readiness and uninterrupted operational uptime'}
             </div>
           </div>
         </div>

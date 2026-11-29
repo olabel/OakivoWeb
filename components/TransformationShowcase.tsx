@@ -85,7 +85,7 @@ export const TransformationShowcase: React.FC = () => {
       nameEn: 'Workflow Automation',
       nameFr: 'Automatisation des Flux',
       icon: Zap,
-      taglineEn: 'Hands-free quote-to-cash and automatic invoice reconciliation.',
+      taglineEn: 'Automated quote-to-cash and direct invoice reconciliation.',
       taglineFr: 'Cycle devis-facturation automatisé et encaissements plus rapides.',
       timeframeEn: 'Live in 2 to 4 weeks',
       timeframeFr: 'Opérationnel en 2 à 4 semaines',
@@ -114,13 +114,13 @@ export const TransformationShowcase: React.FC = () => {
         '25+ heures récupérées par semaine par service pour servir vos clients'
       ],
       deliverablesEn: [
-        'Self-healing quote-to-cash pipeline',
+        'Resilient quote-to-cash pipeline',
         'Bi-directional bank & CRM synchronization',
         'Custom webhook & API connections',
         'Real-time cash flow notifications'
       ],
       deliverablesFr: [
-        'Pipeline devis-facturation auto-cicatrisant',
+        'Pipeline devis-facturation déterministe',
         'Synchronisation bidirectionnelle banque & CRM',
         'Ponts API et connecteurs personnalisés',
         'Alertes de trésorerie en temps réel'
@@ -187,12 +187,12 @@ export const TransformationShowcase: React.FC = () => {
       beforeTitleFr: 'L’Inquiétude Réglementaire',
       beforeItemsEn: [
         'Customer records sitting in US cloud zones exposed to US CLOUD Act subpoenas',
-        'Panic whenever an enterprise client sends a 40-page vendor security questionnaire',
+        'Scrambling whenever an enterprise client sends a 40-page vendor security questionnaire',
         'Untested backups with hours or days of potential downtime in an incident'
       ],
       beforeItemsFr: [
         'Données clients stockées aux États-Unis et exposées aux requêtes de justice étrangères',
-        'Panique à chaque questionnaire de sécurité complexe envoyé par un client corporatif',
+        'Urgence à chaque questionnaire de sécurité complexe envoyé par un client corporatif',
         'Sauvegardes non vérifiées avec risque de jours d’arrêt en cas d’incident'
       ],
       afterTitleEn: 'The Oakivo Transformed State',
@@ -280,7 +280,7 @@ export const TransformationShowcase: React.FC = () => {
                 </div>
                 <div>
                   <span className="text-[10px] font-mono uppercase tracking-widest text-cyan-400 font-bold block">
-                    Pillar {tab.num}
+                    {isFr ? `Pilier ${tab.num}` : `Pillar ${tab.num}`}
                   </span>
                   <span className="text-sm font-bold block mt-0.5">
                     {isFr ? tab.nameFr : tab.nameEn}

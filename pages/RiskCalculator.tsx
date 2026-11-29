@@ -340,7 +340,7 @@ const RiskCalculator: React.FC = () => {
                       <div className="flex items-center gap-3 mb-6">
                         <AlertTriangle className={colorClass} size={24} />
                         <h4 className="text-xl font-display font-bold text-white">
-                          {isFr ? 'Débloquer le Rapport de Remédiation' : 'Unlock Full Remediation Report'}
+                          {isFr ? 'Obtenir Votre Rapport de Remédiation' : 'Get Your Full Remediation Report'}
                         </h4>
                       </div>
                       <p className="text-sm text-slate-300 font-light mb-6">

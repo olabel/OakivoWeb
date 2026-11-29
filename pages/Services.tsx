@@ -71,9 +71,9 @@ const Services: React.FC = () => {
     {
       id: 'workflow-revenue-automation',
       title: isFr ? 'Automatisation des Flux & Trésorerie' : 'Workflow & Revenue Automation',
-      tagline: isFr ? 'Encaissements accélérés & pipelines fiables' : 'Accelerated Cash Flow & Hands-Free Pipelines',
+      tagline: isFr ? 'Encaissements accélérés & pipelines fiables' : 'Accelerated Cash Flow & Automated Pipelines',
       icon: <Zap size={28} className="text-amber-400" />,
-      headline: isFr ? 'Transformez vos relances manuelles en revenus fluides.' : 'Turn Manual Hand-Offs into Hands-Free Revenue Boosters.',
+      headline: isFr ? 'Transformez vos relances manuelles en revenus réguliers.' : 'Turn Manual Hand-Offs into Reliable Revenue.',
       problem: isFr
         ? 'Délais entre commande et facturation, inventaires désynchronisés et suivi bancaire manuel.'
         : 'Manual quote-to-cash handoffs, delayed invoicing, and disconnected inventory lead to missed sales, slow collections, and cash flow strain.',
@@ -86,7 +86,7 @@ const Services: React.FC = () => {
         'Automated quote-to-cash and instant invoice reconciliation pipelines',
         'Real-time inventory synchronization across warehouse hubs and sales channels',
         'Automated route dispatch logging and customer status alerts',
-        'Self-healing data validation pipelines that eliminate human error'
+        'Deterministic data validation pipelines that prevent manual entry errors'
       ],
       outcomeMetric: isFr ? 'Trésorerie Accélérée' : 'Accelerated Cash Flow',
       outcomeDesc: isFr
@@ -151,7 +151,7 @@ const Services: React.FC = () => {
       headline: isFr ? 'Sérénité corporative sans bureaucratie superflue.' : 'Enterprise-Grade Peace of Mind Without the Bureaucracy.',
       problem: isFr
         ? 'Failles non surveillées, risques de rançongiciel ou blocage commercial face aux questionnaires SOC 2, LPRPDE et Loi 25.'
-        : 'Unmonitored security gaps, ransomware threats, or panic over upcoming SOC 2, PIPEDA, Law 25 audits stalling contracts.',
+        : 'Unmonitored security gaps, ransomware exposure, or delayed enterprise deals due to unresolved SOC 2, PIPEDA, and Law 25 audits.',
       capabilities: isFr ? [
         'Gestion continue de posture cloud (CSPM) avec collecte de preuves 24/7',
         'Garanties strictes de résidence des données au Canada (AWS ca-central-1, Azure Canada)',
@@ -337,7 +337,7 @@ const Services: React.FC = () => {
       </section>
 
       {/* Interactive ROI & Automation Savings Calculator */}
-      <section className="py-20 md:py-28 px-4 md:px-6 bg-[#070A0F] border-b border-white/[0.08] relative">
+      <section id="roi-calculator" className="py-20 md:py-28 px-4 md:px-6 bg-[#070A0F] border-b border-white/[0.08] relative">
         <div className="container mx-auto max-w-7xl">
           <RoiCalculator
             onCtaClick={(savingsData) => {

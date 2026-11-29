@@ -80,7 +80,7 @@ const Footer: React.FC = () => {
             <div className="space-y-2.5 pt-2 text-xs font-mono text-[#7c8581]">
               <div className="flex items-center gap-2 text-[#dce3e0]">
                 <MapPin size={13} className="text-[#23c694] shrink-0" />
-                <span>Dieppe, NB (HQ) · Montreal ca-central-1 AWS</span>
+                <span>{isFr ? 'Dieppe, N.-B. (Siège) · Montréal ca-central-1 AWS' : 'Dieppe, NB (HQ) · Montreal ca-central-1 AWS'}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Mail size={13} className="text-[#23c694] shrink-0" />
@@ -185,7 +185,7 @@ const Footer: React.FC = () => {
                   >
                     <Calculator size={13} />
                     <span>{isFr ? 'Audit Opérationnel (60s)' : '60-Second Operational Audit'}</span>
-                    <span className="text-[10px] font-mono text-[#23c694] px-1.5 py-0.5 rounded-full bg-[#0f5e4a]/30 border border-[#23c694]/40">Live</span>
+                    <ArrowRight size={12} className="text-[#23c694]" />
                   </button>
                 </li>
                 <li>

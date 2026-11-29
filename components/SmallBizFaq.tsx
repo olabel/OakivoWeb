@@ -23,7 +23,7 @@ export const SmallBizFaq: React.FC = () => {
         : "Do we need to replace our current software like QuickBooks, Jobber, or Gmail?",
       a: isFr
         ? "Non. Nous ne vous demandons jamais de tout jeter pour réapprendre un nouvel outil complexe. Nous créons des ponts invisibles et discrets directement entre vos outils existants : QuickBooks, Xero, Jobber, Google Workspace, Outlook ou votre téléphonie mobile. Rien ne change dans vos habitudes, tout va simplement 10 fois plus vite."
-        : "No. You do not need to discard your existing tech stack or learn complicated enterprise software. We build quiet, seamless pipes that integrate directly with your current tools—QuickBooks, Xero, Jobber, Google Calendar, Outlook, and your business phone. Your daily workflow stays familiar, just 10x faster."
+        : "No. You do not need to discard your existing tech stack or learn complicated enterprise software. We build quiet, direct integrations between your current tools—QuickBooks, Xero, Jobber, Google Calendar, Outlook, and your business phone. Your daily workflow stays familiar, just 10x faster."
     },
     {
       q: isFr

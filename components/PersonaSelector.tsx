@@ -239,7 +239,7 @@ export const PersonaSelector: React.FC<PersonaSelectorProps> = ({ onSelectStream
                           Phase {step.step}
                         </span>
                         {isCurrent && (
-                          <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
                         )}
                       </div>
 

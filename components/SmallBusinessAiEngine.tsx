@@ -136,16 +136,16 @@ export const SmallBusinessAiEngine: React.FC<SmallBusinessAiEngineProps> = ({ on
       description: isFr
         ? "Offrez à vos clients un espace en ligne élégant pour consulter leurs factures, suivre leurs commandes, téléverser des documents et communiquer en toute sécurité sans pièces jointes égarées."
         : "Give your clients a branded portal where they can approve estimates, review invoices, check order statuses, and upload project files securely without messy email chains.",
-      metrics: isFr ? 'Valorise votre image de marque auprès de vos clients' : 'Elevates brand authority and customer retention'
+      metrics: isFr ? 'Renforce votre crédibilité et la fidélité client' : 'Strengthens brand credibility and customer retention'
     },
     {
       id: 'custom-integrations',
       title: isFr ? '3. Passerelles & Intégrations API Robustes' : '3. API Integrations & Custom Webhooks',
-      badge: isFr ? 'Zéro Rupture' : 'Seamless Sync',
+      badge: isFr ? 'Zéro Rupture' : 'Direct Sync',
       icon: Layers,
       description: isFr
         ? "Nous connectons vos outils logiciels existants (QuickBooks, Stripe, Twilio, Google Workspace, CRM sur mesure) pour que vos données circulent automatiquement sans intervention humaine."
-        : "We bridge your existing software stack (accounting, payment gateways, SMS, calendar, CRM) with reliable automated pipelines so your data flows seamlessly without double entry.",
+        : "We bridge your existing software stack (accounting, payment gateways, SMS, calendar, CRM) with reliable automated pipelines so data moves cleanly without double entry.",
       metrics: isFr ? 'Synchronisation automatique et détection d’anomalies' : 'Real-time synchronization with error handling'
     },
     {
@@ -178,7 +178,7 @@ export const SmallBusinessAiEngine: React.FC<SmallBusinessAiEngineProps> = ({ on
       icon: FileCheck,
       description: isFr
         ? "Protection rigoureuse des renseignements personnels, gestion sécurisée des consentements et politiques de conservation conformes aux exigences fédérales et québécoises pour éviter toute amende."
-        : "Strict privacy safeguards, consent management, and automated retention policies engineered to satisfy Canadian federal PIPEDA and strict Quebec Law 25 mandates without compliance panic.",
+        : "Strict privacy safeguards, consent management, and automated retention policies engineered to satisfy Canadian federal PIPEDA and strict Quebec Law 25 mandates without last-minute scrambling.",
       metrics: isFr ? 'Conformité vérifiable pour les audits et assureurs' : 'Audit-ready documentation for insurers and partners'
     },
     {

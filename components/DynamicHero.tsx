@@ -163,7 +163,7 @@ export const DynamicHero: React.FC<DynamicHeroProps> = ({
             <line x1="120" y1="500" x2="880" y2="500" stroke="rgba(255, 255, 255, 0.05)" strokeWidth="0.8" strokeDasharray="2 4" />
             
             {/* Node Markers */}
-            <circle cx="500" cy="260" r="2.5" fill="#23c694" className="animate-pulse" />
+            <circle cx="500" cy="260" r="2.5" fill="#23c694" />
             <circle cx="735" cy="500" r="2.5" fill="#d4a373" />
             <circle cx="265" cy="500" r="2.5" fill="#23c694" />
             <circle cx="500" cy="740" r="2" fill="#ffffff" opacity="0.6" />
@@ -191,13 +191,10 @@ export const DynamicHero: React.FC<DynamicHeroProps> = ({
             {/* ================= LEFT COLUMN: HEADLINE, SUBHEAD & CTA CLUSTER ================= */}
             <div className="lg:col-span-8 space-y-8">
               
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#070f0c] border border-[#23c694]/30 text-[#85e1bf] text-[11px] font-mono tracking-wider uppercase">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#23c694] animate-ping" />
-                <span>
-                  {isFr 
-                    ? 'OAKIVO SOLUTIONS · EXPÉRIENCES NUMÉRIQUES & SYSTÈMES OPÉRATIONNELS' 
-                    : 'OAKIVO SOLUTIONS · APPLIED AUTOMATION & DIGITAL EXPERIENCES'}
-                </span>
+              <div className="nova-eyebrow text-[#23c694]">
+                {isFr 
+                  ? 'OAKIVO SOLUTIONS · EXPÉRIENCES NUMÉRIQUES & SYSTÈMES OPÉRATIONNELS' 
+                  : 'OAKIVO SOLUTIONS · APPLIED AUTOMATION & DIGITAL EXPERIENCES'}
               </div>
 
               {/* Massive Display Headline (Mirrors Nova Typography 1:1) */}
@@ -278,7 +275,7 @@ export const DynamicHero: React.FC<DynamicHeroProps> = ({
                   {/* Cellular 4-Node Clover Glowing Icon (Signature Nova node) */}
                   <div className="relative w-7 h-7 shrink-0 text-[#23c694] flex items-center justify-center">
                     <svg viewBox="0 0 32 32" fill="currentColor" className="w-5 h-5" aria-hidden="true">
-                      <circle cx="11" cy="11" r="4.2" className="animate-pulse fill-[#23c694]" />
+                      <circle cx="11" cy="11" r="4.2" className="fill-[#23c694]" />
                       <circle cx="21" cy="11" r="4.2" className="fill-[#23c694] opacity-90" />
                       <circle cx="11" cy="21" r="4.2" className="fill-[#23c694] opacity-75" />
                       <circle cx="21" cy="21" r="4.2" className="fill-[#23c694] opacity-60" />
@@ -287,9 +284,8 @@ export const DynamicHero: React.FC<DynamicHeroProps> = ({
 
                   {/* Cycling Status Label */}
                   <div className="flex flex-col gap-0.5 text-xs font-mono min-w-0 flex-1 overflow-hidden">
-                    <span className="text-[#23c694] font-semibold tracking-wider uppercase text-[10px] flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#23c694] animate-ping shrink-0" />
-                      <span className="truncate">{currentTask.badge}</span>
+                    <span className="text-[#23c694] font-semibold tracking-wider uppercase text-[10px] truncate">
+                      {currentTask.badge}
                     </span>
                     <span className="text-[#e2e8e5] font-normal truncate block">
                       {currentTask.task}

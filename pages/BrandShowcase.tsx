@@ -14,7 +14,7 @@ export const BrandShowcase: React.FC = () => {
       id: 'concept-1',
       title: isFr ? 'Concept 1 : L\'Assemblage de Bois Franc Encastré' : 'Concept 1: The Interlocking Timber Joint',
       metaphor: isFr ? 'Métaphore d\'Ébénisterie & de Connexion' : 'Joinery & Connection Metaphor',
-      subtitle: isFr ? 'L\'assemblage en chêne massif rencontre la connexion fluide des systèmes' : 'Solid oak joinery meets seamless systems connection',
+      subtitle: isFr ? 'L\'assemblage en chêne massif rencontre la connexion directe des systèmes' : 'Solid oak joinery meets direct systems integration',
       colorsUsed: isFr 
         ? ['#D97706 (Ambre Chaud)', '#475569 (Ardoise Terrestre)', '#10B981 (Clé Émeraude)']
         : ['#D97706 (Warm Amber)', '#475569 (Slate Earth)', '#10B981 (Key Emerald)'],
@@ -199,8 +199,8 @@ export const BrandShowcase: React.FC = () => {
             </h1>
             <p className="text-sm md:text-base text-gray-400 leading-relaxed max-w-3xl">
               {isFr 
-                ? "Conçu pour les gestionnaires et dirigeants d'entreprises du Canada atlantique. Axé sur la compétence pragmatique, la fiabilité durable et l'intégration logicielle fluide - éliminant strictement les clichés technologiques et le battage publicitaire artificiel."
-                : "Prepared for Atlantic Canadian small-to-mid-size business owners. Designed to project grounded competence, quiet reliability, and seamless software integration - strictly eliminating tech marketing clichés, gradient hexagons, and artificial hype."}
+                ? "Conçu pour les gestionnaires et dirigeants d'entreprises du Canada atlantique. Axé sur la compétence pragmatique, la fiabilité durable et l'intégration logicielle directe - éliminant strictement les clichés technologiques et le battage publicitaire."
+                : "Prepared for Atlantic Canadian small-to-mid-size business owners. Designed to project grounded competence, quiet reliability, and clean software integration - strictly eliminating tech marketing clichés, gradient hexagons, and artificial hype."}
             </p>
           </div>
 

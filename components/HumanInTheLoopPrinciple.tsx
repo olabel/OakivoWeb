@@ -111,8 +111,8 @@ export const HumanInTheLoopPrinciple: React.FC = () => {
                     <Smartphone size={12} />
                     <span>{isFr ? 'Autorisation mobile immédiate' : 'Instant mobile approval authorization'}</span>
                   </span>
-                  <span className="bg-[#000000]/80 px-2.5 py-1 rounded-full border border-white/10 text-[#a8b0ad] backdrop-blur-md hidden sm:inline">
-                    Zero Hallucination Guarantee
+                  <span className="bg-[#000000]/80 px-2.5 py-1 rounded-md border border-white/10 text-[#a8b0ad] backdrop-blur-md hidden sm:inline">
+                    {isFr ? 'Zéro envoi non validé' : 'Verified output boundary'}
                   </span>
                 </div>
               </div>
@@ -138,7 +138,7 @@ export const HumanInTheLoopPrinciple: React.FC = () => {
                 {isFr ? 'Résultat : Vitesse maximale sans risque de réputation.' : 'Result: Maximum velocity with zero embarrassment risk.'}
               </span>
               <span className="text-[#7c8581]">
-                airgap::v2.4
+                {isFr ? 'Validation humaine requise' : 'Human approval required'}
               </span>
             </div>
           </div>

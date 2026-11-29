@@ -10,7 +10,7 @@ export const StrategicImperative: React.FC = () => {
   const invariants = [
     {
       icon: ShieldCheck,
-      title: isFr ? 'Preuve Continue vs Panique d\'Audit' : 'Continuous Evidence vs. Audit Panic',
+      title: isFr ? 'Preuve Continue vs Préparation Manuelle' : 'Continuous Evidence vs. Audit Scrambles',
       description: isFr 
         ? 'Remplacement des audits manuels et des chiffriers d\'urgence par une télémétrie continue de conformité 24/7/365.'
         : 'Replaces annual audit fire-drills and manual spreadsheets with 24/7/365 real-time policy and compliance telemetry.',

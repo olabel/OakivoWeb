@@ -765,7 +765,7 @@ const FRAMEWORK_DATA: Record<string, FrameworkDetails> = {
     faqs: [
       {
         question: 'What is the relationship between FedRAMP and Canadian Protected B?',
-        answer: 'FedRAMP is the US federal standard based on NIST SP 800-53, while Canadian Protected B represents the Treasury Board of Canada baseline for sensitive government data. Both standards share extensive control overlap. Oakivo designs unified cloud architectures that satisfy Canadian Protected B while aligning seamlessly with FedRAMP Moderate baselines.'
+        answer: 'FedRAMP is the US federal standard based on NIST SP 800-53, while Canadian Protected B represents the Treasury Board of Canada baseline for sensitive government data. Both standards share extensive control overlap. Oakivo designs unified cloud architectures that satisfy Canadian Protected B while mapping directly to FedRAMP Moderate baselines.'
       },
       {
         question: 'Is AWS GovCloud required for FedRAMP compliance?',
@@ -951,11 +951,17 @@ const ComplianceSEO: React.FC = () => {
   const providerName = providerKey ? PROVIDER_NAMES[providerKey] : null;
 
   const pageTitle = providerName 
-    ? `${framework.name} on ${providerName} | Canadian Audit Readiness | Oakivo`
-    : `${framework.name} | Canadian Regulatory Compliance Architecture | Oakivo`;
+    ? (isFr
+        ? `${framework.name} sur ${providerName} | Préparation d’Audit au Canada | Oakivo`
+        : `${framework.name} on ${providerName} | Canadian Audit Readiness | Oakivo`)
+    : (isFr
+        ? `${framework.name} | Architecture de Conformité Réglementaire | Oakivo`
+        : `${framework.name} | Canadian Regulatory Compliance Architecture | Oakivo`);
 
   const pageDescription = providerName
-    ? `Automate ${framework.shortName} compliance natively on ${providerName}. Zero-trust DevSecOps, Canadian data residency, and continuous Policy-as-Code for enterprise audit readiness.`
+    ? (isFr
+        ? `Automatisez la conformité ${framework.shortName} sur ${providerName}. DevSecOps Zéro Confiance, résidence des données au Canada et politiques par le code pour vos audits.`
+        : `Automate ${framework.shortName} compliance natively on ${providerName}. Zero-trust DevSecOps, Canadian data residency, and continuous Policy-as-Code for enterprise audit readiness.`)
     : `${framework.executiveSummary.substring(0, 155)}...`;
 
   const keywords = [
@@ -991,13 +997,13 @@ const ComplianceSEO: React.FC = () => {
       {
         "@type": "ListItem",
         "position": 1,
-        "name": "Home",
+        "name": isFr ? "Accueil" : "Home",
         "item": "https://www.oakivo.com/"
       },
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "Compliance Matrix",
+        "name": isFr ? "Matrice de Conformité" : "Compliance Matrix",
         "item": "https://www.oakivo.com/compliance-matrix"
       },
       {
@@ -1082,7 +1088,7 @@ const ComplianceSEO: React.FC = () => {
               {framework.name}
               {providerName && (
                 <span className="block text-2xl sm:text-3xl md:text-4xl text-cyan-400 mt-2 font-mono font-medium">
-                  Engineered Natively for {providerName}
+                  {isFr ? `Architecture Native pour ${providerName}` : `Engineered Natively for ${providerName}`}
                 </span>
               )}
             </h1>
@@ -1098,7 +1104,7 @@ const ComplianceSEO: React.FC = () => {
               </div>
               <div>
                 <div className="font-mono text-xs font-bold text-amber-400 uppercase tracking-wider mb-1">
-                  Enforcement & Non-Compliance Liability
+                  {isFr ? 'Application & Responsabilité Légale' : 'Enforcement & Non-Compliance Liability'}
                 </div>
                 <p className="text-sm text-slate-300 leading-relaxed font-light">
                   {framework.penaltyText}
@@ -1109,21 +1115,23 @@ const ComplianceSEO: React.FC = () => {
             {/* Quick Stats Grid */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
               <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800">
-                <div className="text-xs font-mono text-slate-400 mb-1">Regulator</div>
+                <div className="text-xs font-mono text-slate-400 mb-1">{isFr ? 'Autorité' : 'Regulator'}</div>
                 <div className="text-sm font-semibold text-white truncate" title={framework.regulator}>
                   {framework.regulator.split('/')[0]}
                 </div>
               </div>
               <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800">
-                <div className="text-xs font-mono text-slate-400 mb-1">Jurisdiction</div>
+                <div className="text-xs font-mono text-slate-400 mb-1">{isFr ? 'Juridiction' : 'Jurisdiction'}</div>
                 <div className="text-sm font-semibold text-white">{framework.jurisdiction}</div>
               </div>
               <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800">
-                <div className="text-xs font-mono text-slate-400 mb-1">Delivery Timeframe</div>
-                <div className="text-sm font-semibold text-cyan-400">4-6 Weeks to Audit-Ready</div>
+                <div className="text-xs font-mono text-slate-400 mb-1">{isFr ? 'Délai de livraison' : 'Delivery Timeframe'}</div>
+                <div className="text-sm font-semibold text-cyan-400">
+                  {isFr ? '4 à 6 semaines (Prêt pour audit)' : '4-6 Weeks to Audit-Ready'}
+                </div>
               </div>
               <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800">
-                <div className="text-xs font-mono text-slate-400 mb-1">Approach</div>
+                <div className="text-xs font-mono text-slate-400 mb-1">{isFr ? 'Approche' : 'Approach'}</div>
                 <div className="text-sm font-semibold text-white">Policy-as-Code (GitOps)</div>
               </div>
             </div>
@@ -1153,13 +1161,17 @@ const ComplianceSEO: React.FC = () => {
           <div className="container mx-auto max-w-5xl">
             <div className="text-center max-w-2xl mx-auto mb-14">
               <div className="text-xs font-mono font-bold tracking-widest text-cyan-400 uppercase mb-3">
-                Mandate Breakdown
+                {isFr ? 'Analyse du Mandat' : 'Mandate Breakdown'}
               </div>
               <h2 className="text-3xl font-display font-bold text-white mb-4">
-                What {framework.shortName} Requires from Your Engineering Team
+                {isFr
+                  ? `Ce que ${framework.shortName} exige de votre équipe technique`
+                  : `What ${framework.shortName} Requires from Your Engineering Team`}
               </h2>
               <p className="text-slate-400 text-sm md:text-base font-light">
-                Regulatory expectations have shifted from passive documentation to continuous, cryptographically verified infrastructure controls.
+                {isFr
+                  ? 'Les attentes réglementaires exigent désormais des contrôles d’infrastructure continus et vérifiables, au-delà de la simple documentation papier.'
+                  : 'Regulatory expectations have shifted from passive documentation to continuous, cryptographically verified infrastructure controls.'}
               </p>
             </div>
 
@@ -1185,13 +1197,15 @@ const ComplianceSEO: React.FC = () => {
           <div className="container mx-auto max-w-5xl">
             <div className="text-center max-w-2xl mx-auto mb-16">
               <div className="text-xs font-mono font-bold tracking-widest text-cyan-400 uppercase mb-3">
-                Oakivo Engineering Blueprint
+                {isFr ? 'Plan d’Ingénierie Oakivo' : 'Oakivo Engineering Blueprint'}
               </div>
               <h2 className="text-3xl font-display font-bold text-white mb-4">
-                Deterministic 4-Phase Implementation Roadmap
+                {isFr ? 'Feuille de Route Technique en 4 Phases' : '4-Phase Implementation Roadmap'}
               </h2>
               <p className="text-slate-400 text-sm md:text-base font-light">
-                We codify compliance directly into your Terraform, Kubernetes, and CI/CD pipelines so security is continuous and frictionless.
+                {isFr
+                  ? 'Nous intégrons la conformité directement dans vos configurations Terraform, Kubernetes et pipelines CI/CD.'
+                  : 'We codify compliance directly into your Terraform, Kubernetes, and CI/CD pipelines so security checks run automatically.'}
               </p>
             </div>
 
@@ -1227,10 +1241,12 @@ const ComplianceSEO: React.FC = () => {
             <div className="flex flex-col md:flex-row items-center justify-between gap-6 mb-10">
               <div>
                 <h3 className="text-2xl font-display font-bold text-white mb-2">
-                  Cloud Infrastructure Tailoring
+                  {isFr ? 'Adaptation Multi-Cloud' : 'Cloud Infrastructure Tailoring'}
                 </h3>
                 <p className="text-slate-400 text-sm font-light">
-                  Explore provider-specific implementations engineered for Canadian sovereignty:
+                  {isFr
+                    ? 'Explorez les implémentations par fournisseur conçues pour la souveraineté canadienne :'
+                    : 'Explore provider-specific implementations engineered for Canadian sovereignty:'}
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -1257,13 +1273,15 @@ const ComplianceSEO: React.FC = () => {
           <div className="container mx-auto max-w-3xl">
             <div className="text-center mb-12">
               <div className="text-xs font-mono font-bold tracking-widest text-cyan-400 uppercase mb-3">
-                Expert Guidance
+                {isFr ? 'Réponses Techniques' : 'Expert Guidance'}
               </div>
               <h2 className="text-3xl font-display font-bold text-white mb-4">
-                Frequently Asked Questions about {framework.shortName}
+                {isFr ? `Questions Fréquentes — ${framework.shortName}` : `Frequently Asked Questions about ${framework.shortName}`}
               </h2>
               <p className="text-slate-400 text-sm font-light">
-                Direct answers from our senior DevSecOps architects on Canadian regulatory enforcement and audit execution.
+                {isFr
+                  ? 'Réponses directes de nos architectes seniors sur la réglementation canadienne et la préparation aux audits.'
+                  : 'Direct answers from our senior DevSecOps architects on Canadian regulatory enforcement and audit execution.'}
               </p>
             </div>
 
@@ -1377,9 +1395,9 @@ const ComplianceSEO: React.FC = () => {
               </div>
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs font-mono text-slate-400">
-                <span>✓ 100% Bilingual (EN/FR)</span>
-                <span>✓ Dieppe, NB Headquarters</span>
-                <span>✓ Zero Pipeline Disruption</span>
+                <span>✓ {isFr ? '100 % Bilingue (FR/EN)' : '100% Bilingual (EN/FR)'}</span>
+                <span>✓ {isFr ? 'Siège à Dieppe, N.-B.' : 'Dieppe, NB Headquarters'}</span>
+                <span>✓ {isFr ? 'Zéro arrêt de production' : 'Zero Pipeline Disruption'}</span>
               </div>
             </div>
           </div>

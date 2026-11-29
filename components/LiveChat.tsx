@@ -229,10 +229,7 @@ const LiveChat: React.FC = () => {
           aria-label={isFr ? "Ouvrir le chat en direct" : "Open live chat with founders"}
           className="group flex items-center gap-3 bg-[#0A0E17] hover:bg-[#0F1726] text-white border border-white/[0.12] hover:border-cyan-400/50 px-4 py-3 rounded-full shadow-2xl transition-all cursor-pointer"
         >
-          <span className="relative flex h-3 w-3">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-3 w-3 bg-cyan-500"></span>
-          </span>
+          <span className="inline-flex rounded-full h-2.5 w-2.5 bg-cyan-400"></span>
           <span className="text-xs font-mono font-medium text-slate-200">
             {isFr ? 'Discussion Directe' : 'Chat with Founders'}
           </span>
@@ -255,10 +252,7 @@ const LiveChat: React.FC = () => {
             {/* Header */}
             <div className="bg-[#05080E] border-b border-white/[0.08] px-4 py-3 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2.5">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-                </span>
+                <span className="inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
                 <div>
                   <div className="flex items-center gap-1.5">
                     <span className="text-xs font-bold text-white tracking-tight">Oakivo Direct</span>

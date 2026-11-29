@@ -72,8 +72,8 @@ const glossaryData: GlossaryTerm[] = [
     definitionFr: 'Procédure d\'audit certifiant la sécurité opérationnelle des prestataires de services selon cinq critères de confiance sur une période continue de 3 à 12 mois.',
     importance: 'Mandatory for B2B SaaS and enterprise tech vendors. Without SOC 2 Type II, enterprise procurement teams routinely block software adoption and cancel contracts.',
     importanceFr: 'Indispensable pour les éditeurs SaaS B2B et fournisseurs technologiques. Sans rapport SOC 2 Type II, les équipes d\'achats corporatives bloquent l\'adoption de vos solutions.',
-    oakivoApproach: 'We eliminate manual screenshot fatigue by automating evidence extraction via Policy-as-Code hooks into GitHub, Terraform, and AWS/Azure. Continuous compliance without quarterly audit panic.',
-    oakivoApproachFr: 'Nous éliminons les captures d\'écran manuelles grâce à l\'extraction automatisée de preuves via des politiques de code dans GitHub, Terraform et AWS/Azure. Zéro panique d\'audit.',
+    oakivoApproach: 'We eliminate manual screenshot gathering by automating evidence extraction via Policy-as-Code hooks into GitHub, Terraform, and AWS/Azure—keeping you audit-ready year-round.',
+    oakivoApproachFr: 'Nous éliminons les captures d\'écran manuelles grâce à l\'extraction automatisée de preuves via des politiques de code dans GitHub, Terraform et AWS/Azure, pour une conformité continue.',
     dedicatedUrl: '/compliance/soc2'
   },
   {
@@ -183,8 +183,7 @@ const ComplianceMatrix: React.FC = () => {
           <div className="mb-8 p-6 rounded-2xl bg-gradient-to-r from-cyan-950/40 via-slate-900/60 to-emerald-950/40 border border-cyan-500/30 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="space-y-1.5 max-w-2xl">
               <div className="flex items-center gap-2 text-xs font-mono text-cyan-400">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>INTERACTIVE COMPLIANCE AUDIT BENCHMARK</span>
+                <span>{isFr ? 'ÉVALUATION INTERACTIVE DE CONFORMITÉ' : 'INTERACTIVE COMPLIANCE AUDIT BENCHMARK'}</span>
               </div>
               <h2 className="text-xl font-display font-bold text-white">
                 {isFr ? "Évaluez Votre Niveau de Préparation Réglementaire en 3 Minutes" : "Benchmark Your Regulatory Compliance Readiness in 3 Minutes"}
@@ -213,19 +212,19 @@ const ComplianceMatrix: React.FC = () => {
               to="/compliance/bill-c26"
               className="px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-mono font-medium hover:bg-cyan-500/20 transition-colors flex items-center gap-1.5"
             >
-              Bill C-26 (CCSPA) Roadmap <ArrowRight size={12} />
+              {isFr ? 'Feuille de route Loi C-26' : 'Bill C-26 (CCSPA) Roadmap'} <ArrowRight size={12} />
             </Link>
             <Link 
               to="/compliance/pipeda"
               className="px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-mono font-medium hover:bg-cyan-500/20 transition-colors flex items-center gap-1.5"
             >
-              PIPEDA & Law 25 Cloud <ArrowRight size={12} />
+              {isFr ? 'Cloud LPRPDE & Loi 25' : 'PIPEDA & Law 25 Cloud'} <ArrowRight size={12} />
             </Link>
             <Link 
               to="/compliance/soc2"
               className="px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-mono font-medium hover:bg-cyan-500/20 transition-colors flex items-center gap-1.5"
             >
-              SOC 2 Type II Automation <ArrowRight size={12} />
+              {isFr ? 'Automatisation SOC 2 Type II' : 'SOC 2 Type II Automation'} <ArrowRight size={12} />
             </Link>
           </div>
         </div>
@@ -352,7 +351,7 @@ const ComplianceMatrix: React.FC = () => {
                         </div>
 
                         <div className="mt-4 pt-4 border-t border-slate-800/60 flex items-center justify-between text-xs font-mono text-slate-400">
-                          <span>Status: Audit-Ready</span>
+                          <span>{isFr ? 'Statut : Prêt pour audit' : 'Status: Audit-Ready'}</span>
                           <Link to="/booking" className="text-cyan-400 hover:underline">
                             {isFr ? "Consulter un Architecte →" : "Consult Architect →"}
                           </Link>

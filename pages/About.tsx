@@ -88,7 +88,7 @@ const About: React.FC = () => {
       parameter: isFr ? 'Automatisation des Flux' : 'Workflow Automation',
       bigConsulting: isFr ? 'Intergiciels complexes et hors de prix' : 'Expensive custom middleware retainers',
       commodityMSP: isFr ? 'Bricolages manuels ou scripts fragiles' : 'Basic script / fragile manual fixes',
-      oakivo: isFr ? 'Pipelines automatisés déterministes et auto-cicatrisants' : 'End-to-end resilient automated pipelines'
+      oakivo: isFr ? 'Pipelines automatisés déterministes et résilients' : 'End-to-end resilient automated pipelines'
     },
     {
       parameter: isFr ? 'Expériences Numériques' : 'Digital Experiences',

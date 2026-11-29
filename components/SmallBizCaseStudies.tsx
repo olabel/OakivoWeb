@@ -200,8 +200,8 @@ export const SmallBizCaseStudies: React.FC = () => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#070a09] via-transparent to-transparent opacity-80" />
                 <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-[11px] font-mono text-[#e1e7e4]">
-                  <span className="bg-[#000000]/80 px-3 py-1 rounded-full border border-white/10 backdrop-blur-md flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#23c694] animate-pulse" />
+                  <span className="bg-[#000000]/80 px-3 py-1 rounded-md border border-white/10 backdrop-blur-md flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#23c694]" />
                     <span>{isFr ? 'Environnement de production réel' : 'Live production environment'}</span>
                   </span>
                   <span className="bg-[#000000]/80 px-2.5 py-1 rounded-full border border-white/10 backdrop-blur-md text-[#a8b0ad]">

@@ -58,7 +58,7 @@ const getConsultationTopics = (isFr: boolean): ConsultationOption[] => [
   {
     id: 'digital_experiences_studio',
     title: isFr ? 'Expériences Numériques & Studio Web' : 'High-Impact Digital Experiences & Web Studio',
-    desc: isFr ? 'Concevoir des expériences numériques sur mesure, ultra-fluides et optimisées pour la conversion qui fidélisent vos clients.' : 'Design custom, high-converting digital experiences and web portals that elevate your market presence and win clients.',
+    desc: isFr ? 'Concevoir des expériences numériques sur mesure, rapides et optimisées pour la conversion qui fidélisent vos clients.' : 'Design custom, high-converting digital experiences and web portals that strengthen your market presence and win clients.',
     icon: 'palette'
   },
   {

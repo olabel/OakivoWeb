@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Network, Lock, Zap, ShieldCheck, ArrowRight, Server, Code, FileKey } from 'lucide-react';
+import { Lock, ArrowRight, Server, Code, FileKey, Check } from 'lucide-react';
 import SEO from '../components/SEO';
 import LeadDrawer from '../components/LeadDrawer';
 import OakivoROIEngine from '../components/OakivoROIEngine';
@@ -9,21 +9,35 @@ import { useLanguage } from '../context/LanguageContext';
 
 const Methodology: React.FC = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [drawerTopic, setDrawerTopic] = useState('');
   const { language } = useLanguage();
   const isFr = language === 'fr';
 
+  const handleOpenStageDrawer = (stageTitle?: string) => {
+    if (stageTitle) {
+      setDrawerTopic(stageTitle);
+    }
+    setIsDrawerOpen(true);
+  };
+
   return (
-    <>
-      <SEO 
-        title={isFr ? "Méthodologie d'Ingénierie DevSecOps | Oakivo Canada atlantique" : "DevSecOps Engineering Methodology | Oakivo Atlantic Canada"}
-        description={isFr 
-          ? "Explorez la méthodologie DevSecOps d'Oakivo. Architectures de sécurité infonuagique Zéro Confiance et pipelines d'automatisation pour la conformité au Canada atlantique."
-          : "Explore the Oakivo DevSecOps methodology. We build zero-trust cloud security architectures and process automation pipelines for compliance in Atlantic Canada."}
+    <div className="bg-[#000000] text-[#f7faf9]">
+      <SEO
+        title={
+          isFr
+            ? "Méthodologie d'Ingénierie & Livraison | Oakivo Canada Atlantique"
+            : "Engineering & Delivery Methodology | Oakivo Atlantic Canada"
+        }
+        description={
+          isFr
+            ? "Découvrez la méthode de livraison en 4 étapes d'Oakivo : plan d'architecture, infrastructure en code, validation parallèle et bascule sans interruption."
+            : "Explore Oakivo's transparent 4-stage delivery methodology: architecture blueprints, Infrastructure as Code, parallel validation, and zero-downtime production cutover."
+        }
         canonical="/methodology"
       />
 
+      {/* Hero Section */}
       <section className="bg-[#000000] text-[#f7faf9] pt-32 pb-24 relative overflow-hidden border-b border-[#1e2d27]/70">
-        {/* Soft Ambient Depth */}
         <div className="absolute inset-0 z-0 pointer-events-none select-none">
           <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[350px] bg-gradient-to-b from-[#0f5e4a]/20 via-transparent to-transparent blur-[120px]" />
         </div>
@@ -32,59 +46,59 @@ const Methodology: React.FC = () => {
           <span className="nova-eyebrow text-[#23c694] mb-4">
             {isFr ? "Cadre d'Ingénierie" : "Engineering Framework"}
           </span>
-          <h1 className="text-4xl md:text-6xl font-display font-light text-white tracking-[-0.035em] mb-6">
-            {isFr ? "La Méthodologie de Déploiement Oakivo" : "The Oakivo Deployment Methodology"}
+          <h1 className="text-4xl md:text-6xl font-display font-light text-white tracking-[-0.035em] mb-6 text-balance">
+            {isFr ? "La Méthodologie de Livraison Oakivo" : "The Oakivo Delivery Methodology"}
           </h1>
           <p className="text-base md:text-xl text-[#a8b0ad] max-w-2xl mx-auto font-light leading-relaxed">
-            {isFr 
-              ? "Une approche déterministe de l'automatisation. Nous éliminons les frictions opérationnelles et intégrons la conformité directement dans vos systèmes."
-              : "A deterministic approach to systems engineering. We eliminate operational friction and bake compliance directly into your production pipelines."}
+            {isFr
+              ? "Une méthode claire, étape par étape, pour moderniser vos outils, sécuriser votre nuage et livrer sans perturber vos ventes quotidiennes."
+              : "A predictable, step-by-step approach to modernizing business systems, securing cloud infrastructure, and shipping without disrupting daily sales."}
           </p>
         </div>
       </section>
 
-      {/* Interactive Horizontal Methodology Timeline */}
-      <MethodologyTimeline />
+      {/* Interactive 4-Stage Visual Roadmap */}
+      <MethodologyTimeline onSelectStage={handleOpenStageDrawer} />
 
-      <section className="bg-slate-950 text-slate-100 py-24 border-b border-slate-900/50">
+      {/* Infrastructure as Code Section */}
+      <section className="bg-[#030504] text-[#f7faf9] py-24 border-b border-[#1e2d27]/70">
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
             <div className="space-y-8">
-              <div className="inline-flex items-center justify-center w-12 h-12 rounded-sm bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 mb-2">
-                <Code size={24} />
+              <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#0f5e4a]/25 border border-[#23c694]/35 text-[#23c694]">
+                <Code size={22} />
               </div>
-              <h2 className="text-3xl md:text-4xl font-display font-bold leading-tight">
-                {isFr ? "Standardisation de l'Infrastructure as Code (IaC)" : "Infrastructure as Code (IaC) Standardization"}
+              <h2 className="text-3xl md:text-4xl font-display font-light text-white tracking-tight leading-tight">
+                {isFr ? "Infrastructure en Code (IaC) Reproductible" : "Infrastructure as Code (IaC) Standardization"}
               </h2>
-              <p className="text-slate-400 font-light leading-relaxed text-sm md:text-base">
-                {isFr 
-                  ? "Nous codons l'intégralité de votre infrastructure. Au lieu de dépendre de configurations manuelles ou de connaissances tacites dispersées, nous mettons en œuvre des manifestes Terraform et Kubernetes rigoureux. Cela garantit la reproductibilité, élimine la dérive de configuration et accélère la reprise après sinistre."
-                  : "We codify your entire infrastructure. Instead of relying on manual configurations or scattered tribal knowledge, we implement rigorous Terraform and Kubernetes manifests. This ensures reproducibility, minimizes drift, and accelerates recovery in disaster scenarios."}
+              <p className="text-[#a8b0ad] font-light leading-relaxed text-sm md:text-base">
+                {isFr
+                  ? "Nous écrivons l'intégralité de votre infrastructure sous forme de code versionné. Plutôt que de dépendre de réglages manuels fragiles, chaque serveur et pare-feu est défini avec Terraform et Kubernetes pour faciliter les restaurations et éviter les écarts."
+                  : "We define your cloud infrastructure in version-controlled code rather than relying on manual console clicks. Rigorous Terraform and Kubernetes manifests keep environments consistent, prevent configuration drift, and speed up disaster recovery."}
               </p>
-              <ul className="space-y-4 text-sm font-medium text-slate-300">
+              <ul className="space-y-3.5 text-sm font-mono text-[#dce3e0]">
                 <li className="flex items-center gap-3">
-                  <div className="w-1.5 h-1.5 rounded-full bg-cyan-400"></div> 
-                  {isFr ? "Approvisionnement déterministe des environnements" : "Deterministic environment provisioning"}
+                  <Check size={14} className="text-[#23c694] shrink-0" />
+                  <span>{isFr ? "Déploiements identiques entre bac à sable et production" : "Consistent provisioning across staging and production"}</span>
                 </li>
                 <li className="flex items-center gap-3">
-                  <div className="w-1.5 h-1.5 rounded-full bg-cyan-400"></div> 
-                  {isFr ? "Pipelines d'infrastructure immuables" : "Immutable infrastructure pipelines"}
+                  <Check size={14} className="text-[#23c694] shrink-0" />
+                  <span>{isFr ? "Mises à jour reproductibles avec retour arrière rapide" : "Repeatable infrastructure updates with fast rollback"}</span>
                 </li>
                 <li className="flex items-center gap-3">
-                  <div className="w-1.5 h-1.5 rounded-full bg-cyan-400"></div> 
-                  {isFr ? "Architecture contrôlée par version (GitOps)" : "Version-controlled architecture"}
+                  <Check size={14} className="text-[#23c694] shrink-0" />
+                  <span>{isFr ? "Historique complet des changements sous Git (GitOps)" : "Full change history tracked in Git (GitOps)"}</span>
                 </li>
               </ul>
             </div>
-            <div className="bg-slate-900/40 backdrop-blur-md rounded-sm p-8 border border-slate-800 shadow-2xl relative">
-              <div className="absolute top-4 left-4 flex gap-2">
-                <div className="w-3 h-3 rounded-full bg-slate-700"></div>
-                <div className="w-3 h-3 rounded-full bg-slate-700"></div>
-                <div className="w-3 h-3 rounded-full bg-slate-700"></div>
+
+            <div className="bg-[#070a09] rounded-2xl p-8 border border-[#1e2d27] shadow-2xl">
+              <div className="flex items-center justify-between border-b border-[#1e2d27] pb-4 mb-4">
+                <span className="text-xs font-mono text-[#23c694]">network-enclave.tf</span>
+                <span className="text-[11px] font-mono text-[#7c8581]">ca-central-1</span>
               </div>
-              <pre className="mt-6 text-[10px] sm:text-xs text-cyan-300/80 font-mono overflow-x-auto">
-                <code>
-{`resource "aws_security_group" "zero_trust" {
+              <pre className="text-[11px] sm:text-xs text-[#85e1bf] font-mono overflow-x-auto leading-relaxed">
+                <code>{`resource "aws_security_group" "zero_trust" {
   name        = "strict-enclave"
   description = "Managed by Oakivo IaC"
   vpc_id      = var.vpc_id
@@ -102,71 +116,71 @@ const Methodology: React.FC = () => {
     protocol    = "-1"
     cidr_blocks = ["0.0.0.0/0"]
   }
-}`}
-                </code>
+}`}</code>
               </pre>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-slate-950 text-slate-100 py-24 border-b border-slate-900/50">
+      {/* Continuous Compliance Section */}
+      <section className="bg-[#000000] text-[#f7faf9] py-24 border-b border-[#1e2d27]/70">
         <div className="container mx-auto px-6 max-w-6xl">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center flex-col-reverse md:flex-row">
-            <div className="bg-slate-900/40 backdrop-blur-md rounded-sm p-10 border border-slate-800 shadow-2xl">
-              <div className="space-y-6">
-                <div className="flex items-center justify-between p-4 border border-slate-800 rounded-sm bg-slate-900/50">
-                  <div className="flex items-center gap-3">
-                    <FileKey size={18} className="text-cyan-400" />
-                    <span className="text-xs font-mono font-bold uppercase">
-                      {isFr ? "Contrôles SOC 2 Type II" : "SOC 2 Type II Controls"}
-                    </span>
-                  </div>
-                  <span className="text-[10px] px-2 py-1 bg-cyan-500/20 text-cyan-400 rounded-sm">
-                    {isFr ? "AUTOMATISÉ" : "AUTOMATED"}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <div className="bg-[#070a09] rounded-2xl p-8 border border-[#1e2d27] shadow-2xl space-y-4">
+              <div className="flex items-center justify-between p-4 border border-[#1e2d27] rounded-xl bg-[#030504]">
+                <div className="flex items-center gap-3">
+                  <FileKey size={18} className="text-[#23c694]" />
+                  <span className="text-xs font-mono font-semibold uppercase text-white">
+                    {isFr ? "Contrôles SOC 2 Type II" : "SOC 2 Type II Controls"}
                   </span>
                 </div>
-                <div className="flex items-center justify-between p-4 border border-slate-800 rounded-sm bg-slate-900/50">
-                  <div className="flex items-center gap-3">
-                    <Lock size={18} className="text-cyan-400" />
-                    <span className="text-xs font-mono font-bold uppercase">
-                      {isFr ? "Gestion des Accès & IAM" : "Identity & Access Mgmt"}
-                    </span>
-                  </div>
-                  <span className="text-[10px] px-2 py-1 bg-cyan-500/20 text-cyan-400 rounded-sm">
-                    {isFr ? "APPLIQUÉ" : "ENFORCED"}
+                <span className="text-[11px] font-mono text-[#23c694]">
+                  {isFr ? "Automatisé" : "Automated"}
+                </span>
+              </div>
+              <div className="flex items-center justify-between p-4 border border-[#1e2d27] rounded-xl bg-[#030504]">
+                <div className="flex items-center gap-3">
+                  <Lock size={18} className="text-[#23c694]" />
+                  <span className="text-xs font-mono font-semibold uppercase text-white">
+                    {isFr ? "Gestion des Accès & IAM" : "Identity & Access Control"}
                   </span>
                 </div>
-                <div className="flex items-center justify-between p-4 border border-slate-800 rounded-sm bg-slate-900/50">
-                  <div className="flex items-center gap-3">
-                    <Server size={18} className="text-cyan-400" />
-                    <span className="text-xs font-mono font-bold uppercase">
-                      {isFr ? "Résidence des Données (Canada)" : "Data Residency (Canada)"}
-                    </span>
-                  </div>
-                  <span className="text-[10px] px-2 py-1 bg-cyan-500/20 text-cyan-400 rounded-sm">
-                    {isFr ? "VÉRIFIÉ" : "VERIFIED"}
+                <span className="text-[11px] font-mono text-[#23c694]">
+                  {isFr ? "Appliqué" : "Enforced"}
+                </span>
+              </div>
+              <div className="flex items-center justify-between p-4 border border-[#1e2d27] rounded-xl bg-[#030504]">
+                <div className="flex items-center gap-3">
+                  <Server size={18} className="text-[#23c694]" />
+                  <span className="text-xs font-mono font-semibold uppercase text-white">
+                    {isFr ? "Résidence des Données (Canada)" : "Data Residency (Canada)"}
                   </span>
                 </div>
+                <span className="text-[11px] font-mono text-[#23c694]">
+                  {isFr ? "Vérifié" : "Verified"}
+                </span>
               </div>
             </div>
-            <div className="space-y-8">
-              <div className="inline-flex items-center justify-center w-12 h-12 rounded-sm bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 mb-2">
-                <Lock size={24} />
+
+            <div className="space-y-6">
+              <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#0f5e4a]/25 border border-[#23c694]/35 text-[#23c694]">
+                <Lock size={22} />
               </div>
-              <h2 className="text-3xl md:text-4xl font-display font-bold leading-tight">
-                {isFr ? "Posture de Conformité Continue" : "Continuous Compliance Posture"}
+              <h2 className="text-3xl md:text-4xl font-display font-light text-white tracking-tight leading-tight">
+                {isFr ? "Conformité Continue Sans Course de Fin d’Année" : "Continuous Compliance Posture"}
               </h2>
-              <p className="text-slate-400 font-light leading-relaxed text-sm md:text-base">
+              <p className="text-[#a8b0ad] font-light leading-relaxed text-sm md:text-base">
                 {isFr
-                  ? "La conformité ne devrait pas être une panique annuelle. Nous concevons des pipelines qui valident en continu les politiques de sécurité par rapport aux normes sectorielles (SOC 2, ISO 27001, LPRPDE) à chaque déploiement, générant automatiquement des preuves cryptographiques."
-                  : "Compliance shouldn't be an annual scramble. We engineer pipelines that continuously validate security policies against industry frameworks (SOC 2, ISO 27001, PIPEDA) on every deployment, generating cryptographic evidence automatically."}
+                  ? "La conformité ne devrait pas devenir une course annuelle dans vos dossiers. Nos pipelines vérifient les règles de sécurité (SOC 2, ISO 27001, LPRPDE, Loi 25) à chaque déploiement et archivent automatiquement les preuves."
+                  : "Compliance should not turn into an annual spreadsheet scramble. Our pipelines verify security rules against SOC 2, ISO 27001, PIPEDA, and Law 25 on every deployment and collect audit evidence automatically."}
               </p>
-              <button 
-                onClick={() => setIsDrawerOpen(true)}
-                className="group flex items-center gap-2 text-cyan-400 font-bold text-xs uppercase tracking-widest hover:text-cyan-300 transition-colors cursor-pointer"
+              <button
+                type="button"
+                onClick={() => handleOpenStageDrawer(isFr ? 'Architecture de conformité continue' : 'Continuous compliance architecture')}
+                className="group inline-flex items-center gap-2 text-[#23c694] font-mono font-semibold text-xs uppercase tracking-widest hover:text-[#85e1bf] transition-colors cursor-pointer"
               >
-                {isFr ? "Discuter d'Architecture de Conformité" : "Discuss Compliance Architecture"} 
+                <span>{isFr ? "Discuter d'Architecture de Conformité" : "Discuss Compliance Architecture"}</span>
                 <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
               </button>
             </div>
@@ -174,16 +188,20 @@ const Methodology: React.FC = () => {
         </div>
       </section>
 
-      <section className="bg-slate-950 text-slate-100 py-24 border-b border-slate-900/50">
+      {/* Interactive Security Failover Playground */}
+      <section className="bg-[#030504] text-[#f7faf9] py-24 border-b border-[#1e2d27]/70">
         <div className="container mx-auto px-6 max-w-6xl">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-display font-bold leading-tight mb-4">
-              {isFr ? "Démonstration d'Architecture Zéro Confiance" : "Zero-Trust Architecture Demo"}
+          <div className="text-center mb-14 space-y-3">
+            <span className="nova-eyebrow text-[#23c694]">
+              {isFr ? 'DÉMONSTRATION INTERACTIVE' : 'INTERACTIVE SIMULATION'}
+            </span>
+            <h2 className="text-3xl md:text-4xl font-display font-light text-white tracking-tight">
+              {isFr ? "Démonstration d'Architecture Zéro Confiance" : "Zero-Trust Failover Demo"}
             </h2>
-            <p className="text-slate-400 font-light leading-relaxed max-w-2xl mx-auto">
-              {isFr 
-                ? "Simulez une attaque sur un cluster et observez nos pipelines DevSecOps automatisés isoler la menace et réacheminer le trafic sans aucune interruption."
-                : "Simulate an attack on a cluster and watch our automated DevSecOps pipelines isolate the threat and reroute traffic without downtime."}
+            <p className="text-[#a8b0ad] font-light leading-relaxed max-w-2xl mx-auto text-sm md:text-base">
+              {isFr
+                ? "Simulez un pic de trafic anormal et observez nos contrôles isoler le nœud touché et basculer le trafic propre vers la relève."
+                : "Trigger a simulated traffic spike and watch our automated controls isolate the affected node and route clean traffic to healthy capacity."}
             </p>
           </div>
           <InteractivePlayground />
@@ -193,32 +211,39 @@ const Methodology: React.FC = () => {
       {/* Interactive ROI Engine */}
       <OakivoROIEngine />
 
-      <section className="py-24 bg-slate-950 relative">
+      {/* Bottom CTA */}
+      <section className="py-24 bg-[#000000] relative">
         <div className="container mx-auto px-6">
-          <div className="bg-slate-900/40 backdrop-blur-md rounded-sm p-14 border border-slate-800 text-slate-100 max-w-5xl mx-auto text-center space-y-6">
-            <span className="text-[10px] font-mono text-cyan-400 font-bold uppercase tracking-widest block">
+          <div className="bg-[#070a09] rounded-3xl p-10 md:p-14 border border-[#1e2d27] text-[#f7faf9] max-w-5xl mx-auto text-center space-y-6">
+            <span className="nova-eyebrow text-[#23c694]">
               {isFr ? "Démarrer la Conversation" : "Start The Conversation"}
             </span>
-            <h2 className="text-3xl md:text-5xl font-display font-bold">
-              {isFr ? "Rehaussez Vos Standards d'Ingénierie" : "Upgrade Your Engineering Standards"}
+            <h2 className="text-3xl md:text-5xl font-display font-light text-white tracking-tight">
+              {isFr ? "Passez à des Systèmes Prévisibles" : "Move to Predictable Engineering"}
             </h2>
-            <p className="text-sm md:text-base text-slate-400 font-light max-w-2xl mx-auto">
-              {isFr 
-                ? "Réduisez les frais généraux opérationnels, isolez les menaces de manière autonome et évoluez en toute confiance grâce à une implémentation DevSecOps d'élite."
-                : "Reduce operational overhead, isolate threats autonomously, and scale with confidence through elite DevSecOps implementation."}
+            <p className="text-sm md:text-base text-[#a8b0ad] font-light max-w-2xl mx-auto">
+              {isFr
+                ? "Réduisez la saisie manuelle, protégez vos environnements et avancez avec un plan en quatre étapes défini à l’avance."
+                : "Cut repetitive manual work, protect production workloads, and ship with a clear four-stage delivery plan agreed upfront."}
             </p>
             <button
-              onClick={() => setIsDrawerOpen(true)}
-              className="px-8 py-4 rounded-sm bg-slate-100 hover:bg-white text-slate-950 font-semibold text-xs tracking-wide transition-all inline-flex items-center gap-2 mt-4 cursor-pointer"
+              type="button"
+              onClick={() => handleOpenStageDrawer('')}
+              className="nova-outline-btn py-3.5 px-8 inline-flex items-center gap-2 mt-2 cursor-pointer"
             >
-              {isFr ? "Demander un Audit d'Architecture" : "Request Architectural Audit"}
+              <span>{isFr ? "Demander un Audit d'Architecture" : "Request Architectural Review"}</span>
+              <ArrowRight size={14} className="text-[#23c694]" />
             </button>
           </div>
         </div>
       </section>
 
-      <LeadDrawer isOpen={isDrawerOpen} onClose={() => setIsDrawerOpen(false)} />
-    </>
+      <LeadDrawer
+        isOpen={isDrawerOpen}
+        onClose={() => setIsDrawerOpen(false)}
+        defaultTopic={drawerTopic}
+      />
+    </div>
   );
 };
 

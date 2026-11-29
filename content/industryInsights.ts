@@ -150,7 +150,7 @@ export const INDUSTRIES_CONFIG: Record<Exclude<IndustryId, 'all'>, IndustrySecur
     badge: 'OSFI B-13 & SOC 2 Certified',
     tagline: 'Continuous Audit Automation & Quantum-Safe Cloud Architecture',
     taglineFr: 'Audit Continu Automatisé et Architecture Cloud Résistante au Quantique',
-    description: 'Empowering venture-backed funds, digital banking ledgers, and wealth management firms to pass continuous SOC 2 audits and defend against AI social engineering.',
+    description: 'Helping venture-backed funds, digital banking ledgers, and wealth management firms pass continuous SOC 2 audits and defend against AI social engineering.',
     descriptionFr: 'Accompagnement des fonds de capital-risque, registres bancaires et gestionnaires d\'actifs pour réussir leurs audits SOC 2 en continu.',
     iconName: 'Landmark',
     colorClass: {

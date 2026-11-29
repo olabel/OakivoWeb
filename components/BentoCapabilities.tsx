@@ -24,7 +24,7 @@ export const BentoCapabilities: React.FC<BentoCapabilitiesProps> = ({ onSchedule
         : 'Eliminate Spreadsheet Chaos & Reclaim 25+ Hours Weekly per Department',
       description: isFr
         ? 'Centralisez commandes, inventaires multi-entrepôts et comptabilité dans un ERP Odoo clé en main. Nous remplaçons les tableurs fragiles par des flux de facturation automatisés et synchronisés avec Helcim, Stripe et virements EFT canadiens.'
-        : 'Centralize sales orders, multi-warehouse inventory, and accounting in a turnkey, composable Odoo ERP. We eliminate fragmented spreadsheets and connect disjointed tools into self-healing quote-to-cash pipelines.',
+        : 'Centralize sales orders, multi-warehouse inventory, and accounting in a turnkey, composable Odoo ERP. We eliminate fragmented spreadsheets and connect disjointed tools into reliable quote-to-cash pipelines.',
       metrics: [
         { val: '25+ hrs', label: isFr ? 'Récupérées par semaine' : 'Recovered weekly / dept' },
         { val: '0', label: isFr ? 'Erreurs de saisie manuelle' : 'Manual spreadsheet errors' },
@@ -53,7 +53,7 @@ export const BentoCapabilities: React.FC<BentoCapabilitiesProps> = ({ onSchedule
         : 'Guaranteed 30–40% Reduction in AWS and Azure Cloud Bills',
       description: isFr
         ? 'Cessez de gaspiller votre budget dans des serveurs surdimensionnés. Nous restructurons vos environnements dans les régions canadiennes avec Terraform IaC et des déploiements sans coupure.'
-        : 'Stop bleeding budget on idle, over-provisioned cloud infrastructure. We refactor your cloud footprint in Canadian sovereign zones using immutable Terraform IaC, deploying automated canary CI/CD with instant rollbacks.',
+        : 'Stop overspending on idle, over-provisioned cloud infrastructure. We refactor your cloud footprint in Canadian sovereign zones using immutable Terraform IaC, deploying automated canary CI/CD with instant rollbacks.',
       metrics: [
         { val: '30–40%', label: isFr ? 'Baisse de facture garantie' : 'Guaranteed bill reduction' },
         { val: '$18k–$94k', label: isFr ? 'Économies annuelles moyennes' : 'Annual client budget saved' },
@@ -82,7 +82,7 @@ export const BentoCapabilities: React.FC<BentoCapabilitiesProps> = ({ onSchedule
         : 'Lock Down Corporate Data & Pass Enterprise Customer Security Reviews in < 14 Days',
       description: isFr
         ? 'Remportez des contrats corporatifs majeurs et répondez aux exigences des assureurs. Nous déployons le Zéro Confiance, la collecte continue des preuves pour LPRPDE, Loi 25 (Québec) et SOC 2, avec résidence garantie 100% au Canada.'
-        : 'Win larger enterprise contracts and satisfy cyber insurance mandates without panic. We enforce Zero Trust identity, continuous audit evidence generation, and 100% sovereign Canadian data residency in AWS/Azure ca-central.',
+        : 'Win larger enterprise contracts and satisfy cyber insurance mandates smoothly. We enforce Zero Trust identity, continuous audit evidence generation, and 100% sovereign Canadian data residency in AWS/Azure ca-central.',
       metrics: [
         { val: '< 14 d', label: isFr ? 'Délai de préparation audit' : 'Audit readiness horizon' },
         { val: '100%', label: isFr ? 'Résidence ca-central' : 'Canadian ca-central residency' },
@@ -134,9 +134,9 @@ export const BentoCapabilities: React.FC<BentoCapabilitiesProps> = ({ onSchedule
             </p>
           </div>
 
-          {/* Quick Stat Pill */}
+          {/* Quick Stat Line */}
           <div className="text-xs font-mono text-slate-400 flex items-center gap-2 shrink-0">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
             <span>{isFr ? 'Mise en production < 90 jours' : 'Production Go-Live < 90 Days'}</span>
           </div>
         </div>
@@ -249,7 +249,7 @@ export const BentoCapabilities: React.FC<BentoCapabilitiesProps> = ({ onSchedule
                 {/* Live System Indicator Badge */}
                 <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs font-mono text-cyan-300 bg-[#090E1D]/90 px-3.5 py-2 rounded-xl border border-white/[0.08] backdrop-blur-md">
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                     <span>{current.highlightTag}</span>
                   </div>
                   <span className="text-emerald-400 font-semibold">{current.badge}</span>

@@ -15,7 +15,7 @@ export const FourteenDaySprint: React.FC = () => {
       title: isFr ? 'Audit des Fuites Opérationnelles (45 Min)' : 'The 45-Min Operational Leak Audit',
       description: isFr
         ? 'Nous analysons vos flux réels : d’où viennent vos prospects, où stagnent vos devis, et combien d’heures sont englouties dans la saisie de factures.'
-        : 'A laser-focused diagnostic session. We analyze where your leads leak, where quotes stall, and exactly which software tools (QuickBooks, Jobber, Gmail) need seamless AI pipes.',
+        : 'A focused 45-minute diagnostic session. We map where leads stall, where quotes sit idle, and which tools (QuickBooks, Jobber, Gmail) need direct automated bridges.',
       icon: Target
     },
     {

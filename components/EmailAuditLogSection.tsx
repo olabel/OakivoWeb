@@ -326,7 +326,7 @@ const EmailAuditLogSection: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-3 max-w-3xl">
             <div className="flex items-center gap-3">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
               <span className="text-xs font-mono font-bold uppercase tracking-widest text-emerald-400">
                 {isFr ? 'Intégration Resend API Active & Vérifiée' : 'Resend API Integration Active & Verified'}
               </span>

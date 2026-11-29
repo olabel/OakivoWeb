@@ -82,7 +82,7 @@ export const caseStudiesData: CaseStudyItem[] = [
       { metric: 'Same-Day', label: 'Fulfillment Processing Time' }
     ],
     testimonial: {
-      quote: 'Oakivo saved our office staff 15 hours of painful data entry every single week. Peak harvest season used to be pure panic - now our orders flow automatically without missing a beat.',
+      quote: 'Oakivo saved our office staff 15 hours of manual data entry every single week. Peak harvest season used to mean constant catch-up; now our orders process automatically without missing a beat.',
       author: 'Robert LeBlanc',
       role: 'General Manager'
     }
@@ -104,7 +104,7 @@ export const caseStudiesData: CaseStudyItem[] = [
       { metric: '25%', label: 'Increase in Daily Order Capacity' }
     ],
     testimonial: {
-      quote: 'We didn’t have to buy expensive new software or change how we work. Oakivo made our existing tools talk to each other seamlessly. Our team can handle 25% more orders effortlessly.',
+      quote: 'We didn’t have to buy expensive new software or change how we work. Oakivo connected our existing tools directly so our team handles 25% more orders without extra strain.',
       author: 'David Cormier',
       role: 'Operations Director'
     }
@@ -126,7 +126,7 @@ export const caseStudiesData: CaseStudyItem[] = [
       { metric: '24-Hour', label: 'Faster Client Invoicing Cycle' }
     ],
     testimonial: {
-      quote: 'Friday afternoon payroll used to take up my entire day. Oakivo turned a 6-hour nightmare into a 5-minute automated click. I finally get my Fridays back.',
+      quote: 'Friday afternoon payroll used to take up my entire day. Oakivo turned a six-hour spreadsheet routine into a five-minute review. I finally get my Fridays back.',
       author: 'Karen MacLeod',
       role: 'Finance & Operations Lead'
     }
@@ -192,7 +192,7 @@ export const caseStudiesDataFr: CaseStudyItem[] = [
       { metric: 'Jour Même', label: 'Traitement & Expédition des Commandes' }
     ],
     testimonial: {
-      quote: 'Oakivo a libéré 15 heures de saisie pénible chaque semaine pour notre équipe. La haute saison était autrefois source de panique : nos commandes circulent désormais sans accroc.',
+      quote: 'Oakivo a libéré 15 heures de saisie manuelle chaque semaine pour notre équipe. La haute saison était autrefois un vrai casse-tête : nos commandes circulent désormais sans accroc.',
       author: 'Robert LeBlanc',
       role: 'Directeur Général'
     }

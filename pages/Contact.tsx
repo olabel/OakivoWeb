@@ -243,7 +243,7 @@ const Contact: React.FC = () => {
             <div className="flex items-center gap-2 text-xs font-mono text-cyan-400 uppercase tracking-widest">
               <span>{isFr ? 'Siège Social : Dieppe, Nouveau-Brunswick' : 'Headquarters: Dieppe, New Brunswick'}</span>
               <span className="text-slate-600">·</span>
-              <span>100% Bilingual (EN/FR)</span>
+              <span>{isFr ? '100 % Bilingue (FR/EN)' : '100% Bilingual (EN/FR)'}</span>
             </div>
             
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white leading-tight">
@@ -260,8 +260,8 @@ const Contact: React.FC = () => {
             {/* Live Operational Status Strip */}
             <div className="pt-2 flex flex-wrap items-center gap-4 text-xs font-mono text-slate-400">
               <span className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-pulse"></span>
-                <span>Dieppe AST: <strong className="text-white">{astTime || 'Loading...'}</strong></span>
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span>
+                <span>{isFr ? 'Heure de Dieppe (HNA) :' : 'Dieppe AST:'} <strong className="text-white">{astTime || (isFr ? 'Chargement...' : 'Loading...')}</strong></span>
               </span>
               <span className="text-slate-600 hidden sm:inline">|</span>
               <span className="text-cyan-400">
