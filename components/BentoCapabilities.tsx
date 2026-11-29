@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { ArrowRight, CheckCircle2, ShieldCheck, Zap, Server, Database, Lock, Clock, Sparkles } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import bentoConsoleImg from '../src/assets/images/bento_operations_console_1791246023871.jpg';
+import bentoConsoleImg from '../src/assets/images/oakivo_ops_console_1795916107060.jpg';
+import NovaCard from './NovaCard';
 
 interface BentoCapabilitiesProps {
   onSchedule: (stream: string) => void;
@@ -173,7 +174,7 @@ export const BentoCapabilities: React.FC<BentoCapabilitiesProps> = ({ onSchedule
         </div>
 
         {/* The Focused Discipline Showcase Card (Single Pristine Stage, Zero Clutter) */}
-        <div className="nova-card rounded-3xl shadow-2xl p-8 sm:p-12 transition-all duration-300">
+        <NovaCard className="rounded-3xl shadow-2xl p-8 sm:p-12" hoverLift={-2}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             
             {/* Left Column: Scope, Value Proposition & Key Metrics */}
@@ -258,7 +259,7 @@ export const BentoCapabilities: React.FC<BentoCapabilitiesProps> = ({ onSchedule
             </div>
 
           </div>
-        </div>
+        </NovaCard>
 
       </div>
     </section>

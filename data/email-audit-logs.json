@@ -1,5 +1,47 @@
 [
   {
+    "id": "log_1795916371311_b334m",
+    "timestamp": "2026-11-29T01:39:31.311Z",
+    "type": "client_thank_you",
+    "recipient": "smoke-qa@example.com (Mirrored to olabel@gmail.com)",
+    "sender": "Oakivo Security <onboarding@resend.dev>",
+    "subject": "Confirmation: Your Discovery & Strategy Session with Oakivo Solutions",
+    "provider": "resend",
+    "status": "sandbox_mode",
+    "resendMessageId": "01a224f5-152e-7ace-b9d2-0e236c4eb00a",
+    "error": "In Resend Testing Mode, client reply + .ics calendar invite was mirrored to olabel@gmail.com. Complete DNS verification on resend.com/domains to deliver to external inboxes.",
+    "metadata": {
+      "clientName": "Smoke Verification Check",
+      "clientEmail": "smoke-qa@example.com",
+      "clientCompany": "Oakivo QA Verification",
+      "selectedDate": "Mon Nov 30 2026",
+      "selectedTime": "10:15 AM",
+      "icsAttached": true,
+      "calendarWindow": "20261130T141500Z/20261130T144500Z"
+    }
+  },
+  {
+    "id": "log_1795916371153_ig4vr",
+    "timestamp": "2026-11-29T01:39:31.153Z",
+    "type": "admin_audit_alert",
+    "recipient": "olabel@gmail.com",
+    "sender": "Oakivo Solutions <onboarding@resend.dev>",
+    "subject": "[Oakivo Discovery] Strategy Session - Oakivo QA Verification (Smoke Verification Check)",
+    "provider": "resend",
+    "status": "sandbox_mode",
+    "resendMessageId": "01a224f5-14aa-779f-b163-3e2f5f5a626d",
+    "error": "Delivered safely via Resend (onboarding@resend.dev). Add DNS verification for custom domain at resend.com/domains.",
+    "metadata": {
+      "clientName": "Smoke Verification Check",
+      "clientEmail": "smoke-qa@example.com",
+      "clientCompany": "Oakivo QA Verification",
+      "selectedDate": "Mon Nov 30 2026",
+      "selectedTime": "10:15 AM",
+      "consultationFocus": "Cloud & Security Architecture",
+      "language": "en"
+    }
+  },
+  {
     "id": "log_1795913829669_iqv1m",
     "timestamp": "2026-11-29T00:57:09.669Z",
     "type": "client_thank_you",

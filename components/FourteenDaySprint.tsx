@@ -4,6 +4,7 @@ import {
   Sparkles, Clock, Zap, Target, Lock, Award 
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import NovaCard from './NovaCard';
 
 export const FourteenDaySprint: React.FC = () => {
   const { language } = useLanguage();
@@ -82,28 +83,31 @@ export const FourteenDaySprint: React.FC = () => {
           {steps.map((step, idx) => {
             const Icon = step.icon;
             return (
-              <div 
+              <NovaCard
                 key={idx}
-                className="nova-card relative p-7 hover:border-[#23c694]/40 transition-all duration-300 flex flex-col justify-between"
+                className="p-7 flex flex-col justify-between"
+                hoverLift={-3}
               >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono font-bold text-[#23c694] bg-[#0f5e4a]/25 px-3 py-1 rounded-md border border-[#23c694]/25">
-                      {step.day}
-                    </span>
-                    <Icon size={18} className="text-[#a8b0ad]" />
+                <div className="h-full flex flex-col justify-between">
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-mono font-bold text-[#23c694] bg-[#0f5e4a]/25 px-3 py-1 rounded-md border border-[#23c694]/25">
+                        {step.day}
+                      </span>
+                      <Icon size={18} className="text-[#a8b0ad]" />
+                    </div>
+                    <h3 className="text-lg font-display font-bold text-white tracking-tight">
+                      {step.title}
+                    </h3>
+                    <p className="text-xs text-[#a8b0ad] font-light leading-relaxed">
+                      {step.description}
+                    </p>
                   </div>
-                  <h3 className="text-lg font-display font-bold text-white tracking-tight">
-                    {step.title}
-                  </h3>
-                  <p className="text-xs text-[#a8b0ad] font-light leading-relaxed">
-                    {step.description}
-                  </p>
+                  <div className="pt-6 mt-6 border-t border-[#1e2d27] text-[11px] font-mono text-[#7c8581]">
+                    {isFr ? `Étape ${idx + 1} validée par écrit` : `Milestone ${idx + 1} locked`}
+                  </div>
                 </div>
-                <div className="pt-6 mt-6 border-t border-[#1e2d27] text-[11px] font-mono text-[#7c8581]">
-                  {isFr ? `Étape ${idx + 1} validée par écrit` : `Milestone ${idx + 1} locked`}
-                </div>
-              </div>
+              </NovaCard>
             );
           })}
         </div>

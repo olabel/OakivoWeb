@@ -1,11 +1,18 @@
 import { toast } from 'sonner';
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Shield, AlertTriangle, CheckCircle, ShieldAlert, ArrowRight, Activity, Server, Lock, Loader2, Mail, User, Building, FileDown, RotateCcw } from 'lucide-react';
+import {
+  Shield, AlertTriangle, CheckCircle, ShieldAlert, ArrowRight,
+  Activity, Server, Lock, Loader2, Mail, User, Building,
+  FileDown, RotateCcw, Cpu
+} from 'lucide-react';
 import SEO from '../components/SEO';
+import NovaCard from '../components/NovaCard';
 import { db } from '../utils/database';
 import { analytics } from '../utils/analytics';
 import { exportExecutiveBriefPdf } from '../utils/pdfExport';
+import { evaluateRiskAsync } from '../utils/diagnosticWorkerClient';
+import { evaluateRiskPosture, type RiskEvaluationResult } from '../src/workers/sharedEngine';
 import { Link, useNavigate } from 'react-router-dom';
 import { useLanguage, translations } from '../context/LanguageContext';
 
@@ -49,6 +56,8 @@ const RiskCalculator: React.FC = () => {
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [showResults, setShowResults] = useState(false);
+  const [evaluation, setEvaluation] = useState<RiskEvaluationResult | null>(null);
+  const workerAbortRef = useRef<AbortController | null>(null);
 
   const [formData, setFormData] = useState({ name: '', email: '', company: '' });
   const [honeypot, setHoneypot] = useState('');
@@ -57,87 +66,68 @@ const RiskCalculator: React.FC = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isExportingPdf, setIsExportingPdf] = useState(false);
 
+  useEffect(() => {
+    return () => workerAbortRef.current?.abort();
+  }, []);
+
   const handleSelectOption = (score: number) => {
     const next = { ...answers, [currentStep]: score };
     setAnswers(next);
 
     if (currentStep < questions.length - 1) {
-      setTimeout(() => setCurrentStep(prev => prev + 1), 350);
+      setTimeout(() => setCurrentStep(prev => prev + 1), 180);
     } else {
-      setTimeout(() => calculateResults(next), 350);
+      calculateResults(next);
     }
   };
 
-  const calculateResults = (finalAnswers?: Record<number, number>) => {
-    setIsAnalyzing(true);
+  const calculateResults = async (finalAnswers?: Record<number, number>) => {
     const ans = finalAnswers || answers;
-    const rawTotal = Object.values(ans).reduce((a, b) => a + b, 0);
-    const maxPossible = Math.max(10, questions.length * 10);
-    const finalPct = Math.round((rawTotal / maxPossible) * 100);
-    analytics.trackEvent('diagnostic_completed', {
-      tool: 'risk_calculator',
-      score: finalPct
-    });
-    setTimeout(() => {
+    const domains = questions.map((q) => ({ category: q.category, title: q.title }));
+
+    workerAbortRef.current?.abort();
+    const controller = new AbortController();
+    workerAbortRef.current = controller;
+    setIsAnalyzing(true);
+
+    try {
+      const [result] = await Promise.all([
+        evaluateRiskAsync(ans, domains, controller.signal),
+        new Promise((resolve) => setTimeout(resolve, 220))
+      ]);
+      if (controller.signal.aborted) return;
+
+      setEvaluation(result);
+      analytics.trackEvent('diagnostic_completed', {
+        tool: 'risk_calculator',
+        score: result.percentage
+      });
       setIsAnalyzing(false);
       setShowResults(true);
-    }, 1400);
+    } catch (err: any) {
+      if (err?.name === 'AbortError') return;
+      const fallback = evaluateRiskPosture(ans, domains, false);
+      setEvaluation(fallback);
+      setIsAnalyzing(false);
+      setShowResults(true);
+    }
   };
 
-  const totalScore = Object.values(answers).reduce((a, b) => a + b, 0);
-  const maxScore = Math.max(10, questions.length * 10);
-  const percentage = Math.round((totalScore / maxScore) * 100);
-
-  let maturityLevel = isFr ? 'Risque Critique' : 'Critical Risk';
-  let colorClass = 'text-rose-400';
-  let bgClass = 'bg-rose-500/10';
-  let borderClass = 'border-rose-500/30';
-
-  if (percentage >= 80) {
-    maturityLevel = isFr ? 'Élite (Zéro Confiance)' : 'Elite (Zero-Trust)';
-    colorClass = 'text-[#23c694]';
-    bgClass = 'bg-[#0f5e4a]/20';
-    borderClass = 'border-[#23c694]/40';
-  } else if (percentage >= 50) {
-    maturityLevel = isFr ? 'Avancé' : 'Advanced';
-    colorClass = 'text-[#85e1bf]';
-    bgClass = 'bg-[#0f5e4a]/15';
-    borderClass = 'border-[#23c694]/30';
-  } else if (percentage >= 30) {
-    maturityLevel = isFr ? 'En Développement' : 'Developing';
-    colorClass = 'text-amber-400';
-    bgClass = 'bg-amber-500/10';
-    borderClass = 'border-amber-500/30';
-  }
+  const domains = questions.map((q) => ({ category: q.category, title: q.title }));
+  const activeEval = evaluation || evaluateRiskPosture(answers, domains, false);
+  const percentage = activeEval.percentage;
+  const maturityLevel = isFr ? activeEval.maturityLevelFr : activeEval.maturityLevelEn;
+  const colorClass = activeEval.colorClass;
+  const bgClass = activeEval.bgClass;
+  const borderClass = activeEval.borderClass;
 
   const handleDownloadBrief = async () => {
     setIsExportingPdf(true);
     try {
-      const domainFindings = questions.map((q, idx) => {
-        const score = answers[idx] ?? 0;
-        return `${q.category}: ${score}/10 (${q.title})`;
-      });
-      const actions = percentage >= 80
-        ? (isFr
-            ? [
-                'Maintenir les contrôles OPA Gatekeeper et la vérification cryptographique Cosign sur tous les déploiements.',
-                'Automatiser l’export continu de preuves SOC 2 Type II et Loi 25.'
-              ]
-            : [
-                'Maintain OPA Gatekeeper admission controls and Cosign container verification in CI/CD.',
-                'Schedule quarterly Policy-as-Code verification for continuous SOC 2 Type II and Law 25 alignment.'
-              ])
-        : (isFr
-            ? [
-                'Isoler les clusters Kubernetes et bases clients dans des zones souveraines canadiennes (ca-central-1).',
-                'Activer le chiffrement mTLS, la rotation des secrets KMS et le contrôle d’accès moindre privilège.',
-                'Déployer des portails CI/CD automatisés SAST/DAST avant toute mise en production.'
-              ]
-            : [
-                'Isolate Kubernetes workloads and customer databases strictly within Canadian sovereign zones (ca-central-1).',
-                'Enforce mTLS service mesh communication, KMS key rotation, and least-privilege IAM boundaries.',
-                'Deploy automated CI/CD container scanning and OPA admission controls prior to production releases.'
-              ]);
+      const domainFindings = activeEval.domainBreakdown.map(
+        (d) => `${d.category}: ${d.score}/${d.maxScore} (${d.pct}% · ${d.baselineDeltaPct >= 0 ? '+' : ''}${d.baselineDeltaPct}% vs benchmark)`
+      );
+      const actions = isFr ? activeEval.remediationActionsFr : activeEval.remediationActionsEn;
 
       await exportExecutiveBriefPdf({
         filename: `Oakivo-Risk-Remediation-Brief-${percentage}.pdf`,
@@ -148,9 +138,9 @@ const RiskCalculator: React.FC = () => {
         scoreValue: `${percentage} / 100`,
         statusLabel: maturityLevel,
         metrics: [
-          { label: isFr ? 'Score Brut' : 'Raw Points', value: `${totalScore} / ${maxScore}` },
-          { label: isFr ? 'Niveau' : 'Tier', value: maturityLevel },
-          { label: isFr ? 'Fenêtre Cible' : 'Remediation Sprint', value: isFr ? '14 Jours' : '14 Days' }
+          { label: isFr ? 'Score Brut' : 'Raw Points', value: `${activeEval.totalScore} / ${activeEval.maxScore}` },
+          { label: isFr ? 'Exposition Annuelle' : 'Modeled Exposure', value: `$${activeEval.annualizedExposureCad.toLocaleString()} CAD` },
+          { label: isFr ? 'Réduction Cible' : 'Post-Sprint Drop', value: `-${activeEval.riskReductionPct}%` }
         ],
         sections: [
           {
@@ -263,7 +253,7 @@ const RiskCalculator: React.FC = () => {
             </div>
           )}
 
-          <div className="nova-card p-6 md:p-10 shadow-2xl relative overflow-hidden min-h-[400px] flex flex-col justify-center">
+          <NovaCard className="p-6 md:p-10 shadow-2xl relative overflow-hidden min-h-[400px] flex flex-col justify-center" hoverLift={-2}>
 
             {/* Analyzing State */}
             {isAnalyzing && (
@@ -275,13 +265,13 @@ const RiskCalculator: React.FC = () => {
                 <div className="w-20 h-20 relative mb-8">
                   <div className="absolute inset-0 border-4 border-[#1e2d27] rounded-full"></div>
                   <div className="absolute inset-0 border-4 border-[#23c694] rounded-full border-t-transparent animate-spin"></div>
-                  <Shield className="absolute inset-0 m-auto text-[#23c694] animate-pulse" size={24} />
+                  <Shield className="absolute inset-0 m-auto text-[#23c694]" size={24} />
                 </div>
                 <h3 className="text-2xl font-display font-bold text-[#f7faf9] mb-2">
-                  {isFr ? 'Analyse de l’architecture en cours...' : 'Analyzing Architecture...'}
+                  {isFr ? 'Simulation Web Worker en cours...' : 'Running Off-Thread Risk Simulation...'}
                 </h3>
                 <p className="text-[#7c8581] font-mono text-sm">
-                  {isFr ? 'Compilation de la matrice de menaces et des indicateurs de résilience.' : 'Compiling threat matrix and resilience metrics.'}
+                  {isFr ? 'Modélisation Monte Carlo de l’exposition et pondération Zéro Confiance.' : 'Evaluating weighted Zero-Trust vectors and financial exposure bounds.'}
                 </p>
               </motion.div>
             )}
@@ -292,7 +282,7 @@ const RiskCalculator: React.FC = () => {
                 {/* Progress Bar */}
                 <div className="w-full h-1.5 bg-[#040706] border border-[#1e2d27] rounded-full mb-10 overflow-hidden">
                   <div
-                    className="h-full bg-[#23c694] transition-all duration-500 ease-out"
+                    className="h-full bg-[#23c694] transition-all duration-300 ease-out"
                     style={{ width: `${(currentStep / questions.length) * 100}%` }}
                   ></div>
                 </div>
@@ -300,10 +290,10 @@ const RiskCalculator: React.FC = () => {
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={currentStep}
-                    initial={{ opacity: 0, x: 20 }}
+                    initial={{ opacity: 0, x: 16 }}
                     animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -20 }}
-                    transition={{ duration: 0.3 }}
+                    exit={{ opacity: 0, x: -16 }}
+                    transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
                   >
                     <div className="flex items-center gap-4 mb-6">
                       <div className="w-12 h-12 rounded-xl bg-[#040706] flex items-center justify-center border border-[#1e2d27] shrink-0">
@@ -327,7 +317,7 @@ const RiskCalculator: React.FC = () => {
                           key={option.id}
                           type="button"
                           onClick={() => handleSelectOption(option.score)}
-                          className="w-full text-left p-5 rounded-xl border border-[#1e2d27] bg-[#040706] hover:bg-[#0f5e4a]/15 hover:border-[#23c694]/60 transition-all group flex items-start gap-4 focus:outline-none focus:ring-2 focus:ring-[#23c694]/80 cursor-pointer"
+                          className="w-full text-left p-5 rounded-xl border border-[#1e2d27] bg-[#040706] hover:bg-[#0f5e4a]/15 hover:border-[#23c694]/60 transition-colors duration-150 group flex items-start gap-4 focus:outline-none focus:ring-2 focus:ring-[#23c694]/80 cursor-pointer"
                         >
                           <div className="w-6 h-6 rounded-full border-2 border-[#1e2d27] group-hover:border-[#23c694] flex items-center justify-center flex-shrink-0 mt-0.5">
                             <div className="w-2.5 h-2.5 rounded-full bg-[#23c694] opacity-0 group-hover:opacity-100 transition-opacity"></div>
@@ -347,50 +337,76 @@ const RiskCalculator: React.FC = () => {
             {/* Results State */}
             {!isAnalyzing && showResults && (
               <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
+                initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
+                transition={{ duration: 0.2 }}
+                className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start"
               >
-                {/* Score Column */}
-                <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
-                  <div className="nova-eyebrow text-[#7c8581] mb-4">
-                    {isFr ? 'Évaluation Terminée' : 'Assessment Complete'}
+                {/* Score & Worker Analytics Column */}
+                <div className="flex flex-col items-center lg:items-start text-center lg:text-left space-y-5">
+                  <div className="w-full flex items-center justify-between gap-2">
+                    <span className="nova-eyebrow text-[#7c8581]">
+                      {isFr ? 'Évaluation Terminée' : 'Assessment Complete'}
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[10px] font-mono text-[#7c8581] tabular-nums">
+                      <Cpu size={11} className="text-[#23c694]" />
+                      {activeEval.executedOffThread
+                        ? `Worker · ${activeEval.computeTimeMs}ms`
+                        : `${activeEval.computeTimeMs}ms`}
+                    </span>
                   </div>
 
-                  <div className="relative mb-6">
-                    <svg className="w-48 h-48 transform -rotate-90">
-                      <circle cx="96" cy="96" r="88" className="stroke-[#1e2d27]" strokeWidth="12" fill="none" />
+                  <div className="relative">
+                    <svg className="w-44 h-44 transform -rotate-90">
+                      <circle cx="88" cy="88" r="80" className="stroke-[#1e2d27]" strokeWidth="11" fill="none" />
                       <circle
-                        cx="96" cy="96" r="88"
-                        className={`${colorClass} transition-all duration-1000 ease-out`}
-                        strokeWidth="12" fill="none"
-                        strokeDasharray={2 * Math.PI * 88}
-                        strokeDashoffset={2 * Math.PI * 88 * (1 - percentage / 100)}
+                        cx="88" cy="88" r="80"
+                        className={`${colorClass} transition-all duration-700 ease-out`}
+                        strokeWidth="11" fill="none"
+                        strokeDasharray={2 * Math.PI * 80}
+                        strokeDashoffset={2 * Math.PI * 80 * (1 - percentage / 100)}
                         strokeLinecap="round"
                         stroke="currentColor"
                       />
                     </svg>
                     <div className="absolute inset-0 flex flex-col items-center justify-center">
-                      <span className="text-5xl font-display font-bold text-[#f7faf9]">{percentage}</span>
+                      <span className="text-5xl font-display font-bold text-[#f7faf9] tabular-nums">{percentage}</span>
                       <span className="text-sm text-[#7c8581] font-mono">/ 100</span>
                     </div>
                   </div>
 
-                  <h3 className="text-2xl font-display font-bold text-[#f7faf9] mb-2">
-                    {isFr ? 'Maturité :' : 'Maturity:'} <span className={colorClass}>{maturityLevel}</span>
-                  </h3>
+                  <div>
+                    <h3 className="text-2xl font-display font-bold text-[#f7faf9] mb-1">
+                      {isFr ? 'Maturité :' : 'Maturity:'} <span className={colorClass}>{maturityLevel}</span>
+                    </h3>
+                    <p className="text-xs font-mono text-[#85e1bf] tabular-nums">
+                      {isFr
+                        ? `Top ${100 - activeEval.peerPercentile}% pairs canadiens · Exposition P50 : $${activeEval.annualizedExposureCad.toLocaleString()} CAD (-${activeEval.riskReductionPct}% post-sprint)`
+                        : `Top ${100 - activeEval.peerPercentile}% Canadian peers · Modeled Exposure: $${activeEval.annualizedExposureCad.toLocaleString()} CAD (-${activeEval.riskReductionPct}% after 14-day hardening)`}
+                    </p>
+                  </div>
 
-                  <p className="text-[#a8b0ad] font-normal mb-6 max-w-sm">
-                    {percentage < 50
-                      ? (isFr
-                        ? 'Votre infrastructure présente des vulnérabilités importantes face aux menaces modernes. Une remédiation architecturale rapide est recommandée.'
-                        : 'Your infrastructure exhibits significant vulnerabilities to modern attack vectors. Immediate architectural remediation is recommended.')
-                      : (isFr
-                        ? 'Vous disposez d’une base solide, mais des écarts subsistent en matière d’automatisation et de vérification Zéro Confiance.'
-                        : 'You have established a strong baseline, but critical gaps in automation and zero-trust verification remain.')}
-                  </p>
+                  {/* Per-Domain Resilience Bars */}
+                  <div className="w-full space-y-2 pt-2 border-t border-[#1e2d27] text-left">
+                    {activeEval.domainBreakdown.map((d) => (
+                      <div key={d.category} className="space-y-1">
+                        <div className="flex items-center justify-between text-[11px] font-mono">
+                          <span className="text-[#dce3e0]">{d.category}</span>
+                          <span className="text-[#a8b0ad] tabular-nums">
+                            {d.pct}% ({d.baselineDeltaPct >= 0 ? '+' : ''}{d.baselineDeltaPct}% vs baseline)
+                          </span>
+                        </div>
+                        <div className="w-full h-1 rounded-full bg-[#040706] overflow-hidden">
+                          <div
+                            className={`h-full ${d.pct >= 70 ? 'bg-[#23c694]' : d.pct >= 40 ? 'bg-[#d4a373]' : 'bg-rose-400'}`}
+                            style={{ width: `${d.pct}%` }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
 
-                  <div className="flex flex-col sm:flex-row flex-wrap gap-3 w-full lg:w-auto">
+                  <div className="flex flex-col sm:flex-row flex-wrap gap-3 w-full lg:w-auto pt-2">
                     <Link
                       to={`/booking?focus=sovereign_cloud_security&source=risk-calculator&score=${percentage}`}
                       className="nova-outline-btn px-5 py-3 text-xs font-mono"
@@ -411,7 +427,13 @@ const RiskCalculator: React.FC = () => {
 
                     <button
                       type="button"
-                      onClick={() => { setShowResults(false); setCurrentStep(0); setAnswers({}); setIsSubmitted(false); }}
+                      onClick={() => {
+                        setShowResults(false);
+                        setCurrentStep(0);
+                        setAnswers({});
+                        setEvaluation(null);
+                        setIsSubmitted(false);
+                      }}
                       className="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-full bg-transparent text-[#7c8581] hover:text-[#f7faf9] font-mono text-xs cursor-pointer"
                     >
                       <RotateCcw size={13} />
@@ -535,7 +557,7 @@ const RiskCalculator: React.FC = () => {
               </motion.div>
             )}
 
-          </div>
+          </NovaCard>
         </div>
       </section>
     </>

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowUpRight, CheckCircle2, TrendingDown, Clock, ShieldCheck, ArrowRight, Building2, Truck, Cloud, Lock } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { Link } from 'react-router-dom';
+import NovaCard from './NovaCard';
 
 export const ExecutiveCaseStudies: React.FC = () => {
   const { language } = useLanguage();
@@ -147,7 +148,7 @@ export const ExecutiveCaseStudies: React.FC = () => {
         </div>
 
         {/* The Focused Case Study Presentation Card */}
-        <div className="nova-card rounded-3xl shadow-2xl p-8 sm:p-12 transition-all duration-300">
+        <NovaCard className="rounded-3xl shadow-2xl p-8 sm:p-12" hoverLift={-2}>
           <div className="space-y-8">
             
             {/* Header info */}
@@ -206,7 +207,7 @@ export const ExecutiveCaseStudies: React.FC = () => {
             </div>
 
           </div>
-        </div>
+        </NovaCard>
 
       </div>
     </section>

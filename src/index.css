@@ -131,11 +131,18 @@
     background: #070a09;
     border: 1px solid #1e2d27;
     border-radius: 1.25rem;
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .nova-card:hover {
-    border-color: rgba(35, 198, 148, 0.35);
-    box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.8), 0 0 24px -6px rgba(35, 198, 148, 0.12);
+    border-color: rgba(35, 198, 148, 0.38);
+    box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.8), 0 0 24px -6px rgba(35, 198, 148, 0.14);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nova-card {
+      transition: border-color 0.12s linear;
+    }
   }
 }
 

@@ -5,6 +5,7 @@ import {
   Stethoscope, Truck, Code2, AlertCircle, FileCheck
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import OptimizedImage from './OptimizedImage';
 
 export const SmallBizCaseStudies: React.FC = () => {
   const { language } = useLanguage();
@@ -191,12 +192,10 @@ export const SmallBizCaseStudies: React.FC = () => {
 
               {/* High-Quality Sector Editorial Image */}
               <div className="relative rounded-2xl overflow-hidden border border-[#1e2d27] group">
-                <img 
-                  src={current.image} 
+                <OptimizedImage
+                  src={current.image}
                   alt={current.imageAlt}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-56 sm:h-72 object-cover object-center group-hover:scale-[1.02] transition-transform duration-500"
-                  loading="lazy"
+                  className="w-full h-56 sm:h-72 object-cover object-center group-hover:scale-[1.02] transition-transform duration-300"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#070a09] via-transparent to-transparent opacity-80" />
                 <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-[11px] font-mono text-[#e1e7e4]">

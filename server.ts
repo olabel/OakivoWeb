@@ -1912,27 +1912,27 @@ Timestamp: ${new Date().toISOString()}
     }
   });
 
-  // Chat API Endpoint
+  // Chat API Endpoint (Gemini 4 Hydrogen with SSE Streaming + JSON compatibility)
   app.post('/api/chat', chatLimiter, async (req, res) => {
+    const wantsStream = Boolean(req.body?.stream) || (req.headers.accept || '').includes('text/event-stream');
+
     try {
-      const { messages, language } = req.body;
-      
-      if (!messages || !Array.isArray(messages)) {
-        return res.status(400).json({ error: 'Valid messages array is required.' });
+      const { messages, language, context } = req.body || {};
+
+      if (!messages || !Array.isArray(messages) || messages.length === 0) {
+        return res.status(400).json({ error: 'Valid non-empty messages array is required.' });
       }
-      
-      // Prevent massive context window abuses
+
       if (messages.length > 50) {
         return res.status(400).json({ error: 'Too many messages in history.' });
       }
-      
-      // Validate each message payload length
+
       for (const msg of messages) {
         if (!msg.content || typeof msg.content !== 'string' || msg.content.length > 2000) {
-           return res.status(400).json({ error: 'Message content must be a string under 2000 characters.' });
+          return res.status(400).json({ error: 'Message content must be a string under 2000 characters.' });
         }
         if (msg.type !== 'user' && msg.type !== 'bot') {
-           return res.status(400).json({ error: 'Invalid message type.' });
+          return res.status(400).json({ error: 'Invalid message type.' });
         }
       }
 
@@ -1949,31 +1949,109 @@ Timestamp: ${new Date().toISOString()}
         }
       });
 
-      // Prepare history for chat
-      // We only take the last 10 messages for context
-      const formattedContents = messages.slice(-10).map(msg => ({
+      const recentMessages = messages.slice(-12);
+      const lastMsg = recentMessages[recentMessages.length - 1];
+      const historyMessages = recentMessages.slice(0, -1).map((msg: { type: string; content: string }) => ({
         role: msg.type === 'user' ? 'user' : 'model',
         parts: [{ text: msg.content }]
       }));
-      
-      const langInstruction = language === 'fr' 
-        ? "Vous devez répondre en français. " 
-        : "You must reply in English. ";
 
-      const systemGuardrail = "You are a warm, knowledgeable, human technology advisor for Oakivo Solutions Inc., a boutique software engineering and digital studio based in Dieppe, New Brunswick (Atlantic Canada). Oakivo specializes in four core areas: (1) Modern ERP & Clean Operations (single source of truth replacing spreadsheets and silos in under 90 days), (2) Business Workflow & Billing Automation (quote-to-cash, instant invoicing upon fulfillment, payment reconciliation), (3) High-Impact Digital Experiences & Web Studio (bespoke, blazing-fast digital experiences and web portals designed to build digital presence and convert visitors into clients), and (4) Sovereign Cloud & Practical Security (Zero Trust, 99.99% uptime, and 24/7 compliance proof for SOC 2, PIPEDA, Law 25). Speak in a natural, friendly, down-to-earth human voice without corporate AI buzzwords. Direct clients toward booking a free, no-pressure 30-minute Discovery Call with senior founders. Never use the word 'Bulletproof' as it is a local competitor's name. Do not emphasize 'Odoo' specifically unless the client brings it up. Keep answers concise, clear, and practical.";
+      const langInstruction = language === 'fr'
+        ? 'Vous devez répondre exclusivement en français canadien naturel et professionnel. '
+        : 'You must reply in clear, natural, down-to-earth Canadian English. ';
 
-      const response = await ai.models.generateContent({
-        model: "gemini-2.5-flash",
-        contents: formattedContents,
+      const routeHint = typeof context?.path === 'string' && context.path.trim()
+        ? ` The visitor is currently viewing the "${context.path.slice(0, 80)}" page on oakivo.com — tailor examples concisely to that section when relevant.`
+        : '';
+
+      const systemGuardrail =
+        'You are an experienced, approachable engineering advisor for Oakivo Solutions Inc., a boutique software engineering and digital experiences practice headquartered in Dieppe, New Brunswick (Atlantic Canada). ' +
+        'Oakivo focuses on four core areas: (1) Modern ERP & Clean Operations (unified system replacing spreadsheet sprawl in under 90 days), ' +
+        '(2) Business Workflow & Billing Automation (quote-to-cash, automated invoicing, EFT & payment reconciliation with mandatory human 1-click approval), ' +
+        '(3) High-Impact Digital Experiences & Client Portals (custom fast digital experiences built for authority and lead conversion), and ' +
+        '(4) Sovereign Cloud & Practical Security (Zero Trust, AWS ca-central-1 Montreal residency, 24/7 compliance proof for SOC 2 Type II, PIPEDA, Quebec Law 25, and Bill C-26). ' +
+        'Format answers clearly with short paragraphs or concise markdown bullet points when helpful. Avoid generic corporate jargon. Never use the word "Bulletproof". Do not force mention of Odoo unless the visitor brings it up. Encourage booking a free 30-minute Discovery Call with our senior founders when ready.' +
+        routeHint;
+
+      const deriveActions = (userText: string, replyText: string) => {
+        const combined = `${userText} ${replyText} ${context?.path || ''}`.toLowerCase();
+        const isFr = language === 'fr';
+        const actions: { label: string; to: string }[] = [];
+
+        if (/law 25|loi 25|pipeda|lprpde|soc 2|compliance|residency|souverain/.test(combined)) {
+          actions.push({
+            label: isFr ? 'Évaluateur Conformité' : 'Run Compliance Grader',
+            to: '/compliance-grader'
+          });
+        }
+        if (/risk|security|sécurité|zero[- ]trust|c-26|ebpf|audit/.test(combined)) {
+          actions.push({
+            label: isFr ? 'Calculateur de Risque' : 'Run Risk Calculator',
+            to: '/risk-calculator'
+          });
+        }
+        if (/roi|cost|coût|saving|économie|hour|heure|erp|invoice|factur/.test(combined)) {
+          actions.push({
+            label: isFr ? 'Estimer Votre ROI' : 'Estimate Operations ROI',
+            to: '/services#roi-calculator'
+          });
+        }
+        actions.push({
+          label: isFr ? 'Appel Découverte (30m)' : 'Book 30-Min Discovery',
+          to: '/booking'
+        });
+
+        return actions.slice(0, 3);
+      };
+
+      const chat = ai.chats.create({
+        model: 'gemini-4-hydrogen',
         config: {
           systemInstruction: langInstruction + systemGuardrail,
-        }
+        },
+        history: historyMessages,
       });
 
-      res.json({ reply: response.text });
+      if (wantsStream) {
+        res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+        res.setHeader('Cache-Control', 'no-cache, no-transform');
+        res.setHeader('Connection', 'keep-alive');
+        res.flushHeaders?.();
+
+        let fullReply = '';
+        const streamResult = await chat.sendMessageStream({
+          message: lastMsg.content,
+        });
+
+        for await (const chunk of streamResult) {
+          const delta = chunk.text || '';
+          if (delta) {
+            fullReply += delta;
+            res.write(`data: ${JSON.stringify({ delta })}\n\n`);
+          }
+        }
+
+        const actions = deriveActions(lastMsg.content, fullReply);
+        res.write(`data: ${JSON.stringify({ done: true, actions, model: 'gemini-4-hydrogen' })}\n\n`);
+        res.write('data: [DONE]\n\n');
+        return res.end();
+      }
+
+      const response = await chat.sendMessage({
+        message: lastMsg.content,
+      });
+
+      const replyText = response.text || '';
+      const actions = deriveActions(lastMsg.content, replyText);
+      return res.json({ reply: replyText, model: 'gemini-4-hydrogen', actions });
     } catch (error) {
       console.error('Gemini API error:', error);
-      res.status(500).json({ error: 'Failed to process AI response.' });
+      if (res.headersSent) {
+        res.write(`data: ${JSON.stringify({ error: 'Unable to complete advisory response. Please try again.' })}\n\n`);
+        res.write('data: [DONE]\n\n');
+        return res.end();
+      }
+      return res.status(500).json({ error: 'Failed to process AI response.' });
     }
   });
 

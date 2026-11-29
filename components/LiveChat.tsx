@@ -1,45 +1,57 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { 
-  MessageSquare, X, Send, Bot, Minus, Phone, Mail, Check, 
-  Loader2, Calendar, Sparkles, RefreshCw, ArrowRight 
+import React, { useState, useRef, useEffect, useMemo } from 'react';
+import {
+  MessageSquare, X, Send, Bot, Minus, Phone, Check,
+  Loader2, Calendar, RefreshCw, ArrowRight, Copy
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
-import { Link } from 'react-router-dom';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { Link, useLocation } from 'react-router-dom';
+import ReactMarkdown from 'react-markdown';
 import { useLanguage } from '../context/LanguageContext';
 import { db } from '../utils/database';
+
+interface SuggestedAction {
+  label: string;
+  to: string;
+}
 
 interface Message {
   id: string;
   type: 'user' | 'bot';
   content: string;
-  timestamp: Date;
+  timestamp: string;
+  actions?: SuggestedAction[];
+  isStreaming?: boolean;
+  isError?: boolean;
 }
 
-const QUICK_STARTERS_EN = [
-  "How do you automate invoicing & quote-to-cash?",
-  "Can you replace our outdated ERP spreadsheets?",
-  "What makes your digital experiences high-converting?",
-  "How do I schedule a free discovery call?"
-];
-
-const QUICK_STARTERS_FR = [
-  "Comment automatisez-vous la facturation et les devis ?",
-  "Pouvez-vous remplacer nos tableurs ERP obsolètes ?",
-  "Qu’est-ce qui rend vos expériences numériques performantes ?",
-  "Comment réserver un appel de découverte gratuit ?"
-];
+const CHAT_STORAGE_KEY = 'oakivo_livechat_history_v2';
 
 const LiveChat: React.FC = () => {
   const { language, setLanguage } = useLanguage();
   const isFr = language === 'fr';
+  const location = useLocation();
+  const prefersReducedMotion = useReducedMotion();
 
   const [isOpen, setIsOpen] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([]);
+  const [messages, setMessages] = useState<Message[]>(() => {
+    try {
+      const saved = sessionStorage.getItem(CHAT_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed;
+        }
+      }
+    } catch {
+      // Ignore storage access restriction
+    }
+    return [];
+  });
   const [inputValue, setInputValue] = useState('');
   const [isTyping, setIsTyping] = useState(false);
-  const [hasUnread, setHasUnread] = useState(false);
-  
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
   // Callback Request State
   const [showCallbackMode, setShowCallbackMode] = useState(false);
   const [callbackContact, setCallbackContact] = useState('');
@@ -48,11 +60,12 @@ const LiveChat: React.FC = () => {
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const abortControllerRef = useRef<AbortController | null>(null);
 
   const getInitialGreeting = (fr: boolean) =>
     fr
       ? "Bonjour et bienvenue chez Oakivo ! Nous concevons des logiciels de gestion modernes, automatisons vos flux opérationnels et bâtissons des expériences numériques à haute conversion au Canada. Comment pouvons-nous vous aider aujourd'hui ?"
-      : "Hello and welcome to Oakivo! We build clean business software, automate the daily workflow grind, and design high-converting digital experiences. How can our founders help you today?";
+      : "Hello and welcome to Oakivo! We build clean business software, automate the daily workflow grind, and design high-converting digital experiences. How can our engineering advisors help you today?";
 
   // Initialize or keep single greeting synced with language switch
   useEffect(() => {
@@ -62,15 +75,40 @@ const LiveChat: React.FC = () => {
           id: 'init-1',
           type: 'bot',
           content: getInitialGreeting(isFr),
-          timestamp: new Date()
+          timestamp: new Date().toISOString()
         }];
       }
       return prev;
     });
   }, [isFr]);
 
+  // Persist non-streaming conversation history in sessionStorage
+  useEffect(() => {
+    try {
+      const cleanMessages = messages
+        .filter((m) => !m.isStreaming && m.content.trim())
+        .slice(-30);
+      if (cleanMessages.length > 0) {
+        sessionStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(cleanMessages));
+      }
+    } catch {
+      // Ignore storage quota issues
+    }
+  }, [messages]);
+
+  // Close with Escape key
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isOpen) {
+        setIsOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen]);
+
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    messagesEndRef.current?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
   };
 
   useEffect(() => {
@@ -79,88 +117,240 @@ const LiveChat: React.FC = () => {
     }
   }, [messages, isOpen, isMinimized, isTyping, showCallbackMode]);
 
+  const routeStarters = useMemo(() => {
+    const path = location.pathname.toLowerCase();
+    if (path.includes('compliance') || path.includes('risk')) {
+      return isFr
+        ? [
+            'Comment garantir la conformité Loi 25 et LPRPDE dans ca-central-1 ?',
+            'Combien de temps faut-il pour préparer un audit SOC 2 Type II ?',
+            'Comment fonctionne votre évaluateur de risque Zéro Confiance ?'
+          ]
+        : [
+            'How do you enforce Quebec Law 25 and PIPEDA residency in ca-central-1?',
+            'How fast can we achieve SOC 2 Type II audit readiness?',
+            'What remediation happens inside a 14-day hardening sprint?'
+          ];
+    }
+    if (path.includes('services') || path.includes('small-business') || path.includes('methodology')) {
+      return isFr
+        ? [
+            'Comment remplacez-vous nos tableurs ERP en moins de 90 jours ?',
+            'Quel est le coût et le ROI d’un sprint d’automatisation de 14 jours ?',
+            'Comment fonctionne la validation humaine en 1 clic sur vos flux ?'
+          ]
+        : [
+            'How do you replace scattered ERP spreadsheets in under 90 days?',
+            'What ROI can we expect from a 14-day workflow automation sprint?',
+            'How does your 1-tap human approval safeguard prevent billing errors?'
+          ];
+    }
+    return isFr
+      ? [
+          'Comment automatisez-vous la facturation et les devis ?',
+          'Pouvez-vous remplacer nos tableurs ERP obsolètes ?',
+          'Qu’est-ce qui rend vos expériences numériques performantes ?',
+          'Comment réserver un appel de découverte gratuit ?'
+        ]
+      : [
+          'How do you automate invoicing & quote-to-cash?',
+          'Can you replace our outdated ERP spreadsheets?',
+          'What makes your digital experiences high-converting?',
+          'How do I schedule a free discovery call?'
+        ];
+  }, [location.pathname, isFr]);
+
   const handleOpen = () => {
     setIsOpen(true);
     setIsMinimized(false);
-    setHasUnread(false);
-    setTimeout(() => inputRef.current?.focus(), 150);
+    setTimeout(() => inputRef.current?.focus(), 140);
+  };
+
+  const handleCopy = async (id: string, content: string) => {
+    try {
+      await navigator.clipboard.writeText(content);
+      setCopiedId(id);
+      setTimeout(() => setCopiedId(null), 1800);
+    } catch {
+      // Clipboard API unavailable
+    }
   };
 
   const handleSend = async (textToSend?: string) => {
     const text = (textToSend || inputValue).trim();
-    if (!text) return;
+    if (!text || isTyping) return;
 
-    // Check for email or phone lead capture
+    // Lead detection for seamless founder capture
     const emailMatch = text.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
     const phoneMatch = text.match(/(?:\+?1[-.\s]?)?\(?[0-9]{3}\)?[-.\s]?[0-9]{3}[-.\s]?[0-9]{4}/);
-    
+
     if (emailMatch || phoneMatch) {
-      try {
-        const capturedLead = {
+      db.saveEntry(
+        'lead',
+        {
           ...(emailMatch ? { email: emailMatch[0] } : {}),
           ...(phoneMatch ? { phone: phoneMatch[0] } : {}),
           chatSnippet: text,
           source: 'Live Chat Lead Detection',
           timestamp: new Date().toISOString()
-        };
-        await db.saveEntry('lead', capturedLead, { language });
-      } catch (e) {
-        console.warn('Lead capture exception:', e);
-      }
+        },
+        { language }
+      ).catch((e) => console.warn('Lead capture exception:', e));
     }
 
     const userMessage: Message = {
       id: `user-${Date.now()}`,
       type: 'user',
       content: text,
-      timestamp: new Date()
+      timestamp: new Date().toISOString()
     };
 
-    setMessages(prev => [...prev, userMessage]);
+    const botMsgId = `bot-${Date.now() + 1}`;
+    const streamingBotPlaceholder: Message = {
+      id: botMsgId,
+      type: 'bot',
+      content: '',
+      timestamp: new Date().toISOString(),
+      isStreaming: true
+    };
+
+    const historyForApi = [...messages, userMessage]
+      .filter((m) => m.content.trim().length > 0 && !m.isError)
+      .slice(-12)
+      .map((m) => ({ type: m.type, content: m.content }));
+
+    setMessages((prev) => [...prev, userMessage, streamingBotPlaceholder]);
     setInputValue('');
     setIsTyping(true);
+
+    abortControllerRef.current?.abort();
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
 
     try {
       const response = await fetch('/api/chat', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'text/event-stream'
+        },
+        signal: controller.signal,
         body: JSON.stringify({
-          messages: [...messages, userMessage].slice(-10),
-          language: language
+          stream: true,
+          messages: historyForApi,
+          language,
+          context: {
+            path: location.pathname,
+            title: typeof document !== 'undefined' ? document.title : ''
+          }
         })
       });
 
       if (!response.ok) {
-        throw new Error('Chat service temporarily unavailable');
+        const errPayload = await response.json().catch(() => ({}));
+        throw new Error(errPayload.error || `Request failed (${response.status})`);
       }
 
-      const data = await response.json();
-      const botReply = data.reply || (isFr 
-        ? "Merci pour votre message ! Pour une étude approfondie de vos besoins, nous vous invitons à planifier un appel de découverte gratuit de 30 minutes avec nos associés fondateurs."
-        : "Thank you for reaching out! For a tailored review of your operations, we invite you to book a free 30-minute discovery call directly with our senior founders.");
+      const contentType = response.headers.get('content-type') || '';
+      if (!contentType.includes('text/event-stream') || !response.body) {
+        const data = await response.json();
+        setMessages((prev) =>
+          prev.map((m) =>
+            m.id === botMsgId
+              ? {
+                  ...m,
+                  content: data.reply || '',
+                  actions: data.actions,
+                  isStreaming: false
+                }
+              : m
+          )
+        );
+        return;
+      }
 
-      setMessages(prev => [
-        ...prev,
-        {
-          id: `bot-${Date.now()}`,
-          type: 'bot',
-          content: botReply,
-          timestamp: new Date()
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+      let accumulatedText = '';
+      let resolvedActions: SuggestedAction[] | undefined;
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+
+        const events = buffer.split('\n\n');
+        buffer = events.pop() || '';
+
+        for (const evt of events) {
+          const line = evt
+            .split('\n')
+            .find((l) => l.startsWith('data:'));
+          if (!line) continue;
+
+          const rawPayload = line.replace(/^data:\s*/, '').trim();
+          if (rawPayload === '[DONE]') continue;
+
+          try {
+            const parsed = JSON.parse(rawPayload);
+            if (parsed.error) {
+              throw new Error(parsed.error);
+            }
+            if (parsed.delta) {
+              accumulatedText += parsed.delta;
+              setMessages((prev) =>
+                prev.map((m) =>
+                  m.id === botMsgId ? { ...m, content: accumulatedText, isStreaming: true } : m
+                )
+              );
+            }
+            if (parsed.done) {
+              resolvedActions = parsed.actions;
+            }
+          } catch (parseErr: any) {
+            if (parseErr?.message && !parseErr.message.includes('JSON')) {
+              throw parseErr;
+            }
+          }
         }
-      ]);
-    } catch (err) {
-      console.warn('Chat API error:', err);
-      setMessages(prev => [
-        ...prev,
-        {
-          id: `bot-${Date.now()}`,
-          type: 'bot',
-          content: isFr
-            ? "Notre service de messagerie instantanée rencontre une forte demande. N'hésitez pas à nous envoyer un courriel directement à hello@oakivo.com ou à réserver un créneau sur notre calendrier."
-            : "Our live advisor is currently experiencing high volume. You can reach our founders directly at hello@oakivo.com, or schedule a free 30-minute discovery on our calendar.",
-          timestamp: new Date()
-        }
-      ]);
+      }
+
+      setMessages((prev) =>
+        prev.map((m) =>
+          m.id === botMsgId
+            ? {
+                ...m,
+                content: accumulatedText || (isFr ? 'Réponse indisponible.' : 'No response received.'),
+                actions: resolvedActions,
+                isStreaming: false
+              }
+            : m
+        )
+      );
+    } catch (err: any) {
+      if (err?.name === 'AbortError') return;
+      console.warn('Chat stream error:', err);
+      setMessages((prev) =>
+        prev.map((m) =>
+          m.id === botMsgId
+            ? {
+                ...m,
+                isStreaming: false,
+                isError: true,
+                content: isFr
+                  ? "Le conseiller en ligne n'a pas pu finaliser la réponse. Vous pouvez réessayer, écrire à hello@oakivo.com ou réserver un créneau de 30 minutes."
+                  : "Our live advisor encountered an interruption. Please retry, email hello@oakivo.com directly, or book a 30-minute founder discovery call.",
+                actions: [
+                  {
+                    label: isFr ? 'Appel Découverte (30m)' : 'Book 30-Min Discovery',
+                    to: '/booking'
+                  }
+                ]
+              }
+            : m
+        )
+      );
     } finally {
       setIsTyping(false);
     }
@@ -181,20 +371,24 @@ const LiveChat: React.FC = () => {
     try {
       const val = callbackContact.trim();
       const isEmail = val.includes('@');
-      await db.saveEntry('lead', {
-        ...(isEmail ? { email: val.toLowerCase() } : { phone: val }),
-        contact: val,
-        inquiryType: 'Instant Callback Request',
-        source: 'Live Chat Quick Callback Request',
-        timestamp: new Date().toISOString()
-      }, { language });
+      await db.saveEntry(
+        'lead',
+        {
+          ...(isEmail ? { email: val.toLowerCase() } : { phone: val }),
+          contact: val,
+          inquiryType: 'Instant Callback Request',
+          source: 'Live Chat Quick Callback Request',
+          timestamp: new Date().toISOString()
+        },
+        { language }
+      );
 
       setCallbackSubmitted(true);
       setTimeout(() => {
         setCallbackSubmitted(false);
         setShowCallbackMode(false);
         setCallbackContact('');
-      }, 3500);
+      }, 3200);
     } catch (err) {
       console.error(err);
     } finally {
@@ -203,37 +397,40 @@ const LiveChat: React.FC = () => {
   };
 
   const handleResetChat = () => {
-    setMessages([{
-      id: `reset-${Date.now()}`,
+    abortControllerRef.current?.abort();
+    setIsTyping(false);
+    const resetMsg: Message = {
+      id: 'init-1',
       type: 'bot',
-      content: isFr
-        ? "Conversation réinitialisée. Comment pouvons-nous vous aider aujourd'hui ?"
-        : "Conversation refreshed. How can our founders assist you today?",
-      timestamp: new Date()
-    }]);
+      content: getInitialGreeting(isFr),
+      timestamp: new Date().toISOString()
+    };
+    setMessages([resetMsg]);
+    try {
+      sessionStorage.removeItem(CHAT_STORAGE_KEY);
+    } catch {
+      // Ignore storage error
+    }
   };
-
-  const quickStarters = isFr ? QUICK_STARTERS_FR : QUICK_STARTERS_EN;
 
   return (
     <div className="fixed bottom-6 right-6 z-[80] font-sans antialiased">
-      
-      {/* 1. Floating Launch Trigger Button (When Closed) */}
+      {/* 1. Floating Launch Trigger Button */}
       {!isOpen && (
         <motion.button
+          type="button"
           onClick={handleOpen}
-          initial={{ scale: 0.8, opacity: 0 }}
+          initial={prefersReducedMotion ? false : { scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          aria-label={isFr ? "Ouvrir le chat en direct" : "Open live chat with founders"}
-          className="group flex items-center gap-3 bg-[#070a09] hover:bg-[#0d1411] text-white border border-[#1e2d27] hover:border-[#23c694]/50 px-4 py-3 rounded-full shadow-2xl transition-all cursor-pointer"
+          whileHover={prefersReducedMotion ? undefined : { y: -2, transition: { duration: 0.16 } }}
+          whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
+          aria-label={isFr ? 'Ouvrir le conseiller en direct' : 'Open live advisor chat'}
+          className="group flex items-center gap-2.5 bg-[#070a09] hover:bg-[#0d1411] text-white border border-[#1e2d27] hover:border-[#23c694]/55 px-4 py-3 rounded-full shadow-2xl transition-colors duration-150 cursor-pointer"
         >
-          <span className="inline-flex rounded-full h-2.5 w-2.5 bg-[#23c694]"></span>
+          <MessageSquare size={15} className="text-[#23c694] shrink-0" />
           <span className="text-xs font-mono font-medium text-[#dce3e0]">
-            {isFr ? 'Discussion Directe' : 'Chat with Founders'}
+            {isFr ? 'Conseiller Direct' : 'Engineering Advisor'}
           </span>
-          <MessageSquare size={16} className="text-[#23c694] group-hover:rotate-6 transition-transform" />
         </motion.button>
       )}
 
@@ -241,73 +438,80 @@ const LiveChat: React.FC = () => {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+            role="dialog"
+            aria-label={isFr ? 'Conseiller technique Oakivo' : 'Oakivo engineering advisor'}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 14, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            transition={{ duration: 0.2, ease: 'easeOut' }}
-            className={`w-[92vw] sm:w-[380px] bg-[#070a09]/98 backdrop-blur-2xl border border-[#1e2d27] rounded-2xl shadow-[0_12px_45px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col transition-all ${
-              isMinimized ? 'h-16' : 'h-[520px] max-h-[82vh]'
+            exit={prefersReducedMotion ? undefined : { opacity: 0, y: 12, scale: 0.97 }}
+            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            className={`w-[92vw] sm:w-[400px] bg-[#070a09]/98 backdrop-blur-2xl border border-[#1e2d27] rounded-2xl shadow-[0_16px_50px_rgba(0,0,0,0.88)] overflow-hidden flex flex-col transition-all duration-150 ${
+              isMinimized ? 'h-16' : 'h-[540px] max-h-[82vh]'
             }`}
           >
             {/* Header */}
             <div className="bg-[#040706] border-b border-[#1e2d27] px-4 py-3 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2.5">
-                <span className="inline-flex rounded-full h-2 w-2 bg-[#23c694]"></span>
+                <div className="w-7 h-7 rounded-lg bg-[#0f5e4a]/25 border border-[#23c694]/35 flex items-center justify-center shrink-0">
+                  <Bot size={14} className="text-[#23c694]" />
+                </div>
                 <div>
                   <div className="flex items-center gap-1.5">
                     <span className="text-xs font-bold text-white tracking-tight">Oakivo Direct</span>
                     <span className="text-[10px] font-mono text-[#23c694]">AST</span>
                   </div>
                   <span className="text-[10px] text-[#a8b0ad] block -mt-0.5">
-                    {isFr ? 'Fondateurs en direct · Dieppe, N.-B.' : 'Senior Founders · Dieppe, NB'}
+                    {isTyping
+                      ? isFr ? 'Rédaction en cours...' : 'Streaming response...'
+                      : isFr ? 'Ingénierie & Conseil · Dieppe, N.-B.' : 'Senior Advisors · Dieppe, NB'}
                   </span>
                 </div>
               </div>
 
               <div className="flex items-center gap-1 text-[#a8b0ad]">
-                {/* Language Switch */}
                 <button
+                  type="button"
                   onClick={() => setLanguage(isFr ? 'en' : 'fr')}
-                  title="Switch Language"
+                  title={isFr ? 'Switch to English' : 'Passer en français'}
                   className="px-2 py-0.5 rounded text-[10px] font-mono text-[#a8b0ad] hover:text-[#23c694] hover:bg-white/[0.05] transition-colors cursor-pointer"
                 >
                   {isFr ? 'EN' : 'FR'}
                 </button>
 
-                {/* Reset History */}
                 <button
+                  type="button"
                   onClick={handleResetChat}
-                  title="Reset Chat"
-                  className="p-1 rounded text-[#a8b0ad] hover:text-white hover:bg-white/[0.05] transition-colors cursor-pointer"
+                  title={isFr ? 'Réinitialiser la conversation' : 'Reset conversation'}
+                  aria-label={isFr ? 'Réinitialiser la conversation' : 'Reset conversation'}
+                  className="p-1.5 rounded text-[#a8b0ad] hover:text-white hover:bg-white/[0.05] transition-colors cursor-pointer"
                 >
                   <RefreshCw size={13} />
                 </button>
 
-                {/* Minimize */}
                 <button
+                  type="button"
                   onClick={() => setIsMinimized(!isMinimized)}
-                  title={isMinimized ? "Expand" : "Minimize"}
-                  className="p-1 rounded text-[#a8b0ad] hover:text-white hover:bg-white/[0.05] transition-colors cursor-pointer"
+                  title={isMinimized ? 'Expand' : 'Minimize'}
+                  aria-label={isMinimized ? 'Expand chat' : 'Minimize chat'}
+                  className="p-1.5 rounded text-[#a8b0ad] hover:text-white hover:bg-white/[0.05] transition-colors cursor-pointer"
                 >
                   <Minus size={14} />
                 </button>
 
-                {/* Close */}
                 <button
+                  type="button"
                   onClick={() => setIsOpen(false)}
                   title="Close"
-                  className="p-1 rounded text-[#a8b0ad] hover:text-white hover:bg-white/[0.05] transition-colors cursor-pointer"
+                  aria-label="Close chat"
+                  className="p-1.5 rounded text-[#a8b0ad] hover:text-white hover:bg-white/[0.05] transition-colors cursor-pointer"
                 >
                   <X size={15} />
                 </button>
               </div>
             </div>
 
-            {/* Main Chat Body (When Not Minimized) */}
             {!isMinimized && (
               <>
-                {/* Callback Mode Drawer (Optional) */}
-                {showCallbackMode ? (
+                {showCallbackMode && (
                   <div className="p-4 bg-[#040706] border-b border-[#1e2d27] space-y-3">
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-bold text-white flex items-center gap-1.5">
@@ -335,7 +539,7 @@ const LiveChat: React.FC = () => {
                           required
                           value={callbackContact}
                           onChange={(e) => setCallbackContact(e.target.value)}
-                          placeholder={isFr ? "Votre numéro ou courriel..." : "Your phone or work email..."}
+                          placeholder={isFr ? 'Votre numéro ou courriel...' : 'Your phone or work email...'}
                           className="flex-1 bg-[#070a09] border border-[#1e2d27] rounded-xl px-3 py-2 text-xs text-white placeholder-[#7c8581] focus:outline-none focus:border-[#23c694]"
                         />
                         <button
@@ -348,7 +552,7 @@ const LiveChat: React.FC = () => {
                       </form>
                     )}
                   </div>
-                ) : null}
+                )}
 
                 {/* Messages Container */}
                 <div className="flex-1 overflow-y-auto p-4 space-y-3 scrollbar-thin scrollbar-thumb-white/10">
@@ -357,60 +561,93 @@ const LiveChat: React.FC = () => {
                     return (
                       <div
                         key={msg.id}
-                        className={`flex gap-2.5 ${isBot ? 'items-start' : 'items-end justify-end'}`}
+                        className={`flex flex-col ${isBot ? 'items-start' : 'items-end'}`}
                       >
-                        {isBot && (
-                          <div className="w-6 h-6 rounded-full bg-[#0f5e4a]/25 border border-[#23c694]/35 flex items-center justify-center shrink-0 mt-0.5">
-                            <Bot size={13} className="text-[#23c694]" />
-                          </div>
-                        )}
+                        <div className={`flex gap-2.5 w-full ${isBot ? 'items-start' : 'items-end justify-end'}`}>
+                          {isBot && (
+                            <div className="w-6 h-6 rounded-full bg-[#0f5e4a]/25 border border-[#23c694]/35 flex items-center justify-center shrink-0 mt-0.5">
+                              <Bot size={13} className="text-[#23c694]" />
+                            </div>
+                          )}
 
-                        <div
-                          className={`max-w-[82%] px-3.5 py-2.5 rounded-2xl text-xs leading-relaxed ${
-                            isBot
-                              ? 'bg-[#040706] border border-[#1e2d27] text-[#dce3e0]'
-                              : 'bg-[#23c694] text-[#040706] font-medium rounded-br-none shadow-sm'
-                          }`}
-                        >
-                          <p className="whitespace-pre-wrap">{msg.content}</p>
-                          <span
-                            className={`text-[9px] block text-right mt-1 font-mono ${
-                              isBot ? 'text-[#7c8581]' : 'text-[#040706]/75'
+                          <div
+                            className={`max-w-[85%] px-3.5 py-2.5 rounded-2xl text-xs leading-relaxed ${
+                              isBot
+                                ? 'bg-[#040706] border border-[#1e2d27] text-[#dce3e0]'
+                                : 'bg-[#23c694] text-[#040706] font-medium rounded-br-none shadow-sm'
                             }`}
                           >
-                            {new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                          </span>
+                            {isBot ? (
+                              msg.content ? (
+                                <div className="prose prose-invert prose-xs max-w-none prose-p:my-1 prose-ul:my-1 prose-li:my-0.5 prose-strong:text-white prose-code:text-[#85e1bf] prose-a:text-[#23c694]">
+                                  <ReactMarkdown>{msg.content}</ReactMarkdown>
+                                </div>
+                              ) : (
+                                <span className="inline-flex items-center gap-1.5 text-[#85e1bf] font-mono text-[11px]">
+                                  <Loader2 size={12} className="animate-spin" />
+                                  {isFr ? 'Analyse en cours...' : 'Drafting response...'}
+                                </span>
+                              )
+                            ) : (
+                              <p className="whitespace-pre-wrap">{msg.content}</p>
+                            )}
+
+                            <div className="flex items-center justify-between gap-3 mt-1.5">
+                              {isBot && msg.content && !msg.isStreaming && (
+                                <button
+                                  type="button"
+                                  onClick={() => handleCopy(msg.id, msg.content)}
+                                  className="text-[10px] font-mono text-[#7c8581] hover:text-[#23c694] inline-flex items-center gap-1 cursor-pointer transition-colors"
+                                  title={isFr ? 'Copier la réponse' : 'Copy reply'}
+                                >
+                                  {copiedId === msg.id ? <Check size={10} className="text-[#23c694]" /> : <Copy size={10} />}
+                                  <span>{copiedId === msg.id ? (isFr ? 'Copié' : 'Copied') : (isFr ? 'Copier' : 'Copy')}</span>
+                                </button>
+                              )}
+                              <span
+                                className={`text-[9px] font-mono ml-auto ${
+                                  isBot ? 'text-[#7c8581]' : 'text-[#040706]/75'
+                                }`}
+                              >
+                                {new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                              </span>
+                            </div>
+                          </div>
                         </div>
+
+                        {/* Contextual Action Chips for this assistant response */}
+                        {isBot && !msg.isStreaming && msg.actions && msg.actions.length > 0 && (
+                          <div className="pl-8 pt-1.5 flex flex-wrap gap-1.5">
+                            {msg.actions.map((action) => (
+                              <Link
+                                key={`${msg.id}-${action.to}`}
+                                to={action.to}
+                                onClick={() => setIsOpen(false)}
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0f5e4a]/20 hover:bg-[#0f5e4a]/40 border border-[#23c694]/35 text-[10px] font-mono text-[#85e1bf] transition-colors"
+                              >
+                                <span>{action.label}</span>
+                                <ArrowRight size={10} />
+                              </Link>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     );
                   })}
 
-                  {/* Typing Indicator */}
-                  {isTyping && (
-                    <div className="flex items-center gap-2 text-xs text-[#a8b0ad]">
-                      <div className="w-6 h-6 rounded-full bg-[#0f5e4a]/25 border border-[#23c694]/35 flex items-center justify-center shrink-0">
-                        <Bot size={13} className="text-[#23c694]" />
-                      </div>
-                      <div className="bg-[#040706] border border-[#1e2d27] px-3.5 py-2 rounded-2xl flex items-center gap-1.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#23c694] animate-bounce"></span>
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#23c694] animate-bounce [animation-delay:0.2s]"></span>
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#23c694] animate-bounce [animation-delay:0.4s]"></span>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Quick Starter Suggestions (Only when conversation is fresh) */}
+                  {/* Route-aware Quick Starters */}
                   {messages.length <= 2 && !isTyping && (
                     <div className="pt-2 space-y-1.5">
                       <span className="text-[10px] font-mono text-[#7c8581] uppercase block tracking-wider">
-                        {isFr ? 'Questions fréquentes :' : 'Common inquiries:'}
+                        {isFr ? 'Questions suggérées :' : 'Suggested prompts:'}
                       </span>
                       <div className="flex flex-col gap-1.5">
-                        {quickStarters.map((q, idx) => (
+                        {routeStarters.map((q, idx) => (
                           <button
                             key={idx}
+                            type="button"
                             onClick={() => handleSend(q)}
-                            className="text-left text-[11px] p-2 rounded-xl bg-[#040706] hover:bg-[#0f5e4a]/20 text-[#dce3e0] hover:text-white border border-[#1e2d27] hover:border-[#23c694]/40 transition-colors cursor-pointer flex items-center justify-between"
+                            className="text-left text-[11px] p-2.5 rounded-xl bg-[#040706] hover:bg-[#0f5e4a]/20 text-[#dce3e0] hover:text-white border border-[#1e2d27] hover:border-[#23c694]/40 transition-colors cursor-pointer flex items-center justify-between"
                           >
                             <span>{q}</span>
                             <ArrowRight size={11} className="text-[#23c694] shrink-0 ml-1.5" />
@@ -423,9 +660,10 @@ const LiveChat: React.FC = () => {
                   <div ref={messagesEndRef} />
                 </div>
 
-                {/* Action Strip: Quick Calendar or Callback trigger */}
+                {/* Action Strip */}
                 <div className="px-3 py-1.5 bg-[#040706] border-t border-[#1e2d27] flex items-center justify-between text-[11px] font-mono">
                   <button
+                    type="button"
                     onClick={() => setShowCallbackMode(!showCallbackMode)}
                     className="text-[#a8b0ad] hover:text-[#23c694] flex items-center gap-1 cursor-pointer transition-colors"
                   >
@@ -451,13 +689,14 @@ const LiveChat: React.FC = () => {
                     value={inputValue}
                     onChange={(e) => setInputValue(e.target.value)}
                     onKeyDown={handleKeyDown}
-                    placeholder={isFr ? "Écrivez votre message aux fondateurs..." : "Ask our founders anything..."}
+                    placeholder={isFr ? 'Posez votre question...' : 'Ask our advisors anything...'}
                     className="flex-1 bg-[#070a09] border border-[#1e2d27] focus:border-[#23c694] rounded-xl px-3.5 py-2 text-xs text-white placeholder-[#7c8581] focus:outline-none transition-colors"
                   />
                   <button
+                    type="button"
                     onClick={() => handleSend()}
                     disabled={!inputValue.trim() || isTyping}
-                    className="p-2.5 rounded-xl bg-[#23c694] hover:bg-[#3ad7a6] disabled:opacity-40 disabled:hover:bg-[#23c694] text-[#040706] font-bold transition-all cursor-pointer shrink-0"
+                    className="p-2.5 rounded-xl bg-[#23c694] hover:bg-[#3ad7a6] disabled:opacity-40 disabled:hover:bg-[#23c694] text-[#040706] font-bold transition-colors cursor-pointer shrink-0"
                     aria-label="Send message"
                   >
                     <Send size={13} />

@@ -10,7 +10,10 @@ interface OptimizedImageProps extends React.ImgHTMLAttributes<HTMLImageElement> 
 
 const resolveWebpSource = (src: string): string | null => {
   if (!src) return null;
-  if ((src.startsWith('/images/') || src.startsWith('/team/')) && /\.(jpe?g)$/i.test(src)) {
+  if (
+    (src.startsWith('/images/') || src.startsWith('/team/') || src.startsWith('/assets/images/')) &&
+    /\.(jpe?g)$/i.test(src)
+  ) {
     return src.replace(/\.(jpe?g)$/i, '.webp');
   }
   return null;

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ShieldCheck, Mail, Linkedin, MapPin, Terminal, Cpu } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import NovaCard from './NovaCard';
 
 export const MeetOurExperts: React.FC = () => {
   const { language } = useLanguage();
@@ -46,9 +47,10 @@ export const MeetOurExperts: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {experts.map((exp, idx) => (
-            <div 
+            <NovaCard
               key={idx}
-              className="nova-card p-8 hover:border-[#23c694]/40 transition-all duration-300 space-y-4"
+              className="p-8 space-y-4"
+              hoverLift={-3}
             >
               <div className="flex items-center justify-between">
                 <div>
@@ -71,7 +73,7 @@ export const MeetOurExperts: React.FC = () => {
                   <span>{exp.location}</span>
                 </span>
               </div>
-            </div>
+            </NovaCard>
           ))}
         </div>
       </div>

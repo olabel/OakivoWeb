@@ -8,6 +8,7 @@ import { NavRoute } from '../types';
 import SEO from '../components/SEO';
 import { useLanguage } from '../context/LanguageContext';
 import MeetOurExperts from '../components/MeetOurExperts';
+import NovaCard from '../components/NovaCard';
 
 const About: React.FC = () => {
   const { t, language } = useLanguage();
@@ -181,9 +182,10 @@ const About: React.FC = () => {
         <div className="container mx-auto px-4 md:px-6 max-w-7xl">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             {trustMetrics.map((metric, idx) => (
-              <div 
+              <NovaCard
                 key={idx}
-                className="nova-card rounded-2xl p-6 text-center space-y-2"
+                className="rounded-2xl p-6 text-center space-y-2"
+                hoverLift={-3}
               >
                 <div className="text-3xl sm:text-4xl font-extrabold font-mono text-white tracking-tight">
                   {metric.value}
@@ -194,7 +196,7 @@ const About: React.FC = () => {
                 <div className="text-[10px] font-mono text-[#23c694] font-medium">
                   {metric.subtext}
                 </div>
-              </div>
+              </NovaCard>
             ))}
           </div>
         </div>
@@ -219,9 +221,10 @@ const About: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {operatingPrinciples.map((principle) => (
-              <div 
+              <NovaCard
                 key={principle.number}
-                className="nova-card rounded-2xl p-6 md:p-8 space-y-4 hover:border-[#23c694]/40 transition-colors"
+                className="rounded-2xl p-6 md:p-8 space-y-4"
+                hoverLift={-3}
               >
                 <div className="flex items-center justify-between">
                   <div className="w-10 h-10 rounded-xl bg-[#040706] border border-[#1e2d27] flex items-center justify-center">
@@ -240,7 +243,7 @@ const About: React.FC = () => {
                     {principle.description}
                   </p>
                 </div>
-              </div>
+              </NovaCard>
             ))}
           </div>
         </div>

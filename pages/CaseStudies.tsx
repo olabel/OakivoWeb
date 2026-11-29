@@ -6,6 +6,7 @@ import { useLanguage } from '../context/LanguageContext';
 import DownloadBrochureButton from '../components/DownloadBrochureButton';
 import CaseStudyBeforeAfter from '../components/CaseStudyBeforeAfter';
 import { caseStudiesData, caseStudiesDataFr, CaseStudyItem } from '../content/caseStudies';
+import NovaCard from '../components/NovaCard';
 
 export { caseStudiesData, caseStudiesDataFr, type CaseStudyItem };
 
@@ -130,10 +131,11 @@ const CaseStudies: React.FC = () => {
         <div className="container mx-auto px-4 md:px-6 max-w-7xl">
           <div className="space-y-14">
             {activeStudies.map((study, idx) => (
-              <div 
+              <NovaCard
                 key={study.id}
                 id={study.id}
-                className="nova-card p-6 md:p-10 relative overflow-hidden scroll-mt-28"
+                className="p-6 md:p-10 relative overflow-hidden scroll-mt-28"
+                hoverLift={-2}
               >
                 <div className="space-y-8">
                   
@@ -212,7 +214,7 @@ const CaseStudies: React.FC = () => {
                   </div>
 
                 </div>
-              </div>
+              </NovaCard>
             ))}
           </div>
         </div>
@@ -221,7 +223,7 @@ const CaseStudies: React.FC = () => {
       {/* Bottom CTA Banner */}
       <section className="py-16 md:py-24 relative bg-[#000000]">
         <div className="container mx-auto px-4 md:px-6 max-w-7xl">
-          <div className="nova-card p-8 md:p-14 text-center space-y-6 relative overflow-hidden">
+          <NovaCard className="p-8 md:p-14 text-center space-y-6 relative overflow-hidden" hoverLift={-2}>
             <div className="max-w-3xl mx-auto space-y-4">
               <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-[#f7faf9]">
                 {isFr ? 'Prêt à Libérer les Heures de Votre Équipe ?' : 'Ready to Reclaim Your Staff Hours?'}
@@ -245,7 +247,7 @@ const CaseStudies: React.FC = () => {
 
               <DownloadBrochureButton size="lg" variant="outline" />
             </div>
-          </div>
+          </NovaCard>
         </div>
       </section>
     </>

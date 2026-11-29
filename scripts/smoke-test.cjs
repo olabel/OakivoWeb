@@ -134,7 +134,18 @@ async function main() {
     '/images/compliance-grader-hero.webp',
     '/images/compliance-grader-hero.jpg',
     '/images/insights/deterministic-state-machines-enterprise-2026.jpg',
+    '/images/insights/deterministic-state-machines-enterprise-2026.webp',
     '/images/insights/canadian-healthcare-data-sovereignty-2026.jpg',
+    '/images/insights/canadian-healthcare-data-sovereignty-2026.webp',
+    '/images/insights/zero-trust-architecture-2026.webp',
+    '/assets/images/executive_approval.jpg',
+    '/assets/images/executive_approval.webp',
+    '/assets/images/precision_manufacturing.jpg',
+    '/assets/images/precision_manufacturing.webp',
+    '/assets/images/logistics_warehouse.jpg',
+    '/assets/images/logistics_warehouse.webp',
+    '/assets/images/health_clinic.jpg',
+    '/assets/images/health_clinic.webp',
   ];
 
   for (const asset of assetPaths) {
@@ -145,6 +156,15 @@ async function main() {
       assert.ok(buf.byteLength > 1024, `Asset ${asset} unexpectedly empty (${buf.byteLength} bytes)`);
     });
   }
+
+  await runCheck('POST /api/chat rejects empty messages with 400', async () => {
+    const { res } = await fetchText('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: [], language: 'en' }),
+    });
+    assert.equal(res.status, 400);
+  });
 
   await runCheck('POST /api/notify-form rejects invalid email with 400', async () => {
     const { res } = await fetchText('/api/notify-form', {

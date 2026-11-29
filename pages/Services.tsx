@@ -10,6 +10,7 @@ import { useLanguage } from '../context/LanguageContext';
 import DownloadBrochureButton from '../components/DownloadBrochureButton';
 import RoiCalculator from '../components/RoiCalculator';
 import IntersectionAnimatedCard from '../components/IntersectionAnimatedCard';
+import NovaCard from '../components/NovaCard';
 import { analytics } from '../utils/analytics';
 
 const Services: React.FC = () => {
@@ -262,9 +263,10 @@ const Services: React.FC = () => {
                 delayMs={index * 100}
                 className="group"
               >
-                <div 
+                <NovaCard
                   id={pillar.id}
-                  className="nova-card rounded-2xl md:rounded-3xl p-6 md:p-10 hover:border-[#23c694]/40 transition-all duration-300 relative overflow-hidden shadow-xl"
+                  className="rounded-2xl md:rounded-3xl p-6 md:p-10 relative overflow-hidden shadow-xl"
+                  hoverLift={-2}
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                     
@@ -329,7 +331,7 @@ const Services: React.FC = () => {
                     </div>
 
                   </div>
-                </div>
+                </NovaCard>
               </IntersectionAnimatedCard>
             ))}
           </div>
@@ -371,9 +373,10 @@ const Services: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {processSteps.map((proc, idx) => (
-              <div 
+              <NovaCard
                 key={idx}
-                className="nova-card rounded-2xl p-8 relative group flex flex-col justify-between space-y-4"
+                className="rounded-2xl p-8 relative group flex flex-col justify-between space-y-4"
+                hoverLift={-3}
               >
                 <div className="space-y-4">
                   <div className="w-10 h-10 rounded-full bg-[#23c694] text-[#040706] font-extrabold font-mono text-sm flex items-center justify-center">
@@ -391,7 +394,7 @@ const Services: React.FC = () => {
                     {proc.description}
                   </p>
                 </div>
-              </div>
+              </NovaCard>
             ))}
           </div>
         </div>

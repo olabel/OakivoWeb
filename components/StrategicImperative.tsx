@@ -2,6 +2,7 @@ import React from 'react';
 import { ShieldCheck, GitCommit, Database, ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { Link } from 'react-router-dom';
+import NovaCard from './NovaCard';
 
 export const StrategicImperative: React.FC = () => {
   const { t, language } = useLanguage();
@@ -80,9 +81,10 @@ export const StrategicImperative: React.FC = () => {
             {invariants.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <div 
+                <NovaCard
                   key={idx}
-                  className="nova-card p-6 md:p-7 hover:border-[#23c694]/40 transition-all duration-300"
+                  className="p-6 md:p-7"
+                  hoverLift={-3}
                 >
                   <div className="flex items-start justify-between gap-4 mb-3">
                     <div className="flex items-center gap-3">
@@ -100,7 +102,7 @@ export const StrategicImperative: React.FC = () => {
                   <p className="text-sm text-[#a8b0ad] font-light leading-relaxed pl-12">
                     {item.description}
                   </p>
-                </div>
+                </NovaCard>
               );
             })}
           </div>

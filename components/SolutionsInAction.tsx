@@ -2,33 +2,94 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence, MotionConfig } from 'motion/react';
 import { Play, Shield, Terminal, Key, Activity, X } from 'lucide-react';
 import { useLanguage, translations } from '../context/LanguageContext';
-import OptimizedImage from './OptimizedImage';
 
-const videos = [
-  {
-    id: 'cspm',
-    thumbnail: '/images/insights/soc2-compliance-automation.jpg',
-    icon: <Shield size={20} />,
-  },
-  {
-    id: 'devsecops',
-    thumbnail: '/images/insights/ai-in-devsecops.jpg',
-    icon: <Terminal size={20} />,
-  },
-  {
-    id: 'iam',
-    thumbnail: '/images/insights/zero-trust-architecture-2026.jpg',
-    icon: <Key size={20} />,
-  },
-  {
-    id: 'sre',
-    thumbnail: '/images/insights/cnapp-ebpf-runtime-security.jpg',
-    icon: <Activity size={20} />,
+type SimId = 'cspm' | 'devsecops' | 'iam' | 'sre';
+
+const SchematicPreview: React.FC<{ id: SimId }> = ({ id }) => {
+  switch (id) {
+    case 'cspm':
+      return (
+        <svg viewBox="0 0 320 180" className="w-full h-full" aria-hidden="true">
+          <rect width="320" height="180" fill="#030504" />
+          <path d="M0 45 H320 M0 90 H320 M0 135 H320 M80 0 V180 M160 0 V180 M240 0 V180" stroke="#1e2d27" strokeWidth="0.7" opacity="0.55" />
+          <path d="M56 90 L124 52 L196 52 L264 90 L196 128 L124 128 Z" fill="none" stroke="#23c694" strokeWidth="1.2" opacity="0.55" />
+          <path d="M56 90 H264 M124 52 L196 128 M196 52 L124 128" stroke="#1e2d27" strokeWidth="1" />
+          <rect x="42" y="76" width="28" height="28" rx="6" fill="#070a09" stroke="#23c694" strokeWidth="1.2" />
+          <rect x="110" y="38" width="28" height="28" rx="6" fill="#070a09" stroke="#85e1bf" strokeWidth="1" />
+          <rect x="182" y="38" width="28" height="28" rx="6" fill="#070a09" stroke="#d4a373" strokeWidth="1.2" />
+          <rect x="250" y="76" width="28" height="28" rx="6" fill="#0f5e4a" stroke="#23c694" strokeWidth="1.4" />
+          <circle cx="160" cy="90" r="14" fill="#070a09" stroke="#23c694" strokeWidth="1.4" />
+          <circle cx="160" cy="90" r="4" fill="#23c694" />
+          <text x="160" y="160" textAnchor="middle" fill="#7c8581" fontSize="9" fontFamily="monospace" letterSpacing="2">POLICY-AS-CODE DRIFT MATRIX</text>
+        </svg>
+      );
+    case 'devsecops':
+      return (
+        <svg viewBox="0 0 320 180" className="w-full h-full" aria-hidden="true">
+          <rect width="320" height="180" fill="#030504" />
+          <path d="M0 45 H320 M0 90 H320 M0 135 H320" stroke="#1e2d27" strokeWidth="0.6" opacity="0.5" />
+          <path d="M40 90 H280" stroke="#23c694" strokeWidth="1.5" strokeDasharray="4 4" opacity="0.6" />
+          {[55, 125, 195, 265].map((cx, i) => (
+            <g key={cx}>
+              <rect x={cx - 22} y="64" width="44" height="52" rx="8" fill="#070a09" stroke={i === 3 ? '#23c694' : '#1e2d27'} strokeWidth="1.3" />
+              <circle cx={cx} cy="82" r="5" fill={i === 2 ? '#d4a373' : '#23c694'} opacity="0.9" />
+              <rect x={cx - 12} y="96" width="24" height="3" rx="1.5" fill="#1e2d27" />
+              <rect x={cx - 12} y="103" width="16" height="3" rx="1.5" fill={i === 3 ? '#23c694' : '#36423d'} />
+            </g>
+          ))}
+          <text x="160" y="156" textAnchor="middle" fill="#7c8581" fontSize="9" fontFamily="monospace" letterSpacing="2">COSIGN · SBOM · OPA GATE</text>
+        </svg>
+      );
+    case 'iam':
+      return (
+        <svg viewBox="0 0 320 180" className="w-full h-full" aria-hidden="true">
+          <rect width="320" height="180" fill="#030504" />
+          <circle cx="160" cy="86" r="62" fill="none" stroke="#1e2d27" strokeWidth="1" strokeDasharray="3 4" />
+          <circle cx="160" cy="86" r="42" fill="none" stroke="#23c694" strokeWidth="1.2" opacity="0.5" />
+          <circle cx="160" cy="86" r="22" fill="#0f5e4a" fillOpacity="0.3" stroke="#23c694" strokeWidth="1.5" />
+          <line x1="60" y1="86" x2="138" y2="86" stroke="#23c694" strokeWidth="1.2" />
+          <line x1="182" y1="86" x2="260" y2="86" stroke="#d4a373" strokeWidth="1.2" strokeDasharray="3 3" />
+          <circle cx="60" cy="86" r="6" fill="#070a09" stroke="#23c694" strokeWidth="1.5" />
+          <circle cx="260" cy="86" r="6" fill="#070a09" stroke="#d4a373" strokeWidth="1.5" />
+          <circle cx="160" cy="86" r="5" fill="#85e1bf" />
+          <text x="160" y="164" textAnchor="middle" fill="#7c8581" fontSize="9" fontFamily="monospace" letterSpacing="2">EPHEMERAL IAM · CA-CENTRAL-1</text>
+        </svg>
+      );
+    case 'sre':
+      return (
+        <svg viewBox="0 0 320 180" className="w-full h-full" aria-hidden="true">
+          <rect width="320" height="180" fill="#030504" />
+          <path d="M0 128 H320 M0 88 H320 M0 48 H320" stroke="#1e2d27" strokeWidth="0.6" opacity="0.5" />
+          <path
+            d="M20 116 C55 116, 68 62, 102 68 C134 74, 146 106, 178 52 C204 12, 224 96, 258 84 C276 78, 288 84, 300 84"
+            fill="none"
+            stroke="#23c694"
+            strokeWidth="2"
+          />
+          <path
+            d="M20 124 C64 124, 88 94, 124 98 C158 102, 188 122, 220 92 C248 68, 272 104, 300 100"
+            fill="none"
+            stroke="#d4a373"
+            strokeWidth="1.2"
+            opacity="0.7"
+          />
+          <circle cx="178" cy="52" r="4.5" fill="#23c694" />
+          <circle cx="258" cy="84" r="3.5" fill="#85e1bf" />
+          <text x="160" y="158" textAnchor="middle" fill="#7c8581" fontSize="9" fontFamily="monospace" letterSpacing="2">eBPF SYSCALL TELEMETRY</text>
+        </svg>
+      );
   }
+};
+
+const videos: { id: SimId; icon: React.ReactNode }[] = [
+  { id: 'cspm', icon: <Shield size={20} /> },
+  { id: 'devsecops', icon: <Terminal size={20} /> },
+  { id: 'iam', icon: <Key size={20} /> },
+  { id: 'sre', icon: <Activity size={20} /> }
 ];
 
 const SolutionsInAction: React.FC = () => {
-  const [activeVideo, setActiveVideo] = useState<string | null>(null);
+  const [activeVideo, setActiveVideo] = useState<SimId | null>(null);
   const { language } = useLanguage();
   const isFr = language === 'fr';
   const solData = translations[language].solutions_in_action;
@@ -62,35 +123,31 @@ const SolutionsInAction: React.FC = () => {
               <motion.button
                 key={vid.id}
                 type="button"
-                initial={{ opacity: 0, y: 15 }}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -3, transition: { duration: 0.18, ease: [0.16, 1, 0.3, 1] } }}
+                whileTap={{ scale: 0.992, transition: { duration: 0.12 } }}
                 viewport={{ once: true }}
-                transition={{ delay: idx * 0.06 }}
-                className="group text-left cursor-pointer rounded-2xl bg-[#070a09] border border-[#1e2d27] p-3.5 hover:border-[#23c694]/50 transition-colors duration-300 flex flex-col justify-between"
+                transition={{ delay: idx * 0.05, duration: 0.18 }}
+                className="group text-left cursor-pointer rounded-2xl bg-[#070a09] border border-[#1e2d27] p-3.5 hover:border-[#23c694]/50 hover:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.85)] transition-colors duration-200 flex flex-col justify-between"
                 onClick={() => setActiveVideo(vid.id)}
               >
                 <div>
                   <div className="relative rounded-xl overflow-hidden mb-4 border border-[#1e2d27] aspect-video shadow-md bg-[#030504]">
-                    <OptimizedImage
-                      src={vid.thumbnail}
-                      alt={
-                        isFr
-                          ? `${vid.title} — Démonstration technique Oakivo`
-                          : `${vid.title} - Oakivo DevSecOps Demonstration`
-                      }
-                      className="w-full h-full transform group-hover:scale-105 transition-transform duration-500 opacity-70 group-hover:opacity-95 object-cover"
-                    />
-                    <div className="absolute inset-0 bg-[#000000]/45 group-hover:bg-[#000000]/25 transition-colors" />
+                    <div className="w-full h-full transition-transform duration-200 group-hover:scale-[1.02]">
+                      <SchematicPreview id={vid.id} />
+                    </div>
+                    <div className="absolute inset-0 bg-[#000000]/25 group-hover:bg-[#000000]/10 transition-colors" />
 
                     {/* Play Button Overlay */}
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-12 h-12 rounded-full bg-[#070a09]/90 border border-[#23c694]/40 flex items-center justify-center group-hover:bg-[#23c694] text-[#dce3e0] group-hover:text-[#000000] transition-colors duration-200 shadow-xl">
-                        <Play className="ml-0.5" size={20} fill="currentColor" />
+                      <div className="w-11 h-11 rounded-full bg-[#070a09]/90 border border-[#23c694]/40 flex items-center justify-center group-hover:bg-[#23c694] text-[#dce3e0] group-hover:text-[#000000] transition-colors duration-150 shadow-xl">
+                        <Play className="ml-0.5" size={18} fill="currentColor" />
                       </div>
                     </div>
 
-                    <div className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-[#000000]/80 border border-[#1e2d27] text-[10px] font-mono text-[#23c694]">
-                      {isFr ? 'SIMULATION' : 'SIMULATION'}
+                    <div className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-[#000000]/85 border border-[#1e2d27] text-[10px] font-mono text-[#23c694]">
+                      {isFr ? 'SCHÉMA' : 'SCHEMATIC'}
                     </div>
                   </div>
 
@@ -125,9 +182,10 @@ const SolutionsInAction: React.FC = () => {
               onClick={() => setActiveVideo(null)}
             >
               <motion.div
-                initial={{ scale: 0.96, y: 16 }}
+                initial={{ scale: 0.96, y: 12 }}
                 animate={{ scale: 1, y: 0 }}
-                exit={{ scale: 0.96, y: 16 }}
+                exit={{ scale: 0.96, y: 12 }}
+                transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
                 className="relative w-full max-w-5xl bg-[#070a09] border border-[#1e2d27] rounded-3xl overflow-hidden shadow-2xl"
                 onClick={e => e.stopPropagation()}
               >
@@ -156,20 +214,20 @@ const SolutionsInAction: React.FC = () => {
 
                     <div className="flex-1 p-6 overflow-y-auto relative bg-[#030504]">
                       <motion.div
-                        initial={{ opacity: 0, y: 10 }}
+                        initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.15 }}
+                        transition={{ delay: 0.12 }}
                         className="text-xs md:text-sm space-y-3"
                       >
                         <div className="text-[#7c8581]">root@oakivo-sec:~# ./analyze_posture.sh --target prod-cluster</div>
 
-                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} className="text-[#85e1bf]">
+                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} className="text-[#85e1bf]">
                           {isFr
                             ? '[INFO] Analyse de configuration et inspection réseau en cours...'
                             : '[INFO] Initiating deep packet inspection and configuration audit...'}
                         </motion.div>
 
-                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }} className="flex items-center gap-2 text-[#23c694]">
+                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }} className="flex items-center gap-2 text-[#23c694]">
                           <Shield size={14} />
                           <span>
                             {isFr
@@ -178,7 +236,7 @@ const SolutionsInAction: React.FC = () => {
                           </span>
                         </motion.div>
 
-                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.8 }} className="flex items-center gap-2 text-[#23c694]">
+                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4 }} className="flex items-center gap-2 text-[#23c694]">
                           <Key size={14} />
                           <span>
                             {isFr
@@ -187,7 +245,7 @@ const SolutionsInAction: React.FC = () => {
                           </span>
                         </motion.div>
 
-                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.4 }} className="flex items-center gap-2 text-amber-400 mt-4">
+                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.9 }} className="flex items-center gap-2 text-amber-400 mt-4">
                           <Activity size={14} />
                           <span>
                             {isFr
@@ -196,23 +254,23 @@ const SolutionsInAction: React.FC = () => {
                           </span>
                         </motion.div>
 
-                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.0 }} className="text-rose-400 font-semibold">
+                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.4 }} className="text-rose-400 font-semibold">
                           {isFr
                             ? '[CRITIQUE] Règle ACL autorisant l’accès public en écriture détectée.'
                             : '[CRITICAL] Misconfigured ACL allowing public read/write access.'}
                         </motion.div>
 
-                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.8 }} className="text-[#85e1bf] mt-4">
+                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.0 }} className="text-[#85e1bf] mt-4">
                           {isFr
                             ? '[ACTION] Application du correctif Terraform Zéro Confiance...'
                             : '[ACTION] Applying Zero-Trust Terraform remediation...'}
                         </motion.div>
 
-                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 4.5 }} className="text-[#dce3e0]">
+                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.6 }} className="text-[#dce3e0]">
                           terraform apply ./remediation/s3-acl-lockdown.tfplan
                         </motion.div>
 
-                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 5.2 }} className="text-[#23c694] font-semibold mt-4 flex items-center gap-2">
+                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 4.2 }} className="text-[#23c694] font-semibold mt-4 flex items-center gap-2">
                           <Shield size={16} />
                           <span>
                             {isFr
@@ -233,7 +291,7 @@ const SolutionsInAction: React.FC = () => {
                     <p className="text-[#a8b0ad] text-xs font-mono">Oakivo Solutions Inc.</p>
                   </div>
                   <div className="text-xs font-mono text-[#23c694]">
-                    {isFr ? 'ca-central-1' : 'ca-central-1'}
+                    ca-central-1
                   </div>
                 </div>
               </motion.div>

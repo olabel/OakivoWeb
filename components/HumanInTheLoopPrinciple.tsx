@@ -1,6 +1,7 @@
 import React from 'react';
 import { AlertCircle, CheckCircle2, ShieldCheck, Check, Smartphone } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import OptimizedImage from './OptimizedImage';
 
 export const HumanInTheLoopPrinciple: React.FC = () => {
   const { language } = useLanguage();
@@ -98,12 +99,10 @@ export const HumanInTheLoopPrinciple: React.FC = () => {
 
               {/* Real Executive Photography */}
               <div className="relative rounded-xl overflow-hidden border border-[#1e2d27] mb-6 group">
-                <img 
-                  src="/assets/images/executive_approval.jpg" 
-                  alt={isFr ? "Dirigeant d'entreprise validant un devis d'un clic sur mobile" : "Executive reviewing instant 1-tap mobile approval"} 
-                  referrerPolicy="no-referrer"
-                  className="w-full h-48 sm:h-56 object-cover object-center group-hover:scale-[1.02] transition-transform duration-500"
-                  loading="lazy"
+                <OptimizedImage
+                  src="/assets/images/executive_approval.jpg"
+                  alt={isFr ? "Dirigeant d'entreprise validant un devis d'un clic sur mobile" : "Executive reviewing instant 1-tap mobile approval"}
+                  className="w-full h-48 sm:h-56 object-cover object-center group-hover:scale-[1.02] transition-transform duration-300"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#080d0b] via-transparent to-transparent opacity-80" />
                 <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] font-mono">
