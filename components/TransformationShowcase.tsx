@@ -236,12 +236,12 @@ export const TransformationShowcase: React.FC = () => {
   };
 
   return (
-    <section className="py-20 md:py-28 px-6 bg-[#080C14] border-t border-white/[0.06] relative">
+    <section className="py-20 md:py-28 px-6 bg-[#040706] border-t border-[#1e2d27] relative">
       <div className="container mx-auto max-w-7xl">
         
         {/* Section Heading */}
         <div className="max-w-3xl mb-12 space-y-3">
-          <div className="text-xs font-mono font-bold tracking-widest text-cyan-400 uppercase flex items-center gap-2">
+          <div className="text-xs font-mono font-bold tracking-widest text-[#23c694] uppercase flex items-center gap-2">
             <Sparkles size={14} />
             <span>{isFr ? 'LA TRANSFORMATION EN ACTION' : 'THE TRANSFORMATION IN ACTION'}</span>
           </div>
@@ -251,7 +251,7 @@ export const TransformationShowcase: React.FC = () => {
               : 'What actually changes when you work with us.'
             }
           </h2>
-          <p className="text-slate-400 font-light text-base md:text-lg">
+          <p className="text-[#a8b0ad] font-light text-base md:text-lg">
             {isFr
               ? 'Cliquez sur l’un de nos domaines pour comparer la réalité quotidienne avant et après notre intervention.'
               : 'Select any area below to compare the daily reality before and after our senior team steps in.'
@@ -271,15 +271,15 @@ export const TransformationShowcase: React.FC = () => {
                 onClick={() => setActiveTabId(tab.id)}
                 className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex items-center gap-3 relative ${
                   isActive 
-                    ? 'bg-slate-900 border-cyan-500/60 text-white shadow-xl shadow-cyan-500/10' 
-                    : 'bg-slate-950/60 border-slate-800/80 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                    ? 'bg-[#070a09] border-[#23c694]/60 text-white shadow-xl shadow-[#23c694]/10' 
+                    : 'bg-[#000000]/70 border-[#1e2d27] text-[#a8b0ad] hover:border-[#23c694]/30 hover:text-white'
                 }`}
               >
-                <div className={`p-2.5 rounded-xl shrink-0 transition-colors ${isActive ? 'bg-cyan-500/20 text-cyan-300' : 'bg-slate-900 text-slate-400'}`}>
+                <div className={`p-2.5 rounded-xl shrink-0 transition-colors ${isActive ? 'bg-[#0f5e4a]/30 text-[#23c694]' : 'bg-[#070a09] text-[#7c8581]'}`}>
                   <Icon size={20} />
                 </div>
                 <div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-cyan-400 font-bold block">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#85e1bf] font-bold block">
                     {isFr ? `Pilier ${tab.num}` : `Pillar ${tab.num}`}
                   </span>
                   <span className="text-sm font-bold block mt-0.5">
@@ -292,26 +292,26 @@ export const TransformationShowcase: React.FC = () => {
         </div>
 
         {/* Interactive Comparison Card */}
-        <div className="bg-slate-900/60 backdrop-blur-md rounded-3xl border border-white/[0.08] p-6 md:p-10 shadow-2xl relative overflow-hidden">
+        <div className="nova-card rounded-3xl p-6 md:p-10 shadow-2xl relative overflow-hidden">
           
           {/* Header of Active Tab */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-8 border-b border-white/[0.06]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-8 border-b border-[#1e2d27]">
             <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 shrink-0">
+              <div className="w-12 h-12 rounded-2xl bg-[#0f5e4a]/25 border border-[#23c694]/30 flex items-center justify-center text-[#23c694] shrink-0">
                 <ActiveIcon size={24} />
               </div>
               <div>
                 <h3 className="text-xl md:text-2xl font-bold text-white tracking-tight">
                   {isFr ? activeTab.nameFr : activeTab.nameEn}
                 </h3>
-                <p className="text-xs md:text-sm text-slate-400 font-light mt-0.5">
+                <p className="text-xs md:text-sm text-[#a8b0ad] font-light mt-0.5">
                   {isFr ? activeTab.taglineFr : activeTab.taglineEn}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 self-start sm:self-auto px-3.5 py-1.5 rounded-full bg-cyan-950/40 border border-cyan-500/30 text-cyan-300 text-xs font-mono font-semibold shrink-0">
-              <Clock size={13} />
+            <div className="flex items-center gap-2 self-start sm:self-auto px-3.5 py-1.5 rounded-full bg-[#0f5e4a]/25 border border-[#23c694]/30 text-[#85e1bf] text-xs font-mono font-semibold shrink-0">
+              <Clock size={13} className="text-[#23c694]" />
               <span>{isFr ? activeTab.timeframeFr : activeTab.timeframeEn}</span>
             </div>
           </div>
@@ -327,7 +327,7 @@ export const TransformationShowcase: React.FC = () => {
               </div>
               <ul className="space-y-3">
                 {(isFr ? activeTab.beforeItemsFr : activeTab.beforeItemsEn).map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
+                  <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#dce3e0] font-light leading-relaxed">
                     <span className="text-red-400 shrink-0 font-bold select-none">•</span>
                     <span>{item}</span>
                   </li>
@@ -336,15 +336,15 @@ export const TransformationShowcase: React.FC = () => {
             </div>
 
             {/* The Oakivo Way */}
-            <div className="bg-cyan-950/20 border border-cyan-500/30 rounded-2xl p-6 space-y-4">
-              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-cyan-400 font-bold">
-                <CheckCircle2 size={16} />
+            <div className="bg-[#0f5e4a]/20 border border-[#23c694]/35 rounded-2xl p-6 space-y-4">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#85e1bf] font-bold">
+                <CheckCircle2 size={16} className="text-[#23c694]" />
                 <span>{isFr ? activeTab.afterTitleFr : activeTab.afterTitleEn}</span>
               </div>
               <ul className="space-y-3">
                 {(isFr ? activeTab.afterItemsFr : activeTab.afterItemsEn).map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200 font-medium leading-relaxed">
-                    <CheckCircle2 size={16} className="text-emerald-400 shrink-0 mt-0.5" />
+                  <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#f7faf9] font-medium leading-relaxed">
+                    <CheckCircle2 size={16} className="text-[#23c694] shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -354,15 +354,15 @@ export const TransformationShowcase: React.FC = () => {
           </div>
 
           {/* Deliverables Footer Bar */}
-          <div className="pt-6 border-t border-white/[0.06] flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="pt-6 border-t border-[#1e2d27] flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
-              <span className="text-[11px] font-mono uppercase tracking-widest text-slate-400 block mb-2 font-semibold">
+              <span className="text-[11px] font-mono uppercase tracking-widest text-[#7c8581] block mb-2 font-semibold">
                 {isFr ? 'Livrables Clés de la Mission :' : 'Key Project Deliverables:'}
               </span>
               <div className="flex flex-wrap gap-2">
                 {(isFr ? activeTab.deliverablesFr : activeTab.deliverablesEn).map((d, idx) => (
-                  <span key={idx} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-800/80 border border-slate-700/80 text-xs font-medium text-slate-200">
-                    <CheckCircle2 size={12} className="text-cyan-400" />
+                  <span key={idx} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#040706] border border-[#1e2d27] text-xs font-medium text-[#dce3e0]">
+                    <CheckCircle2 size={12} className="text-[#23c694]" />
                     <span>{d}</span>
                   </span>
                 ))}
@@ -372,7 +372,7 @@ export const TransformationShowcase: React.FC = () => {
             <button
               type="button"
               onClick={handleOpenDiscovery}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-slate-200 text-slate-950 font-bold text-xs uppercase tracking-wider transition-all duration-200 shadow-md hover:shadow-cyan-500/20 cursor-pointer shrink-0"
+              className="kpmg-primary-btn inline-flex items-center justify-center gap-2 px-6 py-3.5 cursor-pointer shrink-0"
             >
               <span>{isFr ? 'Discuter de ce Projet (30 min)' : 'Explore This Solution (30 min)'}</span>
               <ArrowRight size={14} />

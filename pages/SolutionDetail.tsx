@@ -605,115 +605,115 @@ const SolutionDetail: React.FC = () => {
         schema={[serviceSchema, faqSchema]}
       />
 
-      <section className="bg-slate-950 text-white pt-36 pb-20 relative overflow-hidden">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-cyan-500/5 rounded-full blur-[140px] pointer-events-none" />
+      <section className="bg-[#000000] text-white pt-36 pb-20 relative overflow-hidden">
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-[#0f5e4a]/20 rounded-full blur-[140px] pointer-events-none" />
 
         <div className="container mx-auto px-4 md:px-6 relative z-10 max-w-4xl">
-          <Link to={NavRoute.SERVICES} className="inline-flex items-center gap-2 text-cyan-400 mb-8 hover:underline font-mono font-bold uppercase tracking-wider text-xs">
+          <Link to={NavRoute.SERVICES} className="inline-flex items-center gap-2 text-[#23c694] mb-8 hover:underline font-mono font-bold uppercase tracking-wider text-xs">
             <ArrowLeft size={16} /> {isFr ? "Toutes les solutions & processus" : "All Solutions & Process"}
           </Link>
 
-          <div className="inline-flex items-center gap-2 bg-cyan-500/10 border border-cyan-500/20 px-3.5 py-1.5 rounded-full mb-6">
-            <IconComponent size={16} className="text-cyan-400" />
-            <span className="text-[11px] font-mono text-cyan-400 font-bold uppercase tracking-widest">
+          <div className="inline-flex items-center gap-2 bg-[#0f5e4a]/20 border border-[#23c694]/30 px-3.5 py-1.5 rounded-full mb-6">
+            <IconComponent size={16} className="text-[#23c694]" />
+            <span className="text-[11px] font-mono text-[#23c694] font-bold uppercase tracking-widest">
               {isFr ? "Intégration Clé en Main des Processus" : "Turnkey Workflow Integration"}
             </span>
           </div>
 
-          <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-100 mb-6">
+          <h1 className="text-3xl md:text-5xl font-display font-light tracking-[-0.03em] text-white mb-6">
             {solution.title}
           </h1>
 
-          <p className="text-base md:text-xl text-[#8A8F98] leading-relaxed font-normal mb-8">
+          <p className="text-base md:text-xl text-[#a8b0ad] leading-relaxed font-light mb-8">
             {solution.subtitle}
           </p>
 
           <button
             onClick={() => setIsDrawerOpen(true)}
-            className="px-8 py-4 rounded-full bg-white hover:bg-gray-100 text-black font-semibold text-xs tracking-wide shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:scale-105 transition-all inline-flex items-center gap-2 cursor-pointer"
+            className="kpmg-primary-btn px-8 py-4 rounded-full font-semibold text-xs tracking-wide transition-all inline-flex items-center gap-2 cursor-pointer"
           >
             <Sparkles size={16} /> {isFr ? "Planifier Votre Audit Opérationnel" : "Schedule Your Operational Audit"}
           </button>
         </div>
       </section>
 
-      <Section className="bg-slate-900 text-white py-20 border-t border-white/10">
+      <Section className="bg-[#040706] text-white py-20 border-t border-[#1e2d27]/70">
         <div className="container mx-auto px-4 md:px-6 max-w-5xl space-y-16">
           
           {/* Overview */}
           <div className="space-y-4">
-            <h2 className="text-2xl md:text-3xl font-extrabold text-white">
+            <h2 className="text-2xl md:text-3xl font-display font-medium text-white">
               {isFr ? "Comment Ça Fonctionne" : "How It Works"}
             </h2>
-            <p className="text-base text-gray-300 leading-relaxed font-light">{solution.description}</p>
+            <p className="text-base text-[#dce3e0] leading-relaxed font-light">{solution.description}</p>
           </div>
 
           {/* Key Benefits */}
           <div className="space-y-6">
-            <h2 className="text-2xl font-bold text-white">
+            <h2 className="text-2xl font-display font-medium text-white">
               {isFr ? "Caractéristiques Clés & Impact" : "Key Features & Impact"}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {solution.benefits.map((benefit, idx) => (
-                <div key={idx} className="bg-slate-900/40 backdrop-blur-md rounded-2xl p-5 border border-white/10 flex items-start gap-3">
-                  <CheckCircle2 size={18} className="text-cyan-400 shrink-0 mt-0.5" />
-                  <span className="text-xs md:text-sm text-gray-200 font-medium">{benefit}</span>
+                <div key={idx} className="nova-card rounded-2xl p-5 flex items-start gap-3">
+                  <CheckCircle2 size={18} className="text-[#23c694] shrink-0 mt-0.5" />
+                  <span className="text-xs md:text-sm text-[#dce3e0] font-medium">{benefit}</span>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Practical Case Example */}
-          <div className="bg-slate-900/40 backdrop-blur-md rounded-3xl p-8 border border-white/10 space-y-6">
-            <div className="flex items-center justify-between border-b border-white/10 pb-4">
-              <span className="text-[10px] font-mono uppercase text-cyan-400 font-bold tracking-widest">
+          <div className="nova-card rounded-3xl p-8 space-y-6">
+            <div className="flex items-center justify-between border-b border-[#1e2d27] pb-4">
+              <span className="text-[10px] font-mono uppercase text-[#23c694] font-bold tracking-widest">
                 {isFr ? "Étude de Cas Régionale" : "Regional Case Study"}
               </span>
-              <span className="text-xs font-mono text-gray-400">{solution.useCase.location}</span>
+              <span className="text-xs font-mono text-[#7c8581]">{solution.useCase.location}</span>
             </div>
             <h3 className="text-xl font-bold text-white">{solution.useCase.client}</h3>
-            <div className="space-y-2 text-xs md:text-sm text-gray-300">
+            <div className="space-y-2 text-xs md:text-sm text-[#dce3e0]">
               <p><strong className="text-white">{isFr ? "Défi :" : "Challenge:"}</strong> {solution.useCase.challenge}</p>
               <p><strong className="text-white">{isFr ? "Résultat :" : "Solution Outcome:"}</strong> {solution.useCase.outcome}</p>
             </div>
-            <div className="pt-4 border-t border-white/10 text-cyan-400 font-mono font-bold text-xs uppercase tracking-wider flex items-center gap-2">
+            <div className="pt-4 border-t border-[#1e2d27] text-[#23c694] font-mono font-bold text-xs uppercase tracking-wider flex items-center gap-2">
               <Clock size={16} /> {solution.useCase.hoursSaved}
             </div>
           </div>
 
           {/* FAQ Section */}
           <div className="space-y-6">
-            <h2 className="text-2xl font-bold text-white">
+            <h2 className="text-2xl font-display font-medium text-white">
               {isFr ? "Foire Aux Questions" : "Frequently Asked Questions"}
             </h2>
             <div className="space-y-4">
               {solution.faq.map((item, i) => (
-                <div key={i} className="bg-slate-900/40 backdrop-blur-md rounded-2xl p-6 border border-white/10 space-y-2">
+                <div key={i} className="nova-card rounded-2xl p-6 space-y-2">
                   <h3 className="text-base font-bold text-white">{item.question}</h3>
-                  <p className="text-xs md:text-sm text-gray-400 leading-relaxed">{item.answer}</p>
+                  <p className="text-xs md:text-sm text-[#a8b0ad] leading-relaxed">{item.answer}</p>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Final Callout */}
-          <div className="bg-slate-900/40 backdrop-blur-md rounded-3xl p-8 md:p-12 border border-white/10 text-center space-y-6">
-            <span className="text-[10px] font-mono text-cyan-400 font-bold uppercase tracking-widest block">
+          <div className="nova-card border-[#23c694]/30 rounded-3xl p-8 md:p-12 text-center space-y-6">
+            <span className="text-[10px] font-mono text-[#23c694] font-bold uppercase tracking-widest block">
               {isFr ? "Passez à l'Action" : "Start"}
             </span>
-            <h2 className="text-2xl md:text-3xl font-bold text-white">
+            <h2 className="text-2xl md:text-3xl font-display font-medium text-white">
               {isFr 
                 ? "Prêt à éliminer la saisie manuelle de données dans vos opérations ?"
                 : "Ready to eliminate manual data entry in your operations?"}
             </h2>
-            <p className="text-xs md:text-sm text-gray-400 font-light max-w-xl mx-auto">
+            <p className="text-xs md:text-sm text-[#a8b0ad] font-light max-w-xl mx-auto">
               {isFr
                 ? "Planifiez un audit opérationnel de 15 minutes. Nous vous montrerons précisément comment interconnecter vos outils sans licence logicielle coûteuse."
                 : "Schedule a 15-minute operational audit. We'll show you exactly how to connect your tools without buying expensive new software."}
             </p>
             <button
               onClick={() => setIsDrawerOpen(true)}
-              className="px-8 py-4 rounded-full bg-white hover:bg-gray-100 text-black font-semibold text-xs tracking-wide shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:scale-105 transition-all inline-flex items-center gap-2 cursor-pointer"
+              className="kpmg-primary-btn px-8 py-4 rounded-full font-semibold text-xs tracking-wide transition-all inline-flex items-center gap-2 cursor-pointer"
             >
               <Sparkles size={16} /> {isFr ? "Planifier Votre Audit Opérationnel" : "Schedule Your Operational Audit"}
             </button>

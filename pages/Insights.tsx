@@ -158,21 +158,21 @@ const Insights: React.FC = () => {
         }}
       />
 
-      <div className="bg-[#070A10] min-h-screen text-slate-100 selection:bg-cyan-500 selection:text-slate-950">
+      <div className="bg-[#000000] min-h-screen text-[#f7faf9] selection:bg-[#23c694] selection:text-[#040706]">
         
         <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-28 md:pt-36 pb-24 relative z-10">
           
           {/* Minimalist Editorial Header */}
           <header className="max-w-2xl mb-12">
-            <p className="text-xs font-mono font-medium tracking-widest text-cyan-400 uppercase mb-3">
+            <p className="nova-eyebrow text-[#23c694] mb-3">
               {isFr ? 'Recherche Appliquée & Perspectives' : 'Applied Research & Perspectives'}
             </p>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white tracking-tight leading-tight mb-4">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-light text-white tracking-[-0.03em] leading-tight mb-4">
               {isFr ? 'Analyses & Rapports Techniques' : 'Engineering Insights & Strategic Briefings'}
             </h1>
 
-            <p className="text-sm sm:text-base text-slate-400 font-light leading-relaxed mb-5">
+            <p className="text-sm sm:text-base text-[#a8b0ad] font-light leading-relaxed mb-5">
               {isFr
                 ? 'Recherche appliquée sur les architectures ERP modernes, l’automatisation des flux, le platform engineering et la souveraineté des données.'
                 : 'Authoritative analysis on composable ERP backbones, autonomous agentic workflows, platform growth engineering, and sovereign cloud security.'}
@@ -184,24 +184,24 @@ const Insights: React.FC = () => {
                 href="/rss.xml"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/70 border border-white/[0.08] text-slate-300 hover:border-cyan-400/50 hover:text-cyan-300 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#070a09] border border-[#1e2d27] text-[#dce3e0] hover:border-[#23c694]/50 hover:text-[#85e1bf] transition-colors"
               >
-                <Rss size={12} className="text-cyan-400" />
+                <Rss size={12} className="text-[#23c694]" />
                 <span>RSS 2.0</span>
               </a>
               <a
                 href="/feed.json"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/70 border border-white/[0.08] text-slate-300 hover:border-cyan-400/50 hover:text-cyan-300 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#070a09] border border-[#1e2d27] text-[#dce3e0] hover:border-[#23c694]/50 hover:text-[#85e1bf] transition-colors"
               >
                 <span>JSON Feed</span>
               </a>
               <Link
                 to="/compliance-grader"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 hover:bg-cyan-500/20 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0f5e4a]/20 border border-[#23c694]/35 text-[#85e1bf] hover:bg-[#0f5e4a]/35 transition-colors"
               >
-                <ShieldCheck size={12} />
+                <ShieldCheck size={12} className="text-[#23c694]" />
                 <span>{isFr ? 'Évaluateur Loi 25 / LPRPDE' : 'Law 25 & Compliance Grader'}</span>
               </Link>
             </div>
@@ -212,27 +212,27 @@ const Insights: React.FC = () => {
             {/* Top row: Clean search input & count */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
               <div className="relative flex-1 max-w-md">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" size={15} />
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7c8581] pointer-events-none" size={15} />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={isFr ? 'Rechercher par sujet ou mot-clé...' : 'Search by topic, keyword, or framework...'}
                   aria-label="Search briefings"
-                  className="w-full bg-slate-900/60 border border-white/[0.08] focus:border-cyan-400/60 rounded-xl py-2 pl-9 pr-9 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none transition-colors"
+                  className="w-full bg-[#040706] border border-[#1e2d27] focus:border-[#23c694]/60 rounded-xl py-2 pl-9 pr-9 text-xs sm:text-sm text-white placeholder-[#7c8581] focus:outline-none transition-colors"
                 />
                 {searchQuery && (
                   <button
                     onClick={() => setSearchQuery('')}
                     aria-label="Clear search"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#a8b0ad] hover:text-white"
                   >
                     <X size={14} />
                   </button>
                 )}
               </div>
 
-              <div className="flex items-center justify-between sm:justify-end gap-3 text-xs font-mono text-slate-500">
+              <div className="flex items-center justify-between sm:justify-end gap-3 text-xs font-mono text-[#7c8581]">
                 <span>
                   {isFr 
                     ? `${filteredPosts.length} publication${filteredPosts.length > 1 ? 's' : ''}` 
@@ -242,7 +242,7 @@ const Insights: React.FC = () => {
                 {(selectedCategory !== 'all' || searchQuery) && (
                   <button
                     onClick={resetFilters}
-                    className="text-cyan-400 hover:text-cyan-300 font-medium transition-colors cursor-pointer"
+                    className="text-[#23c694] hover:text-[#85e1bf] font-medium transition-colors cursor-pointer"
                   >
                     {isFr ? 'Réinitialiser' : 'Reset'}
                   </button>
@@ -251,7 +251,7 @@ const Insights: React.FC = () => {
             </div>
 
             {/* Quiet Category Selector Tabs (Unboxed, Minimalist Text Buttons) */}
-            <div className="flex items-center gap-1 overflow-x-auto pb-1 scrollbar-none border-b border-white/[0.06]">
+            <div className="flex items-center gap-1 overflow-x-auto pb-1 scrollbar-none border-b border-[#1e2d27]/70">
               {CATEGORY_TABS.map((tab) => {
                 const isSelected = selectedCategory === tab.id;
                 return (
@@ -260,8 +260,8 @@ const Insights: React.FC = () => {
                     onClick={() => handleCategorySelect(tab.id)}
                     className={`px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors border-b-2 -mb-px cursor-pointer ${
                       isSelected
-                        ? 'border-cyan-400 text-white font-semibold'
-                        : 'border-transparent text-slate-400 hover:text-slate-200'
+                        ? 'border-[#23c694] text-white font-semibold'
+                        : 'border-transparent text-[#a8b0ad] hover:text-white'
                     }`}
                   >
                     {isFr ? tab.labelFr : tab.label}
@@ -275,26 +275,26 @@ const Insights: React.FC = () => {
           {isLoading ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="flex flex-col bg-slate-900/30 rounded-2xl overflow-hidden border border-white/[0.05] animate-pulse">
-                  <div className="h-48 bg-slate-800/50" />
+                <div key={i} className="flex flex-col nova-card rounded-2xl overflow-hidden animate-pulse">
+                  <div className="h-48 bg-[#0e1512]" />
                   <div className="p-6 space-y-3">
-                    <div className="w-24 h-3 bg-slate-800 rounded" />
-                    <div className="w-full h-5 bg-slate-800 rounded" />
-                    <div className="w-3/4 h-3 bg-slate-800 rounded mt-2" />
+                    <div className="w-24 h-3 bg-[#0e1512] rounded" />
+                    <div className="w-full h-5 bg-[#0e1512] rounded" />
+                    <div className="w-3/4 h-3 bg-[#0e1512] rounded mt-2" />
                   </div>
                 </div>
               ))}
             </div>
           ) : filteredPosts.length === 0 ? (
             /* Empty State */
-            <div className="text-center py-16 bg-slate-900/20 rounded-2xl border border-white/[0.06] space-y-3">
-              <BookOpen className="mx-auto h-8 w-8 text-slate-600" />
+            <div className="text-center py-16 nova-card rounded-2xl space-y-3">
+              <BookOpen className="mx-auto h-8 w-8 text-[#7c8581]" />
               <p className="text-base font-medium text-white">
                 {isFr ? 'Aucune publication ne correspond à vos critères' : 'No briefings match your search'}
               </p>
               <button
                 onClick={resetFilters}
-                className="text-xs font-mono text-cyan-400 hover:underline cursor-pointer"
+                className="text-xs font-mono text-[#23c694] hover:underline cursor-pointer"
               >
                 {isFr ? 'Afficher toutes les publications' : 'View all briefings'}
               </button>
@@ -307,7 +307,7 @@ const Insights: React.FC = () => {
                 <article>
                   <Link
                     to={`/insights/${featuredPost.id}`}
-                    className="group block bg-slate-900/30 hover:bg-slate-900/50 border border-white/[0.06] hover:border-cyan-500/30 rounded-2xl overflow-hidden transition-all duration-300"
+                    className="group block nova-card hover:border-[#23c694]/40 rounded-2xl overflow-hidden transition-all duration-300"
                   >
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
                       
@@ -315,13 +315,13 @@ const Insights: React.FC = () => {
                       <div className="lg:col-span-7 p-6 sm:p-8 md:p-10 flex flex-col justify-between space-y-4">
                         <div className="space-y-3">
                           {/* Unboxed Metadata (Zero-Pill Discipline) */}
-                          <div className="flex items-center gap-2 text-xs font-mono text-slate-400">
-                            <span className="text-cyan-400 uppercase tracking-wider">
+                          <div className="flex items-center gap-2 text-xs font-mono text-[#a8b0ad]">
+                            <span className="text-[#23c694] uppercase tracking-wider">
                               {(isFr && featuredPost.categoryFr) ? featuredPost.categoryFr : featuredPost.category}
                             </span>
-                            <span aria-hidden="true" className="text-slate-600">·</span>
+                            <span aria-hidden="true" className="text-[#7c8581]">·</span>
                             <span>{featuredPost.date}</span>
-                            <span aria-hidden="true" className="text-slate-600">·</span>
+                            <span aria-hidden="true" className="text-[#7c8581]">·</span>
                             <span>
                               {(isFr && featuredPost.readTimeFr) 
                                 ? featuredPost.readTimeFr 
@@ -329,18 +329,18 @@ const Insights: React.FC = () => {
                             </span>
                           </div>
 
-                          <h2 className="text-xl sm:text-2xl lg:text-3xl font-display font-bold text-white group-hover:text-cyan-300 transition-colors leading-snug">
+                          <h2 className="text-xl sm:text-2xl lg:text-3xl font-display font-medium text-white group-hover:text-[#85e1bf] transition-colors leading-snug">
                             {(isFr && featuredPost.titleFr) ? featuredPost.titleFr : featuredPost.title}
                           </h2>
 
-                          <p className="text-slate-400 text-sm sm:text-base font-light leading-relaxed line-clamp-3">
+                          <p className="text-[#a8b0ad] text-sm sm:text-base font-light leading-relaxed line-clamp-3">
                             {(isFr && featuredPost.excerptFr) ? featuredPost.excerptFr : featuredPost.excerpt}
                           </p>
                         </div>
 
-                        <div className="pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs font-mono">
-                          <span className="text-slate-500">{(isFr && featuredPost.authorFr) ? featuredPost.authorFr : featuredPost.author}</span>
-                          <span className="inline-flex items-center gap-1.5 text-cyan-400 group-hover:translate-x-1 transition-transform font-medium">
+                        <div className="pt-4 border-t border-[#1e2d27]/70 flex items-center justify-between text-xs font-mono">
+                          <span className="text-[#7c8581]">{(isFr && featuredPost.authorFr) ? featuredPost.authorFr : featuredPost.author}</span>
+                          <span className="inline-flex items-center gap-1.5 text-[#23c694] group-hover:translate-x-1 transition-transform font-medium">
                             <span>{isFr ? 'Lire l’analyse' : 'Read briefing'}</span>
                             <ArrowRight size={13} />
                           </span>
@@ -348,7 +348,7 @@ const Insights: React.FC = () => {
                       </div>
 
                       {/* Right: Clean Cover Image */}
-                      <div className="lg:col-span-5 relative h-56 sm:h-72 lg:h-auto overflow-hidden bg-slate-950">
+                      <div className="lg:col-span-5 relative h-56 sm:h-72 lg:h-auto overflow-hidden bg-[#040706]">
                         {featuredPost.coverImage && (
                           <OptimizedImage
                             src={featuredPost.coverImage}
@@ -357,7 +357,7 @@ const Insights: React.FC = () => {
                             className="w-full h-full object-cover transform group-hover:scale-102 transition-transform duration-500"
                           />
                         )}
-                        <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#070A10]/80 via-transparent to-transparent pointer-events-none" />
+                        <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#070a09]/80 via-transparent to-transparent pointer-events-none" />
                       </div>
 
                     </div>
@@ -371,10 +371,10 @@ const Insights: React.FC = () => {
                   <article key={post.id} className="flex flex-col">
                     <Link
                       to={`/insights/${post.id}`}
-                      className="group flex flex-col h-full bg-slate-900/25 hover:bg-slate-900/50 border border-white/[0.06] hover:border-cyan-500/30 rounded-2xl overflow-hidden transition-all duration-200"
+                      className="group flex flex-col h-full nova-card hover:border-[#23c694]/40 rounded-2xl overflow-hidden transition-all duration-200"
                     >
                       {/* Image */}
-                      <div className="h-44 w-full relative overflow-hidden bg-slate-950">
+                      <div className="h-44 w-full relative overflow-hidden bg-[#040706]">
                         {post.coverImage && (
                           <OptimizedImage
                             src={post.coverImage}
@@ -383,18 +383,18 @@ const Insights: React.FC = () => {
                             className="w-full h-full object-cover transform group-hover:scale-103 transition-transform duration-500"
                           />
                         )}
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#070A10] via-transparent to-transparent opacity-60" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#070a09] via-transparent to-transparent opacity-60" />
                       </div>
 
                       {/* Body */}
                       <div className="p-5 sm:p-6 flex flex-col flex-grow justify-between space-y-3">
                         <div className="space-y-2.5">
                           {/* Unboxed Metadata (Zero-Pill Discipline) */}
-                          <div className="flex items-center gap-2 text-[11px] font-mono text-slate-400">
-                            <span className="text-cyan-400 uppercase tracking-wider">
+                          <div className="flex items-center gap-2 text-[11px] font-mono text-[#a8b0ad]">
+                            <span className="text-[#23c694] uppercase tracking-wider">
                               {(isFr && post.categoryFr) ? post.categoryFr : post.category}
                             </span>
-                            <span aria-hidden="true" className="text-slate-600">·</span>
+                            <span aria-hidden="true" className="text-[#7c8581]">·</span>
                             <span>
                               {(isFr && post.readTimeFr) 
                                 ? post.readTimeFr 
@@ -402,21 +402,21 @@ const Insights: React.FC = () => {
                             </span>
                           </div>
 
-                          <h3 className="text-base sm:text-lg font-display font-bold text-white group-hover:text-cyan-300 transition-colors line-clamp-2 leading-snug">
+                          <h3 className="text-base sm:text-lg font-display font-medium text-white group-hover:text-[#85e1bf] transition-colors line-clamp-2 leading-snug">
                             {(isFr && post.titleFr) ? post.titleFr : post.title}
                           </h3>
 
-                          <p className="text-xs sm:text-sm text-slate-400 font-light line-clamp-2 leading-relaxed">
+                          <p className="text-xs sm:text-sm text-[#a8b0ad] font-light line-clamp-2 leading-relaxed">
                             {(isFr && post.excerptFr) ? post.excerptFr : post.excerpt}
                           </p>
                         </div>
 
                         {/* Quiet Footer */}
-                        <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs font-mono">
-                          <span className="text-slate-500 text-[11px] truncate max-w-[140px]">
+                        <div className="pt-3 border-t border-[#1e2d27]/70 flex items-center justify-between text-xs font-mono">
+                          <span className="text-[#7c8581] text-[11px] truncate max-w-[140px]">
                             {(isFr && post.authorFr) ? post.authorFr : post.author}
                           </span>
-                          <span className="inline-flex items-center gap-1 text-cyan-400 group-hover:translate-x-1 transition-transform font-medium">
+                          <span className="inline-flex items-center gap-1 text-[#23c694] group-hover:translate-x-1 transition-transform font-medium">
                             <span>{isFr ? 'Lire' : 'Read'}</span>
                             <ArrowRight size={12} />
                           </span>
@@ -431,7 +431,7 @@ const Insights: React.FC = () => {
           )}
 
           {/* Understated Minimalist Newsletter Subscription Strip */}
-          <div className="mt-16 pt-8 border-t border-white/[0.06]">
+          <div className="mt-16 pt-8 border-t border-[#1e2d27]/70">
             <SubscribeNewsletter />
           </div>
 

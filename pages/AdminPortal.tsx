@@ -402,7 +402,7 @@ const AdminPortal: React.FC = () => {
                  <button
                    onClick={handleTestEmail}
                    disabled={isTestingEmail}
-                   className="flex items-center gap-2 px-5 py-3 rounded-2xl bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 font-bold text-xs uppercase tracking-wider transition-all border border-cyan-500/30 shadow-sm cursor-pointer"
+                   className="flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#0f5e4a]/20 hover:bg-[#0f5e4a]/35 text-[#85e1bf] font-bold text-xs uppercase tracking-wider transition-all border border-[#23c694]/30 shadow-sm cursor-pointer"
                    title="Dispatch a live test email to olabel@gmail.com via Resend"
                  >
                    <Mail size={16} /> {isTestingEmail ? (isFr ? 'Envoi en cours...' : 'Dispatching...') : (isFr ? 'Tester Courriel Resend' : 'Test Resend Email')}
@@ -427,12 +427,12 @@ const AdminPortal: React.FC = () => {
 
            {/* Live Notification Engine Status Banner */}
            {testEmailResult && (
-             <div className="mt-6 bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 text-xs px-6 py-3.5 rounded-2xl font-mono flex items-center justify-between shadow-lg relative z-20">
+             <div className="mt-6 bg-[#0f5e4a]/25 border border-[#23c694]/40 text-[#85e1bf] text-xs px-6 py-3.5 rounded-2xl font-mono flex items-center justify-between shadow-lg relative z-20">
                <div className="flex items-center gap-2">
-                 <CheckCircle2 size={16} className="text-cyan-400 shrink-0" />
+                 <CheckCircle2 size={16} className="text-[#23c694] shrink-0" />
                  <span>{testEmailResult}</span>
                </div>
-               <button onClick={() => setTestEmailResult(null)} className="text-cyan-400 hover:text-white px-2 py-1 text-sm font-bold">✕</button>
+               <button onClick={() => setTestEmailResult(null)} className="text-[#23c694] hover:text-white px-2 py-1 text-sm font-bold">✕</button>
              </div>
            )}
 
@@ -658,12 +658,12 @@ const AdminPortal: React.FC = () => {
               </div>
 
               <div className="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm">
-                <div className="flex items-center gap-2 text-cyan-500 text-[10px] font-black uppercase tracking-widest mb-3">
+                <div className="flex items-center gap-2 text-[#0f5e4a] text-[10px] font-black uppercase tracking-widest mb-3">
                   <Activity size={16} /> {isFr ? 'Utilisateurs Actifs En Direct' : 'Active Users Right Now'}
                 </div>
                 <div className="text-4xl font-extrabold text-emerald-600 font-display flex items-center gap-3">
                   {analyticsSummary.activeVisitorsNow}
-                  <span className="w-2 h-2 bg-cyan-500 rounded-full" />
+                  <span className="w-2 h-2 bg-[#23c694] rounded-full" />
                 </div>
                 <span className="text-[10px] text-gray-400 font-bold mt-2 block">
                   {isFr ? 'Télémétrie en direct' : 'Live Telemetry'}
@@ -847,7 +847,7 @@ const AdminPortal: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 p-4 rounded-2xl bg-slate-950 text-cyan-300 font-mono text-xs">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 p-4 rounded-2xl bg-[#040706] border border-[#1e2d27] text-[#85e1bf] font-mono text-xs">
                 <span className="truncate flex-1 select-all">{builtUtmUrl}</span>
                 <button
                   type="button"
@@ -863,7 +863,7 @@ const AdminPortal: React.FC = () => {
             <div className="bg-white rounded-[32px] p-8 border border-gray-100 shadow-sm space-y-6">
               <div className="flex items-center justify-between pb-4 border-b border-gray-100">
                 <h3 className="text-lg font-display font-bold text-oakivo-primary flex items-center gap-2">
-                  <Activity size={18} className="text-cyan-500" /> {isFr ? 'Flux de Télémétrie des Visiteurs Récents' : 'Recent Visitor Telemetry Feed'}
+                  <Activity size={18} className="text-[#23c694]" /> {isFr ? 'Flux de Télémétrie des Visiteurs Récents' : 'Recent Visitor Telemetry Feed'}
                 </h3>
                 <span className="text-[10px] font-mono text-gray-400 uppercase">{isFr ? 'Auto-Actualisé' : 'Auto-Updating'}</span>
               </div>
@@ -913,13 +913,13 @@ const AdminPortal: React.FC = () => {
                 : '';
 
               return (
-                <div className="bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-2xl space-y-8">
-                  <div className="flex flex-wrap justify-between items-center gap-4 border-b border-slate-800 pb-6">
+                <div className="nova-card rounded-3xl p-8 shadow-2xl space-y-8">
+                  <div className="flex flex-wrap justify-between items-center gap-4 border-b border-[#1e2d27] pb-6">
                     <div>
                       <h2 className="text-2xl font-bold text-white flex items-center gap-3">
                         <Rss className="text-[#23c694]" /> {isFr ? 'Syndication & Diffusion Exécutive' : 'Insights Syndication & Broadcast Studio'}
                       </h2>
-                      <p className="text-slate-400 mt-1 font-mono text-xs">
+                      <p className="text-[#a8b0ad] mt-1 font-mono text-xs">
                         {insightsData.length} {isFr ? 'briefings prêts pour RSS, JSON Feed, LinkedIn & Resend.' : 'briefings indexed across RSS 2.0, JSON Feed 1.1, LinkedIn & Resend.'}
                       </p>
                     </div>
@@ -927,18 +927,18 @@ const AdminPortal: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => copyTextToClipboard('https://www.oakivo.com/rss.xml', 'RSS Feed URL')}
-                        className="px-3.5 py-2 bg-slate-800 text-cyan-300 rounded-lg hover:bg-slate-700 font-mono text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                        className="px-3.5 py-2 bg-[#040706] border border-[#1e2d27] text-[#85e1bf] rounded-lg hover:border-[#23c694]/50 font-mono text-xs inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <Copy size={12} /> Copy /rss.xml
                       </button>
                       <button
                         type="button"
                         onClick={() => copyTextToClipboard('https://www.oakivo.com/feed.json', 'JSON Feed URL')}
-                        className="px-3.5 py-2 bg-slate-800 text-emerald-300 rounded-lg hover:bg-slate-700 font-mono text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                        className="px-3.5 py-2 bg-[#040706] border border-[#1e2d27] text-[#23c694] rounded-lg hover:border-[#23c694]/50 font-mono text-xs inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <Copy size={12} /> Copy /feed.json
                       </button>
-                      <Link to="/insights" className="px-4 py-2 bg-slate-800 text-white rounded-lg hover:bg-slate-700 font-mono text-xs inline-block">
+                      <Link to="/insights" className="px-4 py-2 bg-[#040706] border border-[#1e2d27] text-white rounded-lg hover:border-[#23c694]/50 font-mono text-xs inline-block">
                         {isFr ? 'Voir /insights' : 'View Live Page'}
                       </Link>
                     </div>
@@ -946,15 +946,15 @@ const AdminPortal: React.FC = () => {
 
                   {/* Select Insight + Language + LinkedIn Post Generator + Resend Broadcast */}
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <div className="lg:col-span-5 bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-4">
+                    <div className="lg:col-span-5 bg-[#040706] p-6 rounded-2xl border border-[#1e2d27] space-y-4">
                       <div>
-                        <label className="text-[11px] font-mono uppercase text-slate-400 block mb-2">
+                        <label className="text-[11px] font-mono uppercase text-[#a8b0ad] block mb-2">
                           {isFr ? 'Sélectionner un Briefing' : 'Select Briefing Article'}
                         </label>
                         <select
                           value={selectedInsightId}
                           onChange={(e) => setSelectedInsightId(e.target.value)}
-                          className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-xs text-white font-mono"
+                          className="w-full bg-[#070a09] border border-[#1e2d27] rounded-xl p-3 text-xs text-white font-mono"
                         >
                           {insightsData.map(p => (
                             <option key={p.id} value={p.id}>
@@ -965,7 +965,7 @@ const AdminPortal: React.FC = () => {
                       </div>
 
                       <div>
-                        <label className="text-[11px] font-mono uppercase text-slate-400 block mb-2">
+                        <label className="text-[11px] font-mono uppercase text-[#a8b0ad] block mb-2">
                           {isFr ? 'Langue de Diffusion' : 'Distribution Language'}
                         </label>
                         <div className="flex gap-2">
@@ -977,7 +977,7 @@ const AdminPortal: React.FC = () => {
                               className={`flex-1 py-2 rounded-lg text-xs font-mono font-bold uppercase cursor-pointer border ${
                                 broadcastLang === langOpt
                                   ? 'bg-[#23c694] text-black border-[#23c694]'
-                                  : 'bg-slate-900 text-slate-300 border-slate-700'
+                                  : 'bg-[#070a09] text-[#dce3e0] border-[#1e2d27]'
                               }`}
                             >
                               {langOpt === 'en' ? 'English' : 'Français'}
@@ -1003,20 +1003,20 @@ const AdminPortal: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="lg:col-span-7 bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-4">
+                    <div className="lg:col-span-7 bg-[#040706] p-6 rounded-2xl border border-[#1e2d27] space-y-4">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-mono uppercase text-cyan-400 font-bold">
+                        <span className="text-xs font-mono uppercase text-[#23c694] font-bold">
                           {isFr ? 'Post LinkedIn Exécutif Prêt à Publier' : 'Ready-to-Post LinkedIn Executive Digest'}
                         </span>
                         <button
                           type="button"
                           onClick={() => copyTextToClipboard(linkedinSnippet, 'LinkedIn Digest')}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-cyan-300 text-xs font-mono cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0f5e4a]/25 hover:bg-[#0f5e4a]/40 border border-[#23c694]/30 text-[#85e1bf] text-xs font-mono cursor-pointer"
                         >
                           <Copy size={12} /> {isFr ? 'Copier Texte LinkedIn' : 'Copy LinkedIn Post'}
                         </button>
                       </div>
-                      <pre className="whitespace-pre-wrap text-xs text-slate-300 font-sans bg-slate-900/70 border border-slate-800 rounded-xl p-4 leading-relaxed">
+                      <pre className="whitespace-pre-wrap text-xs text-[#dce3e0] font-sans bg-[#070a09] border border-[#1e2d27] rounded-xl p-4 leading-relaxed">
                         {linkedinSnippet}
                       </pre>
                     </div>
@@ -1155,7 +1155,7 @@ const AdminPortal: React.FC = () => {
                     </div>
 
                     <div className="flex items-center gap-2 text-xs text-gray-600 pt-1">
-                      <CheckCircle2 size={14} className="text-cyan-500" />
+                      <CheckCircle2 size={14} className="text-[#23c694]" />
                       <span>{audit.issues.join(' • ')}</span>
                     </div>
                   </div>

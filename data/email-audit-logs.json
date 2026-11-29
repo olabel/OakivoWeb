@@ -1,5 +1,89 @@
 [
   {
+    "id": "log_1795913829669_iqv1m",
+    "timestamp": "2026-11-29T00:57:09.669Z",
+    "type": "client_thank_you",
+    "recipient": "smoke-qa@example.com (Mirrored to olabel@gmail.com)",
+    "sender": "Oakivo Security <onboarding@resend.dev>",
+    "subject": "Confirmation: Your Discovery & Strategy Session with Oakivo Solutions",
+    "provider": "resend",
+    "status": "sandbox_mode",
+    "resendMessageId": "01a224ce-4cea-77a2-844a-20725b86dbc8",
+    "error": "In Resend Testing Mode, client reply + .ics calendar invite was mirrored to olabel@gmail.com. Complete DNS verification on resend.com/domains to deliver to external inboxes.",
+    "metadata": {
+      "clientName": "Smoke Verification Check",
+      "clientEmail": "smoke-qa@example.com",
+      "clientCompany": "Oakivo QA Verification",
+      "selectedDate": "Mon Nov 30 2026",
+      "selectedTime": "10:15 AM",
+      "icsAttached": true,
+      "calendarWindow": "20261130T141500Z/20261130T144500Z"
+    }
+  },
+  {
+    "id": "log_1795913829526_h7w8y",
+    "timestamp": "2026-11-29T00:57:09.526Z",
+    "type": "admin_audit_alert",
+    "recipient": "olabel@gmail.com",
+    "sender": "Oakivo Solutions <onboarding@resend.dev>",
+    "subject": "[Oakivo Discovery] Strategy Session - Oakivo QA Verification (Smoke Verification Check)",
+    "provider": "resend",
+    "status": "sandbox_mode",
+    "resendMessageId": "01a224ce-4c71-72ee-8d92-40350f8418fb",
+    "error": "Delivered safely via Resend (onboarding@resend.dev). Add DNS verification for custom domain at resend.com/domains.",
+    "metadata": {
+      "clientName": "Smoke Verification Check",
+      "clientEmail": "smoke-qa@example.com",
+      "clientCompany": "Oakivo QA Verification",
+      "selectedDate": "Mon Nov 30 2026",
+      "selectedTime": "10:15 AM",
+      "consultationFocus": "Cloud & Security Architecture",
+      "language": "en"
+    }
+  },
+  {
+    "id": "log_1795913821929_gp095",
+    "timestamp": "2026-11-29T00:57:01.929Z",
+    "type": "client_thank_you",
+    "recipient": "smoke-qa@example.com (Mirrored to olabel@gmail.com)",
+    "sender": "Oakivo Security <onboarding@resend.dev>",
+    "subject": "Confirmation: Your Discovery & Strategy Session with Oakivo Solutions",
+    "provider": "resend",
+    "status": "sandbox_mode",
+    "resendMessageId": "01a224ce-2e91-796c-a593-5b0ad570f8a8",
+    "error": "In Resend Testing Mode, client reply + .ics calendar invite was mirrored to olabel@gmail.com. Complete DNS verification on resend.com/domains to deliver to external inboxes.",
+    "metadata": {
+      "clientName": "Smoke Verification Check",
+      "clientEmail": "smoke-qa@example.com",
+      "clientCompany": "Oakivo QA Verification",
+      "selectedDate": "Mon Nov 30 2026",
+      "selectedTime": "10:15 AM",
+      "icsAttached": true,
+      "calendarWindow": "20261130T141500Z/20261130T144500Z"
+    }
+  },
+  {
+    "id": "log_1795913821642_hapox",
+    "timestamp": "2026-11-29T00:57:01.642Z",
+    "type": "admin_audit_alert",
+    "recipient": "olabel@gmail.com",
+    "sender": "Oakivo Solutions <onboarding@resend.dev>",
+    "subject": "[Oakivo Discovery] Strategy Session - Oakivo QA Verification (Smoke Verification Check)",
+    "provider": "resend",
+    "status": "sandbox_mode",
+    "resendMessageId": "01a224ce-2d8a-7334-8202-ffb0ba864b9c",
+    "error": "Delivered safely via Resend (onboarding@resend.dev). Add DNS verification for custom domain at resend.com/domains.",
+    "metadata": {
+      "clientName": "Smoke Verification Check",
+      "clientEmail": "smoke-qa@example.com",
+      "clientCompany": "Oakivo QA Verification",
+      "selectedDate": "Mon Nov 30 2026",
+      "selectedTime": "10:15 AM",
+      "consultationFocus": "Cloud & Security Architecture",
+      "language": "en"
+    }
+  },
+  {
     "id": "log_1795714277567_19ysk",
     "timestamp": "2026-11-26T17:31:17.567Z",
     "type": "client_lead",

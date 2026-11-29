@@ -237,34 +237,34 @@ const Contact: React.FC = () => {
       />
 
       {/* Header Section */}
-      <section className="relative pt-12 pb-12 md:pt-20 md:pb-16 border-b border-white/[0.06] overflow-hidden bg-[#070A10]">
+      <section className="relative pt-12 pb-12 md:pt-20 md:pb-16 border-b border-[#1e2d27]/70 overflow-hidden bg-[#000000]">
         <div className="container mx-auto px-4 md:px-6 relative z-10 max-w-6xl">
           <div className="max-w-3xl space-y-3">
-            <div className="flex items-center gap-2 text-xs font-mono text-cyan-400 uppercase tracking-widest">
+            <div className="flex items-center gap-2 text-xs font-mono text-[#23c694] uppercase tracking-widest">
               <span>{isFr ? 'Siège Social : Dieppe, Nouveau-Brunswick' : 'Headquarters: Dieppe, New Brunswick'}</span>
-              <span className="text-slate-600">·</span>
+              <span className="text-[#7c8581]">·</span>
               <span>{isFr ? '100 % Bilingue (FR/EN)' : '100% Bilingual (EN/FR)'}</span>
             </div>
             
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white leading-tight">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-display font-light tracking-[-0.03em] text-white leading-tight">
               {isFr ? 'Démarrons une ' : 'Start a '}
-              <span className="text-cyan-400">{isFr ? 'Conversation' : 'Conversation'}</span>
+              <span className="text-[#23c694] font-normal">{isFr ? 'Conversation' : 'Conversation'}</span>
             </h1>
             
-            <p className="text-sm sm:text-base text-slate-400 font-light leading-relaxed max-w-2xl">
+            <p className="text-sm sm:text-base text-[#a8b0ad] font-light leading-relaxed max-w-2xl">
               {isFr
                 ? 'Que vous souhaitiez unifier vos logiciels internes, automatiser vos devis et factures, concevoir une expérience numérique performante ou auditer votre sécurité cloud, nos associés sont à votre écoute.'
                 : 'Whether you need to unify your operational software, automate tedious billing busywork, build a high-converting digital experience, or lock down cloud security—we’re ready to help.'}
             </p>
 
             {/* Live Operational Status Strip */}
-            <div className="pt-2 flex flex-wrap items-center gap-4 text-xs font-mono text-slate-400">
+            <div className="pt-2 flex flex-wrap items-center gap-4 text-xs font-mono text-[#a8b0ad]">
               <span className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#23c694] inline-block"></span>
                 <span>{isFr ? 'Heure de Dieppe (HNA) :' : 'Dieppe AST:'} <strong className="text-white">{astTime || (isFr ? 'Chargement...' : 'Loading...')}</strong></span>
               </span>
-              <span className="text-slate-600 hidden sm:inline">|</span>
-              <span className="text-cyan-400">
+              <span className="text-[#7c8581] hidden sm:inline">|</span>
+              <span className="text-[#23c694]">
                 {isFr ? 'Réponse garantie sous 4 heures ouvrables' : 'Guaranteed response within 4 business hours'}
               </span>
             </div>
@@ -273,13 +273,13 @@ const Contact: React.FC = () => {
       </section>
 
       {/* Main Intake Form & Contact Details Grid */}
-      <section className="py-12 md:py-20 relative bg-[#070A10]">
+      <section className="py-12 md:py-20 relative bg-[#000000]">
         <div className="container mx-auto px-4 md:px-6 max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             
             {/* Interactive Form Column */}
             <div className="lg:col-span-7">
-              <div className="bg-slate-900/40 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6 sm:p-8 md:p-10 shadow-2xl">
+              <div className="nova-card rounded-2xl p-6 sm:p-8 md:p-10 shadow-2xl">
                 
                 <form onSubmit={handleSubmit} className="space-y-6">
                   {/* Hidden Honeypot Input for Bot Anti-Spam */}
@@ -296,8 +296,8 @@ const Contact: React.FC = () => {
 
                   {/* Step 1: Interactive Pillar Selection */}
                   <div className="space-y-3">
-                    <label className="text-xs font-mono font-medium text-slate-300 block uppercase tracking-wider">
-                      {isFr ? '1. Choisissez Votre Priorité Principale' : '1. Select Your Primary Area of Focus'} <span className="text-cyan-400">*</span>
+                    <label className="text-xs font-mono font-medium text-[#dce3e0] block uppercase tracking-wider">
+                      {isFr ? '1. Choisissez Votre Priorité Principale' : '1. Select Your Primary Area of Focus'} <span className="text-[#23c694]">*</span>
                     </label>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -311,14 +311,14 @@ const Contact: React.FC = () => {
                             onClick={() => handleSelectPillar(p.id)}
                             className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer flex items-start gap-3 ${
                               isSelected
-                                ? 'bg-cyan-500/10 border-cyan-400 text-white shadow-sm shadow-cyan-500/10'
-                                : 'bg-slate-950/60 border-white/[0.06] text-slate-400 hover:border-white/20 hover:text-white'
+                                ? 'bg-[#0f5e4a]/25 border-[#23c694] text-white shadow-sm shadow-[#23c694]/10'
+                                : 'bg-[#040706] border-[#1e2d27] text-[#a8b0ad] hover:border-[#23c694]/40 hover:text-white'
                             }`}
                           >
-                            <Icon size={18} className={`shrink-0 mt-0.5 ${isSelected ? 'text-cyan-400' : 'text-slate-500'}`} />
+                            <Icon size={18} className={`shrink-0 mt-0.5 ${isSelected ? 'text-[#23c694]' : 'text-[#7c8581]'}`} />
                             <div className="space-y-0.5">
                               <span className="text-xs font-bold text-white block">{p.title}</span>
-                              <span className="text-[11px] text-slate-400 leading-tight block">{p.subtitle}</span>
+                              <span className="text-[11px] text-[#a8b0ad] leading-tight block">{p.subtitle}</span>
                             </div>
                           </button>
                         );
@@ -328,13 +328,13 @@ const Contact: React.FC = () => {
 
                   {/* Step 2: Contact Details */}
                   <div className="space-y-4 pt-2">
-                    <label className="text-xs font-mono font-medium text-slate-300 block uppercase tracking-wider">
-                      {isFr ? '2. Vos Coordonnées' : '2. Your Contact Information'} <span className="text-cyan-400">*</span>
+                    <label className="text-xs font-mono font-medium text-[#dce3e0] block uppercase tracking-wider">
+                      {isFr ? '2. Vos Coordonnées' : '2. Your Contact Information'} <span className="text-[#23c694]">*</span>
                     </label>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1">
-                        <span className="text-[11px] font-mono text-slate-400">{isFr ? 'Nom complet' : 'Full Name'}</span>
+                        <span className="text-[11px] font-mono text-[#a8b0ad]">{isFr ? 'Nom complet' : 'Full Name'}</span>
                         <input
                           type="text"
                           name="name"
@@ -342,12 +342,12 @@ const Contact: React.FC = () => {
                           value={formState.name}
                           onChange={handleChange}
                           placeholder={isFr ? 'ex. Marc Leblanc' : 'e.g. Marc Leblanc'}
-                          className="w-full bg-slate-950/80 border border-white/[0.08] focus:border-cyan-400/80 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none transition-colors"
+                          className="w-full bg-[#040706] border border-[#1e2d27] focus:border-[#23c694]/80 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-[#7c8581] focus:outline-none transition-colors"
                         />
                       </div>
 
                       <div className="space-y-1">
-                        <span className="text-[11px] font-mono text-slate-400">{isFr ? 'Courriel professionnel' : 'Work Email'}</span>
+                        <span className="text-[11px] font-mono text-[#a8b0ad]">{isFr ? 'Courriel professionnel' : 'Work Email'}</span>
                         <input
                           type="email"
                           name="email"
@@ -355,33 +355,33 @@ const Contact: React.FC = () => {
                           value={formState.email}
                           onChange={handleChange}
                           placeholder={isFr ? 'ex. marc@entreprise.ca' : 'e.g. marc@organization.ca'}
-                          className="w-full bg-slate-950/80 border border-white/[0.08] focus:border-cyan-400/80 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none transition-colors"
+                          className="w-full bg-[#040706] border border-[#1e2d27] focus:border-[#23c694]/80 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-[#7c8581] focus:outline-none transition-colors"
                         />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1">
-                        <span className="text-[11px] font-mono text-slate-400">{isFr ? 'Téléphone (Optionnel)' : 'Phone (Optional)'}</span>
+                        <span className="text-[11px] font-mono text-[#a8b0ad]">{isFr ? 'Téléphone (Optionnel)' : 'Phone (Optional)'}</span>
                         <input
                           type="tel"
                           name="phone"
                           value={formState.phone}
                           onChange={handleChange}
                           placeholder="+1 (506) 800-2440"
-                          className="w-full bg-slate-950/80 border border-white/[0.08] focus:border-cyan-400/80 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none transition-colors"
+                          className="w-full bg-[#040706] border border-[#1e2d27] focus:border-[#23c694]/80 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-[#7c8581] focus:outline-none transition-colors"
                         />
                       </div>
 
                       <div className="space-y-1">
-                        <span className="text-[11px] font-mono text-slate-400">{isFr ? 'Entreprise / Organisation' : 'Company / Organization'}</span>
+                        <span className="text-[11px] font-mono text-[#a8b0ad]">{isFr ? 'Entreprise / Organisation' : 'Company / Organization'}</span>
                         <input
                           type="text"
                           name="company"
                           value={formState.company}
                           onChange={handleChange}
                           placeholder={isFr ? 'ex. Logistique Atlantique' : 'e.g. Atlantic Seafood & Logistics'}
-                          className="w-full bg-slate-950/80 border border-white/[0.08] focus:border-cyan-400/80 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none transition-colors"
+                          className="w-full bg-[#040706] border border-[#1e2d27] focus:border-[#23c694]/80 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-[#7c8581] focus:outline-none transition-colors"
                         />
                       </div>
                     </div>
@@ -389,12 +389,12 @@ const Contact: React.FC = () => {
 
                   {/* Step 3: Interactive Parameters (Timeline & Team Size) */}
                   <div className="space-y-3 pt-2">
-                    <label className="text-xs font-mono font-medium text-slate-300 block uppercase tracking-wider">
+                    <label className="text-xs font-mono font-medium text-[#dce3e0] block uppercase tracking-wider">
                       {isFr ? '3. Échéancier & Taille de l’Équipe' : '3. Project Timeline & Team Size'}
                     </label>
 
                     <div className="space-y-2">
-                      <span className="text-[11px] font-mono text-slate-400 block">{isFr ? 'Échéancier visé' : 'Target Timeline'}</span>
+                      <span className="text-[11px] font-mono text-[#a8b0ad] block">{isFr ? 'Échéancier visé' : 'Target Timeline'}</span>
                       <div className="flex flex-wrap gap-2">
                         {TIMELINES.map((t) => (
                           <button
@@ -403,8 +403,8 @@ const Contact: React.FC = () => {
                             onClick={() => setFormState(prev => ({ ...prev, timeline: t.id }))}
                             className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer ${
                               formState.timeline === t.id
-                                ? 'bg-cyan-500 text-slate-950 font-bold'
-                                : 'bg-slate-950 border border-white/[0.08] text-slate-400 hover:text-white hover:border-white/20'
+                                ? 'bg-[#23c694] text-[#040706] font-bold'
+                                : 'bg-[#040706] border border-[#1e2d27] text-[#a8b0ad] hover:text-white hover:border-[#23c694]/40'
                             }`}
                           >
                             {t.label}
@@ -414,7 +414,7 @@ const Contact: React.FC = () => {
                     </div>
 
                     <div className="space-y-2 pt-1">
-                      <span className="text-[11px] font-mono text-slate-400 block">{isFr ? 'Taille de l’organisation' : 'Organization Scale'}</span>
+                      <span className="text-[11px] font-mono text-[#a8b0ad] block">{isFr ? 'Taille de l’organisation' : 'Organization Scale'}</span>
                       <div className="flex flex-wrap gap-2">
                         {TEAM_SIZES.map((s) => (
                           <button
@@ -423,8 +423,8 @@ const Contact: React.FC = () => {
                             onClick={() => setFormState(prev => ({ ...prev, teamSize: s.id }))}
                             className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer ${
                               formState.teamSize === s.id
-                                ? 'bg-cyan-500 text-slate-950 font-bold'
-                                : 'bg-slate-950 border border-white/[0.08] text-slate-400 hover:text-white hover:border-white/20'
+                                ? 'bg-[#23c694] text-[#040706] font-bold'
+                                : 'bg-[#040706] border border-[#1e2d27] text-[#a8b0ad] hover:text-white hover:border-[#23c694]/40'
                             }`}
                           >
                             {s.label}
@@ -437,17 +437,17 @@ const Contact: React.FC = () => {
                   {/* Step 4: Operational Challenge & Quick Prompts */}
                   <div className="space-y-3 pt-2">
                     <div className="flex items-center justify-between">
-                      <label className="text-xs font-mono font-medium text-slate-300 block uppercase tracking-wider">
-                        {isFr ? '4. Quel Défi Souhaitez-Vous Résoudre ?' : '4. What Challenge Can We Help Solve?'} <span className="text-cyan-400">*</span>
+                      <label className="text-xs font-mono font-medium text-[#dce3e0] block uppercase tracking-wider">
+                        {isFr ? '4. Quel Défi Souhaitez-Vous Résoudre ?' : '4. What Challenge Can We Help Solve?'} <span className="text-[#23c694]">*</span>
                       </label>
-                      <span className="text-[10px] font-mono text-slate-500">
+                      <span className="text-[10px] font-mono text-[#7c8581]">
                         {formState.message.length} / 1000
                       </span>
                     </div>
 
                     {/* Quick Suggestions */}
                     <div className="space-y-1.5">
-                      <span className="text-[11px] font-mono text-slate-500 block">
+                      <span className="text-[11px] font-mono text-[#7c8581] block">
                         {isFr ? 'Besoin d’un point de départ rapide ? Cliquez ci-dessous :' : 'Need a quick starting point? Click one:'}
                       </span>
                       <div className="flex flex-wrap gap-1.5">
@@ -456,7 +456,7 @@ const Contact: React.FC = () => {
                             key={idx}
                             type="button"
                             onClick={() => handleApplyPrompt(prompt)}
-                            className="text-left text-[11px] font-mono px-2.5 py-1 rounded bg-slate-950 hover:bg-slate-800 text-cyan-400 hover:text-white border border-white/[0.06] transition-colors cursor-pointer"
+                            className="text-left text-[11px] font-mono px-2.5 py-1 rounded bg-[#040706] hover:bg-[#0e1512] text-[#23c694] hover:text-[#85e1bf] border border-[#1e2d27] transition-colors cursor-pointer"
                           >
                             + {prompt.slice(0, 45)}...
                           </button>
@@ -474,7 +474,7 @@ const Contact: React.FC = () => {
                       placeholder={isFr
                         ? 'Décrivez vos freins logiciels, vos tableurs dispersés, vos cibles d’expérience numérique ou vos objectifs de conformité...'
                         : 'Tell us about your current software bottlenecks, spreadsheet silos, digital experience goals, or compliance targets...'}
-                      className="w-full bg-slate-950/80 border border-white/[0.08] focus:border-cyan-400/80 rounded-xl px-3.5 py-3 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none transition-colors resize-none"
+                      className="w-full bg-[#040706] border border-[#1e2d27] focus:border-[#23c694]/80 rounded-xl px-3.5 py-3 text-xs sm:text-sm text-white placeholder-[#7c8581] focus:outline-none transition-colors resize-none"
                     />
                   </div>
 
@@ -495,11 +495,11 @@ const Contact: React.FC = () => {
                   <button
                     type="submit"
                     disabled={status === 'submitting'}
-                    className="w-full py-3.5 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-white/10 active:scale-[0.99]"
+                    className="kpmg-primary-btn w-full py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
                   >
                     {status === 'submitting' ? (
                       <>
-                        <Loader2 size={15} className="animate-spin text-slate-950" />
+                        <Loader2 size={15} className="animate-spin text-[#040706]" />
                         <span>{isFr ? 'Envoi en cours aux fondateurs...' : 'Sending Request to Founders...'}</span>
                       </>
                     ) : (
@@ -510,7 +510,7 @@ const Contact: React.FC = () => {
                     )}
                   </button>
                   
-                  <p className="text-center text-[11px] text-slate-500 font-mono">
+                  <p className="text-center text-[11px] text-[#7c8581] font-mono">
                     {isFr
                       ? 'Protégé par chiffrement TLS 1.3. Données hébergées strictement au Canada. Garantie sans pourriel.'
                       : 'Protected by TLS 1.3 encryption. Data stored strictly in Canadian cloud regions. Zero spam guarantee.'}
@@ -524,17 +524,17 @@ const Contact: React.FC = () => {
             <div className="lg:col-span-5 space-y-6">
               
               {/* Direct Booking Alternative Box */}
-              <div className="bg-gradient-to-br from-cyan-950/20 to-slate-900/40 border border-cyan-500/20 rounded-2xl p-6 space-y-4">
-                <div className="flex items-center gap-2 text-xs font-mono font-bold text-cyan-400 uppercase tracking-wider">
+              <div className="bg-gradient-to-br from-[#0f5e4a]/20 to-[#070a09] border border-[#23c694]/30 rounded-2xl p-6 space-y-4">
+                <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#23c694] uppercase tracking-wider">
                   <Calendar size={15} />
                   <span>{isFr ? 'Vous préférez un appel vidéo direct ?' : 'Prefer an Instant Video Call?'}</span>
                 </div>
 
-                <h3 className="text-lg font-display font-bold text-white leading-snug">
+                <h3 className="text-lg font-display font-medium text-white leading-snug">
                   {isFr ? 'Planifier un Appel Découverte (30 Min)' : 'Schedule a 30-Minute Architecture Discovery'}
                 </h3>
 
-                <p className="text-xs text-slate-300 leading-relaxed">
+                <p className="text-xs text-[#dce3e0] font-light leading-relaxed">
                   {isFr
                     ? 'Évitez les allers-retours par courriel. Réservez directement un créneau dans l’agenda de nos fondateurs pour une consultation Google Meet ou téléphonique confidentielle.'
                     : 'Skip the email back-and-forth. Pick an open slot directly on our founders\' calendar for a confidential Google Meet or phone consultation.'}
@@ -542,7 +542,7 @@ const Contact: React.FC = () => {
 
                 <Link
                   to="/booking"
-                  className="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-md shadow-cyan-500/20 cursor-pointer"
+                  className="kpmg-primary-btn inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl font-mono text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"
                 >
                   <span>{isFr ? 'Choisir une Date et Heure' : 'Select Date & Time on Calendar'}</span>
                   <ArrowRight size={13} />
@@ -550,35 +550,35 @@ const Contact: React.FC = () => {
               </div>
 
               {/* Direct Contact Details */}
-              <div className="bg-slate-900/40 border border-white/[0.08] rounded-2xl p-6 space-y-4">
+              <div className="nova-card rounded-2xl p-6 space-y-4">
                 <h3 className="text-sm font-mono font-bold text-white uppercase tracking-wider">
                   {isFr ? 'Coordonnées Régionales Directes' : 'Direct Regional Coordinates'}
                 </h3>
                 
                 <div className="space-y-3.5 text-xs">
                   <div className="flex items-start gap-3">
-                    <MapPin size={16} className="text-cyan-400 shrink-0 mt-0.5" />
+                    <MapPin size={16} className="text-[#23c694] shrink-0 mt-0.5" />
                     <div>
                       <span className="font-semibold text-white block">{isFr ? 'Dieppe, Nouveau-Brunswick' : 'Dieppe, New Brunswick'}</span>
-                      <span className="text-slate-400 block">{isFr ? 'Au service des entreprises du N.-B., N.-É., Î.-P.-É. et T.-N.-L.' : 'Serving NB, NS, PEI, and NL enterprises'}</span>
+                      <span className="text-[#a8b0ad] block">{isFr ? 'Au service des entreprises du N.-B., N.-É., Î.-P.-É. et T.-N.-L.' : 'Serving NB, NS, PEI, and NL enterprises'}</span>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <Phone size={16} className="text-cyan-400 shrink-0 mt-0.5" />
+                    <Phone size={16} className="text-[#23c694] shrink-0 mt-0.5" />
                     <div>
                       <span className="font-semibold text-white block">{isFr ? 'Ligne Directe' : 'Direct Line'}</span>
-                      <a href="tel:+15068002440" className="text-slate-300 hover:text-cyan-400 transition-colors">
+                      <a href="tel:+15068002440" className="text-[#dce3e0] hover:text-[#23c694] transition-colors">
                         +1 (506) 800-2440
                       </a>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <Mail size={16} className="text-cyan-400 shrink-0 mt-0.5" />
+                    <Mail size={16} className="text-[#23c694] shrink-0 mt-0.5" />
                     <div>
                       <span className="font-semibold text-white block">{isFr ? 'Courriel Direction' : 'Executive Email'}</span>
-                      <a href="mailto:hello@oakivo.com" className="text-slate-300 hover:text-cyan-400 transition-colors">
+                      <a href="mailto:hello@oakivo.com" className="text-[#dce3e0] hover:text-[#23c694] transition-colors">
                         hello@oakivo.com
                       </a>
                     </div>
@@ -587,24 +587,24 @@ const Contact: React.FC = () => {
               </div>
 
               {/* FAQs Accordion */}
-              <div className="bg-slate-900/40 border border-white/[0.08] rounded-2xl p-6 space-y-3">
-                <div className="flex items-center gap-2 text-xs font-mono font-bold text-slate-400 uppercase tracking-wider mb-2">
-                  <HelpCircle size={15} className="text-cyan-400" />
+              <div className="nova-card rounded-2xl p-6 space-y-3">
+                <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#a8b0ad] uppercase tracking-wider mb-2">
+                  <HelpCircle size={15} className="text-[#23c694]" />
                   <span>{isFr ? 'Questions Fréquentes' : 'Frequently Asked Questions'}</span>
                 </div>
 
                 <div className="space-y-2.5">
                   {faqs.map((faq, idx) => (
-                    <div key={idx} className="border-b border-white/[0.06] pb-2.5 last:border-b-0 last:pb-0">
+                    <div key={idx} className="border-b border-[#1e2d27]/70 pb-2.5 last:border-b-0 last:pb-0">
                       <button
                         onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                        className="w-full text-left flex items-center justify-between gap-2 py-1 text-xs font-medium text-white hover:text-cyan-300 transition-colors cursor-pointer"
+                        className="w-full text-left flex items-center justify-between gap-2 py-1 text-xs font-medium text-white hover:text-[#85e1bf] transition-colors cursor-pointer"
                       >
                         <span>{faq.question}</span>
-                        {openFaq === idx ? <ChevronUp size={14} className="shrink-0 text-cyan-400" /> : <ChevronDown size={14} className="shrink-0 text-slate-500" />}
+                        {openFaq === idx ? <ChevronUp size={14} className="shrink-0 text-[#23c694]" /> : <ChevronDown size={14} className="shrink-0 text-[#7c8581]" />}
                       </button>
                       {openFaq === idx && (
-                        <p className="text-[11px] text-slate-400 mt-1.5 leading-relaxed">
+                        <p className="text-[11px] text-[#a8b0ad] mt-1.5 leading-relaxed">
                           {faq.answer}
                         </p>
                       )}

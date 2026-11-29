@@ -26,11 +26,11 @@ const TrustCarousel: React.FC = () => {
     <section 
       role="region" 
       aria-label="Security and compliance certifications" 
-      className="w-full bg-slate-950 border-b border-slate-900/50 py-6 overflow-hidden relative flex"
+      className="w-full bg-[#000000] border-b border-[#1e2d27] py-6 overflow-hidden relative flex"
     >
       {/* Edge Gradients for smooth fade in/out */}
-      <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-slate-950 to-transparent z-10 pointer-events-none" aria-hidden="true" />
-      <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-slate-950 to-transparent z-10 pointer-events-none" aria-hidden="true" />
+      <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-[#000000] to-transparent z-10 pointer-events-none" aria-hidden="true" />
+      <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[#000000] to-transparent z-10 pointer-events-none" aria-hidden="true" />
       
       <div 
         className="flex w-fit hover:[animation-play-state:paused]"
@@ -43,10 +43,10 @@ const TrustCarousel: React.FC = () => {
             <div 
               key={index} 
               aria-hidden={isDuplicate ? "true" : undefined}
-              className="flex items-center gap-3 px-12 whitespace-nowrap opacity-50 hover:opacity-100 transition-opacity cursor-default"
+              className="flex items-center gap-3 px-12 whitespace-nowrap opacity-60 hover:opacity-100 transition-opacity cursor-default"
             >
-              <Icon size={16} className="text-cyan-500" aria-hidden="true" />
-              <span className="text-xs font-mono font-bold uppercase tracking-widest text-slate-300">
+              <Icon size={16} className="text-[#23c694]" aria-hidden="true" />
+              <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#dce3e0]">
                 {cert.name}
               </span>
             </div>

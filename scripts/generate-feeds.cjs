@@ -11,7 +11,7 @@ function loadTsExports(relativePath) {
   const fullPath = path.join(rootDir, relativePath);
   const compiled = esbuild.buildSync({
     entryPoints: [fullPath],
-    bundle: false,
+    bundle: true,
     platform: 'node',
     format: 'cjs',
     write: false,

@@ -227,13 +227,13 @@ const LiveChat: React.FC = () => {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           aria-label={isFr ? "Ouvrir le chat en direct" : "Open live chat with founders"}
-          className="group flex items-center gap-3 bg-[#0A0E17] hover:bg-[#0F1726] text-white border border-white/[0.12] hover:border-cyan-400/50 px-4 py-3 rounded-full shadow-2xl transition-all cursor-pointer"
+          className="group flex items-center gap-3 bg-[#070a09] hover:bg-[#0d1411] text-white border border-[#1e2d27] hover:border-[#23c694]/50 px-4 py-3 rounded-full shadow-2xl transition-all cursor-pointer"
         >
-          <span className="inline-flex rounded-full h-2.5 w-2.5 bg-cyan-400"></span>
-          <span className="text-xs font-mono font-medium text-slate-200">
+          <span className="inline-flex rounded-full h-2.5 w-2.5 bg-[#23c694]"></span>
+          <span className="text-xs font-mono font-medium text-[#dce3e0]">
             {isFr ? 'Discussion Directe' : 'Chat with Founders'}
           </span>
-          <MessageSquare size={16} className="text-cyan-400 group-hover:rotate-6 transition-transform" />
+          <MessageSquare size={16} className="text-[#23c694] group-hover:rotate-6 transition-transform" />
         </motion.button>
       )}
 
@@ -245,31 +245,31 @@ const LiveChat: React.FC = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className={`w-[92vw] sm:w-[380px] bg-[#090D16]/98 backdrop-blur-2xl border border-white/[0.12] rounded-2xl shadow-[0_12px_45px_rgba(0,0,0,0.8)] overflow-hidden flex flex-col transition-all ${
+            className={`w-[92vw] sm:w-[380px] bg-[#070a09]/98 backdrop-blur-2xl border border-[#1e2d27] rounded-2xl shadow-[0_12px_45px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col transition-all ${
               isMinimized ? 'h-16' : 'h-[520px] max-h-[82vh]'
             }`}
           >
             {/* Header */}
-            <div className="bg-[#05080E] border-b border-white/[0.08] px-4 py-3 flex items-center justify-between shrink-0">
+            <div className="bg-[#040706] border-b border-[#1e2d27] px-4 py-3 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2.5">
-                <span className="inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                <span className="inline-flex rounded-full h-2 w-2 bg-[#23c694]"></span>
                 <div>
                   <div className="flex items-center gap-1.5">
                     <span className="text-xs font-bold text-white tracking-tight">Oakivo Direct</span>
-                    <span className="text-[10px] font-mono text-cyan-400">AST</span>
+                    <span className="text-[10px] font-mono text-[#23c694]">AST</span>
                   </div>
-                  <span className="text-[10px] text-slate-400 block -mt-0.5">
+                  <span className="text-[10px] text-[#a8b0ad] block -mt-0.5">
                     {isFr ? 'Fondateurs en direct · Dieppe, N.-B.' : 'Senior Founders · Dieppe, NB'}
                   </span>
                 </div>
               </div>
 
-              <div className="flex items-center gap-1 text-slate-400">
+              <div className="flex items-center gap-1 text-[#a8b0ad]">
                 {/* Language Switch */}
                 <button
                   onClick={() => setLanguage(isFr ? 'en' : 'fr')}
                   title="Switch Language"
-                  className="px-2 py-0.5 rounded text-[10px] font-mono text-slate-400 hover:text-cyan-400 hover:bg-white/[0.05] transition-colors cursor-pointer"
+                  className="px-2 py-0.5 rounded text-[10px] font-mono text-[#a8b0ad] hover:text-[#23c694] hover:bg-white/[0.05] transition-colors cursor-pointer"
                 >
                   {isFr ? 'EN' : 'FR'}
                 </button>
@@ -278,7 +278,7 @@ const LiveChat: React.FC = () => {
                 <button
                   onClick={handleResetChat}
                   title="Reset Chat"
-                  className="p-1 rounded text-slate-400 hover:text-white hover:bg-white/[0.05] transition-colors cursor-pointer"
+                  className="p-1 rounded text-[#a8b0ad] hover:text-white hover:bg-white/[0.05] transition-colors cursor-pointer"
                 >
                   <RefreshCw size={13} />
                 </button>
@@ -287,7 +287,7 @@ const LiveChat: React.FC = () => {
                 <button
                   onClick={() => setIsMinimized(!isMinimized)}
                   title={isMinimized ? "Expand" : "Minimize"}
-                  className="p-1 rounded text-slate-400 hover:text-white hover:bg-white/[0.05] transition-colors cursor-pointer"
+                  className="p-1 rounded text-[#a8b0ad] hover:text-white hover:bg-white/[0.05] transition-colors cursor-pointer"
                 >
                   <Minus size={14} />
                 </button>
@@ -296,7 +296,7 @@ const LiveChat: React.FC = () => {
                 <button
                   onClick={() => setIsOpen(false)}
                   title="Close"
-                  className="p-1 rounded text-slate-400 hover:text-white hover:bg-white/[0.05] transition-colors cursor-pointer"
+                  className="p-1 rounded text-[#a8b0ad] hover:text-white hover:bg-white/[0.05] transition-colors cursor-pointer"
                 >
                   <X size={15} />
                 </button>
@@ -308,23 +308,23 @@ const LiveChat: React.FC = () => {
               <>
                 {/* Callback Mode Drawer (Optional) */}
                 {showCallbackMode ? (
-                  <div className="p-4 bg-slate-900/60 border-b border-white/[0.08] space-y-3">
+                  <div className="p-4 bg-[#040706] border-b border-[#1e2d27] space-y-3">
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-bold text-white flex items-center gap-1.5">
-                        <Phone size={13} className="text-cyan-400" />
+                        <Phone size={13} className="text-[#23c694]" />
                         {isFr ? 'Demande de rappel téléphonique' : 'Request Founder Callback'}
                       </span>
                       <button
                         type="button"
                         onClick={() => setShowCallbackMode(false)}
-                        className="text-[11px] text-slate-400 hover:text-white cursor-pointer"
+                        className="text-[11px] text-[#a8b0ad] hover:text-white cursor-pointer"
                       >
                         {isFr ? 'Annuler' : 'Cancel'}
                       </button>
                     </div>
 
                     {callbackSubmitted ? (
-                      <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-xs text-emerald-300 flex items-center gap-2">
+                      <div className="p-3 bg-[#0f5e4a]/20 border border-[#23c694]/35 rounded-xl text-xs text-[#85e1bf] flex items-center gap-2">
                         <Check size={14} />
                         <span>{isFr ? 'Rappel demandé ! Nous vous contactons sous peu.' : 'Callback request logged! We will call you shortly.'}</span>
                       </div>
@@ -336,12 +336,12 @@ const LiveChat: React.FC = () => {
                           value={callbackContact}
                           onChange={(e) => setCallbackContact(e.target.value)}
                           placeholder={isFr ? "Votre numéro ou courriel..." : "Your phone or work email..."}
-                          className="flex-1 bg-black/60 border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+                          className="flex-1 bg-[#070a09] border border-[#1e2d27] rounded-xl px-3 py-2 text-xs text-white placeholder-[#7c8581] focus:outline-none focus:border-[#23c694]"
                         />
                         <button
                           type="submit"
                           disabled={isSubmittingCallback}
-                          className="px-3 py-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs rounded-xl transition-colors cursor-pointer shrink-0"
+                          className="px-3 py-2 bg-[#23c694] hover:bg-[#3ad7a6] text-[#040706] font-bold text-xs rounded-xl transition-colors cursor-pointer shrink-0"
                         >
                           {isSubmittingCallback ? <Loader2 size={13} className="animate-spin" /> : (isFr ? 'Envoyer' : 'Request')}
                         </button>
@@ -360,22 +360,22 @@ const LiveChat: React.FC = () => {
                         className={`flex gap-2.5 ${isBot ? 'items-start' : 'items-end justify-end'}`}
                       >
                         {isBot && (
-                          <div className="w-6 h-6 rounded-full bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center shrink-0 mt-0.5">
-                            <Bot size={13} className="text-cyan-400" />
+                          <div className="w-6 h-6 rounded-full bg-[#0f5e4a]/25 border border-[#23c694]/35 flex items-center justify-center shrink-0 mt-0.5">
+                            <Bot size={13} className="text-[#23c694]" />
                           </div>
                         )}
 
                         <div
                           className={`max-w-[82%] px-3.5 py-2.5 rounded-2xl text-xs leading-relaxed ${
                             isBot
-                              ? 'bg-slate-900/80 border border-white/[0.08] text-slate-200'
-                              : 'bg-cyan-500 text-slate-950 font-medium rounded-br-none shadow-sm'
+                              ? 'bg-[#040706] border border-[#1e2d27] text-[#dce3e0]'
+                              : 'bg-[#23c694] text-[#040706] font-medium rounded-br-none shadow-sm'
                           }`}
                         >
                           <p className="whitespace-pre-wrap">{msg.content}</p>
                           <span
                             className={`text-[9px] block text-right mt-1 font-mono ${
-                              isBot ? 'text-slate-500' : 'text-slate-900/70'
+                              isBot ? 'text-[#7c8581]' : 'text-[#040706]/75'
                             }`}
                           >
                             {new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
@@ -387,14 +387,14 @@ const LiveChat: React.FC = () => {
 
                   {/* Typing Indicator */}
                   {isTyping && (
-                    <div className="flex items-center gap-2 text-xs text-slate-400">
-                      <div className="w-6 h-6 rounded-full bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center shrink-0">
-                        <Bot size={13} className="text-cyan-400" />
+                    <div className="flex items-center gap-2 text-xs text-[#a8b0ad]">
+                      <div className="w-6 h-6 rounded-full bg-[#0f5e4a]/25 border border-[#23c694]/35 flex items-center justify-center shrink-0">
+                        <Bot size={13} className="text-[#23c694]" />
                       </div>
-                      <div className="bg-slate-900/80 border border-white/[0.08] px-3.5 py-2 rounded-2xl flex items-center gap-1.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-bounce"></span>
-                        <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-bounce [animation-delay:0.2s]"></span>
-                        <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-bounce [animation-delay:0.4s]"></span>
+                      <div className="bg-[#040706] border border-[#1e2d27] px-3.5 py-2 rounded-2xl flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#23c694] animate-bounce"></span>
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#23c694] animate-bounce [animation-delay:0.2s]"></span>
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#23c694] animate-bounce [animation-delay:0.4s]"></span>
                       </div>
                     </div>
                   )}
@@ -402,7 +402,7 @@ const LiveChat: React.FC = () => {
                   {/* Quick Starter Suggestions (Only when conversation is fresh) */}
                   {messages.length <= 2 && !isTyping && (
                     <div className="pt-2 space-y-1.5">
-                      <span className="text-[10px] font-mono text-slate-500 uppercase block tracking-wider">
+                      <span className="text-[10px] font-mono text-[#7c8581] uppercase block tracking-wider">
                         {isFr ? 'Questions fréquentes :' : 'Common inquiries:'}
                       </span>
                       <div className="flex flex-col gap-1.5">
@@ -410,10 +410,10 @@ const LiveChat: React.FC = () => {
                           <button
                             key={idx}
                             onClick={() => handleSend(q)}
-                            className="text-left text-[11px] p-2 rounded-xl bg-slate-900/50 hover:bg-slate-800 text-slate-300 hover:text-white border border-white/[0.06] transition-colors cursor-pointer flex items-center justify-between"
+                            className="text-left text-[11px] p-2 rounded-xl bg-[#040706] hover:bg-[#0f5e4a]/20 text-[#dce3e0] hover:text-white border border-[#1e2d27] hover:border-[#23c694]/40 transition-colors cursor-pointer flex items-center justify-between"
                           >
                             <span>{q}</span>
-                            <ArrowRight size={11} className="text-cyan-400 shrink-0 ml-1.5" />
+                            <ArrowRight size={11} className="text-[#23c694] shrink-0 ml-1.5" />
                           </button>
                         ))}
                       </div>
@@ -424,10 +424,10 @@ const LiveChat: React.FC = () => {
                 </div>
 
                 {/* Action Strip: Quick Calendar or Callback trigger */}
-                <div className="px-3 py-1.5 bg-[#05080E] border-t border-white/[0.06] flex items-center justify-between text-[11px] font-mono">
+                <div className="px-3 py-1.5 bg-[#040706] border-t border-[#1e2d27] flex items-center justify-between text-[11px] font-mono">
                   <button
                     onClick={() => setShowCallbackMode(!showCallbackMode)}
-                    className="text-slate-400 hover:text-cyan-400 flex items-center gap-1 cursor-pointer transition-colors"
+                    className="text-[#a8b0ad] hover:text-[#23c694] flex items-center gap-1 cursor-pointer transition-colors"
                   >
                     <Phone size={11} />
                     <span>{isFr ? 'Demander un rappel' : 'Request Callback'}</span>
@@ -436,7 +436,7 @@ const LiveChat: React.FC = () => {
                   <Link
                     to="/booking"
                     onClick={() => setIsOpen(false)}
-                    className="text-cyan-400 hover:text-cyan-300 flex items-center gap-1 font-semibold transition-colors"
+                    className="text-[#23c694] hover:text-[#85e1bf] flex items-center gap-1 font-semibold transition-colors"
                   >
                     <Calendar size={11} />
                     <span>{isFr ? 'Prendre RDV (30m)' : 'Book 30-Min Call'}</span>
@@ -444,7 +444,7 @@ const LiveChat: React.FC = () => {
                 </div>
 
                 {/* Input Box */}
-                <div className="p-3 bg-[#070A10] border-t border-white/[0.08] flex items-center gap-2">
+                <div className="p-3 bg-[#040706] border-t border-[#1e2d27] flex items-center gap-2">
                   <input
                     ref={inputRef}
                     type="text"
@@ -452,12 +452,12 @@ const LiveChat: React.FC = () => {
                     onChange={(e) => setInputValue(e.target.value)}
                     onKeyDown={handleKeyDown}
                     placeholder={isFr ? "Écrivez votre message aux fondateurs..." : "Ask our founders anything..."}
-                    className="flex-1 bg-slate-900/80 border border-white/[0.1] focus:border-cyan-400/80 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none transition-colors"
+                    className="flex-1 bg-[#070a09] border border-[#1e2d27] focus:border-[#23c694] rounded-xl px-3.5 py-2 text-xs text-white placeholder-[#7c8581] focus:outline-none transition-colors"
                   />
                   <button
                     onClick={() => handleSend()}
                     disabled={!inputValue.trim() || isTyping}
-                    className="p-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:opacity-40 disabled:hover:bg-cyan-500 text-slate-950 font-bold transition-all cursor-pointer shrink-0"
+                    className="p-2.5 rounded-xl bg-[#23c694] hover:bg-[#3ad7a6] disabled:opacity-40 disabled:hover:bg-[#23c694] text-[#040706] font-bold transition-all cursor-pointer shrink-0"
                     aria-label="Send message"
                   >
                     <Send size={13} />

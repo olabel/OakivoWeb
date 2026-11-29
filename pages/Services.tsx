@@ -47,7 +47,7 @@ const Services: React.FC = () => {
       id: 'modern-erp-transformation',
       title: isFr ? 'ERP Moderne & Modernisation Opérationnelle' : 'Modern ERP & Operations Modernization',
       tagline: isFr ? 'Source unique de vérité & fluidité opérationnelle' : 'Single Source of Truth & Operational Flow',
-      icon: <Database size={28} className="text-cyan-400" />,
+      icon: <Database size={28} className="text-[#23c694]" />,
       headline: isFr ? 'Remplacez les silos par un moteur d’entreprise unifié.' : 'Replace Disjointed Systems with One Unified Business Engine.',
       problem: isFr
         ? 'Des tableurs déconnectés et logiciels obsolètes qui provoquent des erreurs de livraison, de stock et de facturation.'
@@ -72,7 +72,7 @@ const Services: React.FC = () => {
       id: 'workflow-revenue-automation',
       title: isFr ? 'Automatisation des Flux & Trésorerie' : 'Workflow & Revenue Automation',
       tagline: isFr ? 'Encaissements accélérés & pipelines fiables' : 'Accelerated Cash Flow & Automated Pipelines',
-      icon: <Zap size={28} className="text-amber-400" />,
+      icon: <Zap size={28} className="text-[#d4a373]" />,
       headline: isFr ? 'Transformez vos relances manuelles en revenus réguliers.' : 'Turn Manual Hand-Offs into Reliable Revenue.',
       problem: isFr
         ? 'Délais entre commande et facturation, inventaires désynchronisés et suivi bancaire manuel.'
@@ -97,7 +97,7 @@ const Services: React.FC = () => {
       id: 'cloud-architecture-devops',
       title: isFr ? 'Architecture Cloud & DevOps Souverain' : 'Cloud Architecture & DevOps Modernization',
       tagline: isFr ? 'Multi-cloud résilient & livraisons sécurisées' : 'Resilient Multi-Cloud & Fast Software Delivery',
-      icon: <Server size={28} className="text-emerald-400" />,
+      icon: <Server size={28} className="text-[#23c694]" />,
       headline: isFr ? 'Une infrastructure infonuagique bâtie pour la croissance.' : 'Resilient Cloud Infrastructure Built for Scale.',
       problem: isFr
         ? 'Serveurs fragiles, coûts cloud non maîtrisés et cycles de mise en production lents.'
@@ -122,7 +122,7 @@ const Services: React.FC = () => {
       id: 'creative-web-design',
       title: isFr ? 'Expériences Numériques & Visibilité de Marque' : 'Digital Experiences & Brand Exposure',
       tagline: isFr ? 'Expériences sur mesure · Autorité de marque · Conversion' : 'Custom Experiences · Brand Exposure · High Conversion',
-      icon: <Palette size={28} className="text-cyan-400" />,
+      icon: <Palette size={28} className="text-[#85e1bf]" />,
       headline: isFr ? 'Une expérience numérique qui confère une autorité immédiate.' : 'Digital Experiences That Give Your Enterprise Undeniable Presence.',
       problem: isFr
         ? 'Des plateformes génériques lentes à charger, mal référencées sur Google et qui laissent filer vos prospects.'
@@ -147,7 +147,7 @@ const Services: React.FC = () => {
       id: 'compliance-security-assurance',
       title: isFr ? 'Cybersécurité & Conformité Continue' : 'Enterprise Cybersecurity & Practical Compliance',
       tagline: isFr ? 'Protection Zéro Confiance & preuves automatisées' : 'Continuous Zero Trust Protection & Automated Proof',
-      icon: <ShieldCheck size={28} className="text-cyan-400" />,
+      icon: <ShieldCheck size={28} className="text-[#23c694]" />,
       headline: isFr ? 'Sérénité corporative sans bureaucratie superflue.' : 'Enterprise-Grade Peace of Mind Without the Bureaucracy.',
       problem: isFr
         ? 'Failles non surveillées, risques de rançongiciel ou blocage commercial face aux questionnaires SOC 2, LPRPDE et Loi 25.'
@@ -241,16 +241,16 @@ const Services: React.FC = () => {
       </section>
 
       {/* Core Pillars */}
-      <section id="core-pillars" className="py-16 md:py-24 relative border-b border-white/[0.08]">
+      <section id="core-pillars" className="py-16 md:py-24 relative border-b border-[#1e2d27]/70 bg-[#000000]">
         <div className="container mx-auto px-4 md:px-6 max-w-7xl">
           <div className="max-w-3xl mb-16 space-y-3">
-            <span className="text-xs font-mono font-medium uppercase tracking-wider text-cyan-400">
+            <span className="nova-eyebrow text-[#23c694]">
               {t('arsenal.badge')}
             </span>
-            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-100">
-              {t('arsenal.title_main')} {t('arsenal.title_accent')}
+            <h2 className="text-3xl md:text-5xl font-display font-light tracking-[-0.03em] text-white">
+              {t('arsenal.title_main')} <span className="text-[#23c694]">{t('arsenal.title_accent')}</span>
             </h2>
-            <p className="text-sm md:text-base text-[#8A8F98]">
+            <p className="text-sm md:text-base text-[#a8b0ad] font-light">
               {t('arsenal.subtitle')}
             </p>
           </div>
@@ -264,64 +264,64 @@ const Services: React.FC = () => {
               >
                 <div 
                   id={pillar.id}
-                  className="bg-slate-900/40 backdrop-blur-md rounded-2xl md:rounded-3xl p-6 md:p-10 border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 relative overflow-hidden shadow-xl"
+                  className="nova-card rounded-2xl md:rounded-3xl p-6 md:p-10 hover:border-[#23c694]/40 transition-all duration-300 relative overflow-hidden shadow-xl"
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                     
                     {/* Left Column */}
                     <div className="lg:col-span-5 space-y-4">
-                      <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 group-hover:scale-105 transition-transform duration-300">
+                      <div className="w-12 h-12 rounded-xl bg-[#0f5e4a]/25 border border-[#23c694]/30 flex items-center justify-center text-[#23c694] group-hover:scale-105 transition-transform duration-300">
                         {pillar.icon}
                       </div>
                       <div>
-                        <span className="text-xs font-mono text-gray-400 uppercase tracking-wider block">
+                        <span className="text-xs font-mono text-[#7c8581] uppercase tracking-wider block">
                           {pillar.tagline}
                         </span>
-                        <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-white mt-1">
+                        <h3 className="text-2xl md:text-3xl font-display font-medium tracking-tight text-white mt-1">
                           {pillar.title}
                         </h3>
-                        <p className="text-xs md:text-sm font-semibold text-cyan-400 mt-2">
+                        <p className="text-xs md:text-sm font-semibold text-[#23c694] mt-2">
                           {pillar.headline}
                         </p>
                       </div>
 
-                      <div className="p-4 rounded-xl bg-black/40 border border-white/[0.06] space-y-1.5">
+                      <div className="p-4 rounded-xl bg-[#040706] border border-[#1e2d27] space-y-1.5">
                         <span className="text-[10px] font-mono font-semibold text-amber-400 uppercase tracking-wider block">
                           {isFr ? 'Risque Opérationnel Fréquent' : 'Common Operational Risk'}
                         </span>
-                        <p className="text-xs md:text-sm text-gray-300 leading-relaxed">
+                        <p className="text-xs md:text-sm text-[#dce3e0] leading-relaxed font-light">
                           {pillar.problem}
                         </p>
                       </div>
                     </div>
 
                     {/* Right Column */}
-                    <div className="lg:col-span-7 space-y-6 lg:pl-6 lg:border-l lg:border-white/[0.08]">
+                    <div className="lg:col-span-7 space-y-6 lg:pl-6 lg:border-l lg:border-[#1e2d27]/70">
                       <div>
-                        <h4 className="text-xs font-mono font-medium uppercase tracking-wider text-[#8A8F98] mb-4">
+                        <h4 className="text-xs font-mono font-medium uppercase tracking-wider text-[#7c8581] mb-4">
                           {isFr ? 'Ce que les Ingénieurs Oakivo Déploient' : 'What Oakivo Engineers Implement'}
                         </h4>
                         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                           {pillar.capabilities.map((cap, i) => (
-                            <li key={i} className="flex items-start gap-2.5 text-xs md:text-sm text-gray-200">
-                              <CheckCircle2 size={16} className="text-cyan-400 shrink-0 mt-0.5" />
+                            <li key={i} className="flex items-start gap-2.5 text-xs md:text-sm text-[#dce3e0] font-light">
+                              <CheckCircle2 size={16} className="text-[#23c694] shrink-0 mt-0.5" />
                               <span>{cap}</span>
                             </li>
                           ))}
                         </ul>
                       </div>
 
-                      <div className="p-5 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                      <div className="p-5 rounded-xl bg-[#0f5e4a]/20 border border-[#23c694]/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                         <div>
-                          <span className="text-[10px] font-mono text-cyan-400 font-bold uppercase tracking-wider block">
+                          <span className="text-[10px] font-mono text-[#23c694] font-bold uppercase tracking-wider block">
                             {isFr ? 'Résultat Mesurable' : 'Real Business Result'}
                           </span>
-                          <p className="text-xs md:text-sm text-gray-200 mt-0.5">
+                          <p className="text-xs md:text-sm text-[#dce3e0] mt-0.5 font-light">
                             {pillar.outcomeDesc}
                           </p>
                         </div>
-                        <div className="shrink-0 bg-white/10 px-4 py-2 rounded-lg border border-white/10 text-center">
-                          <span className="text-base font-bold text-white font-mono block">
+                        <div className="shrink-0 bg-[#040706] px-4 py-2 rounded-lg border border-[#1e2d27] text-center">
+                          <span className="text-base font-bold text-[#85e1bf] font-mono block">
                             {pillar.outcomeMetric}
                           </span>
                         </div>
@@ -337,7 +337,7 @@ const Services: React.FC = () => {
       </section>
 
       {/* Interactive ROI & Automation Savings Calculator */}
-      <section id="roi-calculator" className="py-20 md:py-28 px-4 md:px-6 bg-[#070A0F] border-b border-white/[0.08] relative">
+      <section id="roi-calculator" className="py-20 md:py-28 px-4 md:px-6 bg-[#000000] border-b border-[#1e2d27]/70 relative">
         <div className="container mx-auto max-w-7xl">
           <RoiCalculator
             onCtaClick={(savingsData) => {
@@ -355,16 +355,16 @@ const Services: React.FC = () => {
       </section>
 
       {/* 3-Step Process */}
-      <section className="py-16 md:py-24 relative border-b border-white/[0.08]">
+      <section className="py-16 md:py-24 relative border-b border-[#1e2d27]/70 bg-[#040706]">
         <div className="container mx-auto px-4 md:px-6 max-w-7xl">
           <div className="max-w-3xl mb-16 space-y-3">
-            <span className="text-xs font-mono font-medium uppercase tracking-wider text-cyan-400">
+            <span className="nova-eyebrow text-[#23c694]">
               {t('steps.badge')}
             </span>
-            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-100">
+            <h2 className="text-3xl md:text-5xl font-display font-light tracking-[-0.03em] text-white">
               {t('steps.title_main')}{t('steps.title_accent')}
             </h2>
-            <p className="text-sm md:text-base text-[#8A8F98]">
+            <p className="text-sm md:text-base text-[#a8b0ad] font-light">
               {t('steps.subtitle')}
             </p>
           </div>
@@ -373,21 +373,21 @@ const Services: React.FC = () => {
             {processSteps.map((proc, idx) => (
               <div 
                 key={idx}
-                className="bg-slate-900/40 backdrop-blur-md rounded-2xl p-8 border border-white/[0.08] relative group flex flex-col justify-between space-y-4"
+                className="nova-card rounded-2xl p-8 relative group flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-4">
-                  <div className="w-10 h-10 rounded-full bg-white text-black font-extrabold text-sm flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-full bg-[#23c694] text-[#040706] font-extrabold font-mono text-sm flex items-center justify-center">
                     {idx + 1}
                   </div>
                   <div>
-                    <h3 className="text-2xl font-bold text-white">
+                    <h3 className="text-2xl font-display font-medium text-white">
                       {proc.title}
                     </h3>
-                    <p className="text-xs font-mono text-cyan-400 mt-0.5">
+                    <p className="text-xs font-mono text-[#23c694] mt-0.5">
                       {proc.subtitle}
                     </p>
                   </div>
-                  <p className="text-sm text-[#8A8F98] leading-relaxed">
+                  <p className="text-sm text-[#a8b0ad] font-light leading-relaxed">
                     {proc.description}
                   </p>
                 </div>
@@ -398,24 +398,24 @@ const Services: React.FC = () => {
       </section>
 
       {/* Bottom CTA Banner */}
-      <section className="py-16 md:py-24 relative">
+      <section className="py-16 md:py-24 relative bg-[#000000]">
         <div className="container mx-auto px-4 md:px-6 max-w-7xl">
-          <div className="bg-slate-900/40 backdrop-blur-md rounded-2xl md:rounded-3xl p-8 md:p-14 border border-white/[0.08] text-center space-y-6 relative overflow-hidden">
+          <div className="nova-card rounded-2xl md:rounded-3xl p-8 md:p-14 text-center space-y-6 relative overflow-hidden">
             <div className="max-w-3xl mx-auto space-y-4">
               <span className="inline-block px-3.5 py-1.5 rounded-full bg-[#0f5e4a]/25 border border-[#23c694]/35 text-[#23c694] text-xs font-mono uppercase font-bold">
                 {t('drawer.tag')}
               </span>
-              <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-100">
+              <h2 className="text-3xl md:text-5xl font-display font-light tracking-[-0.03em] text-white">
                 {t('drawer.title')}
               </h2>
-              <p className="text-sm md:text-base text-[#8A8F98] max-w-2xl mx-auto">
+              <p className="text-sm md:text-base text-[#a8b0ad] font-light max-w-2xl mx-auto">
                 {t('drawer.desc')}
               </p>
             </div>
 
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
               <button onClick={() => window.dispatchEvent(new CustomEvent("open-lead-drawer"))}
-                className="w-full sm:w-auto px-8 py-4 rounded-full bg-white hover:bg-gray-100 text-black font-semibold text-xs tracking-wide shadow-[0_0_25px_rgba(255,255,255,0.25)] flex items-center justify-center gap-2 group transition-all cursor-pointer"
+                className="kpmg-primary-btn w-full sm:w-auto px-8 py-4 rounded-full text-xs tracking-wide flex items-center justify-center gap-2 group transition-all cursor-pointer"
               >
                 <span>{t('common.cta_book_audit')}</span>
                 <ArrowRight size={15} className="group-hover:translate-x-0.5 transition-transform" />

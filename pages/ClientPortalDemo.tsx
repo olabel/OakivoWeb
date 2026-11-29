@@ -199,7 +199,7 @@ const ClientPortalDemo: React.FC = () => {
     : ['Overview', 'Compliance (SOC 2)', 'Pipelines', 'Active Threats', 'FinOps & Cost'];
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-200 font-sans selection:bg-cyan-500/30">
+    <div className="min-h-screen bg-[#000000] text-[#dce3e0] font-sans selection:bg-[#23c694]/30">
       <SEO 
         title={isFr ? "Démonstration du Portail DevSecOps | Oakivo Canada atlantique" : "DevSecOps Portal Demo | Oakivo Atlantic Canada"}
         description={isFr
@@ -209,14 +209,14 @@ const ClientPortalDemo: React.FC = () => {
       />
 
       {/* Demo Mode Banner */}
-      <div className="bg-gradient-to-r from-cyan-600 to-blue-600 text-white text-xs font-semibold py-2 px-4 flex justify-between items-center sticky top-20 z-30 shadow-lg">
+      <div className="bg-gradient-to-r from-[#0f5e4a] to-[#0b4637] text-white text-xs font-semibold py-2 px-4 flex justify-between items-center sticky top-20 z-30 shadow-lg border-b border-[#23c694]/30">
         <div className="flex items-center gap-2">
-          <GlobeLock size={14} />
+          <GlobeLock size={14} className="text-[#85e1bf]" />
           <span>{isFr ? "Mode Démonstration Interactive : Accès Lecture Seule" : "Interactive Demo Mode: Read-Only Access"}</span>
         </div>
         <button 
           onClick={() => navigate(NavRoute.HOME)}
-          className="flex items-center gap-1 hover:text-cyan-100 transition-colors cursor-pointer"
+          className="flex items-center gap-1 hover:text-[#85e1bf] transition-colors cursor-pointer"
         >
           {isFr ? "Quitter la Démo" : "Exit Demo"} <LogOut size={14} />
         </button>
@@ -225,28 +225,28 @@ const ClientPortalDemo: React.FC = () => {
       <div className="flex flex-col lg:flex-row min-h-[calc(100vh-32px)]">
         
         {/* Sidebar */}
-        <div className="w-full lg:w-64 bg-slate-900 border-r border-slate-800 p-6 flex flex-col hidden lg:flex">
+        <div className="w-full lg:w-64 bg-[#070a09] border-r border-[#1e2d27] p-6 flex flex-col hidden lg:flex">
           <div className="flex items-center gap-3 mb-10">
-            <div className="w-8 h-8 bg-cyan-500/20 border border-cyan-500/50 rounded flex items-center justify-center">
-              <Box size={18} className="text-cyan-400" />
+            <div className="w-8 h-8 bg-[#0f5e4a]/25 border border-[#23c694]/40 rounded flex items-center justify-center">
+              <Box size={18} className="text-[#23c694]" />
             </div>
             <div>
-              <div className="font-bold text-slate-100 tracking-tight leading-none mb-1">Acme Corp</div>
-              <div className="text-[10px] text-cyan-400 font-mono tracking-wider">
+              <div className="font-bold text-white tracking-tight leading-none mb-1">Acme Corp</div>
+              <div className="text-[10px] text-[#23c694] font-mono tracking-wider">
                 {isFr ? "ENVIRONNEMENT PRODUCTION" : "PRODUCTION ENV"}
               </div>
             </div>
           </div>
 
           <div className="space-y-1 flex-1">
-            <div className="text-xs font-semibold text-slate-500 mb-4 tracking-wider uppercase">
+            <div className="text-xs font-semibold text-[#7c8581] mb-4 tracking-wider uppercase">
               {isFr ? "Tableaux de bord" : "Dashboards"}
             </div>
             {dashboardMenu.map((item, i) => (
               <button 
                 key={item} 
                 className={`w-full text-left px-3 py-2.5 rounded-md text-sm transition-colors flex items-center gap-3 cursor-pointer ${
-                  i === 0 ? 'bg-cyan-500/10 text-cyan-400 font-medium' : 'text-slate-400 hover:bg-slate-800 hover:text-slate-200'
+                  i === 0 ? 'bg-[#0f5e4a]/25 text-[#85e1bf] font-medium border border-[#23c694]/25' : 'text-[#a8b0ad] hover:bg-[#0e1512] hover:text-white'
                 }`}
               >
                 {i === 0 && <Activity size={16} />}
@@ -259,10 +259,10 @@ const ClientPortalDemo: React.FC = () => {
             ))}
           </div>
 
-          <div className="pt-6 border-t border-slate-800 mt-auto">
+          <div className="pt-6 border-t border-[#1e2d27] mt-auto">
             <button 
               onClick={() => navigate(NavRoute.BOOKING)}
-              className="w-full bg-slate-100 hover:bg-white text-slate-900 py-3 rounded-md text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="kpmg-primary-btn w-full py-3 rounded-md text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               {isFr ? "Obtenir Votre Portail Dédié" : "Get Your Own Portal"}
               <ArrowRight size={16} />
@@ -271,27 +271,27 @@ const ClientPortalDemo: React.FC = () => {
         </div>
 
         {/* Main Content */}
-        <div className="flex-1 p-4 lg:p-8 overflow-y-auto bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] bg-fixed">
+        <div className="flex-1 p-4 lg:p-8 overflow-y-auto bg-[#000000]">
           
           {/* Header */}
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
             <div>
-              <h1 className="text-2xl font-bold text-white mb-1">
+              <h1 className="text-2xl font-display font-medium text-white mb-1">
                 {isFr ? "Aperçu de l'Infrastructure" : "Infrastructure Overview"}
               </h1>
-              <p className="text-sm text-slate-400">
+              <p className="text-sm text-[#a8b0ad]">
                 {isFr 
                   ? "Télémétrie en temps réel et statut de conformité pour tous vos clusters connectés."
                   : "Real-time telemetry and compliance status across all connected clusters."}
               </p>
             </div>
             
-            <div className="flex items-center gap-3 bg-slate-900 border border-slate-800 px-4 py-2 rounded-full shadow-inner">
-              <div className={`w-2.5 h-2.5 rounded-full ${pulse ? 'bg-cyan-300' : 'bg-emerald-500'}`}></div>
-              <span className="text-sm font-medium text-emerald-400">
+            <div className="flex items-center gap-3 bg-[#070a09] border border-[#1e2d27] px-4 py-2 rounded-full shadow-inner">
+              <div className={`w-2.5 h-2.5 rounded-full ${pulse ? 'bg-[#85e1bf]' : 'bg-[#23c694]'}`}></div>
+              <span className="text-sm font-medium text-[#23c694]">
                 {isFr ? "Système Sécurisé" : "System Secure"}
               </span>
-              <span className="text-xs text-slate-500 border-l border-slate-700 pl-3 ml-1">
+              <span className="text-xs text-[#7c8581] border-l border-[#1e2d27] pl-3 ml-1">
                 {isFr ? "99,99 % Disponibilité" : "99.99% Uptime"}
               </span>
             </div>
@@ -304,19 +304,19 @@ const ClientPortalDemo: React.FC = () => {
           {/* Metric Cards (Top Row) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 mb-6">
             {[
-              { label: isFr ? 'Score Global de Sécurité' : 'Overall Security Score', value: '98/100', icon: ShieldCheck, color: 'text-emerald-400', bg: 'bg-emerald-400/10' },
-              { label: isFr ? 'Préparation Conformité' : 'Compliance Readiness', value: '100%', icon: CheckCircle2, color: 'text-cyan-400', bg: 'bg-cyan-400/10' },
-              { label: isFr ? 'Menaces Bloquées (24h)' : 'Blocked Threats (24h)', value: '1,067', icon: Lock, color: 'text-indigo-400', bg: 'bg-indigo-400/10' },
+              { label: isFr ? 'Score Global de Sécurité' : 'Overall Security Score', value: '98/100', icon: ShieldCheck, color: 'text-[#23c694]', bg: 'bg-[#0f5e4a]/25' },
+              { label: isFr ? 'Préparation Conformité' : 'Compliance Readiness', value: '100%', icon: CheckCircle2, color: 'text-[#85e1bf]', bg: 'bg-[#0f5e4a]/25' },
+              { label: isFr ? 'Menaces Bloquées (24h)' : 'Blocked Threats (24h)', value: '1,067', icon: Lock, color: 'text-[#23c694]', bg: 'bg-[#0f5e4a]/25' },
               { label: isFr ? 'Santé Ressources Cloud' : 'Cloud Resource Health', value: isFr ? 'Optimale' : 'Optimal', icon: Cpu, color: 'text-amber-400', bg: 'bg-amber-400/10' },
             ].map((metric, i) => (
-              <div key={i} className="bg-slate-900/80 backdrop-blur-sm border border-slate-800 rounded-xl p-5 shadow-sm hover:border-slate-700 transition-colors">
+              <div key={i} className="nova-card rounded-xl p-5 shadow-sm hover:border-[#23c694]/40 transition-colors">
                 <div className="flex items-center justify-between mb-4">
                   <div className={`w-10 h-10 rounded-lg ${metric.bg} flex items-center justify-center`}>
                     <metric.icon size={20} className={metric.color} />
                   </div>
                 </div>
                 <div className="text-3xl font-bold text-white mb-1">{metric.value}</div>
-                <div className="text-xs font-medium text-slate-400 uppercase tracking-wider">{metric.label}</div>
+                <div className="text-xs font-medium text-[#a8b0ad] uppercase tracking-wider">{metric.label}</div>
               </div>
             ))}
           </div>
@@ -325,52 +325,50 @@ const ClientPortalDemo: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
             
             {/* Vulnerability Burn-Down (Composed Chart) */}
-            <div className="lg:col-span-2 bg-slate-900/80 backdrop-blur-sm border border-slate-800 rounded-xl p-6 shadow-sm">
+            <div className="lg:col-span-2 nova-card rounded-xl p-6 shadow-sm">
               <div className="flex items-center justify-between mb-6">
                 <div>
                   <h3 className="text-lg font-bold text-white">
                     {isFr ? "Résolution des Vulnérabilités (SLA Burn-Down)" : "Vulnerability SLA Burn-Down"}
                   </h3>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-[#a8b0ad]">
                     {isFr ? "Suivi Détectées vs Corrigées (14 Derniers Jours)" : "Tracking Discovered vs. Remediated CVEs (14 Days)"}
                   </p>
                 </div>
-                <button className="text-slate-400 hover:text-white transition-colors cursor-pointer" aria-label="Refresh">
+                <button className="text-[#a8b0ad] hover:text-white transition-colors cursor-pointer" aria-label="Refresh">
                   <RefreshCw size={16} />
                 </button>
               </div>
               <div className="h-[280px] w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <ComposedChart data={vulnerabilitySlaData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#334155" />
-                    <XAxis dataKey="day" stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
-                    <YAxis stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#1e2d27" />
+                    <XAxis dataKey="day" stroke="#7c8581" fontSize={12} tickLine={false} axisLine={false} />
+                    <YAxis stroke="#7c8581" fontSize={12} tickLine={false} axisLine={false} />
                     <Tooltip 
-                      contentStyle={{ backgroundColor: '#0f172a', border: '1px solid #1e293b', borderRadius: '8px', color: '#f8fafc' }}
-                      itemStyle={{ color: '#06b6d4' }}
+                      contentStyle={{ backgroundColor: '#070a09', border: '1px solid #1e2d27', borderRadius: '8px', color: '#f7faf9' }}
+                      itemStyle={{ color: '#23c694' }}
                     />
                     <Legend wrapperStyle={{ fontSize: '12px' }} />
-                    <Bar dataKey="discovered" name={isFr ? "Nouvellement Détectées" : "Newly Discovered"} barSize={20} fill="#6366f1" radius={[4, 4, 0, 0]} />
-                    <Line type="monotone" dataKey="remediated" name={isFr ? "Corrigées / Patchées" : "Remediated / Patched"} stroke="#10b981" strokeWidth={3} dot={{ r: 4 }} activeDot={{ r: 6 }} />
+                    <Bar dataKey="discovered" name={isFr ? "Nouvellement Détectées" : "Newly Discovered"} barSize={20} fill="#0f5e4a" radius={[4, 4, 0, 0]} />
+                    <Line type="monotone" dataKey="remediated" name={isFr ? "Corrigées / Patchées" : "Remediated / Patched"} stroke="#23c694" strokeWidth={3} dot={{ r: 4 }} activeDot={{ r: 6 }} />
                   </ComposedChart>
                 </ResponsiveContainer>
               </div>
             </div>
 
             {/* Global Active Nodes (Scatter) */}
-            <div className="bg-slate-900/80 backdrop-blur-sm border border-slate-800 rounded-xl p-6 shadow-sm flex flex-col">
+            <div className="nova-card rounded-xl p-6 shadow-sm flex flex-col">
               <div className="mb-4">
                 <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                  <Globe size={18} className="text-indigo-400" /> {isFr ? "Nœuds d'Infrastructure" : "Infrastructure Nodes"}
+                  <Globe size={18} className="text-[#23c694]" /> {isFr ? "Nœuds d'Infrastructure" : "Infrastructure Nodes"}
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[#a8b0ad]">
                   {isFr ? "Santé des Clusters & Latence Mondiale" : "Global Cluster Health & Latency"}
                 </p>
               </div>
               
               <div className="flex-1 h-[200px] w-full relative">
-                {/* Minimalist Grid overlay to represent map */}
-                <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-20 pointer-events-none"></div>
                 <ResponsiveContainer width="100%" height="100%">
                   <ScatterChart margin={{ top: 10, right: 10, left: 10, bottom: 10 }}>
                     <XAxis type="number" dataKey="x" name="Longitude" hide domain={[0, 160]} />
@@ -382,13 +380,13 @@ const ClientPortalDemo: React.FC = () => {
                         if (active && payload && payload.length) {
                           const data = payload[0].payload;
                           return (
-                            <div className="bg-slate-900 border border-slate-800 p-3 rounded-lg shadow-xl">
+                            <div className="bg-[#070a09] border border-[#1e2d27] p-3 rounded-lg shadow-xl">
                               <p className="text-sm font-bold text-white mb-1">{data.name}</p>
-                              <p className="text-xs text-slate-300">
-                                {isFr ? "Latence :" : "Latency:"} <span className="text-cyan-400">{data.latency}ms</span>
+                              <p className="text-xs text-[#dce3e0]">
+                                {isFr ? "Latence :" : "Latency:"} <span className="text-[#23c694]">{data.latency}ms</span>
                               </p>
-                              <p className="text-xs text-slate-300">
-                                {isFr ? "Statut :" : "Status:"} <span className={data.status === 'Healthy' || data.status === 'Sain' ? 'text-emerald-400' : 'text-amber-400'}>{data.status}</span>
+                              <p className="text-xs text-[#dce3e0]">
+                                {isFr ? "Statut :" : "Status:"} <span className={data.status === 'Healthy' || data.status === 'Sain' ? 'text-[#23c694]' : 'text-amber-400'}>{data.status}</span>
                               </p>
                             </div>
                           );
@@ -396,18 +394,18 @@ const ClientPortalDemo: React.FC = () => {
                         return null;
                       }}
                     />
-                    <Scatter name="Nodes" data={activeNodes} fill="#0ea5e9">
+                    <Scatter name="Nodes" data={activeNodes} fill="#23c694">
                       {activeNodes.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={entry.status === 'Healthy' || entry.status === 'Sain' ? '#10b981' : '#f59e0b'} />
+                        <Cell key={`cell-${index}`} fill={entry.status === 'Healthy' || entry.status === 'Sain' ? '#23c694' : '#f59e0b'} />
                       ))}
                     </Scatter>
                   </ScatterChart>
                 </ResponsiveContainer>
               </div>
               
-              <div className="mt-4 pt-4 border-t border-slate-800/50 flex justify-between text-xs text-slate-400">
+              <div className="mt-4 pt-4 border-t border-[#1e2d27]/60 flex justify-between text-xs text-[#a8b0ad]">
                 <span className="flex items-center gap-1">
-                  <div className="w-2 h-2 rounded-full bg-emerald-500"></div> 
+                  <div className="w-2 h-2 rounded-full bg-[#23c694]"></div> 
                   {isFr ? "Sains (3)" : "Healthy (3)"}
                 </span>
                 <span className="flex items-center gap-1">
@@ -422,57 +420,57 @@ const ClientPortalDemo: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             
             {/* Live Terminal Log Viewer */}
-            <div className="bg-slate-900/80 backdrop-blur-sm border border-slate-800 rounded-xl p-6 shadow-sm flex flex-col h-[320px]">
-              <div className="flex items-center justify-between mb-4 pb-4 border-b border-slate-800/50">
+            <div className="nova-card rounded-xl p-6 shadow-sm flex flex-col h-[320px]">
+              <div className="flex items-center justify-between mb-4 pb-4 border-b border-[#1e2d27]/60">
                 <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                  <Terminal size={18} className="text-cyan-400" /> {isFr ? "Journaux d'Audit d'Exécution" : "Runtime Audit Logs"}
+                  <Terminal size={18} className="text-[#23c694]" /> {isFr ? "Journaux d'Audit d'Exécution" : "Runtime Audit Logs"}
                 </h3>
                 <div className="flex gap-2">
                   <div className="w-3 h-3 rounded-full bg-rose-500"></div>
                   <div className="w-3 h-3 rounded-full bg-amber-500"></div>
-                  <div className="w-3 h-3 rounded-full bg-emerald-500"></div>
+                  <div className="w-3 h-3 rounded-full bg-[#23c694]"></div>
                 </div>
               </div>
               
               <div 
                 ref={terminalRef}
-                className="flex-1 overflow-y-auto font-mono text-xs sm:text-sm bg-black/40 p-4 rounded-lg border border-slate-800/80 custom-scrollbar"
+                className="flex-1 overflow-y-auto font-mono text-xs sm:text-sm bg-[#040706] p-4 rounded-lg border border-[#1e2d27] custom-scrollbar"
               >
                 {terminalLines.map((line, idx) => (
                   <div key={idx} className="mb-2">
-                    <span className="text-slate-500 mr-2">{'>'}</span>
+                    <span className="text-[#7c8581] mr-2">{'>'}</span>
                     <span className={
-                      (line || "").includes('[SUCCESS]') || (line || "").includes('[SUCCÈS]') ? 'text-emerald-400' :
+                      (line || "").includes('[SUCCESS]') || (line || "").includes('[SUCCÈS]') ? 'text-[#23c694]' :
                       (line || "").includes('[WARN]') || (line || "").includes('[AVERT.]') ? 'text-amber-400' :
                       (line || "").includes('[NET]') || (line || "").includes('[RÉSEAU]') ? 'text-rose-400' :
-                      'text-cyan-300'
+                      'text-[#85e1bf]'
                     }>{line}</span>
                   </div>
                 ))}
-                <div className="animate-pulse inline-block w-2 h-4 bg-cyan-400 mt-2"></div>
+                <div className="animate-pulse inline-block w-2 h-4 bg-[#23c694] mt-2"></div>
               </div>
             </div>
 
             {/* Blocked Threats (Bar Chart) */}
-            <div className="bg-slate-900/80 backdrop-blur-sm border border-slate-800 rounded-xl p-6 shadow-sm flex flex-col h-[320px]">
+            <div className="nova-card rounded-xl p-6 shadow-sm flex flex-col h-[320px]">
               <h3 className="text-lg font-bold text-white mb-2">
                 {isFr ? "Atténuation des Menaces Périphériques" : "Edge Threat Mitigation"}
               </h3>
-              <p className="text-xs text-slate-400 mb-6">
+              <p className="text-xs text-[#a8b0ad] mb-6">
                 {isFr ? "Interventions du pare-feu applicatif (WAF) sur les 24 dernières heures" : "WAF interventions over the last 24 hours"}
               </p>
               
               <div className="flex-1 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={threatData} layout="vertical" margin={{ top: 0, right: 20, left: 20, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#334155" />
-                    <XAxis type="number" stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
-                    <YAxis dataKey="type" type="category" stroke="#94a3b8" fontSize={11} width={130} tickLine={false} axisLine={false} />
+                    <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#1e2d27" />
+                    <XAxis type="number" stroke="#7c8581" fontSize={12} tickLine={false} axisLine={false} />
+                    <YAxis dataKey="type" type="category" stroke="#a8b0ad" fontSize={11} width={130} tickLine={false} axisLine={false} />
                     <Tooltip 
-                      cursor={{fill: '#1e293b'}}
-                      contentStyle={{ backgroundColor: '#0f172a', border: '1px solid #1e293b', borderRadius: '8px' }}
+                      cursor={{fill: '#0e1512'}}
+                      contentStyle={{ backgroundColor: '#070a09', border: '1px solid #1e2d27', borderRadius: '8px', color: '#f7faf9' }}
                     />
-                    <Bar dataKey="count" fill="#6366f1" radius={[0, 4, 4, 0]} barSize={24} />
+                    <Bar dataKey="count" fill="#23c694" radius={[0, 4, 4, 0]} barSize={24} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -481,24 +479,24 @@ const ClientPortalDemo: React.FC = () => {
           </div>
 
           {/* CTA Panel */}
-          <div className="mt-8 bg-gradient-to-br from-slate-900 to-slate-800 border border-slate-700 rounded-2xl p-8 text-center relative overflow-hidden shadow-2xl">
+          <div className="mt-8 nova-card border-[#23c694]/35 rounded-2xl p-8 text-center relative overflow-hidden shadow-2xl">
             <div className="absolute top-0 right-0 p-12 opacity-10 pointer-events-none">
-              <ShieldAlert size={200} className="text-cyan-500" />
+              <ShieldAlert size={200} className="text-[#23c694]" />
             </div>
             <div className="relative z-10 max-w-2xl mx-auto">
-              <h2 className="text-2xl font-bold text-white mb-3">
+              <h2 className="text-2xl font-display font-medium text-white mb-3">
                 {isFr 
                   ? "Vous souhaitez ce niveau de visibilité sur votre propre infrastructure ?"
                   : "Want this level of visibility into your own infrastructure?"}
               </h2>
-              <p className="text-slate-400 mb-6 font-light">
+              <p className="text-[#a8b0ad] mb-6 font-light">
                 {isFr
                   ? "Oakivo construit des pipelines DevSecOps sur mesure et des tableaux de bord de conformité automatisés pour les entreprises du Canada atlantique. Ne naviguez plus à vue."
                   : "Oakivo builds bespoke DevSecOps pipelines and automated compliance dashboards for Atlantic Canadian enterprises. Stop flying blind."}
               </p>
               <button 
                 onClick={() => navigate(NavRoute.BOOKING)}
-                className="bg-cyan-500 hover:bg-cyan-400 text-slate-950 px-8 py-3 rounded-md font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer"
+                className="kpmg-primary-btn px-8 py-3 rounded-md font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer"
               >
                 {isFr ? "Réserver une Révision d'Architecture" : "Book an Architectural Review"}
                 <ArrowRight size={18} />

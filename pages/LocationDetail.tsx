@@ -425,56 +425,56 @@ const LocationDetail: React.FC = () => {
         schema={injectedSchemas}
       />
 
-      <section className="bg-slate-950 text-white pt-36 pb-20 relative overflow-hidden">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-cyan-500/5 rounded-full blur-[140px] pointer-events-none" />
+      <section className="bg-[#000000] text-[#f7faf9] pt-36 pb-20 relative overflow-hidden">
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-[#0f5e4a]/20 rounded-full blur-[140px] pointer-events-none" />
 
         <div className="container mx-auto px-4 md:px-6 relative z-10 max-w-4xl">
           <div className="flex flex-wrap items-center gap-4 mb-8">
-            <Link to={NavRoute.HOME} className="inline-flex items-center gap-2 text-cyan-400 hover:underline font-mono font-bold uppercase tracking-wider text-xs">
+            <Link to={NavRoute.HOME} className="inline-flex items-center gap-2 text-[#23c694] hover:underline font-mono font-bold uppercase tracking-wider text-xs">
               <ArrowLeft size={16} /> {isFr ? "Retour à l'accueil" : "Back to Home"}
             </Link>
             {cityProfile && provinceData && (
               <>
-                <span className="text-slate-700">·</span>
-                <Link to={`/locations/${cityProfile.provinceSlug}`} className="inline-flex items-center gap-1.5 text-slate-300 hover:text-cyan-400 font-mono text-xs uppercase tracking-wider">
+                <span className="text-[#7c8581]">·</span>
+                <Link to={`/locations/${cityProfile.provinceSlug}`} className="inline-flex items-center gap-1.5 text-[#a8b0ad] hover:text-[#23c694] font-mono text-xs uppercase tracking-wider">
                   <Globe size={13} /> {provinceData.name}
                 </Link>
               </>
             )}
           </div>
 
-          <div className="inline-flex items-center gap-2 bg-cyan-500/10 border border-cyan-500/20 px-3.5 py-1.5 rounded-full mb-6">
-            <MapPin size={16} className="text-cyan-400" />
-            <span className="text-[11px] font-mono text-cyan-400 font-bold uppercase tracking-widest">
+          <div className="inline-flex items-center gap-2 bg-[#0f5e4a]/20 border border-[#23c694]/30 px-3.5 py-1.5 rounded-full mb-6">
+            <MapPin size={16} className="text-[#23c694]" />
+            <span className="text-[11px] font-mono text-[#23c694] font-bold uppercase tracking-widest">
               {isFr ? `Ingénierie Locale • ${location.name}` : `Hyper-Local Engineering • ${location.name}`}
             </span>
           </div>
 
-          <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-100 mb-6">
+          <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-white mb-6">
             {location.heroTitle}
           </h1>
 
-          <p className="text-base md:text-xl text-[#8A8F98] leading-relaxed font-normal mb-8">
+          <p className="text-base md:text-xl text-[#a8b0ad] leading-relaxed font-normal mb-8">
             {location.heroSubtitle}
           </p>
 
           <div className="flex flex-wrap gap-4">
             <Link
               to={`/booking?focus=sovereign_cloud_security&source=location-${locKey}`}
-              className="px-8 py-4 rounded-full bg-white hover:bg-gray-100 text-black font-semibold text-xs tracking-wide shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:scale-105 transition-all inline-flex items-center gap-2"
+              className="kpmg-primary-btn px-8 py-4 inline-flex items-center gap-2"
             >
               <Sparkles size={16} /> {isFr ? "Réserver un Audit (30 Min)" : "Book 30-Min Discovery Audit"}
             </Link>
             <Link
               to="/compliance-grader"
-              className="px-6 py-4 rounded-full bg-slate-900 border border-slate-700 hover:border-cyan-400 text-slate-200 font-semibold text-xs tracking-wide transition-all inline-flex items-center gap-2"
+              className="nova-outline-btn px-6 py-4 inline-flex items-center gap-2"
             >
-              <Shield size={16} className="text-cyan-400" /> {isFr ? "Évaluer Votre Conformité (2 Min)" : "Run 2-Min Compliance Grader"}
+              <Shield size={16} className="text-[#23c694]" /> {isFr ? "Évaluer Votre Conformité (2 Min)" : "Run 2-Min Compliance Grader"}
             </Link>
             <button
               type="button"
               onClick={() => setIsDrawerOpen(true)}
-              className="px-5 py-4 rounded-full bg-transparent border border-white/15 hover:border-white/40 text-slate-300 font-mono text-xs tracking-wide transition-all cursor-pointer"
+              className="px-5 py-4 rounded-full bg-transparent border border-[#1e2d27] hover:border-[#23c694]/50 text-[#dce3e0] font-mono text-xs tracking-wide transition-all cursor-pointer"
             >
               {isFr ? "Demande Rapide" : "Quick Brief"}
             </button>
@@ -482,13 +482,13 @@ const LocationDetail: React.FC = () => {
         </div>
       </section>
 
-      <Section className="bg-slate-900 text-white py-20 border-t border-white/10">
+      <Section className="bg-[#040706] text-[#f7faf9] py-20 border-t border-[#1e2d27]">
         <div className="container mx-auto px-4 md:px-6 max-w-5xl space-y-16">
           
           {/* Interactive City Hubs */}
-          <div className="bg-slate-900/40 backdrop-blur-md rounded-3xl p-8 border border-white/10 space-y-4">
+          <div className="nova-card p-8 space-y-4">
             <h2 className="text-lg font-bold text-white flex items-center gap-2">
-              <MapPin size={18} className="text-cyan-400" /> 
+              <MapPin size={18} className="text-[#23c694]" /> 
               {isFr ? `Villes & Pôles Desservis (${provinceData?.name || location.name})` : `Canadian Cities Served in ${provinceData?.name || location.name}`}
             </h2>
             <div className="flex flex-wrap gap-2.5 pt-2">
@@ -500,8 +500,8 @@ const LocationDetail: React.FC = () => {
                     to={`/locations/${c.slug}`}
                     className={`px-3.5 py-1.5 rounded-full text-xs font-mono transition-all border ${
                       isActive
-                        ? 'bg-cyan-500/20 border-cyan-400 text-white font-bold'
-                        : 'bg-white/5 border-white/10 text-cyan-300 hover:border-cyan-400/50 hover:bg-cyan-500/10'
+                        ? 'bg-[#0f5e4a]/40 border-[#23c694] text-white font-bold'
+                        : 'bg-[#000000]/60 border-[#1e2d27] text-[#85e1bf] hover:border-[#23c694]/60 hover:bg-[#0f5e4a]/20'
                     }`}
                   >
                     {isFr ? c.cityFr : c.city}, {c.provinceCode}
@@ -516,7 +516,7 @@ const LocationDetail: React.FC = () => {
             <h2 className="text-2xl font-bold text-white">
               {isFr ? "Contexte Opérationnel et Réglementaire" : "Local Operational Context"}
             </h2>
-            <p className="text-base text-gray-300 leading-relaxed font-light">{location.regionalContext}</p>
+            <p className="text-base text-[#dce3e0] leading-relaxed font-light">{location.regionalContext}</p>
           </div>
 
           {/* Typical Regional Integrations */}
@@ -526,17 +526,17 @@ const LocationDetail: React.FC = () => {
             </h2>
             <div className="space-y-3">
               {location.commonWorkflows.map((flow, i) => (
-                <div key={i} className="bg-slate-900/40 backdrop-blur-md rounded-2xl p-5 border border-white/10 flex items-start gap-3">
-                  <CheckCircle2 size={18} className="text-cyan-400 shrink-0 mt-0.5" />
-                  <span className="text-xs md:text-sm text-gray-200 font-medium">{flow}</span>
+                <div key={i} className="nova-card p-5 flex items-start gap-3">
+                  <CheckCircle2 size={18} className="text-[#23c694] shrink-0 mt-0.5" />
+                  <span className="text-xs md:text-sm text-[#dce3e0] font-medium">{flow}</span>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Canadian Compliance Deep-Dive Callout */}
-          <div className="bg-gradient-to-r from-cyan-950/40 to-slate-950 border border-cyan-500/30 rounded-3xl p-8 space-y-4">
-            <span className="text-[10px] font-mono uppercase text-cyan-400 font-bold tracking-widest block">
+          <div className="bg-gradient-to-r from-[#0f5e4a]/25 to-[#070a09] border border-[#23c694]/30 rounded-3xl p-8 space-y-4">
+            <span className="text-[10px] font-mono uppercase text-[#23c694] font-bold tracking-widest block">
               {isFr ? "Cadres Fédéraux & Souveraineté Canadienne" : "Canadian Sovereign Cloud & Federal Mandates"}
             </span>
             <h3 className="text-xl font-bold text-white">
@@ -544,7 +544,7 @@ const LocationDetail: React.FC = () => {
                 ? "Alignement Immédiat avec la Loi 25, la Loi C-26 et la LPRPDE"
                 : "Continuous Alignment with Law 25, Bill C-26, PIPEDA & SOC 2"}
             </h3>
-            <p className="text-sm text-gray-300 leading-relaxed font-light">
+            <p className="text-sm text-[#dce3e0] leading-relaxed font-light">
               {isFr
                 ? "Les entreprises canadiennes doivent prouver leur souveraineté des données et leur conformité continue. Découvrez nos architectures de référence et roadmaps d'audit spécialisées."
                 : "Canadian enterprises must guarantee domestic data residency and proactive threat telemetry. Explore our dedicated compliance roadmaps and interactive diagnostic grader."}
@@ -552,25 +552,25 @@ const LocationDetail: React.FC = () => {
             <div className="flex flex-wrap gap-3 pt-2">
               <Link 
                 to="/compliance/law-25"
-                className="px-4 py-2 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 text-xs font-mono font-medium hover:bg-cyan-500/30 transition-colors flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl bg-[#0f5e4a]/30 border border-[#23c694]/40 text-[#85e1bf] text-xs font-mono font-medium hover:bg-[#0f5e4a]/50 transition-colors flex items-center gap-1.5"
               >
                 {isFr ? 'Conformité Loi 25 (Québec)' : 'Quebec Law 25 Guide'} <ArrowRight size={12} />
               </Link>
               <Link 
                 to="/compliance/bill-c26"
-                className="px-4 py-2 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 text-xs font-mono font-medium hover:bg-cyan-500/30 transition-colors flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl bg-[#0f5e4a]/30 border border-[#23c694]/40 text-[#85e1bf] text-xs font-mono font-medium hover:bg-[#0f5e4a]/50 transition-colors flex items-center gap-1.5"
               >
                 {isFr ? 'Feuille de route Loi C-26' : 'Bill C-26 (CCSPA) Roadmap'} <ArrowRight size={12} />
               </Link>
               <Link 
                 to="/compliance/pipeda"
-                className="px-4 py-2 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 text-xs font-mono font-medium hover:bg-cyan-500/30 transition-colors flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl bg-[#0f5e4a]/30 border border-[#23c694]/40 text-[#85e1bf] text-xs font-mono font-medium hover:bg-[#0f5e4a]/50 transition-colors flex items-center gap-1.5"
               >
                 {isFr ? 'Cloud Souverain LPRPDE' : 'PIPEDA Sovereign Cloud'} <ArrowRight size={12} />
               </Link>
               <Link 
                 to="/compliance/soc2"
-                className="px-4 py-2 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 text-xs font-mono font-medium hover:bg-cyan-500/30 transition-colors flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl bg-[#0f5e4a]/30 border border-[#23c694]/40 text-[#85e1bf] text-xs font-mono font-medium hover:bg-[#0f5e4a]/50 transition-colors flex items-center gap-1.5"
               >
                 {isFr ? 'Liste de contrôle SOC 2 Type II' : 'SOC 2 Type II Checklist'} <ArrowRight size={12} />
               </Link>
@@ -578,17 +578,17 @@ const LocationDetail: React.FC = () => {
           </div>
 
           {/* Local Outcome */}
-          <div className="bg-slate-900/40 backdrop-blur-md rounded-3xl p-8 border border-white/10 space-y-4">
-            <span className="text-[10px] font-mono uppercase text-cyan-400 font-bold tracking-widest block">
+          <div className="nova-card p-8 space-y-4">
+            <span className="text-[10px] font-mono uppercase text-[#23c694] font-bold tracking-widest block">
               {isFr ? "Étude de Cas Régionale" : "Regional Client Spotlight"}
             </span>
             <h3 className="text-xl font-bold text-white">{location.localProof.client} ({location.localProof.city})</h3>
-            <p className="text-sm text-gray-300 leading-relaxed font-light">{location.localProof.result}</p>
+            <p className="text-sm text-[#dce3e0] leading-relaxed font-light">{location.localProof.result}</p>
           </div>
 
           {/* National Canadian City Network Directory */}
-          <div className="bg-slate-950/60 rounded-3xl p-8 border border-white/10 space-y-4">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-cyan-400 font-bold">
+          <div className="bg-[#000000] rounded-3xl p-8 border border-[#1e2d27] space-y-4">
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#23c694] font-bold">
               <Building2 size={15} />
               <span>{isFr ? 'Réseau Canadien d’Ingénierie Oakivo' : 'Pan-Canadian LocalBusiness Coverage'}</span>
             </div>
@@ -599,8 +599,8 @@ const LocationDetail: React.FC = () => {
                   to={`/locations/${cityItem.slug}`}
                   className={`px-3 py-1.5 rounded-lg text-[11px] font-mono border transition-colors ${
                     cityItem.slug === locKey
-                      ? 'bg-cyan-500/20 border-cyan-400 text-white'
-                      : 'bg-slate-900/80 border-white/10 text-slate-400 hover:text-cyan-300 hover:border-cyan-500/40'
+                      ? 'bg-[#0f5e4a]/40 border-[#23c694] text-white'
+                      : 'bg-[#070a09] border-[#1e2d27] text-[#a8b0ad] hover:text-[#85e1bf] hover:border-[#23c694]/40'
                   }`}
                 >
                   {isFr ? cityItem.cityFr : cityItem.city} ({cityItem.provinceCode})
@@ -610,8 +610,8 @@ const LocationDetail: React.FC = () => {
           </div>
 
           {/* Final Callout */}
-          <div className="bg-slate-900/40 backdrop-blur-md rounded-3xl p-8 md:p-12 border border-white/10 text-center space-y-6">
-            <span className="text-[10px] font-mono text-cyan-400 font-bold uppercase tracking-widest block">
+          <div className="nova-card p-8 md:p-12 text-center space-y-6">
+            <span className="text-[10px] font-mono text-[#23c694] font-bold uppercase tracking-widest block">
               {isFr ? "Consultation Stratégique" : "Operational & Security Audit"}
             </span>
             <h2 className="text-2xl md:text-3xl font-bold text-white">
@@ -619,7 +619,7 @@ const LocationDetail: React.FC = () => {
                 ? `Passez vos audits sans friction et accélérez vos opérations (${location.name}).`
                 : `Eliminate audit anxiety and accelerate operations in ${location.name}.`}
             </h2>
-            <p className="text-xs md:text-sm text-gray-400 font-light max-w-xl mx-auto">
+            <p className="text-xs md:text-sm text-[#a8b0ad] font-light max-w-xl mx-auto">
               {isFr
                 ? "Planifiez une session de 30 minutes avec un associé fondateur pour évaluer votre posture infonuagique, vos expériences numériques et votre conformité."
                 : "Schedule a 30-minute architecture review with an Oakivo senior partner to evaluate your digital experiences, automation ROI, and compliance posture."}
@@ -627,13 +627,13 @@ const LocationDetail: React.FC = () => {
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link
                 to={`/booking?focus=sovereign_cloud_security&source=location-${locKey}`}
-                className="px-8 py-4 rounded-full bg-white hover:bg-gray-100 text-black font-semibold text-xs tracking-wide shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:scale-105 transition-all inline-flex items-center gap-2"
+                className="kpmg-primary-btn px-8 py-4 inline-flex items-center gap-2"
               >
                 <Sparkles size={16} /> {isFr ? "Planifier un Audit (30 Min)" : "Schedule 30-Min Audit Review"}
               </Link>
               <Link
                 to="/services#roi-calculator"
-                className="px-6 py-4 rounded-full bg-slate-800/80 hover:bg-slate-800 border border-white/10 text-white font-mono text-xs tracking-wide transition-all inline-flex items-center gap-2"
+                className="nova-outline-btn px-6 py-4 inline-flex items-center gap-2"
               >
                 {isFr ? "Calculer Votre ROI" : "Calculate Automation ROI"} <ArrowRight size={14} />
               </Link>

@@ -149,12 +149,12 @@ export const BeforeAfterAi: React.FC = () => {
   const current = comparisons[activeTab];
 
   return (
-    <section className="py-24 bg-[#04070E] border-t border-white/[0.08] relative">
+    <section className="py-24 bg-[#040706] border-t border-[#1e2d27] relative">
       <div className="container mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 text-xs font-mono font-medium tracking-widest text-cyan-400 uppercase mb-4">
+          <div className="inline-flex items-center gap-2 nova-eyebrow text-[#23c694] mb-4">
             <Sparkles size={14} />
             <span>{isFr ? 'AVANT vs APRÈS L’IA OAKIVO' : 'REALITY CHECK: BEFORE VS. AFTER AI'}</span>
           </div>
@@ -164,7 +164,7 @@ export const BeforeAfterAi: React.FC = () => {
               : 'What Happens to Your Day When AI Takes the Friction'
             }
           </h2>
-          <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
+          <p className="text-[#a8b0ad] text-sm sm:text-base leading-relaxed">
             {isFr
               ? 'Comparez votre fonctionnement actuel avec un système d’IA discret opérant 24/7 en coulisses.'
               : 'Compare the daily grind of manual administration against a quiet AI engine running behind the scenes.'
@@ -186,8 +186,8 @@ export const BeforeAfterAi: React.FC = () => {
               onClick={() => setActiveTab(tab.id as any)}
               className={`px-4 sm:px-5 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-semibold tracking-wider transition-all duration-200 cursor-pointer ${
                 activeTab === tab.id
-                  ? 'bg-white text-slate-950 shadow-lg'
-                  : 'bg-black/40 text-slate-400 hover:text-white border border-white/[0.08]'
+                  ? 'bg-[#23c694] text-[#040706] shadow-lg'
+                  : 'bg-[#070a09] text-[#a8b0ad] hover:text-white border border-[#1e2d27]'
               }`}
             >
               {tab.label}
@@ -229,14 +229,14 @@ export const BeforeAfterAi: React.FC = () => {
           </div>
 
           {/* Column 2: WITH OAKIVO (After) */}
-          <div className="p-8 rounded-2xl bg-gradient-to-b from-emerald-950/20 via-cyan-950/20 to-black/60 border border-emerald-500/30 flex flex-col justify-between shadow-2xl shadow-emerald-500/5">
+          <div className="p-8 rounded-2xl bg-gradient-to-b from-[#0f5e4a]/25 via-[#070a09] to-[#000000] border border-[#23c694]/35 flex flex-col justify-between shadow-2xl shadow-[#23c694]/5">
             <div className="space-y-6">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-mono font-bold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 flex items-center gap-1.5">
-                  <CheckCircle2 size={13} className="text-emerald-400" />
+                <span className="text-[11px] font-mono font-bold px-3 py-1 rounded-full bg-[#0f5e4a]/30 text-[#85e1bf] border border-[#23c694]/30 flex items-center gap-1.5">
+                  <CheckCircle2 size={13} className="text-[#23c694]" />
                   <span>{current.after.badge}</span>
                 </span>
-                <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-wider font-semibold">
+                <span className="text-[10px] font-mono text-[#23c694] uppercase tracking-wider font-semibold">
                   {isFr ? 'Validation en 1 Clic' : '1-Click Human Gate'}
                 </span>
               </div>
@@ -247,8 +247,8 @@ export const BeforeAfterAi: React.FC = () => {
                 </h3>
                 <ul className="space-y-3.5">
                   {current.after.points.map((pt, idx) => (
-                    <li key={idx} className="flex items-start gap-3 text-xs sm:text-sm text-slate-200 font-normal leading-relaxed">
-                      <CheckCircle2 size={15} className="text-emerald-400 shrink-0 mt-0.5" />
+                    <li key={idx} className="flex items-start gap-3 text-xs sm:text-sm text-[#dce3e0] font-normal leading-relaxed">
+                      <CheckCircle2 size={15} className="text-[#23c694] shrink-0 mt-0.5" />
                       <span>{pt}</span>
                     </li>
                   ))}
@@ -256,7 +256,7 @@ export const BeforeAfterAi: React.FC = () => {
               </div>
             </div>
 
-            <div className="pt-6 mt-6 border-t border-emerald-500/20 text-xs font-mono text-emerald-300 flex items-center justify-between">
+            <div className="pt-6 mt-6 border-t border-[#1e2d27] text-xs font-mono text-[#85e1bf] flex items-center justify-between">
               <span>{isFr ? '✅ Résultat : Croissance des ventes & sérénité' : '✅ Result: More booked jobs & reclaimed personal freedom'}</span>
             </div>
           </div>

@@ -1030,42 +1030,42 @@ const ComplianceSEO: React.FC = () => {
         {JSON.stringify(breadcrumbSchema)}
       </script>
 
-      <div className="bg-[#070A0F] text-slate-100 min-h-screen">
+      <div className="bg-[#000000] text-[#f7faf9] min-h-screen">
         {/* Navigation Breadcrumb */}
-        <div className="border-b border-slate-800/80 bg-slate-950/60 backdrop-blur-md pt-28 pb-4 px-6 sticky top-0 z-30">
-          <div className="container mx-auto max-w-6xl flex items-center justify-between text-xs font-mono text-slate-400">
+        <div className="border-b border-[#1e2d27] bg-[#040706]/80 backdrop-blur-md pt-28 pb-4 px-6 sticky top-0 z-30">
+          <div className="container mx-auto max-w-6xl flex items-center justify-between text-xs font-mono text-[#a8b0ad]">
             <div className="flex items-center gap-2 overflow-x-auto whitespace-nowrap py-1">
-              <Link to="/" className="hover:text-cyan-400 transition-colors">{isFr ? 'Accueil' : 'Home'}</Link>
+              <Link to="/" className="hover:text-[#23c694] transition-colors">{isFr ? 'Accueil' : 'Home'}</Link>
               <span>/</span>
-              <Link to="/compliance-matrix" className="hover:text-cyan-400 transition-colors">{isFr ? 'Matrice de Conformité' : 'Compliance Matrix'}</Link>
+              <Link to="/compliance-matrix" className="hover:text-[#23c694] transition-colors">{isFr ? 'Matrice de Conformité' : 'Compliance Matrix'}</Link>
               <span>/</span>
-              <span className="text-cyan-400 font-semibold">{framework.shortName} {providerName ? `• ${providerName}` : ''}</span>
+              <span className="text-[#23c694] font-semibold">{framework.shortName} {providerName ? `• ${providerName}` : ''}</span>
             </div>
 
             {/* Framework Switcher Chips */}
             <div className="hidden md:flex items-center gap-2">
-              <span className="text-slate-500">{isFr ? 'Référentiels :' : 'Frameworks:'}</span>
+              <span className="text-[#7c8581]">{isFr ? 'Référentiels :' : 'Frameworks:'}</span>
               <Link 
                 to="/compliance/bill-c26" 
-                className={`px-2.5 py-1 rounded-md transition-colors ${framework.id === 'bill-c26' ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30' : 'hover:bg-slate-800 text-slate-400'}`}
+                className={`px-2.5 py-1 rounded-md transition-colors ${framework.id === 'bill-c26' ? 'bg-[#0f5e4a]/30 text-[#85e1bf] border border-[#23c694]/35' : 'hover:bg-[#070a09] text-[#a8b0ad]'}`}
               >
                 Bill C-26
               </Link>
               <Link 
                 to="/compliance/law-25" 
-                className={`px-2.5 py-1 rounded-md transition-colors ${framework.id === 'law-25' ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30' : 'hover:bg-slate-800 text-slate-400'}`}
+                className={`px-2.5 py-1 rounded-md transition-colors ${framework.id === 'law-25' ? 'bg-[#0f5e4a]/30 text-[#85e1bf] border border-[#23c694]/35' : 'hover:bg-[#070a09] text-[#a8b0ad]'}`}
               >
                 Loi 25 / Law 25
               </Link>
               <Link 
                 to="/compliance/pipeda" 
-                className={`px-2.5 py-1 rounded-md transition-colors ${framework.id === 'pipeda' ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30' : 'hover:bg-slate-800 text-slate-400'}`}
+                className={`px-2.5 py-1 rounded-md transition-colors ${framework.id === 'pipeda' ? 'bg-[#0f5e4a]/30 text-[#85e1bf] border border-[#23c694]/35' : 'hover:bg-[#070a09] text-[#a8b0ad]'}`}
               >
                 PIPEDA
               </Link>
               <Link 
                 to="/compliance/soc2" 
-                className={`px-2.5 py-1 rounded-md transition-colors ${framework.id === 'soc2' ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30' : 'hover:bg-slate-800 text-slate-400'}`}
+                className={`px-2.5 py-1 rounded-md transition-colors ${framework.id === 'soc2' ? 'bg-[#0f5e4a]/30 text-[#85e1bf] border border-[#23c694]/35' : 'hover:bg-[#070a09] text-[#a8b0ad]'}`}
               >
                 SOC 2 Type II
               </Link>
@@ -1076,29 +1076,29 @@ const ComplianceSEO: React.FC = () => {
         {/* Hero Section */}
         <section className="pt-16 pb-20 px-6 relative overflow-hidden">
           {/* Subtle Ambient Radial Glow */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-[500px] bg-cyan-500/10 blur-[130px] rounded-full pointer-events-none"></div>
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-[500px] bg-[#0f5e4a]/20 blur-[130px] rounded-full pointer-events-none"></div>
 
           <div className="container mx-auto max-w-5xl relative z-10">
-            <div className="inline-flex items-center gap-2 text-xs font-mono font-bold tracking-widest text-cyan-400 uppercase bg-cyan-500/10 px-4 py-2 rounded-full border border-cyan-500/20 mb-6">
+            <div className="inline-flex items-center gap-2 text-xs font-mono font-bold tracking-widest text-[#23c694] uppercase bg-[#0f5e4a]/20 px-4 py-2 rounded-full border border-[#23c694]/30 mb-6">
               <Shield size={14} />
               {framework.badge}
             </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight text-white mb-6 leading-[1.15]">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-light tracking-[-0.03em] text-white mb-6 leading-[1.12]">
               {framework.name}
               {providerName && (
-                <span className="block text-2xl sm:text-3xl md:text-4xl text-cyan-400 mt-2 font-mono font-medium">
+                <span className="block text-2xl sm:text-3xl md:text-4xl text-[#23c694] mt-2 font-mono font-medium">
                   {isFr ? `Architecture Native pour ${providerName}` : `Engineered Natively for ${providerName}`}
                 </span>
               )}
             </h1>
 
-            <p className="text-lg md:text-xl text-slate-300 font-light leading-relaxed mb-8 max-w-3xl">
+            <p className="text-lg md:text-xl text-[#a8b0ad] font-light leading-relaxed mb-8 max-w-3xl">
               {framework.executiveSummary}
             </p>
 
             {/* Critical Regulatory Callout Banner */}
-            <div className="p-6 rounded-2xl bg-slate-900/90 border border-amber-500/30 mb-10 flex items-start gap-4 shadow-xl">
+            <div className="p-6 rounded-2xl bg-[#070a09] border border-amber-500/30 mb-10 flex items-start gap-4 shadow-xl">
               <div className="p-2 rounded-xl bg-amber-500/10 text-amber-400 mt-0.5">
                 <AlertTriangle size={22} />
               </div>
@@ -1106,7 +1106,7 @@ const ComplianceSEO: React.FC = () => {
                 <div className="font-mono text-xs font-bold text-amber-400 uppercase tracking-wider mb-1">
                   {isFr ? 'Application & Responsabilité Légale' : 'Enforcement & Non-Compliance Liability'}
                 </div>
-                <p className="text-sm text-slate-300 leading-relaxed font-light">
+                <p className="text-sm text-[#dce3e0] leading-relaxed font-light">
                   {framework.penaltyText}
                 </p>
               </div>
@@ -1114,24 +1114,24 @@ const ComplianceSEO: React.FC = () => {
 
             {/* Quick Stats Grid */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
-              <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800">
-                <div className="text-xs font-mono text-slate-400 mb-1">{isFr ? 'Autorité' : 'Regulator'}</div>
+              <div className="p-4 rounded-xl nova-card">
+                <div className="text-xs font-mono text-[#7c8581] mb-1">{isFr ? 'Autorité' : 'Regulator'}</div>
                 <div className="text-sm font-semibold text-white truncate" title={framework.regulator}>
                   {framework.regulator.split('/')[0]}
                 </div>
               </div>
-              <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800">
-                <div className="text-xs font-mono text-slate-400 mb-1">{isFr ? 'Juridiction' : 'Jurisdiction'}</div>
+              <div className="p-4 rounded-xl nova-card">
+                <div className="text-xs font-mono text-[#7c8581] mb-1">{isFr ? 'Juridiction' : 'Jurisdiction'}</div>
                 <div className="text-sm font-semibold text-white">{framework.jurisdiction}</div>
               </div>
-              <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800">
-                <div className="text-xs font-mono text-slate-400 mb-1">{isFr ? 'Délai de livraison' : 'Delivery Timeframe'}</div>
-                <div className="text-sm font-semibold text-cyan-400">
+              <div className="p-4 rounded-xl nova-card">
+                <div className="text-xs font-mono text-[#7c8581] mb-1">{isFr ? 'Délai de livraison' : 'Delivery Timeframe'}</div>
+                <div className="text-sm font-semibold text-[#23c694]">
                   {isFr ? '4 à 6 semaines (Prêt pour audit)' : '4-6 Weeks to Audit-Ready'}
                 </div>
               </div>
-              <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800">
-                <div className="text-xs font-mono text-slate-400 mb-1">{isFr ? 'Approche' : 'Approach'}</div>
+              <div className="p-4 rounded-xl nova-card">
+                <div className="text-xs font-mono text-[#7c8581] mb-1">{isFr ? 'Approche' : 'Approach'}</div>
                 <div className="text-sm font-semibold text-white">Policy-as-Code (GitOps)</div>
               </div>
             </div>
@@ -1140,16 +1140,16 @@ const ComplianceSEO: React.FC = () => {
             <div className="flex flex-wrap gap-4 items-center">
               <button
                 onClick={() => navigate(`/booking?focus=sovereign_cloud_security&source=compliance-${framework.id}`)}
-                className="px-8 py-4 rounded-xl bg-cyan-400 text-slate-950 font-bold font-mono text-sm hover:bg-cyan-300 transition-colors flex items-center gap-3 shadow-lg shadow-cyan-500/20 cursor-pointer"
+                className="kpmg-primary-btn px-8 py-4 rounded-xl font-bold font-mono text-sm transition-colors flex items-center gap-3 cursor-pointer"
               >
                 {isFr ? 'PLANIFIER UNE REVUE D’AUDIT (30 MIN)' : 'SCHEDULE 30-MIN AUDIT REVIEW'}
                 <ArrowRight size={16} />
               </button>
               <Link
                 to="/compliance-grader"
-                className="px-6 py-4 rounded-xl bg-slate-900 text-slate-200 border border-slate-800 font-mono text-sm hover:bg-slate-800 hover:text-white transition-colors flex items-center gap-2"
+                className="nova-outline-btn px-6 py-4 rounded-xl font-mono text-sm flex items-center gap-2"
               >
-                <Cpu size={16} className="text-cyan-400" />
+                <Cpu size={16} className="text-[#23c694]" />
                 {isFr ? 'Évaluer Mon Score Loi 25 / LPRPDE' : 'Run Compliance Readiness Grader'}
               </Link>
             </div>
@@ -1157,18 +1157,18 @@ const ComplianceSEO: React.FC = () => {
         </section>
 
         {/* Core Regulatory Requirements */}
-        <section className="py-20 px-6 border-t border-slate-900 bg-slate-950/40">
+        <section className="py-20 px-6 border-t border-[#1e2d27]/70 bg-[#040706]">
           <div className="container mx-auto max-w-5xl">
             <div className="text-center max-w-2xl mx-auto mb-14">
-              <div className="text-xs font-mono font-bold tracking-widest text-cyan-400 uppercase mb-3">
+              <div className="nova-eyebrow text-[#23c694] mb-3">
                 {isFr ? 'Analyse du Mandat' : 'Mandate Breakdown'}
               </div>
-              <h2 className="text-3xl font-display font-bold text-white mb-4">
+              <h2 className="text-3xl font-display font-light text-white mb-4">
                 {isFr
                   ? `Ce que ${framework.shortName} exige de votre équipe technique`
                   : `What ${framework.shortName} Requires from Your Engineering Team`}
               </h2>
-              <p className="text-slate-400 text-sm md:text-base font-light">
+              <p className="text-[#a8b0ad] text-sm md:text-base font-light">
                 {isFr
                   ? 'Les attentes réglementaires exigent désormais des contrôles d’infrastructure continus et vérifiables, au-delà de la simple documentation papier.'
                   : 'Regulatory expectations have shifted from passive documentation to continuous, cryptographically verified infrastructure controls.'}
@@ -1179,13 +1179,13 @@ const ComplianceSEO: React.FC = () => {
               {framework.coreRequirements.map((req, idx) => (
                 <div 
                   key={idx}
-                  className="p-8 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-cyan-500/30 transition-all group"
+                  className="p-8 rounded-2xl nova-card hover:border-[#23c694]/40 transition-all group"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center font-mono font-bold text-sm mb-5 group-hover:scale-110 transition-transform">
+                  <div className="w-10 h-10 rounded-xl bg-[#0f5e4a]/25 text-[#23c694] flex items-center justify-center font-mono font-bold text-sm mb-5 group-hover:scale-110 transition-transform">
                     0{idx + 1}
                   </div>
-                  <h3 className="text-xl font-bold text-white mb-3">{req.title}</h3>
-                  <p className="text-slate-400 text-sm leading-relaxed font-light">{req.desc}</p>
+                  <h3 className="text-xl font-display font-medium text-white mb-3">{req.title}</h3>
+                  <p className="text-[#a8b0ad] text-sm leading-relaxed font-light">{req.desc}</p>
                 </div>
               ))}
             </div>
@@ -1193,16 +1193,16 @@ const ComplianceSEO: React.FC = () => {
         </section>
 
         {/* Technical Implementation Blueprint */}
-        <section className="py-20 px-6 border-t border-slate-900">
+        <section className="py-20 px-6 border-t border-[#1e2d27]/70 bg-[#000000]">
           <div className="container mx-auto max-w-5xl">
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <div className="text-xs font-mono font-bold tracking-widest text-cyan-400 uppercase mb-3">
+              <div className="nova-eyebrow text-[#23c694] mb-3">
                 {isFr ? 'Plan d’Ingénierie Oakivo' : 'Oakivo Engineering Blueprint'}
               </div>
-              <h2 className="text-3xl font-display font-bold text-white mb-4">
+              <h2 className="text-3xl font-display font-light text-white mb-4">
                 {isFr ? 'Feuille de Route Technique en 4 Phases' : '4-Phase Implementation Roadmap'}
               </h2>
-              <p className="text-slate-400 text-sm md:text-base font-light">
+              <p className="text-[#a8b0ad] text-sm md:text-base font-light">
                 {isFr
                   ? 'Nous intégrons la conformité directement dans vos configurations Terraform, Kubernetes et pipelines CI/CD.'
                   : 'We codify compliance directly into your Terraform, Kubernetes, and CI/CD pipelines so security checks run automatically.'}
@@ -1213,17 +1213,17 @@ const ComplianceSEO: React.FC = () => {
               {framework.technicalBlueprint.map((step, idx) => (
                 <div 
                   key={idx}
-                  className="p-8 rounded-2xl bg-slate-900/40 border border-slate-800/80 hover:border-slate-700 transition-all flex flex-col md:flex-row md:items-start gap-6"
+                  className="p-8 rounded-2xl nova-card hover:border-[#23c694]/40 transition-all flex flex-col md:flex-row md:items-start gap-6"
                 >
-                  <div className="font-mono text-xs font-bold text-cyan-400 px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/20 w-fit shrink-0">
+                  <div className="font-mono text-xs font-bold text-[#23c694] px-3 py-1.5 rounded-lg bg-[#0f5e4a]/25 border border-[#23c694]/30 w-fit shrink-0">
                     {step.phase}
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-2xl font-display font-bold text-white mb-4">{step.title}</h3>
+                    <h3 className="text-2xl font-display font-medium text-white mb-4">{step.title}</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {step.deliverables.map((item, dIdx) => (
-                        <div key={dIdx} className="flex items-start gap-3 text-sm text-slate-300 font-light">
-                          <CheckCircle2 size={16} className="text-cyan-400 shrink-0 mt-0.5" />
+                        <div key={dIdx} className="flex items-start gap-3 text-sm text-[#dce3e0] font-light">
+                          <CheckCircle2 size={16} className="text-[#23c694] shrink-0 mt-0.5" />
                           <span>{item}</span>
                         </div>
                       ))}
@@ -1236,14 +1236,14 @@ const ComplianceSEO: React.FC = () => {
         </section>
 
         {/* Multi-Cloud Provider Support Matrix */}
-        <section className="py-16 px-6 border-t border-slate-900 bg-slate-950/60">
+        <section className="py-16 px-6 border-t border-[#1e2d27]/70 bg-[#040706]">
           <div className="container mx-auto max-w-5xl">
             <div className="flex flex-col md:flex-row items-center justify-between gap-6 mb-10">
               <div>
-                <h3 className="text-2xl font-display font-bold text-white mb-2">
+                <h3 className="text-2xl font-display font-medium text-white mb-2">
                   {isFr ? 'Adaptation Multi-Cloud' : 'Cloud Infrastructure Tailoring'}
                 </h3>
-                <p className="text-slate-400 text-sm font-light">
+                <p className="text-[#a8b0ad] text-sm font-light">
                   {isFr
                     ? 'Explorez les implémentations par fournisseur conçues pour la souveraineté canadienne :'
                     : 'Explore provider-specific implementations engineered for Canadian sovereignty:'}
@@ -1256,8 +1256,8 @@ const ComplianceSEO: React.FC = () => {
                     to={`/compliance/${framework.id}-on-${p}`}
                     className={`px-4 py-2 rounded-xl text-xs font-mono font-medium border transition-colors ${
                       providerKey === p 
-                        ? 'bg-cyan-400 text-slate-950 border-cyan-400 font-bold'
-                        : 'bg-slate-900 text-slate-300 border-slate-800 hover:border-cyan-500/40 hover:text-white'
+                        ? 'bg-[#23c694] text-[#040706] border-[#23c694] font-bold'
+                        : 'bg-[#070a09] text-[#dce3e0] border-[#1e2d27] hover:border-[#23c694]/40 hover:text-white'
                     }`}
                   >
                     {PROVIDER_NAMES[p]}
@@ -1269,16 +1269,16 @@ const ComplianceSEO: React.FC = () => {
         </section>
 
         {/* Frequently Asked Questions (FAQ) */}
-        <section className="py-20 px-6 border-t border-slate-900">
+        <section className="py-20 px-6 border-t border-[#1e2d27]/70 bg-[#000000]">
           <div className="container mx-auto max-w-3xl">
             <div className="text-center mb-12">
-              <div className="text-xs font-mono font-bold tracking-widest text-cyan-400 uppercase mb-3">
+              <div className="nova-eyebrow text-[#23c694] mb-3">
                 {isFr ? 'Réponses Techniques' : 'Expert Guidance'}
               </div>
-              <h2 className="text-3xl font-display font-bold text-white mb-4">
+              <h2 className="text-3xl font-display font-light text-white mb-4">
                 {isFr ? `Questions Fréquentes — ${framework.shortName}` : `Frequently Asked Questions about ${framework.shortName}`}
               </h2>
-              <p className="text-slate-400 text-sm font-light">
+              <p className="text-[#a8b0ad] text-sm font-light">
                 {isFr
                   ? 'Réponses directes de nos architectes seniors sur la réglementation canadienne et la préparation aux audits.'
                   : 'Direct answers from our senior DevSecOps architects on Canadian regulatory enforcement and audit execution.'}
@@ -1291,11 +1291,11 @@ const ComplianceSEO: React.FC = () => {
                 return (
                   <div 
                     key={idx}
-                    className="border border-slate-800 rounded-2xl overflow-hidden bg-slate-900/40"
+                    className="border border-[#1e2d27] rounded-2xl overflow-hidden bg-[#070a09]"
                   >
                     <button
                       onClick={() => setActiveFaq(isOpen ? null : idx)}
-                      className="w-full p-6 text-left flex items-center justify-between gap-4 hover:bg-slate-900/80 transition-colors"
+                      className="w-full p-6 text-left flex items-center justify-between gap-4 hover:bg-[#0e1512] transition-colors cursor-pointer"
                       aria-expanded={isOpen}
                     >
                       <span className="font-semibold text-white text-base md:text-lg">
@@ -1303,7 +1303,7 @@ const ComplianceSEO: React.FC = () => {
                       </span>
                       <ChevronDown 
                         size={18} 
-                        className={`text-cyan-400 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} 
+                        className={`text-[#23c694] shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} 
                       />
                     </button>
                     <AnimatePresence initial={false}>
@@ -1314,7 +1314,7 @@ const ComplianceSEO: React.FC = () => {
                           exit={{ height: 0, opacity: 0 }}
                           transition={{ duration: 0.2 }}
                         >
-                          <div className="px-6 pb-6 text-slate-300 font-light text-sm md:text-base leading-relaxed border-t border-slate-800/60 pt-4">
+                          <div className="px-6 pb-6 text-[#dce3e0] font-light text-sm md:text-base leading-relaxed border-t border-[#1e2d27]/70 pt-4">
                             {faq.answer}
                           </div>
                         </motion.div>
@@ -1328,28 +1328,28 @@ const ComplianceSEO: React.FC = () => {
         </section>
 
         {/* Regional Hubs & Sovereign Locations Cross-Links */}
-        <section className="py-16 px-6 border-t border-slate-900 bg-slate-950/80">
+        <section className="py-16 px-6 border-t border-[#1e2d27]/70 bg-[#040706]">
           <div className="container mx-auto max-w-5xl text-center">
-            <div className="inline-flex items-center gap-2 text-xs font-mono text-cyan-400 uppercase tracking-widest mb-3">
+            <div className="inline-flex items-center gap-2 text-xs font-mono text-[#23c694] uppercase tracking-widest mb-3">
               <MapPin size={14} /> {isFr ? 'Pôles d’Ingénierie Canadiens' : 'Local Canadian Engineering Hubs'}
             </div>
-            <h3 className="text-2xl font-display font-bold text-white mb-6">
+            <h3 className="text-2xl font-display font-medium text-white mb-6">
               {isFr ? 'Ingénierie DevSecOps Bilingue Partout au Canada' : 'Providing On-the-Ground DevSecOps Across Canada'}
             </h3>
             <div className="flex flex-wrap justify-center gap-3">
-              <Link to="/locations/new-brunswick" className="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-mono text-slate-300 hover:border-cyan-400 hover:text-white transition-colors">
+              <Link to="/locations/new-brunswick" className="px-4 py-2 rounded-xl bg-[#070a09] border border-[#1e2d27] text-xs font-mono text-[#dce3e0] hover:border-[#23c694] hover:text-white transition-colors">
                 Dieppe / Moncton, NB ({isFr ? 'Siège Social' : 'Headquarters'})
               </Link>
-              <Link to="/locations/quebec" className="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-mono text-slate-300 hover:border-cyan-400 hover:text-white transition-colors">
+              <Link to="/locations/quebec" className="px-4 py-2 rounded-xl bg-[#070a09] border border-[#1e2d27] text-xs font-mono text-[#dce3e0] hover:border-[#23c694] hover:text-white transition-colors">
                 Montréal &amp; Québec, QC (Loi 25 &amp; AWS ca-central-1)
               </Link>
-              <Link to="/locations/nova-scotia" className="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-mono text-slate-300 hover:border-cyan-400 hover:text-white transition-colors">
+              <Link to="/locations/nova-scotia" className="px-4 py-2 rounded-xl bg-[#070a09] border border-[#1e2d27] text-xs font-mono text-[#dce3e0] hover:border-[#23c694] hover:text-white transition-colors">
                 Halifax, NS ({isFr ? 'Pôle Maritime & SaaS' : 'Marine & SaaS Hub'})
               </Link>
-              <Link to="/locations/ontario" className="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-mono text-slate-300 hover:border-cyan-400 hover:text-white transition-colors">
+              <Link to="/locations/ontario" className="px-4 py-2 rounded-xl bg-[#070a09] border border-[#1e2d27] text-xs font-mono text-[#dce3e0] hover:border-[#23c694] hover:text-white transition-colors">
                 Toronto &amp; Ottawa, ON ({isFr ? 'Finance & Secteur Public' : 'Fintech & Public Sector'})
               </Link>
-              <Link to="/locations/alberta" className="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-mono text-slate-300 hover:border-cyan-400 hover:text-white transition-colors">
+              <Link to="/locations/alberta" className="px-4 py-2 rounded-xl bg-[#070a09] border border-[#1e2d27] text-xs font-mono text-[#dce3e0] hover:border-[#23c694] hover:text-white transition-colors">
                 Calgary &amp; Edmonton, AB ({isFr ? 'Énergie & AWS Ouest' : 'Energy & AWS West'})
               </Link>
             </div>
@@ -1357,22 +1357,22 @@ const ComplianceSEO: React.FC = () => {
         </section>
 
         {/* High-Impact Conversion CTA */}
-        <section className="py-20 px-6 border-t border-slate-900 relative overflow-hidden">
-          <div className="container mx-auto max-w-4xl bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 border border-cyan-500/30 p-10 md:p-16 rounded-3xl relative overflow-hidden shadow-2xl">
-            <div className="absolute top-0 right-0 w-80 h-80 bg-cyan-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+        <section className="py-20 px-6 border-t border-[#1e2d27]/70 relative overflow-hidden bg-[#000000]">
+          <div className="container mx-auto max-w-4xl nova-card border-[#23c694]/35 p-10 md:p-16 rounded-3xl relative overflow-hidden shadow-2xl">
+            <div className="absolute top-0 right-0 w-80 h-80 bg-[#0f5e4a]/20 blur-[120px] rounded-full pointer-events-none"></div>
 
             <div className="relative z-10 text-center max-w-2xl mx-auto">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 font-mono text-xs uppercase tracking-wider mb-6 border border-cyan-500/20">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0f5e4a]/25 text-[#23c694] font-mono text-xs uppercase tracking-wider mb-6 border border-[#23c694]/30">
                 <FileCheck size={14} /> {isFr ? 'Préparation d’Audit Garantie' : 'Guaranteed Audit Readiness'}
               </div>
 
-              <h2 className="text-3xl md:text-5xl font-display font-bold text-white mb-6 leading-tight">
+              <h2 className="text-3xl md:text-5xl font-display font-light text-white mb-6 leading-tight">
                 {isFr
                   ? `Atteignez la Conformité ${framework.shortName} Sans Friction Opérationnelle`
                   : `Achieve Complete ${framework.shortName} Compliance Without Pipeline Friction`}
               </h2>
 
-              <p className="text-slate-300 font-light text-base md:text-lg mb-8 leading-relaxed">
+              <p className="text-[#dce3e0] font-light text-base md:text-lg mb-8 leading-relaxed">
                 {isFr
                   ? 'Échangez 30 minutes avec un associé architecte Oakivo. Nous cartographions votre infrastructure cloud selon les exigences canadiennes et québécoises.'
                   : 'Connect with an Oakivo Principal DevSecOps Architect for an actionable 30-minute infrastructure review. We map your current cloud topology directly against Canadian statutory requirements.'}
@@ -1381,20 +1381,20 @@ const ComplianceSEO: React.FC = () => {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <button
                   onClick={() => navigate(`/booking?focus=sovereign_cloud_security&source=compliance-${framework.id}`)}
-                  className="w-full sm:w-auto px-8 py-4 rounded-xl bg-cyan-400 text-slate-950 font-bold font-mono text-sm hover:bg-cyan-300 transition-colors flex items-center justify-center gap-3 shadow-lg shadow-cyan-500/25 cursor-pointer"
+                  className="kpmg-primary-btn w-full sm:w-auto px-8 py-4 rounded-xl font-bold font-mono text-sm transition-colors flex items-center justify-center gap-3 cursor-pointer"
                 >
                   {isFr ? 'PLANIFIER UNE REVUE D’AUDIT (30 MIN)' : 'SCHEDULE 30-MIN AUDIT REVIEW'}
                   <ArrowRight size={16} />
                 </button>
                 <Link
                   to="/compliance-grader"
-                  className="w-full sm:w-auto px-8 py-4 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 font-mono text-sm hover:bg-slate-800 hover:text-white transition-colors"
+                  className="nova-outline-btn w-full sm:w-auto px-8 py-4 rounded-xl font-mono text-sm justify-center"
                 >
                   {isFr ? 'Lancer l’Évaluateur de Conformité' : 'Run Readiness Grader'}
                 </Link>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs font-mono text-slate-400">
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs font-mono text-[#a8b0ad]">
                 <span>✓ {isFr ? '100 % Bilingue (FR/EN)' : '100% Bilingual (EN/FR)'}</span>
                 <span>✓ {isFr ? 'Siège à Dieppe, N.-B.' : 'Dieppe, NB Headquarters'}</span>
                 <span>✓ {isFr ? 'Zéro arrêt de production' : 'Zero Pipeline Disruption'}</span>

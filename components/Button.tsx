@@ -16,11 +16,11 @@ export const Button: React.FC<ButtonProps> = ({
   const baseStyles = 'inline-flex items-center justify-center font-mono font-medium rounded-xl transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed select-none';
 
   const variantStyles = {
-    primary: 'bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold shadow-lg shadow-cyan-500/20',
-    secondary: 'bg-white hover:bg-slate-200 text-slate-950 font-semibold shadow-md',
-    black: 'bg-black hover:bg-slate-900 text-white border border-white/20 shadow-xl',
-    outline: 'bg-transparent hover:bg-white/[0.06] text-slate-200 border border-white/20 hover:border-white/40',
-    ghost: 'bg-transparent hover:bg-white/[0.04] text-slate-300 hover:text-white'
+    primary: 'bg-[#23c694] hover:bg-[#3ad7a6] text-[#040706] font-bold shadow-lg shadow-[#23c694]/20',
+    secondary: 'bg-white hover:bg-[#dce3e0] text-[#040706] font-semibold shadow-md',
+    black: 'bg-[#070a09] hover:bg-[#0f5e4a] text-[#f7faf9] border border-[#1e2d27] shadow-xl',
+    outline: 'bg-transparent hover:bg-[#0f5e4a]/15 text-[#dce3e0] border border-[#1e2d27] hover:border-[#23c694]/50',
+    ghost: 'bg-transparent hover:bg-white/[0.04] text-[#a8b0ad] hover:text-white'
   };
 
   const sizeStyles = {

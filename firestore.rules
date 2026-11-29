@@ -89,6 +89,43 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidOptionalString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidEmailAuditLog(data) {
+      return data.keys().hasAll(['id', 'timestamp', 'type', 'recipient', 'sender', 'subject', 'provider', 'status']) &&
+        data.keys().hasOnly([
+          'id', 'timestamp', 'type', 'recipient', 'sender', 'subject',
+          'provider', 'status', 'resendMessageId', 'error', 'metadata', 'syncedAt'
+        ]) &&
+        data.id is string && data.id.size() > 0 && data.id.size() <= 128 &&
+        data.timestamp is string && data.timestamp.size() > 0 && data.timestamp.size() <= 64 &&
+        data.type in [
+          'admin_audit_alert', 'client_thank_you', 'test_dispatch',
+          'lead_notification', 'contact_inquiry', 'applicant_notification',
+          'client_subscriber', 'client_contact', 'client_applicant',
+          'client_lead', 'client_risk_assessment'
+        ] &&
+        data.recipient is string && data.recipient.size() > 0 && data.recipient.size() <= 320 &&
+        data.sender is string && data.sender.size() > 0 && data.sender.size() <= 320 &&
+        data.subject is string && data.subject.size() > 0 && data.subject.size() <= 512 &&
+        data.provider in ['resend', 'sendgrid', 'brevo', 'smtp', 'preview_audit_log'] &&
+        data.status in ['delivered', 'sandbox_mode', 'failed'] &&
+        isValidOptionalString(data, 'resendMessageId', 256) &&
+        isValidOptionalString(data, 'error', 2000) &&
+        isValidOptionalString(data, 'syncedAt', 64) &&
+        (!('metadata' in data) || (data.metadata is map && data.metadata.keys().size() <= 32));
+    }
+
     // Real-time automated incident remediations (Enclave read, authenticated write)
     match /incident_remediations/{remediationId} {
       allow get: if isValidId(remediationId);
@@ -100,6 +137,23 @@ service cloud.firestore {
         request.resource.data.timestamp is string &&
         request.resource.data.timestamp.size() <= 64;
       allow delete: if isAdmin();
+    }
+
+    // Transactional email audit logs (Admin-only, synced with Resend/server log store)
+    match /email_audit_logs/{logId} {
+      allow get: if isAdmin() && isValidId(logId);
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidId(logId) &&
+        isValidEmailAuditLog(incoming()) &&
+        incoming().id == logId;
+      allow update: if isAdmin() && isValidId(logId) &&
+        isValidEmailAuditLog(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().timestamp == existing().timestamp &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'resendMessageId', 'error', 'metadata', 'syncedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(logId);
     }
   }
 }

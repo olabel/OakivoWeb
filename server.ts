@@ -2,8 +2,8 @@ import express from 'express';
 import path from 'path';
 import fs from 'fs';
 import { insightsData } from './content/insights';
-import { caseStudiesData } from './content/caseStudies';
-import { CANADIAN_CITIES } from './utils/localBusinessSchema';
+import { caseStudiesData, caseStudiesDataFr } from './content/caseStudies';
+import { CANADIAN_CITIES, buildCityLocalBusinessSchema } from './utils/localBusinessSchema';
 import { validateRoute, VALID_SOLUTIONS, VALID_LOCATIONS, VALID_FRAMEWORKS, VALID_PROVIDERS, VALID_COMPLIANCE_SPECIAL_SLUGS } from './utils/routeValidator';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -457,17 +457,132 @@ async function startServer() {
     return { success: true, provider: 'preview_audit_log', deliveredTo: primaryRecipient, logId: logItem.id };
   };
 
+  const TZ_OFFSETS_HOURS: Record<string, number> = {
+    AST: -4,
+    EST: -5,
+    CST: -6,
+    MST: -7,
+    PST: -8,
+    UTC: 0,
+  };
+
+  const escapeIcsText = (raw: string): string =>
+    String(raw || '')
+      .replace(/\\/g, '\\\\')
+      .replace(/\n/g, '\\n')
+      .replace(/,/g, '\\,')
+      .replace(/;/g, '\\;');
+
+  const buildDiscoveryIcsInvite = (params: {
+    clientName: string;
+    clientEmail: string;
+    clientCompany: string;
+    selectedDate: string;
+    isoDate?: string;
+    selectedTime: string;
+    timezone: string;
+    consultationFocus: string;
+    meetingFormat: string;
+    confirmationCode?: string;
+    isFr: boolean;
+  }): { icsContent: string; startUtc: string; endUtc: string } => {
+    const {
+      clientName,
+      clientEmail,
+      clientCompany,
+      selectedDate,
+      isoDate,
+      selectedTime,
+      timezone,
+      consultationFocus,
+      meetingFormat,
+      confirmationCode,
+      isFr,
+    } = params;
+
+    let year: number;
+    let month: number;
+    let day: number;
+
+    if (isoDate && /^\d{4}-\d{2}-\d{2}$/.test(isoDate)) {
+      const parts = isoDate.split('-').map(Number);
+      year = parts[0];
+      month = parts[1];
+      day = parts[2];
+    } else {
+      const parsed = Date.parse(selectedDate);
+      const fallbackDate = !Number.isNaN(parsed)
+        ? new Date(parsed)
+        : new Date(Date.now() + 24 * 60 * 60 * 1000);
+      year = fallbackDate.getUTCFullYear();
+      month = fallbackDate.getUTCMonth() + 1;
+      day = fallbackDate.getUTCDate();
+    }
+
+    const timeMatch = String(selectedTime || '10:15 AM').match(/^(\d{1,2}):(\d{2})\s*(AM|PM)?$/i);
+    let hour = 10;
+    let minute = 15;
+    if (timeMatch) {
+      hour = parseInt(timeMatch[1], 10);
+      minute = parseInt(timeMatch[2], 10);
+      const meridiem = timeMatch[3]?.toUpperCase();
+      if (meridiem === 'PM' && hour !== 12) hour += 12;
+      if (meridiem === 'AM' && hour === 12) hour = 0;
+    }
+
+    const offsetHrs = TZ_OFFSETS_HOURS[timezone] ?? -4;
+    const startMs = Date.UTC(year, month - 1, day, hour - offsetHrs, minute, 0);
+    const endMs = startMs + 30 * 60 * 1000;
+    const fmtUtc = (ms: number) => new Date(ms).toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+    const startUtc = fmtUtc(startMs);
+    const endUtc = fmtUtc(endMs);
+    const dtStamp = fmtUtc(Date.now());
+    const uid = `${confirmationCode || `OAK-${Date.now()}`}@oakivo.com`;
+
+    const summary = isFr
+      ? `Session Découverte Oakivo - ${clientCompany}`
+      : `Oakivo Discovery & Strategy Session - ${clientCompany}`;
+    const desc = isFr
+      ? `Session découverte avec Oakivo Solutions.\\nClient: ${clientName} (${clientCompany})\\nThème: ${consultationFocus}\\nCanal: ${meetingFormat}\\nFuseau: ${timezone}`
+      : `Confidential Discovery & Strategy Session with Oakivo Senior Partners.\\nClient: ${clientName} (${clientCompany})\\nFocus: ${consultationFocus}\\nFormat: ${meetingFormat}\\nTimezone: ${timezone}`;
+
+    const icsContent = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Oakivo Solutions Inc//Discovery Schedule//EN',
+      'CALSCALE:GREGORIAN',
+      'METHOD:REQUEST',
+      'BEGIN:VEVENT',
+      `UID:${uid}`,
+      `DTSTAMP:${dtStamp}`,
+      `DTSTART:${startUtc}`,
+      `DTEND:${endUtc}`,
+      `SUMMARY:${escapeIcsText(summary)}`,
+      `DESCRIPTION:${escapeIcsText(desc)}`,
+      `LOCATION:${escapeIcsText(meetingFormat || 'Google Meet')}`,
+      'ORGANIZER;CN=Oakivo Solutions Inc.:mailto:hello@oakivo.com',
+      `ATTENDEE;CN=${escapeIcsText(clientName)};RSVP=TRUE:mailto:${clientEmail}`,
+      'STATUS:CONFIRMED',
+      'END:VEVENT',
+      'END:VCALENDAR',
+    ].join('\r\n');
+
+    return { icsContent, startUtc, endUtc };
+  };
+
   // Dedicated Client Confirmation 'Thank You' Email Dispatcher
-  // Sends a high-end, responsive confirmation to prospective enterprise clients
+  // Sends a high-end, responsive confirmation + .ics calendar invite to prospective enterprise clients
   const sendClientAuditConfirmationEmail = async (params: {
     clientName: string;
     clientEmail: string;
     clientCompany: string;
     selectedDate: string;
+    isoDate?: string;
     selectedTime: string;
     timezone: string;
     consultationFocus: string;
     meetingFormat: string;
+    confirmationCode?: string;
     clientNotes?: string;
     language?: 'en' | 'fr';
   }) => {
@@ -476,16 +591,36 @@ async function startServer() {
       clientEmail,
       clientCompany,
       selectedDate,
+      isoDate,
       selectedTime,
       timezone,
       consultationFocus,
       meetingFormat,
+      confirmationCode,
       language = 'en',
     } = params;
 
     const isFr = language === 'fr';
     const focusLower = (consultationFocus || '').toLowerCase();
     const isSecurityFocus = focusLower.includes('cloud') || focusLower.includes('security') || focusLower.includes('sécurité') || focusLower.includes('devsecops');
+    const calendarInvite = buildDiscoveryIcsInvite({
+      clientName,
+      clientEmail,
+      clientCompany,
+      selectedDate,
+      isoDate,
+      selectedTime,
+      timezone,
+      consultationFocus,
+      meetingFormat,
+      confirmationCode,
+      isFr,
+    });
+    const icsAttachment = {
+      filename: `oakivo-discovery-${confirmationCode || 'session'}.ics`,
+      content: Buffer.from(calendarInvite.icsContent, 'utf-8'),
+      contentType: 'text/calendar; charset=utf-8; method=REQUEST',
+    };
 
     const subject = isFr
       ? `Confirmation : Votre Session Découverte avec Oakivo Solutions (${clientCompany})`
@@ -560,33 +695,33 @@ https://www.oakivo.com
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #1e293b; background-color: #f8fafc; margin: 0; padding: 24px; }
     .wrapper { max-width: 620px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
-    .header { background: #070a0f; color: #ffffff; padding: 32px 36px; border-bottom: 2px solid #06b6d4; }
-    .status-pill { display: inline-block; background: rgba(6,182,212,0.15); color: #06b6d4; font-family: monospace; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
-    .title { margin: 0; font-size: 22px; font-weight: 800; line-height: 1.25; color: #ffffff; letter-spacing: -0.02em; }
-    .subtitle { margin: 8px 0 0 0; font-size: 13px; color: #94a3b8; }
+    .header { background: #070a09; color: #f7faf9; padding: 32px 36px; border-bottom: 2px solid #23c694; }
+    .status-pill { display: inline-block; background: rgba(35,198,148,0.15); color: #23c694; font-family: monospace; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+    .title { margin: 0; font-size: 22px; font-weight: 800; line-height: 1.25; color: #f7faf9; letter-spacing: -0.02em; }
+    .subtitle { margin: 8px 0 0 0; font-size: 13px; color: #a8b0ad; }
     .body { padding: 32px 36px; }
-    .greeting { font-size: 16px; font-weight: 700; color: #0f172a; margin: 0 0 14px 0; }
+    .greeting { font-size: 16px; font-weight: 700; color: #050807; margin: 0 0 14px 0; }
     .lead-text { font-size: 14px; color: #475569; line-height: 1.7; margin: 0 0 24px 0; }
     .card-session { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px 24px; margin-bottom: 28px; }
-    .card-session-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #0284c7; margin-bottom: 14px; }
+    .card-session-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #0f5e4a; margin-bottom: 14px; }
     .session-grid { width: 100%; border-collapse: collapse; }
     .session-grid td { padding: 7px 0; font-size: 13px; vertical-align: top; }
     .session-grid .prop { color: #64748b; width: 35%; font-weight: 500; }
     .session-grid .val { color: #0f172a; font-weight: 700; }
     .section-title { font-size: 13px; font-weight: 800; color: #0f172a; text-transform: uppercase; letter-spacing: 0.05em; margin: 28px 0 14px 0; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px; }
     .step-item { display: flex; margin-bottom: 14px; align-items: flex-start; }
-    .step-num { font-family: monospace; font-weight: 800; font-size: 11px; color: #0284c7; background: #e0f2fe; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; margin-right: 12px; flex-shrink: 0; }
+    .step-num { font-family: monospace; font-weight: 800; font-size: 11px; color: #0f5e4a; background: #dffff1; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; margin-right: 12px; flex-shrink: 0; }
     .step-text { font-size: 13px; color: #475569; line-height: 1.5; }
     .step-text strong { color: #0f172a; }
     .prep-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 16px 20px; font-size: 13px; color: #166534; line-height: 1.6; margin: 24px 0; }
-    .footer { background: #070a0f; border-top: 1px solid #1e293b; padding: 24px 36px; font-size: 12px; color: #64748b; text-align: center; }
-    .footer a { color: #06b6d4; text-decoration: none; }
+    .footer { background: #070a09; border-top: 1px solid #1e2d27; padding: 24px 36px; font-size: 12px; color: #7c8581; text-align: center; }
+    .footer a { color: #23c694; text-decoration: none; }
   </style>
 </head>
 <body>
   <div class="wrapper">
     <div class="header">
-      <div class="status-pill">${isFr ? 'Session Confirmée' : 'Consultation Confirmed'}</div>
+      <div class="status-pill">${isFr ? 'Session Confirmée · Invitation .ICS Jointe' : 'Consultation Confirmed · .ICS Invite Attached'}</div>
       <h1 class="title">${isFr ? 'Session Découverte & Stratégie' : 'Discovery & Strategy Session'}</h1>
       <p class="subtitle">Oakivo Solutions Inc. • Dieppe, New Brunswick (Atlantic Canada)</p>
     </div>
@@ -594,15 +729,15 @@ https://www.oakivo.com
       <div class="greeting">${isFr ? 'Bonjour' : 'Hello'} ${escapeHtml(clientName)},</div>
       <p class="lead-text">
         ${isFr
-          ? 'Merci d’avoir réservé une session découverte de 30 minutes avec Oakivo Solutions. Votre créneau est confirmé et assigné à notre équipe associée senior à Dieppe.'
-          : 'Thank you for booking a 30-minute Discovery & Strategy Consultation with Oakivo Solutions. Your request has been confirmed and assigned directly to our senior partner team.'}
+          ? 'Merci d’avoir réservé une session découverte de 30 minutes avec Oakivo Solutions. Votre créneau est confirmé, assigné à notre équipe associée senior à Dieppe et accompagné d’une invitation calendrier (.ics) ci-jointe.'
+          : 'Thank you for booking a 30-minute Discovery & Strategy Consultation with Oakivo Solutions. Your request has been confirmed, assigned to our senior partner team, and includes an attached (.ics) calendar invite.'}
       </p>
 
       <div class="card-session">
         <div class="card-session-title">${isFr ? 'Détails de Votre Session' : 'Your Session Details'}</div>
         <table class="session-grid">
-          <tr><td class="prop">${isFr ? 'Date prévue :' : 'Scheduled Date:'}</td><td class="val" style="color: #0284c7;">${escapeHtml(selectedDate)}</td></tr>
-          <tr><td class="prop">${isFr ? 'Heure prévue :' : 'Scheduled Time:'}</td><td class="val" style="color: #0284c7;">${escapeHtml(selectedTime)} (${escapeHtml(timezone || 'AST')})</td></tr>
+          <tr><td class="prop">${isFr ? 'Date prévue :' : 'Scheduled Date:'}</td><td class="val" style="color: #0f5e4a;">${escapeHtml(selectedDate)}</td></tr>
+          <tr><td class="prop">${isFr ? 'Heure prévue :' : 'Scheduled Time:'}</td><td class="val" style="color: #0f5e4a;">${escapeHtml(selectedTime)} (${escapeHtml(timezone || 'AST')})</td></tr>
           <tr><td class="prop">${isFr ? 'Organisation :' : 'Organization:'}</td><td class="val">${escapeHtml(clientCompany)}</td></tr>
           <tr><td class="prop">${isFr ? 'Thème principal :' : 'Session Focus:'}</td><td class="val">${escapeHtml(consultationFocus || (isFr ? 'Architecture & Opérations' : 'Operations & Architecture Strategy'))}</td></tr>
           <tr><td class="prop">${isFr ? 'Format :' : 'Format:'}</td><td class="val">${escapeHtml(meetingFormat || 'Google Meet')}</td></tr>
@@ -658,6 +793,7 @@ https://www.oakivo.com
           html: html,
           text: text,
           replyTo: 'hello@oakivo.com',
+          attachments: [icsAttachment],
         });
 
         // Resend Sandbox limitation handling for external recipients
@@ -675,6 +811,7 @@ https://www.oakivo.com
             html: html,
             text: text,
             replyTo: clientEmail,
+            attachments: [icsAttachment],
           });
 
           const logItem = recordEmailAuditLog({
@@ -685,13 +822,15 @@ https://www.oakivo.com
             provider: 'resend',
             status: 'sandbox_mode',
             resendMessageId: sandboxRes.data?.id,
-            error: 'In Resend Testing Mode, client reply was mirrored to olabel@gmail.com. Complete DNS verification on resend.com/domains to deliver to external inboxes.',
+            error: 'In Resend Testing Mode, client reply + .ics calendar invite was mirrored to olabel@gmail.com. Complete DNS verification on resend.com/domains to deliver to external inboxes.',
             metadata: {
               clientName,
               clientEmail,
               clientCompany,
               selectedDate,
               selectedTime,
+              icsAttached: true,
+              calendarWindow: `${calendarInvite.startUtc}/${calendarInvite.endUtc}`,
             }
           });
 
@@ -702,6 +841,7 @@ https://www.oakivo.com
             id: sandboxRes.data?.id,
             recipient: clientEmail,
             logId: logItem.id,
+            icsAttached: true,
           };
         }
 
@@ -721,6 +861,8 @@ https://www.oakivo.com
               clientCompany,
               selectedDate,
               selectedTime,
+              icsAttached: true,
+              calendarWindow: `${calendarInvite.startUtc}/${calendarInvite.endUtc}`,
             }
           });
 
@@ -731,6 +873,7 @@ https://www.oakivo.com
             id: response.data.id,
             recipient: clientEmail,
             logId: logItem.id,
+            icsAttached: true,
           };
         }
       } catch (err: any) {
@@ -755,9 +898,14 @@ https://www.oakivo.com
       subject: subject,
       provider: 'preview_audit_log',
       status: 'delivered',
-      metadata: { clientName, clientEmail }
+      metadata: {
+        clientName,
+        clientEmail,
+        icsAttached: true,
+        calendarWindow: `${calendarInvite.startUtc}/${calendarInvite.endUtc}`,
+      }
     });
-    return { success: true, provider: 'preview_audit_log', recipient: clientEmail, logId: logItem.id };
+    return { success: true, provider: 'preview_audit_log', recipient: clientEmail, logId: logItem.id, icsAttached: true };
   };
 
   // Client Automated Auto-Reply Dispatcher for Forms (Newsletter, Contact, Inquiries, Careers)
@@ -1185,6 +1333,8 @@ https://www.oakivo.com
         urgency, 
         selectedDate: bodySelectedDate, 
         selectedTime: bodySelectedTime, 
+        isoDate,
+        confirmationCode,
         date,
         time,
         timezone, 
@@ -1251,8 +1401,8 @@ Timestamp: ${new Date().toISOString()}
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #1e293b; background-color: #f8fafc; margin: 0; padding: 24px; }
     .card { max-width: 620px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-    .header { background: #070a0f; color: #ffffff; padding: 28px 32px; border-bottom: 2px solid #06b6d4; }
-    .badge { display: inline-block; background: rgba(6,182,212,0.2); color: #06b6d4; font-family: monospace; font-size: 11px; font-weight: bold; padding: 4px 8px; border-radius: 6px; text-transform: uppercase; margin-bottom: 8px; }
+    .header { background: #070a09; color: #f7faf9; padding: 28px 32px; border-bottom: 2px solid #23c694; }
+    .badge { display: inline-block; background: rgba(35,198,148,0.2); color: #23c694; font-family: monospace; font-size: 11px; font-weight: bold; padding: 4px 8px; border-radius: 6px; text-transform: uppercase; margin-bottom: 8px; }
     .title { margin: 0; font-size: 22px; font-weight: 700; }
     .body { padding: 32px; }
     .section-title { font-size: 12px; font-family: monospace; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; margin-top: 24px; margin-bottom: 12px; border-bottom: 1px solid #f1f5f9; padding-bottom: 6px; }
@@ -1260,7 +1410,7 @@ Timestamp: ${new Date().toISOString()}
     .grid td { padding: 8px 0; font-size: 14px; vertical-align: top; }
     .grid td.label { color: #64748b; width: 38%; }
     .grid td.value { color: #0f172a; font-weight: 600; }
-    .notes-box { background: #f1f5f9; border-left: 4px solid #06b6d4; padding: 14px; border-radius: 0 8px 8px 0; font-size: 13px; color: #334155; margin-top: 8px; white-space: pre-wrap; }
+    .notes-box { background: #f1f5f9; border-left: 4px solid #23c694; padding: 14px; border-radius: 0 8px 8px 0; font-size: 13px; color: #334155; margin-top: 8px; white-space: pre-wrap; }
     .footer { background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 16px 32px; font-size: 12px; color: #94a3b8; text-align: center; }
   </style>
 </head>
@@ -1269,13 +1419,13 @@ Timestamp: ${new Date().toISOString()}
     <div class="header">
       <div class="badge">Discovery Session Scheduled</div>
       <h1 class="title">Consultation Briefing</h1>
-      <p style="margin: 4px 0 0 0; font-size: 13px; color: #94a3b8;">Oakivo Solutions Advisory Desk • ${resolvedLang.toUpperCase()}</p>
+      <p style="margin: 4px 0 0 0; font-size: 13px; color: #a8b0ad;">Oakivo Solutions Advisory Desk • ${resolvedLang.toUpperCase()}</p>
     </div>
     <div class="body">
       <div class="section-title">Client Profile</div>
       <table class="grid">
         <tr><td class="label">Full Name:</td><td class="value">${escapeHtml(clientName)}</td></tr>
-        <tr><td class="label">Work Email:</td><td class="value"><a href="mailto:${escapeHtml(clientEmail)}" style="color:#0284c7;">${escapeHtml(clientEmail)}</a></td></tr>
+        <tr><td class="label">Work Email:</td><td class="value"><a href="mailto:${escapeHtml(clientEmail)}" style="color:#0f5e4a;">${escapeHtml(clientEmail)}</a></td></tr>
         <tr><td class="label">Phone:</td><td class="value">${escapeHtml(clientPhone)}</td></tr>
         <tr><td class="label">Company / Org:</td><td class="value">${escapeHtml(clientCompany)}</td></tr>
         <tr><td class="label">Team Size:</td><td class="value">${escapeHtml(teamSize || 'Unspecified')}</td></tr>
@@ -1284,8 +1434,8 @@ Timestamp: ${new Date().toISOString()}
 
       <div class="section-title">Meeting Specifics</div>
       <table class="grid">
-        <tr><td class="label">Proposed Date:</td><td class="value" style="color:#06b6d4;">${escapeHtml(selectedDate || 'Pending')}</td></tr>
-        <tr><td class="label">Proposed Time:</td><td class="value" style="color:#06b6d4;">${escapeHtml(selectedTime || 'Pending')} (${escapeHtml(timezone || 'AST')})</td></tr>
+        <tr><td class="label">Proposed Date:</td><td class="value" style="color:#0f5e4a;">${escapeHtml(selectedDate || 'Pending')}</td></tr>
+        <tr><td class="label">Proposed Time:</td><td class="value" style="color:#0f5e4a;">${escapeHtml(selectedTime || 'Pending')} (${escapeHtml(timezone || 'AST')})</td></tr>
         <tr><td class="label">Session Focus:</td><td class="value">${escapeHtml(consultationFocus || 'Operations & Systems Architecture')}</td></tr>
         <tr><td class="label">Meeting Channel:</td><td class="value">${escapeHtml(meetingFormat || 'Google Meet')}</td></tr>
         <tr><td class="label">Priority / Urgency:</td><td class="value">${escapeHtml(urgency || 'Normal')}</td></tr>
@@ -1320,16 +1470,18 @@ Timestamp: ${new Date().toISOString()}
         }
       });
 
-      // 2. Dispatch automatic professional 'Thank You' reply to the client
+      // 2. Dispatch automatic professional 'Thank You' reply + .ics calendar invite to the client
       const clientDelivery = await sendClientAuditConfirmationEmail({
         clientName,
         clientEmail,
         clientCompany,
         selectedDate,
+        isoDate,
         selectedTime,
         timezone,
         consultationFocus,
         meetingFormat,
+        confirmationCode,
         clientNotes,
         language: resolvedLang,
       });
@@ -1341,6 +1493,7 @@ Timestamp: ${new Date().toISOString()}
           : 'Your consultation has been prioritized and dispatched to our engineering team.',
         adminDelivery,
         clientDelivery,
+        icsAttached: Boolean((clientDelivery as any)?.icsAttached),
       });
     } catch (error) {
       console.error('API processing error in book-audit:', error);
@@ -1352,9 +1505,20 @@ Timestamp: ${new Date().toISOString()}
   // Generic Form Notification API Endpoint (Triggers notification for all Firebase interactions)
   app.post('/api/notify-form', formLimiter, logFormSubmission, async (req, res) => {
     try {
-      const { type, data, entryId } = req.body;
+      const { type, data, entryId } = req.body || {};
+
+      if (!data || typeof data !== 'object' || Array.isArray(data) || Object.keys(data).length === 0) {
+        return res.status(400).json({ error: 'Form submission data is required.' });
+      }
+
+      const rawProvidedEmail = data.email ?? data.workEmail ?? data.clientEmail ?? data.Email ?? data.WorkEmail;
+      if (rawProvidedEmail !== undefined && rawProvidedEmail !== null && String(rawProvidedEmail).trim() !== '') {
+        if (typeof rawProvidedEmail !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawProvidedEmail.trim())) {
+          return res.status(400).json({ error: 'Invalid email format.' });
+        }
+      }
       
-      const submissionType = (type || 'lead').toUpperCase();
+      const submissionType = (typeof type === 'string' && type.trim() ? type.trim() : 'lead').toUpperCase();
       const safeEntryId = escapeHtml(entryId || 'ID-AUTO');
 
       let rowsHtml = '';
@@ -2062,19 +2226,28 @@ ${sitemapUrls}
   });
 
   // Route-aware SEO head + pre-hydration semantic HTML shell for crawlers (Dev & Prod)
-  const injectRouteSeoAndShell = (htmlTemplate: string, reqPath: string, origin: string) => {
+  const injectRouteSeoAndShell = (htmlTemplate: string, reqPath: string, origin: string, queryLang?: string) => {
     const cleanPath = reqPath.split('?')[0].split('#')[0].trim() || '/';
     const normalizedPath = cleanPath === '/' ? '/' : cleanPath.replace(/\/+$/, '');
+    const isFr = queryLang?.toLowerCase() === 'fr';
     const canonicalBase = 'https://www.oakivo.com';
     const canonicalUrl = `${canonicalBase}${normalizedPath === '/' ? '/' : normalizedPath}`;
 
-    let title = 'Oakivo | Agentic AI Automation, ERP & Cloud Security Canada';
-    let description = 'Agentic workflow automation, modern ERP, high-converting digital experiences, and sovereign Canadian cloud security (SOC 2, PIPEDA, Law 25) engineered in Canada.';
+    let title = isFr
+      ? 'Oakivo | Automatisation IA, ERP Moderne & Sécurité Cloud Canada'
+      : 'Oakivo | Agentic AI Automation, ERP & Cloud Security Canada';
+    let description = isFr
+      ? 'Automatisation des flux, ERP moderne, expériences numériques performantes et sécurité cloud souveraine (SOC 2, LPRPDE, Loi 25) au Canada.'
+      : 'Agentic workflow automation, modern ERP, high-converting digital experiences, and sovereign Canadian cloud security (SOC 2, PIPEDA, Law 25) engineered in Canada.';
     let ogType = 'website';
     let image = `${origin}/og-image.png`;
     let noindex = normalizedPath === '/admin-portal' || normalizedPath === '/client-portal-demo';
-    let h1 = 'Agentic Workflow Automation, Modern ERP & Sovereign Cloud Security';
+    let h1 = isFr
+      ? 'Automatisation Déterministe, ERP Moderne & Cloud Souverain'
+      : 'Agentic Workflow Automation, Modern ERP & Sovereign Cloud Security';
     let summaryCopy = description;
+    let extraSchemaScripts = '';
+    let articleDetailHtml = '';
 
     const insightMatch = normalizedPath.match(/^\/insights\/([^/]+)$/);
     const caseStudyMatch = normalizedPath.match(/^\/case-studies\/([^/]+)$/);
@@ -2085,17 +2258,40 @@ ${sitemapUrls}
     if (insightMatch) {
       const post = insightsData.find((p) => p.id.toLowerCase() === decodeURIComponent(insightMatch[1]).toLowerCase());
       if (post) {
-        title = `${post.title} | Oakivo Insights`;
-        description = (post.excerpt || description).slice(0, 160);
+        const activeTitle = (isFr && post.titleFr) ? post.titleFr : post.title;
+        const activeExcerpt = (isFr && post.excerptFr) ? post.excerptFr : post.excerpt;
+        const activeTakeaways = (isFr && post.keyTakeawaysFr) ? post.keyTakeawaysFr : post.keyTakeaways;
+        const activeCategory = (isFr && post.categoryFr) ? post.categoryFr : post.category;
+        const activeAuthor = (isFr && post.authorFr) ? post.authorFr : post.author;
+        const activeReadTime = (isFr && post.readTimeFr) ? post.readTimeFr : post.readTime;
+        const activeContent = (isFr && post.contentFr) ? post.contentFr : post.content;
+
+        title = `${activeTitle} | Oakivo Insights`;
+        description = (activeExcerpt || description).slice(0, 160);
         ogType = 'article';
-        h1 = post.title;
-        summaryCopy = post.excerpt || description;
+        h1 = activeTitle;
+        summaryCopy = activeExcerpt || description;
         if (post.coverImage) {
           image = post.coverImage.startsWith('http') ? post.coverImage : `${origin}${post.coverImage.startsWith('/') ? '' : '/'}${post.coverImage}`;
         }
+
+        const takeawayItems = Array.isArray(activeTakeaways) && activeTakeaways.length > 0
+          ? `<section aria-label="Key Takeaways"><h2>${isFr ? 'Points Clés à Retenir' : 'Key Takeaways'}</h2><ul>${activeTakeaways.map((t: string) => `<li>${escapeHtml(t)}</li>`).join('')}</ul></section>`
+          : '';
+        const introParagraph = activeContent
+          ? activeContent.split('\n\n').filter((blk: string) => blk.trim() && !blk.trim().startsWith('#')).slice(0, 2).map((p: string) => `<p>${escapeHtml(p.trim())}</p>`).join('')
+          : '';
+
+        articleDetailHtml = `
+          <article>
+            <p><strong>${escapeHtml(activeCategory)}</strong> · ${escapeHtml(activeAuthor)} · ${escapeHtml(post.date)} · ${escapeHtml(activeReadTime)}</p>
+            ${takeawayItems}
+            ${introParagraph}
+          </article>`;
       }
     } else if (caseStudyMatch) {
-      const cs = caseStudiesData.find((c) => c.id.toLowerCase() === decodeURIComponent(caseStudyMatch[1]).toLowerCase());
+      const activeList = isFr ? caseStudiesDataFr : caseStudiesData;
+      const cs = activeList.find((c) => c.id.toLowerCase() === decodeURIComponent(caseStudyMatch[1]).toLowerCase());
       if (cs) {
         title = `${cs.client}: ${cs.title} | Oakivo Case Study`;
         description = cs.challenge.slice(0, 160);
@@ -2110,50 +2306,94 @@ ${sitemapUrls}
       const slug = locationMatch[1].toLowerCase();
       const city = CANADIAN_CITIES[slug];
       if (city) {
-        title = `Workflow Automation, ERP & Cloud Security in ${city.city}, ${city.provinceCode} | Oakivo`;
-        description = `${city.economicFocusEn}. ${city.hubHighlightEn}`.slice(0, 160);
-        h1 = `Enterprise Automation, Digital Experiences & Sovereign Cloud in ${city.city}, ${city.provinceName}`;
-        summaryCopy = `${city.economicFocusEn}. ${city.hubHighlightEn}`;
+        const cityLabel = isFr ? city.cityFr : city.city;
+        const provLabel = isFr ? city.provinceNameFr : city.provinceName;
+        const focusLabel = isFr ? city.economicFocusFr : city.economicFocusEn;
+        const highlightLabel = isFr ? city.hubHighlightFr : city.hubHighlightEn;
+        title = isFr
+          ? `Automatisation, ERP & Sécurité Cloud à ${cityLabel}, ${city.provinceCode} | Oakivo`
+          : `Workflow Automation, ERP & Cloud Security in ${cityLabel}, ${city.provinceCode} | Oakivo`;
+        description = `${focusLabel}. ${highlightLabel}`.slice(0, 160);
+        h1 = isFr
+          ? `Automatisation d’Entreprise, Expériences Numériques & Cloud Souverain — ${cityLabel}, ${provLabel}`
+          : `Enterprise Automation, Digital Experiences & Sovereign Cloud in ${cityLabel}, ${provLabel}`;
+        summaryCopy = `${focusLabel}. ${highlightLabel}`;
+        const citySchema = buildCityLocalBusinessSchema(city.slug, isFr ? 'fr' : 'en');
+        extraSchemaScripts = `\n    <script type="application/ld+json">${JSON.stringify(citySchema).replace(/</g, '\\u003c')}</script>`;
       } else {
         const prettyLoc = slug.replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase());
-        title = `Enterprise Automation & Sovereign Cloud in ${prettyLoc} | Oakivo`;
-        h1 = `Applied Automation, Modern ERP & Cloud Security — ${prettyLoc}`;
+        title = isFr
+          ? `Automatisation & Cloud Souverain à ${prettyLoc} | Oakivo`
+          : `Enterprise Automation & Sovereign Cloud in ${prettyLoc} | Oakivo`;
+        h1 = isFr
+          ? `Automatisation, ERP Moderne & Sécurité Cloud — ${prettyLoc}`
+          : `Applied Automation, Modern ERP & Cloud Security — ${prettyLoc}`;
       }
     } else if (complianceMatch) {
       const fwSlug = complianceMatch[1].toUpperCase();
-      title = `${fwSlug} Cloud Compliance & Continuous Governance Canada | Oakivo`;
-      description = `Automate ${fwSlug} evidence collection, Policy-as-Code enforcement, and Canadian sovereign cloud residency (AWS ca-central-1) with Oakivo Solutions.`;
-      h1 = `${fwSlug} Cloud Compliance & Sovereign Governance Blueprint`;
+      title = isFr
+        ? `Conformité Cloud ${fwSlug} & Gouvernance Continue Canada | Oakivo`
+        : `${fwSlug} Cloud Compliance & Continuous Governance Canada | Oakivo`;
+      description = isFr
+        ? `Automatisez la collecte de preuves ${fwSlug}, le Policy-as-Code et la résidence souveraine au Canada (AWS ca-central-1) avec Oakivo Solutions.`
+        : `Automate ${fwSlug} evidence collection, Policy-as-Code enforcement, and Canadian sovereign cloud residency (AWS ca-central-1) with Oakivo Solutions.`;
+      h1 = isFr
+        ? `Conformité Cloud ${fwSlug} & Gouvernance Souveraine`
+        : `${fwSlug} Cloud Compliance & Sovereign Governance Blueprint`;
     } else if (solutionMatch) {
       const solName = solutionMatch[1].replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase());
       title = `${solName} Solutions for Canadian Enterprise | Oakivo`;
       description = `Production-grade ${solName} architecture designed for Canadian enterprises—deterministic execution, zero-trust governance, and rapid 14-day deployment.`;
       h1 = `${solName} — Turnkey Enterprise Architecture`;
     } else if (normalizedPath === '/insights') {
-      title = 'Engineering Insights & Agentic AI Briefings | Oakivo';
-      description = 'Research briefings on agentic AI governance, MCP security, modern headless ERP, eBPF runtime security, and Canadian sovereign cloud architecture.';
-      h1 = 'Engineering Insights & Strategic Technology Briefings';
+      title = isFr
+        ? 'Perspectives Technologiques & Dossiers d’Ingénierie | Oakivo'
+        : 'Engineering Insights & Agentic AI Briefings | Oakivo';
+      description = isFr
+        ? 'Analyses sur la gouvernance IA, la sécurité MCP, l’ERP moderne, eBPF et la souveraineté infonuagique canadienne.'
+        : 'Research briefings on agentic AI governance, MCP security, modern headless ERP, eBPF runtime security, and Canadian sovereign cloud architecture.';
+      h1 = isFr ? 'Perspectives Technologiques & Analyses Stratégiques' : 'Engineering Insights & Strategic Technology Briefings';
     } else if (normalizedPath === '/case-studies') {
-      title = 'Enterprise Automation & Security Case Studies | Oakivo';
-      description = 'Verified Canadian deployments: SOC 2 Type II automation, Law 25 healthcare telemetry, QuickBooks ERP inventory sync, and fleet dispatch automation.';
-      h1 = 'Measurable Operational Wins for Canadian Enterprises';
+      title = isFr
+        ? 'Études de Cas & Architectures PME | Oakivo'
+        : 'Enterprise Automation & Security Case Studies | Oakivo';
+      description = isFr
+        ? 'Déploiements canadiens vérifiés : conformité SOC 2 Type II, télémétrie clinique Loi 25, synchronisation ERP QuickBooks et logistique.'
+        : 'Verified Canadian deployments: SOC 2 Type II automation, Law 25 healthcare telemetry, QuickBooks ERP inventory sync, and fleet dispatch automation.';
+      h1 = isFr ? 'Gains Opérationnels Mesurés pour les Entreprises Canadiennes' : 'Measurable Operational Wins for Canadian Enterprises';
     } else if (normalizedPath === '/compliance-grader') {
-      title = 'Regulatory Compliance Readiness Grader | Oakivo Solutions';
-      description = 'Benchmark your cloud security against Bill C-26, OSFI B-13, SOC 2 Type II, PIPEDA / Law 25, and ISO 27001 with instant executive gap scoring.';
+      title = isFr
+        ? 'Évaluateur de Conformité & Souveraineté Cloud | Oakivo Solutions'
+        : 'Regulatory Compliance Readiness Grader | Oakivo Solutions';
+      description = isFr
+        ? 'Évaluez votre posture cloud selon Loi C-26, BSIF B-13, SOC 2 Type II, LPRPDE et Loi 25 avec calcul instantané d’écarts.'
+        : 'Benchmark your cloud security against Bill C-26, OSFI B-13, SOC 2 Type II, PIPEDA / Law 25, and ISO 27001 with instant executive gap scoring.';
       image = `${origin}/images/compliance-grader-hero.jpg`;
-      h1 = 'Canadian Regulatory Compliance Readiness Grader';
+      h1 = isFr ? 'Évaluateur Canadien de Conformité Réglementaire' : 'Canadian Regulatory Compliance Readiness Grader';
     } else if (normalizedPath === '/compliance-matrix') {
-      title = 'Multi-Framework Cloud Compliance Matrix | Oakivo Solutions';
-      description = 'Compare Bill C-26, SOC 2 Type II, PIPEDA, Quebec Law 25, ISO 27001, and OSFI B-13 controls across AWS, Azure, GCP, and Kubernetes.';
-      h1 = 'Enterprise Multi-Framework Cloud Compliance Matrix';
+      title = isFr
+        ? 'Matrice Multi-Référentiels de Conformité Cloud | Oakivo Solutions'
+        : 'Multi-Framework Cloud Compliance Matrix | Oakivo Solutions';
+      description = isFr
+        ? 'Comparez les contrôles Loi C-26, SOC 2 Type II, LPRPDE, Loi 25, ISO 27001 et BSIF B-13 sur AWS, Azure, GCP et Kubernetes.'
+        : 'Compare Bill C-26, SOC 2 Type II, PIPEDA, Quebec Law 25, ISO 27001, and OSFI B-13 controls across AWS, Azure, GCP, and Kubernetes.';
+      h1 = isFr ? 'Matrice Multi-Référentiels de Conformité Cloud' : 'Enterprise Multi-Framework Cloud Compliance Matrix';
     } else if (normalizedPath === '/services') {
-      title = 'Enterprise Services: Automation, ERP & Cloud Security | Oakivo';
-      description = 'Four focused disciplines: Commercial Acceleration, Deterministic Workflow Automation, Digital Experiences Studio, and Sovereign Canadian Cloud Security.';
-      h1 = 'Enterprise Engineering Disciplines & Turnkey Systems';
+      title = isFr
+        ? 'Services Entreprise : Automatisation, ERP & Cloud Souverain | Oakivo'
+        : 'Enterprise Services: Automation, ERP & Cloud Security | Oakivo';
+      description = isFr
+        ? 'Quatre disciplines ciblées : Croissance Commerciale, Automatisation Déterministe, Studio Expériences Numériques et Cloud Souverain Canadien.'
+        : 'Four focused disciplines: Commercial Acceleration, Deterministic Workflow Automation, Digital Experiences Studio, and Sovereign Canadian Cloud Security.';
+      h1 = isFr ? 'Disciplines d’Ingénierie & Systèmes Clé en Main' : 'Enterprise Engineering Disciplines & Turnkey Systems';
     } else if (normalizedPath === '/booking') {
-      title = 'Schedule a 30-Minute Discovery Call | Oakivo Solutions';
-      description = 'Book a free 30-minute engineering discovery session with Oakivo founders in Atlantic Canada to audit your workflow automation and security roadmap.';
-      h1 = 'Schedule a 30-Minute Executive Discovery Call';
+      title = isFr
+        ? 'Planifier un Appel Découverte de 30 Minutes | Oakivo Solutions'
+        : 'Schedule a 30-Minute Discovery Call | Oakivo Solutions';
+      description = isFr
+        ? 'Réservez un échange découverte de 30 minutes avec les fondateurs d’Oakivo au Canada atlantique pour auditer vos flux et votre sécurité cloud.'
+        : 'Book a free 30-minute engineering discovery session with Oakivo founders in Atlantic Canada to audit your workflow automation and security roadmap.';
+      h1 = isFr ? 'Planifier un Appel Découverte de 30 Minutes' : 'Schedule a 30-Minute Executive Discovery Call';
     }
 
     const safeTitle = escapeHtml(title);
@@ -2188,9 +2428,12 @@ ${sitemapUrls}
     <meta name="twitter:title" content="${safeTitle}" />
     <meta name="twitter:description" content="${safeDesc}" />
     <meta name="twitter:image" content="${safeImage}" />
-    <meta name="twitter:image:alt" content="${safeTitle}" />`;
+    <meta name="twitter:image:alt" content="${safeTitle}" />${extraSchemaScripts}`;
 
     let out = htmlTemplate;
+    if (isFr) {
+      out = out.replace(/<html\s+lang=["'][^"']*["']/i, '<html lang="fr"');
+    }
     out = out.replace(/<title>[\s\S]*?<\/title>/gi, '');
     out = out.replace(/<meta[^>]*name=["']title["'][^>]*>/gi, '');
     out = out.replace(/<meta[^>]*name=["']description["'][^>]*>/gi, '');
@@ -2202,28 +2445,30 @@ ${sitemapUrls}
 
     // Pre-hydration semantic summary inside #root (cleanly replaced by React createRoot on client mount)
     const featuredLinks = insightsData.slice(0, 6).map(
-      (p) => `<li><a href="/insights/${escapeHtml(p.id)}">${escapeHtml(p.title)}</a></li>`
+      (p) => `<li><a href="/insights/${escapeHtml(p.id)}${isFr ? '?lang=fr' : ''}">${escapeHtml((isFr && p.titleFr) ? p.titleFr : p.title)}</a></li>`
     ).join('\n          ');
-    const csLinks = caseStudiesData.map(
-      (c) => `<li><a href="/case-studies/${escapeHtml(c.id)}">${escapeHtml(c.client)}: ${escapeHtml(c.title)}</a></li>`
+    const csList = isFr ? caseStudiesDataFr : caseStudiesData;
+    const csLinks = csList.map(
+      (c) => `<li><a href="/case-studies/${escapeHtml(c.id)}${isFr ? '?lang=fr' : ''}">${escapeHtml(c.client)}: ${escapeHtml(c.title)}</a></li>`
     ).join('\n          ');
 
     const semanticShell = `<div id="root">
-      <div style="max-width:960px;margin:0 auto;padding:48px 24px;color:#e2e8f0;font-family:sans-serif;">
+      <div style="max-width:960px;margin:0 auto;padding:48px 24px;color:#a8b0ad;font-family:sans-serif;">
         <header>
           <nav aria-label="Primary Navigation">
-            <a href="/">Oakivo Solutions</a> | <a href="/services">Services</a> | <a href="/case-studies">Case Studies</a> | <a href="/insights">Insights</a> | <a href="/compliance-matrix">Compliance Matrix</a> | <a href="/compliance-grader">Compliance Grader</a> | <a href="/booking">Book Discovery Call</a>
+            <a href="/">Oakivo Solutions</a> | <a href="/services">Services</a> | <a href="/case-studies">${isFr ? 'Études de Cas' : 'Case Studies'}</a> | <a href="/insights">${isFr ? 'Perspectives' : 'Insights'}</a> | <a href="/compliance-matrix">${isFr ? 'Matrice Conformité' : 'Compliance Matrix'}</a> | <a href="/compliance-grader">${isFr ? 'Évaluateur' : 'Compliance Grader'}</a> | <a href="/booking">${isFr ? 'Planifier un Appel' : 'Book Discovery Call'}</a>
           </nav>
         </header>
         <main>
           <h1>${escapeHtml(h1)}</h1>
           <p>${escapeHtml(summaryCopy)}</p>
+          ${articleDetailHtml}
           <section aria-label="Trending Engineering Briefings">
-            <h2>Engineering Insights &amp; Research</h2>
+            <h2>${isFr ? 'Perspectives & Recherche Technique' : 'Engineering Insights & Research'}</h2>
             <ul>${featuredLinks}</ul>
           </section>
           <section aria-label="Verified Canadian Case Studies">
-            <h2>Enterprise Case Studies</h2>
+            <h2>${isFr ? 'Études de Cas d’Entreprise' : 'Enterprise Case Studies'}</h2>
             <ul>${csLinks}</ul>
           </section>
         </main>
@@ -2284,7 +2529,7 @@ ${sitemapUrls}
         const proto = req.headers['x-forwarded-proto'] === 'http' ? 'http' : 'https';
         const origin = `${proto}://${host}`;
         const rawHtml = fs.readFileSync(indexHtmlPath, 'utf-8');
-        const seoHtml = injectRouteSeoAndShell(rawHtml, req.path, origin);
+        const seoHtml = injectRouteSeoAndShell(rawHtml, req.path, origin, String(req.query?.lang || ''));
         vite.transformIndexHtml(req.originalUrl, seoHtml)
           .then((transformed) => {
             res.status(200).set({
@@ -2353,7 +2598,7 @@ ${sitemapUrls}
         const proto = req.headers['x-forwarded-proto'] === 'http' ? 'http' : 'https';
         const origin = `${proto}://${host}`;
         const rawHtml = fs.readFileSync(indexPath, 'utf-8');
-        const seoHtml = injectRouteSeoAndShell(rawHtml, req.path, origin);
+        const seoHtml = injectRouteSeoAndShell(rawHtml, req.path, origin, String(req.query?.lang || ''));
         const isPrivatePortal = req.path.startsWith('/admin-portal') || req.path.startsWith('/client-portal-demo');
 
         return res.status(200).set({

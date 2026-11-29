@@ -225,23 +225,23 @@ export const SecurityHealthDashboard: React.FC<SecurityHealthDashboardProps> = (
       </AnimatePresence>
 
       {/* Top Status & Controls Header */}
-      <div className="bg-slate-900/60 border border-slate-800/90 rounded-2xl p-6 backdrop-blur-xl shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div className="nova-card p-6 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-              <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-[#0f5e4a]/25 text-[#23c694] border border-[#23c694]/30">
+              <span className="w-2 h-2 rounded-full bg-[#23c694]"></span>
               Autonomous DevSecOps Engine Active
             </span>
-            <span className="text-xs font-mono text-slate-400 flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-cyan-400" />
+            <span className="text-xs font-mono text-[#a8b0ad] flex items-center gap-1.5">
+              <Clock className="w-3.5 h-3.5 text-[#23c694]" />
               Continuous Telemetry & Real-Time Sync
             </span>
           </div>
           <h2 className="text-2xl md:text-3xl font-display font-bold text-white flex items-center gap-3">
-            <ShieldCheck className="w-8 h-8 text-cyan-400" />
+            <ShieldCheck className="w-8 h-8 text-[#23c694]" />
             Security Health Dashboard
           </h2>
-          <p className="text-slate-400 text-sm">
+          <p className="text-[#a8b0ad] text-sm">
             Live telemetry monitoring continuous automated vulnerability scans, zero-trust enforcement, and autonomous incident remediations.
           </p>
         </div>
@@ -251,16 +251,16 @@ export const SecurityHealthDashboard: React.FC<SecurityHealthDashboardProps> = (
           <button
             onClick={handleTriggerScan}
             disabled={isScanning}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-mono text-xs font-bold transition-all shadow-lg shadow-cyan-500/20 disabled:opacity-50"
+            className="kpmg-primary-btn flex items-center gap-2 px-4 py-2.5 text-xs disabled:opacity-50 cursor-pointer"
           >
             {isScanning ? (
               <>
-                <RefreshCw className="w-4 h-4 animate-spin text-slate-950" />
+                <RefreshCw className="w-4 h-4 animate-spin text-[#040706]" />
                 <span>SCANNING PERIMETER...</span>
               </>
             ) : (
               <>
-                <Play className="w-4 h-4 fill-slate-950" />
+                <Play className="w-4 h-4 fill-[#040706]" />
                 <span>RUN AUTOMATED SCAN</span>
               </>
             )}
@@ -269,7 +269,7 @@ export const SecurityHealthDashboard: React.FC<SecurityHealthDashboardProps> = (
           <button
             onClick={handleSimulateAttack}
             disabled={isSimulatingAttack}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-mono text-xs font-bold transition-all"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#040706] hover:bg-[#0d1411] text-[#dce3e0] border border-[#1e2d27] font-mono text-xs font-bold transition-all cursor-pointer"
             title="Simulate an unauthorized deployment attack to test autonomous remediation"
           >
             <Zap className="w-4 h-4 text-amber-400" />
@@ -278,9 +278,9 @@ export const SecurityHealthDashboard: React.FC<SecurityHealthDashboardProps> = (
 
           <button
             onClick={handleExportReport}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 font-mono text-xs font-bold transition-all"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#040706] hover:bg-[#0d1411] text-[#dce3e0] border border-[#1e2d27] font-mono text-xs font-bold transition-all cursor-pointer"
           >
-            <Download className="w-4 h-4 text-cyan-400" />
+            <Download className="w-4 h-4 text-[#23c694]" />
             <span>EXPORT AUDIT</span>
           </button>
         </div>
@@ -293,20 +293,20 @@ export const SecurityHealthDashboard: React.FC<SecurityHealthDashboardProps> = (
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="bg-slate-900/90 border border-cyan-500/40 rounded-2xl p-6 overflow-hidden space-y-4"
+            className="nova-card border-[#23c694]/40 p-6 overflow-hidden space-y-4"
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <RefreshCw className="w-5 h-5 text-cyan-400 animate-spin" />
-                <span className="font-mono text-sm text-cyan-300 font-semibold">{scanStepMessage}</span>
+                <RefreshCw className="w-5 h-5 text-[#23c694] animate-spin" />
+                <span className="font-mono text-sm text-[#85e1bf] font-semibold">{scanStepMessage}</span>
               </div>
-              <span className="font-mono text-sm text-cyan-400 font-bold">{scanProgress}%</span>
+              <span className="font-mono text-sm text-[#23c694] font-bold">{scanProgress}%</span>
             </div>
 
             {/* Progress Bar */}
-            <div className="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+            <div className="w-full h-2 bg-[#040706] border border-[#1e2d27] rounded-full overflow-hidden">
               <motion.div 
-                className="h-full bg-gradient-to-r from-cyan-500 to-emerald-400"
+                className="h-full bg-gradient-to-r from-[#0f5e4a] to-[#23c694]"
                 initial={{ width: 0 }}
                 animate={{ width: `${scanProgress}%` }}
                 transition={{ ease: 'easeInOut', duration: 0.3 }}
@@ -314,11 +314,11 @@ export const SecurityHealthDashboard: React.FC<SecurityHealthDashboardProps> = (
             </div>
 
             {/* Live Terminal Stream */}
-            <div className="bg-slate-950 rounded-xl p-3 font-mono text-xs text-slate-300 border border-slate-800 space-y-1 max-h-32 overflow-y-auto">
+            <div className="bg-[#040706] rounded-xl p-3 font-mono text-xs text-[#dce3e0] border border-[#1e2d27] space-y-1 max-h-32 overflow-y-auto">
               {scanLogs.map((log, idx) => (
                 <div key={idx} className="flex items-start gap-2">
-                  <span className="text-cyan-400 select-none">&gt;</span>
-                  <span className={log.includes('SUCCESS') ? 'text-emerald-400 font-semibold' : ''}>{log}</span>
+                  <span className="text-[#23c694] select-none">&gt;</span>
+                  <span className={log.includes('SUCCESS') ? 'text-[#23c694] font-semibold' : ''}>{log}</span>
                 </div>
               ))}
             </div>
@@ -330,69 +330,69 @@ export const SecurityHealthDashboard: React.FC<SecurityHealthDashboardProps> = (
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         
         {/* Posture Score */}
-        <div className="bg-slate-900/50 border border-slate-800/90 rounded-2xl p-6 hover:border-cyan-500/40 transition-colors relative overflow-hidden group">
-          <div className="absolute top-0 right-0 w-24 h-24 bg-cyan-500/10 blur-2xl rounded-full pointer-events-none group-hover:bg-cyan-500/20 transition-all"></div>
+        <div className="nova-card p-6 hover:border-[#23c694]/40 transition-colors relative overflow-hidden group">
+          <div className="absolute top-0 right-0 w-24 h-24 bg-[#23c694]/10 blur-2xl rounded-full pointer-events-none group-hover:bg-[#23c694]/20 transition-all"></div>
           <div className="flex items-center justify-between mb-4">
-            <span className="text-xs font-mono font-bold tracking-widest text-slate-400 uppercase">Health Posture</span>
-            <span className="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+            <span className="text-xs font-mono font-bold tracking-widest text-[#a8b0ad] uppercase">Health Posture</span>
+            <span className="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-[#0f5e4a]/25 text-[#23c694] border border-[#23c694]/30">
               GRADE A+
             </span>
           </div>
           <div className="flex items-baseline gap-2 mb-2">
             <span className="text-4xl font-display font-bold text-white">{overallScore}%</span>
-            <span className="text-xs font-mono text-emerald-400 flex items-center">
+            <span className="text-xs font-mono text-[#23c694] flex items-center">
               <TrendingUp className="w-3 h-3 mr-0.5" /> +2.4% vs Baseline
             </span>
           </div>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#a8b0ad]">
             CIS AWS & SOC 2 benchmarked. Zero-Trust perimeter verified.
           </p>
         </div>
 
         {/* Critical CVEs in Production */}
-        <div className="bg-slate-900/50 border border-slate-800/90 rounded-2xl p-6 hover:border-emerald-500/40 transition-colors relative overflow-hidden group">
-          <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-500/10 blur-2xl rounded-full pointer-events-none group-hover:bg-emerald-500/20 transition-all"></div>
+        <div className="nova-card p-6 hover:border-[#23c694]/40 transition-colors relative overflow-hidden group">
+          <div className="absolute top-0 right-0 w-24 h-24 bg-[#23c694]/10 blur-2xl rounded-full pointer-events-none group-hover:bg-[#23c694]/20 transition-all"></div>
           <div className="flex items-center justify-between mb-4">
-            <span className="text-xs font-mono font-bold tracking-widest text-slate-400 uppercase">Critical CVEs in Prod</span>
-            <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+            <span className="text-xs font-mono font-bold tracking-widest text-[#a8b0ad] uppercase">Critical CVEs in Prod</span>
+            <CheckCircle2 className="w-5 h-5 text-[#23c694]" />
           </div>
           <div className="flex items-baseline gap-2 mb-2">
-            <span className="text-4xl font-display font-bold text-emerald-400">0</span>
-            <span className="text-xs font-mono text-emerald-300">100% SLA Compliant</span>
+            <span className="text-4xl font-display font-bold text-[#23c694]">0</span>
+            <span className="text-xs font-mono text-[#85e1bf]">100% SLA Compliant</span>
           </div>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#a8b0ad]">
             Automated image signing & admission control blocks vulnerable code before release.
           </p>
         </div>
 
         {/* Autonomous MTTR */}
-        <div className="bg-slate-900/50 border border-slate-800/90 rounded-2xl p-6 hover:border-amber-500/40 transition-colors relative overflow-hidden group">
+        <div className="nova-card p-6 hover:border-amber-500/40 transition-colors relative overflow-hidden group">
           <div className="absolute top-0 right-0 w-24 h-24 bg-amber-500/10 blur-2xl rounded-full pointer-events-none group-hover:bg-amber-500/20 transition-all"></div>
           <div className="flex items-center justify-between mb-4">
-            <span className="text-xs font-mono font-bold tracking-widest text-slate-400 uppercase">Autonomous MTTR</span>
+            <span className="text-xs font-mono font-bold tracking-widest text-[#a8b0ad] uppercase">Autonomous MTTR</span>
             <Zap className="w-5 h-5 text-amber-400" />
           </div>
           <div className="flex items-baseline gap-2 mb-2">
             <span className="text-4xl font-display font-bold text-white">{(averageRemediationTimeMs / 1000).toFixed(2)}s</span>
-            <span className="text-xs font-mono text-emerald-400">99.9% Faster</span>
+            <span className="text-xs font-mono text-[#23c694]">99.9% Faster</span>
           </div>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#a8b0ad]">
             vs. 4.2 hours manual industry average. Threat neutralized at machine speed.
           </p>
         </div>
 
         {/* Quantified Cost / Risk Avoidance */}
-        <div className="bg-slate-900/50 border border-slate-800/90 rounded-2xl p-6 hover:border-cyan-500/40 transition-colors relative overflow-hidden group">
-          <div className="absolute top-0 right-0 w-24 h-24 bg-cyan-500/10 blur-2xl rounded-full pointer-events-none group-hover:bg-cyan-500/20 transition-all"></div>
+        <div className="nova-card p-6 hover:border-[#23c694]/40 transition-colors relative overflow-hidden group">
+          <div className="absolute top-0 right-0 w-24 h-24 bg-[#23c694]/10 blur-2xl rounded-full pointer-events-none group-hover:bg-[#23c694]/20 transition-all"></div>
           <div className="flex items-center justify-between mb-4">
-            <span className="text-xs font-mono font-bold tracking-widest text-slate-400 uppercase">Immediate Value Delivered</span>
-            <Sparkles className="w-5 h-5 text-cyan-400" />
+            <span className="text-xs font-mono font-bold tracking-widest text-[#a8b0ad] uppercase">Immediate Value Delivered</span>
+            <Sparkles className="w-5 h-5 text-[#23c694]" />
           </div>
           <div className="flex items-baseline gap-2 mb-2">
             <span className="text-4xl font-display font-bold text-white">$340K+</span>
-            <span className="text-xs font-mono text-cyan-400">Direct ROI</span>
+            <span className="text-xs font-mono text-[#23c694]">Direct ROI</span>
           </div>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#a8b0ad]">
             Prevented downtime, regulatory fines, and supply-chain compromise.
           </p>
         </div>
@@ -403,104 +403,104 @@ export const SecurityHealthDashboard: React.FC<SecurityHealthDashboardProps> = (
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         {/* Column 1 & 2: Automated Scans & Zero-Trust Verification Pillars */}
-        <div className="lg:col-span-2 bg-slate-900/50 border border-slate-800/90 rounded-2xl p-6 backdrop-blur-md space-y-6">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div className="lg:col-span-2 nova-card p-6 space-y-6">
+          <div className="flex items-center justify-between border-b border-[#1e2d27] pb-4">
             <div>
               <h3 className="text-lg font-display font-bold text-white flex items-center gap-2">
-                <Cpu className="w-5 h-5 text-cyan-400" />
+                <Cpu className="w-5 h-5 text-[#23c694]" />
                 Automated Security Scan Engines
               </h3>
-              <p className="text-xs text-slate-400">Real-time status across all active continuous scanning agents</p>
+              <p className="text-xs text-[#a8b0ad]">Real-time status across all active continuous scanning agents</p>
             </div>
-            <span className="text-xs font-mono text-slate-400">Target: <strong className="text-slate-200">{latestScan.target}</strong></span>
+            <span className="text-xs font-mono text-[#a8b0ad]">Target: <strong className="text-[#dce3e0]">{latestScan.target}</strong></span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             
             {/* Engine 1: Container Security */}
-            <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-3">
+            <div className="p-4 rounded-xl bg-[#040706] border border-[#1e2d27] space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono font-bold text-white flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-cyan-400" /> Container & Registry
+                  <Layers className="w-4 h-4 text-[#23c694]" /> Container & Registry
                 </span>
-                <span className="text-xs font-mono text-emerald-400 font-bold">100% Passed</span>
+                <span className="text-xs font-mono text-[#23c694] font-bold">100% Passed</span>
               </div>
               <div className="space-y-1">
-                <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
-                  <div className="h-full bg-cyan-400 w-full"></div>
+                <div className="w-full h-1.5 bg-[#070a09] rounded-full overflow-hidden">
+                  <div className="h-full bg-[#23c694] w-full"></div>
                 </div>
-                <div className="flex justify-between text-[11px] text-slate-400 font-mono">
+                <div className="flex justify-between text-[11px] text-[#a8b0ad] font-mono">
                   <span>Cosign Signature Verified</span>
                   <span>Trivy CVE Clean</span>
                 </div>
               </div>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[#a8b0ad]">
                 100% of images deployed in the last 30 days cryptographically signed with zero critical findings.
               </p>
             </div>
 
             {/* Engine 2: Kubernetes Gatekeeper */}
-            <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-3">
+            <div className="p-4 rounded-xl bg-[#040706] border border-[#1e2d27] space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono font-bold text-white flex items-center gap-2">
-                  <Server className="w-4 h-4 text-emerald-400" /> K8s Admission Control
+                  <Server className="w-4 h-4 text-[#23c694]" /> K8s Admission Control
                 </span>
-                <span className="text-xs font-mono text-emerald-400 font-bold">100% Enforced</span>
+                <span className="text-xs font-mono text-[#23c694] font-bold">100% Enforced</span>
               </div>
               <div className="space-y-1">
-                <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
-                  <div className="h-full bg-emerald-400 w-full"></div>
+                <div className="w-full h-1.5 bg-[#070a09] rounded-full overflow-hidden">
+                  <div className="h-full bg-[#23c694] w-full"></div>
                 </div>
-                <div className="flex justify-between text-[11px] text-slate-400 font-mono">
+                <div className="flex justify-between text-[11px] text-[#a8b0ad] font-mono">
                   <span>OPA Policies Active</span>
                   <span>Root Pods Blocked</span>
                 </div>
               </div>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[#a8b0ad]">
                 Enforcing non-root execution, privilege escalation denial, and read-only container file systems.
               </p>
             </div>
 
             {/* Engine 3: Cloud IAM & Zero-Trust */}
-            <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-3">
+            <div className="p-4 rounded-xl bg-[#040706] border border-[#1e2d27] space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono font-bold text-white flex items-center gap-2">
-                  <Lock className="w-4 h-4 text-cyan-400" /> Cloud IAM & Perimeter
+                  <Lock className="w-4 h-4 text-[#23c694]" /> Cloud IAM & Perimeter
                 </span>
-                <span className="text-xs font-mono text-cyan-400 font-bold">98.4% Hardened</span>
+                <span className="text-xs font-mono text-[#85e1bf] font-bold">98.4% Hardened</span>
               </div>
               <div className="space-y-1">
-                <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
-                  <div className="h-full bg-cyan-400 w-[98%]"></div>
+                <div className="w-full h-1.5 bg-[#070a09] rounded-full overflow-hidden">
+                  <div className="h-full bg-[#23c694] w-[98%]"></div>
                 </div>
-                <div className="flex justify-between text-[11px] text-slate-400 font-mono">
+                <div className="flex justify-between text-[11px] text-[#a8b0ad] font-mono">
                   <span>MFA Enforced</span>
                   <span>Session TTL: 60m</span>
                 </div>
               </div>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[#a8b0ad]">
                 Least-privilege role validation. Automated revocation of unused service credentials over 90 days.
               </p>
             </div>
 
             {/* Engine 4: Data Residency & Encryption */}
-            <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-3">
+            <div className="p-4 rounded-xl bg-[#040706] border border-[#1e2d27] space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono font-bold text-white flex items-center gap-2">
-                  <FileCheck className="w-4 h-4 text-emerald-400" /> PIPEDA & Law 25
+                  <FileCheck className="w-4 h-4 text-[#23c694]" /> PIPEDA & Law 25
                 </span>
-                <span className="text-xs font-mono text-emerald-400 font-bold">100% Compliant</span>
+                <span className="text-xs font-mono text-[#23c694] font-bold">100% Compliant</span>
               </div>
               <div className="space-y-1">
-                <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
-                  <div className="h-full bg-emerald-400 w-full"></div>
+                <div className="w-full h-1.5 bg-[#070a09] rounded-full overflow-hidden">
+                  <div className="h-full bg-[#23c694] w-full"></div>
                 </div>
-                <div className="flex justify-between text-[11px] text-slate-400 font-mono">
+                <div className="flex justify-between text-[11px] text-[#a8b0ad] font-mono">
                   <span>Data in Canada (ca-central)</span>
                   <span>AES-256 KMS</span>
                 </div>
               </div>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[#a8b0ad]">
                 Canadian data sovereignty validated. All customer telemetry and backups encrypted at rest with KMS-CMK.
               </p>
             </div>
@@ -509,49 +509,49 @@ export const SecurityHealthDashboard: React.FC<SecurityHealthDashboardProps> = (
         </div>
 
         {/* Column 3: Active Vulnerability Status & Scan History */}
-        <div className="bg-slate-900/50 border border-slate-800/90 rounded-2xl p-6 backdrop-blur-md space-y-5">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div className="nova-card p-6 space-y-5">
+          <div className="flex items-center justify-between border-b border-[#1e2d27] pb-4">
             <h3 className="text-lg font-display font-bold text-white flex items-center gap-2">
-              <Activity className="w-5 h-5 text-cyan-400" />
+              <Activity className="w-5 h-5 text-[#23c694]" />
               Active Finding Matrix
             </h3>
-            <span className="text-[11px] font-mono text-slate-400">Continuous Sync</span>
+            <span className="text-[11px] font-mono text-[#a8b0ad]">Continuous Sync</span>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <div className="p-3 rounded-xl bg-emerald-950/20 border border-emerald-500/30 text-center">
-              <span className="text-2xl font-bold font-display text-emerald-400">{criticalCount}</span>
-              <p className="text-[11px] font-mono uppercase tracking-wider text-emerald-300 mt-1">Critical CVEs</p>
+            <div className="p-3 rounded-xl bg-[#0f5e4a]/20 border border-[#23c694]/30 text-center">
+              <span className="text-2xl font-bold font-display text-[#23c694]">{criticalCount}</span>
+              <p className="text-[11px] font-mono uppercase tracking-wider text-[#85e1bf] mt-1">Critical CVEs</p>
             </div>
-            <div className="p-3 rounded-xl bg-emerald-950/20 border border-emerald-500/30 text-center">
-              <span className="text-2xl font-bold font-display text-emerald-400">{highCount}</span>
-              <p className="text-[11px] font-mono uppercase tracking-wider text-emerald-300 mt-1">High Severity</p>
+            <div className="p-3 rounded-xl bg-[#0f5e4a]/20 border border-[#23c694]/30 text-center">
+              <span className="text-2xl font-bold font-display text-[#23c694]">{highCount}</span>
+              <p className="text-[11px] font-mono uppercase tracking-wider text-[#85e1bf] mt-1">High Severity</p>
             </div>
-            <div className="p-3 rounded-xl bg-slate-950/40 border border-slate-800 text-center">
+            <div className="p-3 rounded-xl bg-[#040706] border border-[#1e2d27] text-center">
               <span className="text-2xl font-bold font-display text-amber-400">{mediumCount}</span>
-              <p className="text-[11px] font-mono uppercase tracking-wider text-slate-400 mt-1">Medium (In Queue)</p>
+              <p className="text-[11px] font-mono uppercase tracking-wider text-[#a8b0ad] mt-1">Medium (In Queue)</p>
             </div>
-            <div className="p-3 rounded-xl bg-slate-950/40 border border-slate-800 text-center">
-              <span className="text-2xl font-bold font-display text-slate-400">{lowCount}</span>
-              <p className="text-[11px] font-mono uppercase tracking-wider text-slate-400 mt-1">Low (Informational)</p>
+            <div className="p-3 rounded-xl bg-[#040706] border border-[#1e2d27] text-center">
+              <span className="text-2xl font-bold font-display text-[#a8b0ad]">{lowCount}</span>
+              <p className="text-[11px] font-mono uppercase tracking-wider text-[#a8b0ad] mt-1">Low (Informational)</p>
             </div>
           </div>
 
           {/* Recent Automated Scans Mini-List */}
           <div className="space-y-2 pt-2">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 block">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#a8b0ad] block">
               Recent Automated Executions
             </span>
             <div className="space-y-2">
               {scans.slice(0, 3).map(scan => (
-                <div key={scan.id} className="p-2.5 rounded-lg bg-slate-950/40 border border-slate-800/80 flex items-center justify-between text-xs">
+                <div key={scan.id} className="p-2.5 rounded-lg bg-[#040706] border border-[#1e2d27] flex items-center justify-between text-xs">
                   <div className="truncate mr-2">
                     <span className="font-mono text-white truncate block">{scan.target}</span>
-                    <span className="text-[10px] text-slate-400 font-mono">
+                    <span className="text-[10px] text-[#a8b0ad] font-mono">
                       {new Date(scan.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} • {scan.checksPassed}/{scan.totalChecks} checks passed
                     </span>
                   </div>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 flex-shrink-0">
+                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#0f5e4a]/25 text-[#23c694] border border-[#23c694]/25 flex-shrink-0">
                     {scan.overallScore}%
                   </span>
                 </div>
@@ -563,36 +563,36 @@ export const SecurityHealthDashboard: React.FC<SecurityHealthDashboardProps> = (
       </div>
 
       {/* Centerpiece: Real-Time Incident Remediations (Immediate Value of Oakivo's Services) */}
-      <div className="bg-slate-900/60 border border-slate-800/90 rounded-2xl p-6 backdrop-blur-xl shadow-xl space-y-6">
+      <div className="nova-card p-6 shadow-xl space-y-6">
         
         {/* Header & Filter Controls */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#1e2d27] pb-5">
           <div>
             <div className="flex items-center gap-2 mb-1">
               <h3 className="text-xl font-display font-bold text-white flex items-center gap-2.5">
-                <ShieldAlert className="w-6 h-6 text-cyan-400" />
+                <ShieldAlert className="w-6 h-6 text-[#23c694]" />
                 Recent Automated Incident Remediations
               </h3>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-[#0f5e4a]/25 text-[#23c694] border border-[#23c694]/25">
                 {totalRemediated} Neutralized
               </span>
             </div>
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-[#a8b0ad]">
               Live audit trail showing real-time threat neutralization and immediate financial and operational value delivered by Oakivo.
             </p>
           </div>
 
           {/* Severity Filters */}
           <div className="flex items-center gap-2 self-start md:self-auto">
-            <span className="text-xs font-mono text-slate-400 mr-1">Filter:</span>
+            <span className="text-xs font-mono text-[#a8b0ad] mr-1">Filter:</span>
             {(['all', 'critical', 'high', 'medium'] as const).map(sev => (
               <button
                 key={sev}
                 onClick={() => setSelectedSeverity(sev)}
-                className={`px-3 py-1 rounded-lg text-xs font-mono font-bold capitalize transition-all ${
+                className={`px-3 py-1 rounded-lg text-xs font-mono font-bold capitalize transition-all cursor-pointer ${
                   selectedSeverity === sev
-                    ? 'bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/20'
-                    : 'bg-slate-800/80 text-slate-400 hover:text-white'
+                    ? 'bg-[#23c694] text-[#040706] shadow-md shadow-[#23c694]/20'
+                    : 'bg-[#040706] border border-[#1e2d27] text-[#a8b0ad] hover:text-white'
                 }`}
               >
                 {sev}
@@ -604,7 +604,7 @@ export const SecurityHealthDashboard: React.FC<SecurityHealthDashboardProps> = (
         {/* Remediations List */}
         <div className="space-y-3">
           {filteredRemediations.length === 0 ? (
-            <div className="text-center py-12 bg-slate-950/40 rounded-xl border border-slate-800 text-slate-400 text-sm font-mono">
+            <div className="text-center py-12 bg-[#040706] rounded-xl border border-[#1e2d27] text-[#a8b0ad] text-sm font-mono">
               No incident remediations matching selected filter. All systems nominal.
             </div>
           ) : (
@@ -618,8 +618,8 @@ export const SecurityHealthDashboard: React.FC<SecurityHealthDashboardProps> = (
                   key={incident.id}
                   className={`rounded-xl border transition-all ${
                     isExpanded 
-                      ? 'bg-slate-950/80 border-cyan-500/50 shadow-lg shadow-cyan-500/5' 
-                      : 'bg-slate-950/40 border-slate-800/80 hover:border-slate-700'
+                      ? 'bg-[#040706] border-[#23c694]/50 shadow-lg shadow-[#23c694]/5' 
+                      : 'bg-[#040706]/80 border-[#1e2d27] hover:border-[#23c694]/30'
                   }`}
                 >
                   <div 
@@ -633,16 +633,16 @@ export const SecurityHealthDashboard: React.FC<SecurityHealthDashboardProps> = (
                             ? 'bg-red-500/10 text-red-400 border border-red-500/30'
                             : isHigh
                             ? 'bg-amber-500/10 text-amber-400 border border-amber-500/30'
-                            : 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/30'
+                            : 'bg-[#0f5e4a]/25 text-[#23c694] border border-[#23c694]/30'
                         }`}>
                           {incident.severity}
                         </span>
 
-                        <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                        <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#23c694] bg-[#0f5e4a]/20 px-2 py-0.5 rounded border border-[#23c694]/25">
                           <Zap className="w-3 h-3" /> Neutralized in {incident.remediationTimeMs}ms
                         </span>
 
-                        <span className="text-xs font-mono text-slate-400">
+                        <span className="text-xs font-mono text-[#a8b0ad]">
                           {new Date(incident.timestamp).toLocaleString([], { 
                             month: 'short', 
                             day: 'numeric', 
@@ -656,21 +656,21 @@ export const SecurityHealthDashboard: React.FC<SecurityHealthDashboardProps> = (
                         {incident.title}
                       </h4>
 
-                      <p className="text-xs text-slate-400 line-clamp-1">
+                      <p className="text-xs text-[#a8b0ad] line-clamp-1">
                         {incident.actionTaken}
                       </p>
                     </div>
 
                     {/* Value Delivered Badge & Expand Indicator */}
-                    <div className="flex items-center justify-between md:justify-end gap-3 flex-shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-slate-850">
+                    <div className="flex items-center justify-between md:justify-end gap-3 flex-shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-[#1e2d27]">
                       <div className="text-right">
-                        <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block">Immediate Value</span>
-                        <span className="text-xs font-mono font-bold text-cyan-300">
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-[#7c8581] block">Immediate Value</span>
+                        <span className="text-xs font-mono font-bold text-[#85e1bf]">
                           {incident.estimatedValueSaved}
                         </span>
                       </div>
 
-                      <div className="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400">
+                      <div className="w-8 h-8 rounded-lg bg-[#070a09] border border-[#1e2d27] flex items-center justify-center text-[#a8b0ad]">
                         {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                       </div>
                     </div>
@@ -683,36 +683,36 @@ export const SecurityHealthDashboard: React.FC<SecurityHealthDashboardProps> = (
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={{ opacity: 0, height: 0 }}
-                        className="px-5 pb-5 pt-2 border-t border-slate-800/80 bg-slate-900/30 space-y-3"
+                        className="px-5 pb-5 pt-2 border-t border-[#1e2d27] bg-[#070a09]/50 space-y-3"
                       >
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
                           <div className="space-y-1">
-                            <span className="text-slate-500 block uppercase tracking-wider text-[10px]">Target Resource</span>
-                            <span className="text-slate-200 bg-slate-950 px-2.5 py-1.5 rounded border border-slate-800 block truncate">
+                            <span className="text-[#7c8581] block uppercase tracking-wider text-[10px]">Target Resource</span>
+                            <span className="text-[#dce3e0] bg-[#040706] px-2.5 py-1.5 rounded border border-[#1e2d27] block truncate">
                               {incident.targetResource}
                             </span>
                           </div>
 
                           <div className="space-y-1">
-                            <span className="text-slate-500 block uppercase tracking-wider text-[10px]">Attribution / Origin Actor</span>
-                            <span className="text-slate-200 bg-slate-950 px-2.5 py-1.5 rounded border border-slate-800 block truncate">
+                            <span className="text-[#7c8581] block uppercase tracking-wider text-[10px]">Attribution / Origin Actor</span>
+                            <span className="text-[#dce3e0] bg-[#040706] px-2.5 py-1.5 rounded border border-[#1e2d27] block truncate">
                               {incident.sourceIpOrActor || 'CloudTrail Anomaly Detection'}
                             </span>
                           </div>
                         </div>
 
                         <div className="space-y-1 text-xs">
-                          <span className="font-mono text-slate-500 block uppercase tracking-wider text-[10px]">Forensic Analysis & Policy Enforcement</span>
-                          <p className="text-slate-300 bg-slate-950 p-3 rounded-xl border border-slate-800 leading-relaxed font-mono text-[11px]">
+                          <span className="font-mono text-[#7c8581] block uppercase tracking-wider text-[10px]">Forensic Analysis & Policy Enforcement</span>
+                          <p className="text-[#dce3e0] bg-[#040706] p-3 rounded-xl border border-[#1e2d27] leading-relaxed font-mono text-[11px]">
                             {incident.forensicDetails || incident.actionTaken}
                           </p>
                         </div>
 
-                        <div className="flex items-center justify-between pt-2 text-xs font-mono text-slate-400">
-                          <span className="flex items-center gap-1.5 text-emerald-400">
+                        <div className="flex items-center justify-between pt-2 text-xs font-mono text-[#a8b0ad]">
+                          <span className="flex items-center gap-1.5 text-[#23c694]">
                             <CheckCircle2 className="w-4 h-4" /> Status: {incident.status.toUpperCase()}
                           </span>
-                          <span className="text-slate-500">
+                          <span className="text-[#7c8581]">
                             Audit Trace ID: {incident.id}
                           </span>
                         </div>

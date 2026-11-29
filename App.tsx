@@ -43,12 +43,12 @@ import { Toaster } from 'sonner';
 
 // Minimal, brand-aligned loading fallback for async route transitions
 const RouteLoadingFallback: React.FC = () => (
-  <div className="min-h-[50vh] flex flex-col items-center justify-center p-8">
+  <div className="min-h-[50vh] bg-[#000000] flex flex-col items-center justify-center p-8">
     <div className="relative w-10 h-10">
-      <div className="absolute inset-0 rounded-full border-2 border-cyan-500/20"></div>
-      <div className="absolute inset-0 rounded-full border-2 border-cyan-400 border-t-transparent animate-spin"></div>
+      <div className="absolute inset-0 rounded-full border-2 border-[#23c694]/20"></div>
+      <div className="absolute inset-0 rounded-full border-2 border-[#23c694] border-t-transparent animate-spin"></div>
     </div>
-    <span className="mt-4 font-mono text-xs text-slate-400 tracking-wider">LOADING MODULE...</span>
+    <span className="mt-4 font-mono text-xs text-[#7c8581] tracking-wider">LOADING MODULE...</span>
   </div>
 );
 
@@ -104,7 +104,7 @@ const AppLayout = () => {
     <div className="flex flex-col min-h-screen relative">
       <a 
         href="#main-content" 
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-cyan-500 focus:text-slate-950 focus:font-mono focus:font-bold focus:rounded-lg focus:shadow-xl focus:outline-none"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[#23c694] focus:text-[#000000] focus:font-mono focus:font-bold focus:rounded-lg focus:shadow-xl focus:outline-none"
       >
         Skip to main content
       </a>

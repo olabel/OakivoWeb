@@ -82,13 +82,13 @@ const DownloadBrochureButton: React.FC<DownloadBrochureButtonProps> = ({
     }[size];
 
     if (variant === 'primary') {
-      return `${base} ${sizeStyles} bg-cyan-500 hover:bg-cyan-400 text-slate-950 shadow-md shadow-cyan-500/20 active:scale-98`;
+      return `${base} ${sizeStyles} bg-[#23c694] hover:bg-[#3ad7a6] text-[#040706] shadow-md shadow-[#23c694]/20 active:scale-98`;
     }
     if (variant === 'pill') {
-      return `${base} ${sizeStyles} bg-white/10 hover:bg-white/15 text-white border border-white/15 backdrop-blur-md hover:border-cyan-400/40`;
+      return `${base} ${sizeStyles} bg-[#070a09] hover:bg-[#0f5e4a]/25 text-white border border-[#1e2d27] backdrop-blur-md hover:border-[#23c694]/40`;
     }
     // outline default
-    return `${base} ${sizeStyles} bg-slate-900/80 hover:bg-slate-800 text-slate-200 border border-slate-700/80 hover:border-cyan-500/50 hover:text-white shadow-sm`;
+    return `${base} ${sizeStyles} bg-[#070a09] hover:bg-[#0d1411] text-[#dce3e0] border border-[#1e2d27] hover:border-[#23c694]/50 hover:text-white shadow-sm`;
   };
 
   const isFrench = language === 'fr';
@@ -105,12 +105,12 @@ const DownloadBrochureButton: React.FC<DownloadBrochureButtonProps> = ({
       >
         {isGenerating ? (
           <>
-            <Loader2 size={15} className="animate-spin text-cyan-400" />
+            <Loader2 size={15} className="animate-spin text-[#23c694]" />
             <span>{isFrench ? 'Génération du PDF...' : 'Generating PDF...'}</span>
           </>
         ) : (
           <>
-            <FileDown size={15} className="text-cyan-400" />
+            <FileDown size={15} className={variant === 'primary' ? 'text-[#040706]' : 'text-[#23c694]'} />
             <span>{isFrench ? 'Télécharger la Brochure PDF' : 'Download PDF Brochure'}</span>
           </>
         )}
@@ -120,16 +120,16 @@ const DownloadBrochureButton: React.FC<DownloadBrochureButtonProps> = ({
       {showToast && (
         <div 
           id="brochure-download-toast"
-          className="fixed bottom-8 right-8 z-50 bg-slate-900 border border-cyan-500/40 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 backdrop-blur-lg animate-in fade-in slide-in-from-bottom-5 duration-300"
+          className="fixed bottom-8 right-8 z-50 bg-[#070a09] border border-[#23c694]/40 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 backdrop-blur-lg animate-in fade-in slide-in-from-bottom-5 duration-300"
         >
-          <div className="w-8 h-8 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0">
+          <div className="w-8 h-8 rounded-full bg-[#0f5e4a]/30 text-[#23c694] flex items-center justify-center shrink-0">
             <CheckCircle size={18} />
           </div>
           <div>
             <p className="text-xs font-bold text-white">
               {isFrench ? 'Brochure téléchargée avec succès' : 'Brochure downloaded successfully'}
             </p>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-[#a8b0ad]">
               {isFrench ? 'Le fichier PDF a été sauvegardé sur votre appareil.' : 'The PDF document has been saved to your downloads.'}
             </p>
           </div>
@@ -137,7 +137,7 @@ const DownloadBrochureButton: React.FC<DownloadBrochureButtonProps> = ({
       )}
 
       {errorToast && (
-        <div className="fixed bottom-8 right-8 z-50 bg-slate-900 border border-rose-500/40 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 backdrop-blur-lg">
+        <div className="fixed bottom-8 right-8 z-50 bg-[#070a09] border border-rose-500/40 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 backdrop-blur-lg">
           <div className="w-8 h-8 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0">
             <AlertCircle size={18} />
           </div>
@@ -145,7 +145,7 @@ const DownloadBrochureButton: React.FC<DownloadBrochureButtonProps> = ({
             <p className="text-xs font-bold text-white">
               {isFrench ? 'Échec du téléchargement' : 'Download failed'}
             </p>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-[#a8b0ad]">
               {isFrench ? 'Veuillez réessayer ou contacter notre bureau de Dieppe.' : 'Please try again or contact our Dieppe office.'}
             </p>
           </div>
@@ -167,12 +167,12 @@ const DownloadBrochureButton: React.FC<DownloadBrochureButtonProps> = ({
         }}
       >
         {/* Document Header */}
-        <div style={{ borderBottom: '2px solid #0891b2', paddingBottom: '12px', marginBottom: '16px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+        <div style={{ borderBottom: '2px solid #0f5e4a', paddingBottom: '12px', marginBottom: '16px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
           <div>
             <h1 style={{ fontSize: '24px', fontWeight: '900', color: '#090d16', margin: '0 0 2px 0', letterSpacing: '-0.5px' }}>
-              OAKIVO<span style={{ color: '#0891b2' }}>.</span> SOLUTIONS INC.
+              OAKIVO<span style={{ color: '#0f5e4a' }}>.</span> SOLUTIONS INC.
             </h1>
-            <p style={{ fontSize: '11px', color: '#0891b2', fontWeight: '700', margin: '0', textTransform: 'uppercase', letterSpacing: '1px' }}>
+            <p style={{ fontSize: '11px', color: '#0f5e4a', fontWeight: '700', margin: '0', textTransform: 'uppercase', letterSpacing: '1px' }}>
               {isFrench ? 'Ingénierie DevSecOps & Sécurité Infonuagique d\'Entreprise' : 'Enterprise DevSecOps, Cloud Security & Autonomous Infrastructure'}
             </p>
             <p style={{ fontSize: '9px', color: '#64748b', margin: '2px 0 0 0' }}>
@@ -180,7 +180,7 @@ const DownloadBrochureButton: React.FC<DownloadBrochureButtonProps> = ({
             </p>
           </div>
           <div style={{ textAlign: 'right' }}>
-            <span style={{ display: 'inline-block', backgroundColor: '#e0f2fe', color: '#0369a1', fontSize: '9px', fontWeight: '700', padding: '3px 8px', borderRadius: '4px', border: '1px solid #bae6fd' }}>
+            <span style={{ display: 'inline-block', backgroundColor: '#e0f2fe', color: '#0f5e4a', fontSize: '9px', fontWeight: '700', padding: '3px 8px', borderRadius: '4px', border: '1px solid #bae6fd' }}>
               CANADIAN SOVEREIGN CLOUD
             </span>
             <p style={{ fontSize: '8px', color: '#64748b', margin: '4px 0 0 0' }}>
@@ -202,7 +202,7 @@ const DownloadBrochureButton: React.FC<DownloadBrochureButtonProps> = ({
         </div>
 
         {/* Core Pillars Grid */}
-        <h2 style={{ fontSize: '12px', fontWeight: '800', color: '#090d16', textTransform: 'uppercase', letterSpacing: '0.5px', margin: '0 0 8px 0', borderLeft: '3px solid #0891b2', paddingLeft: '8px' }}>
+        <h2 style={{ fontSize: '12px', fontWeight: '800', color: '#090d16', textTransform: 'uppercase', letterSpacing: '0.5px', margin: '0 0 8px 0', borderLeft: '3px solid #0f5e4a', paddingLeft: '8px' }}>
           {isFrench ? 'Nos 4 Piliers de Services DevSecOps' : 'Our 4 Core DevSecOps Service Pillars'}
         </h2>
 
@@ -213,14 +213,14 @@ const DownloadBrochureButton: React.FC<DownloadBrochureButtonProps> = ({
               <span style={{ fontSize: '10.5px', fontWeight: '800', color: '#0f172a' }}>
                 1. {isFrench ? 'Gestion de Posture Cloud (CSPM)' : 'Cloud Security Posture (CSPM)'}
               </span>
-              <span style={{ fontSize: '8px', color: '#0891b2', fontWeight: '700' }}>AWS • Azure • GCP</span>
+              <span style={{ fontSize: '8px', color: '#0f5e4a', fontWeight: '700' }}>AWS • Azure • GCP</span>
             </div>
             <p style={{ fontSize: '9px', color: '#475569', lineHeight: '1.4', margin: '0 0 6px 0' }}>
               {isFrench 
                 ? 'Analyse continue multi-cloud, détection instantanée de dérive d\'infrastructure et archivage cryptographique de preuves pour SOC 2, LPRPDE et ISO 27001.'
                 : 'Continuous multi-cloud vulnerability scanning, real-time IaC drift detection, and push-button cryptographic compliance archives for SOC 2, PIPEDA, and ISO 27001.'}
             </p>
-            <div style={{ fontSize: '8px', color: '#0369a1', fontWeight: '700', backgroundColor: '#f0f9ff', padding: '3px 6px', borderRadius: '3px' }}>
+            <div style={{ fontSize: '8px', color: '#0f5e4a', fontWeight: '700', backgroundColor: '#f0f9ff', padding: '3px 6px', borderRadius: '3px' }}>
               ✓ {isFrench ? 'Audit continu 24/7/365 avec zéro dérive' : 'Continuous 24/7/365 proof with zero configuration drift'}
             </div>
           </div>
@@ -231,14 +231,14 @@ const DownloadBrochureButton: React.FC<DownloadBrochureButtonProps> = ({
               <span style={{ fontSize: '10.5px', fontWeight: '800', color: '#0f172a' }}>
                 2. {isFrench ? 'Ingénierie de Pipelines CI/CD' : 'DevSecOps Pipeline Engineering'}
               </span>
-              <span style={{ fontSize: '8px', color: '#0891b2', fontWeight: '700' }}>GitHub • GitLab</span>
+              <span style={{ fontSize: '8px', color: '#0f5e4a', fontWeight: '700' }}>GitHub • GitLab</span>
             </div>
             <p style={{ fontSize: '9px', color: '#475569', lineHeight: '1.4', margin: '0 0 6px 0' }}>
               {isFrench 
                 ? 'Intégration Shift-Left : analyses SAST/DAST, génération SBOM, signature cryptographique d\'images Cosign et blocage automatique des secrets dans les Pull Requests.'
                 : 'Shift-left security automation: SAST, DAST, automated SBOM generation, Cosign cryptographic container signing, and pre-commit secret leak prevention.'}
             </p>
-            <div style={{ fontSize: '8px', color: '#0369a1', fontWeight: '700', backgroundColor: '#f0f9ff', padding: '3px 6px', borderRadius: '3px' }}>
+            <div style={{ fontSize: '8px', color: '#0f5e4a', fontWeight: '700', backgroundColor: '#f0f9ff', padding: '3px 6px', borderRadius: '3px' }}>
               ✓ {isFrench ? 'Déploiements accélérés sans vulnérabilité critique' : 'Accelerated releases with zero vulnerable commits in production'}
             </div>
           </div>
@@ -249,14 +249,14 @@ const DownloadBrochureButton: React.FC<DownloadBrochureButtonProps> = ({
               <span style={{ fontSize: '10.5px', fontWeight: '800', color: '#0f172a' }}>
                 3. {isFrench ? 'Expériences Numériques & Visibilité' : 'Digital Experiences & Brand Exposure'}
               </span>
-              <span style={{ fontSize: '8px', color: '#0891b2', fontWeight: '700' }}>UX • SEO • React</span>
+              <span style={{ fontSize: '8px', color: '#0f5e4a', fontWeight: '700' }}>UX • SEO • React</span>
             </div>
             <p style={{ fontSize: '9px', color: '#475569', lineHeight: '1.4', margin: '0 0 6px 0' }}>
               {isFrench 
                 ? 'Expériences numériques sur mesure à haute conversion, optimisation SEO locale et capture de prospects reliée directement à vos opérations.'
                 : 'Custom high-converting digital experiences, sub-second page speeds, local search visibility, and direct lead capture connected to your backend.'}
             </p>
-            <div style={{ fontSize: '8px', color: '#0369a1', fontWeight: '700', backgroundColor: '#f0f9ff', padding: '3px 6px', borderRadius: '3px' }}>
+            <div style={{ fontSize: '8px', color: '#0f5e4a', fontWeight: '700', backgroundColor: '#f0f9ff', padding: '3px 6px', borderRadius: '3px' }}>
               ✓ {isFrench ? 'Présence numérique remarquable et taux de conversion supérieur' : 'Unforgettable brand exposure with verified visitor conversion'}
             </div>
           </div>
@@ -267,27 +267,27 @@ const DownloadBrochureButton: React.FC<DownloadBrochureButtonProps> = ({
               <span style={{ fontSize: '10.5px', fontWeight: '800', color: '#0f172a' }}>
                 4. {isFrench ? 'Cybersécurité Cloud & Zéro Confiance' : 'Enterprise Cybersecurity & Sovereign Cloud'}
               </span>
-              <span style={{ fontSize: '8px', color: '#0891b2', fontWeight: '700' }}>SOC 2 • PIPEDA • 99.99%</span>
+              <span style={{ fontSize: '8px', color: '#0f5e4a', fontWeight: '700' }}>SOC 2 • PIPEDA • 99.99%</span>
             </div>
             <p style={{ fontSize: '9px', color: '#475569', lineHeight: '1.4', margin: '0 0 6px 0' }}>
               {isFrench 
                 ? 'Gouvernance continue multi-cloud, isolation des menaces, cryptage strict sur sol canadien et preuves d\'audit automatisées 24/7.'
                 : 'Continuous multi-cloud security, zero-trust IAM guardrails, sovereign Canadian data residency, and automated 24/7 audit evidence.'}
             </p>
-            <div style={{ fontSize: '8px', color: '#0369a1', fontWeight: '700', backgroundColor: '#f0f9ff', padding: '3px 6px', borderRadius: '3px' }}>
+            <div style={{ fontSize: '8px', color: '#0f5e4a', fontWeight: '700', backgroundColor: '#f0f9ff', padding: '3px 6px', borderRadius: '3px' }}>
               ✓ {isFrench ? 'Résilience opérationnelle et conformité continue prête pour l\'audit' : 'Continuous audit readiness and uninterrupted operational uptime'}
             </div>
           </div>
         </div>
 
         {/* The 3-Step Methodology */}
-        <h2 style={{ fontSize: '12px', fontWeight: '800', color: '#090d16', textTransform: 'uppercase', letterSpacing: '0.5px', margin: '0 0 8px 0', borderLeft: '3px solid #0891b2', paddingLeft: '8px' }}>
+        <h2 style={{ fontSize: '12px', fontWeight: '800', color: '#090d16', textTransform: 'uppercase', letterSpacing: '0.5px', margin: '0 0 8px 0', borderLeft: '3px solid #0f5e4a', paddingLeft: '8px' }}>
           {isFrench ? 'Le Parcours Client en 3 Étapes' : 'The 3-Step Client Engagement Journey'}
         </h2>
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '8px', marginBottom: '16px' }}>
           <div style={{ backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '6px', padding: '8px 10px' }}>
-            <div style={{ fontSize: '9px', fontWeight: '800', color: '#0891b2', textTransform: 'uppercase' }}>
+            <div style={{ fontSize: '9px', fontWeight: '800', color: '#0f5e4a', textTransform: 'uppercase' }}>
               {isFrench ? 'Étape 01 • Jours 1–5' : 'Step 01 • Days 1–5'}
             </div>
             <div style={{ fontSize: '10px', fontWeight: '700', color: '#0f172a', margin: '2px 0 4px 0' }}>
@@ -301,7 +301,7 @@ const DownloadBrochureButton: React.FC<DownloadBrochureButtonProps> = ({
           </div>
 
           <div style={{ backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '6px', padding: '8px 10px' }}>
-            <div style={{ fontSize: '9px', fontWeight: '800', color: '#0891b2', textTransform: 'uppercase' }}>
+            <div style={{ fontSize: '9px', fontWeight: '800', color: '#0f5e4a', textTransform: 'uppercase' }}>
               {isFrench ? 'Étape 02 • Semaines 2–4' : 'Step 02 • Weeks 2–4'}
             </div>
             <div style={{ fontSize: '10px', fontWeight: '700', color: '#0f172a', margin: '2px 0 4px 0' }}>
@@ -315,7 +315,7 @@ const DownloadBrochureButton: React.FC<DownloadBrochureButtonProps> = ({
           </div>
 
           <div style={{ backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '6px', padding: '8px 10px' }}>
-            <div style={{ fontSize: '9px', fontWeight: '800', color: '#0891b2', textTransform: 'uppercase' }}>
+            <div style={{ fontSize: '9px', fontWeight: '800', color: '#0f5e4a', textTransform: 'uppercase' }}>
               {isFrench ? 'Étape 03 • Continu' : 'Step 03 • Ongoing'}
             </div>
             <div style={{ fontSize: '10px', fontWeight: '700', color: '#0f172a', margin: '2px 0 4px 0' }}>
@@ -330,13 +330,13 @@ const DownloadBrochureButton: React.FC<DownloadBrochureButtonProps> = ({
         </div>
 
         {/* Selected Atlantic Case Studies */}
-        <h2 style={{ fontSize: '12px', fontWeight: '800', color: '#090d16', textTransform: 'uppercase', letterSpacing: '0.5px', margin: '0 0 8px 0', borderLeft: '3px solid #0891b2', paddingLeft: '8px' }}>
+        <h2 style={{ fontSize: '12px', fontWeight: '800', color: '#090d16', textTransform: 'uppercase', letterSpacing: '0.5px', margin: '0 0 8px 0', borderLeft: '3px solid #0f5e4a', paddingLeft: '8px' }}>
           {isFrench ? 'Résultats Éprouvés au Canada Atlantique' : 'Proven Results in Atlantic Canada'}
         </h2>
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '8px', marginBottom: '16px' }}>
           <div style={{ border: '1px solid #cbd5e1', borderRadius: '6px', padding: '8px', backgroundColor: '#ffffff' }}>
-            <div style={{ fontSize: '14px', fontWeight: '900', color: '#0891b2' }}>15 Hrs / Week</div>
+            <div style={{ fontSize: '14px', fontWeight: '900', color: '#0f5e4a' }}>15 Hrs / Week</div>
             <div style={{ fontSize: '9px', fontWeight: '700', color: '#0f172a', margin: '1px 0' }}>Maritime Seafood & Logistics</div>
             <p style={{ fontSize: '8px', color: '#64748b', margin: '0', lineHeight: '1.3' }}>
               {isFrench ? 'Élimination des erreurs de saisie et résilience totale face aux rançongiciels.' : 'Automated order intake & QuickBooks sync, eliminating admin typos and ransomware exposure.'}
@@ -344,7 +344,7 @@ const DownloadBrochureButton: React.FC<DownloadBrochureButtonProps> = ({
           </div>
 
           <div style={{ border: '1px solid #cbd5e1', borderRadius: '6px', padding: '8px', backgroundColor: '#ffffff' }}>
-            <div style={{ fontSize: '14px', fontWeight: '900', color: '#0891b2' }}>SOC 2 in 6 Wks</div>
+            <div style={{ fontSize: '14px', fontWeight: '900', color: '#0f5e4a' }}>SOC 2 in 6 Wks</div>
             <div style={{ fontSize: '9px', fontWeight: '700', color: '#0f172a', margin: '1px 0' }}>Regional MedTech Provider</div>
             <p style={{ fontSize: '8px', color: '#64748b', margin: '0', lineHeight: '1.3' }}>
               {isFrench ? 'Preuves CSPM automatisées fermant des contrats hospitaliers majeurs en avance.' : 'Continuous compliance evidence closed enterprise hospital vendor contracts months early.'}
@@ -352,7 +352,7 @@ const DownloadBrochureButton: React.FC<DownloadBrochureButtonProps> = ({
           </div>
 
           <div style={{ border: '1px solid #cbd5e1', borderRadius: '6px', padding: '8px', backgroundColor: '#ffffff' }}>
-            <div style={{ fontSize: '14px', fontWeight: '900', color: '#0891b2' }}>+25% Orders</div>
+            <div style={{ fontSize: '14px', fontWeight: '900', color: '#0f5e4a' }}>+25% Orders</div>
             <div style={{ fontSize: '9px', fontWeight: '700', color: '#0f172a', margin: '1px 0' }}>Acadian Industrial Wholesale</div>
             <p style={{ fontSize: '8px', color: '#64748b', margin: '0', lineHeight: '1.3' }}>
               {isFrench ? 'Intégration d\'inventaire fournisseur en direct sans modification de processus.' : 'Real-time multi-supplier inventory bridge reclaimed 12 staff hours every week.'}
@@ -361,7 +361,7 @@ const DownloadBrochureButton: React.FC<DownloadBrochureButtonProps> = ({
         </div>
 
         {/* Dieppe Engineering Hub & Contact Footer */}
-        <div style={{ borderTop: '2px solid #0891b2', paddingTop: '10px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#f8fafc', padding: '10px 14px', borderRadius: '6px' }}>
+        <div style={{ borderTop: '2px solid #0f5e4a', paddingTop: '10px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#f8fafc', padding: '10px 14px', borderRadius: '6px' }}>
           <div>
             <div style={{ fontSize: '10px', fontWeight: '800', color: '#0f172a' }}>
               {isFrench ? 'ÉQUIPE D\'INGÉNIERIE CANADIENNE (DIEPPE & CALGARY)' : 'CANADIAN ENGINEERING TEAM (DIEPPE & CALGARY)'}
@@ -371,7 +371,7 @@ const DownloadBrochureButton: React.FC<DownloadBrochureButtonProps> = ({
             </p>
           </div>
           <div style={{ textAlign: 'right' }}>
-            <div style={{ fontSize: '10px', fontWeight: '800', color: '#0891b2' }}>
+            <div style={{ fontSize: '10px', fontWeight: '800', color: '#0f5e4a' }}>
               hello@oakivo.com • +1 (506) 800-2440
             </div>
             <p style={{ fontSize: '8.5px', color: '#64748b', margin: '1px 0 0 0' }}>

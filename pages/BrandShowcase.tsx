@@ -183,21 +183,21 @@ export const BrandShowcase: React.FC = () => {
         canonical="/brand-identity"
       />
 
-      <div className="bg-slate-950 text-white min-h-screen pt-32 pb-24 px-4 md:px-8">
+      <div className="bg-[#000000] text-[#f7faf9] min-h-screen pt-32 pb-24 px-4 md:px-8">
         <div className="max-w-7xl mx-auto space-y-12">
 
           {/* Header */}
-          <div className="space-y-4 max-w-4xl border-b border-white/10 pb-8">
-            <Link to={NavRoute.HOME} className="inline-flex items-center gap-2 text-xs font-mono text-cyan-400 hover:underline mb-2">
+          <div className="space-y-4 max-w-4xl border-b border-[#1e2d27] pb-8">
+            <Link to={NavRoute.HOME} className="inline-flex items-center gap-2 text-xs font-mono text-[#23c694] hover:underline mb-2">
               <ArrowLeft size={14} /> {isFr ? "Retour à l'accueil" : "Back to Homepage"}
             </Link>
-            <div className="inline-block px-3.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 font-mono text-xs uppercase font-bold tracking-widest">
+            <div className="inline-block px-3.5 py-1 rounded-full bg-[#0f5e4a]/20 border border-[#23c694]/30 text-[#23c694] font-mono text-xs uppercase font-bold tracking-widest">
               {isFr ? "Audit d'Identité & Orientations de Marque" : "Brand Identity Audit & Concept Directions"}
             </div>
-            <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-white">
+            <h1 className="text-3xl md:text-5xl font-display font-light tracking-[-0.03em] text-white">
               {isFr ? "Orientations d'Identité de Marque d'Oakivo Solutions" : "Oakivo Solutions Brand Identity Directions"}
             </h1>
-            <p className="text-sm md:text-base text-gray-400 leading-relaxed max-w-3xl">
+            <p className="text-sm md:text-base text-[#a8b0ad] leading-relaxed max-w-3xl font-light">
               {isFr 
                 ? "Conçu pour les gestionnaires et dirigeants d'entreprises du Canada atlantique. Axé sur la compétence pragmatique, la fiabilité durable et l'intégration logicielle directe - éliminant strictement les clichés technologiques et le battage publicitaire."
                 : "Prepared for Atlantic Canadian small-to-mid-size business owners. Designed to project grounded competence, quiet reliability, and clean software integration - strictly eliminating tech marketing clichés, gradient hexagons, and artificial hype."}
@@ -207,37 +207,37 @@ export const BrandShowcase: React.FC = () => {
           {/* Concept Cards Grid */}
           <div className="grid grid-cols-1 gap-16">
             {concepts.map((concept) => (
-              <div key={concept.id} className="bg-white/5 border border-white/10 rounded-3xl p-6 md:p-10 space-y-8">
+              <div key={concept.id} className="nova-card rounded-3xl p-6 md:p-10 space-y-8">
                 
                 {/* Concept Header */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-6">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#1e2d27] pb-6">
                   <div>
                     <span className="text-xs font-mono font-bold uppercase tracking-widest text-amber-400 block mb-1">
                       {concept.metaphor}
                     </span>
-                    <h2 className="text-2xl md:text-3xl font-extrabold text-white">
+                    <h2 className="text-2xl md:text-3xl font-display font-medium text-white">
                       {concept.title}
                     </h2>
-                    <p className="text-xs md:text-sm text-gray-400 mt-1">
+                    <p className="text-xs md:text-sm text-[#a8b0ad] mt-1">
                       {concept.subtitle}
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono font-semibold whitespace-nowrap">
+                  <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0f5e4a]/20 border border-[#23c694]/30 text-[#23c694] text-xs font-mono font-semibold whitespace-nowrap">
                     <ShieldCheck size={16} />
                     <span>{concept.qaAudit}</span>
                   </div>
                 </div>
 
                 {/* Concept Explanation */}
-                <div className="bg-black/30 p-5 rounded-2xl border border-white/5 text-xs md:text-sm text-gray-300 leading-relaxed space-y-2">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-gray-500 block font-bold">
+                <div className="bg-[#040706] p-5 rounded-2xl border border-[#1e2d27] text-xs md:text-sm text-[#dce3e0] leading-relaxed space-y-2">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#7c8581] block font-bold">
                     {isFr ? "Justification Stratégique & Alignement" : "Strategic Rationale & Brief Alignment"}
                   </span>
                   <p>{concept.description}</p>
                   <div className="flex flex-wrap gap-2 pt-2">
                     {concept.colorsUsed.map((c, idx) => (
-                      <span key={idx} className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-gray-400">
+                      <span key={idx} className="px-2.5 py-1 rounded-md bg-[#070a09] border border-[#1e2d27] text-[11px] font-mono text-[#a8b0ad]">
                         {c}
                       </span>
                     ))}
@@ -249,17 +249,17 @@ export const BrandShowcase: React.FC = () => {
                   
                   {/* Test 1: Near Black */}
                   <div className="space-y-3">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-gray-400 block font-bold">
-                      {isFr ? "1. Grand Symbole (#070A0F)" : "1. Large Mark (#070A0F)"}
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#a8b0ad] block font-bold">
+                      {isFr ? "1. Grand Symbole (#040706)" : "1. Large Mark (#040706)"}
                     </span>
-                    <div className="bg-slate-950 border border-white/10 rounded-2xl p-8 flex flex-col items-center justify-center h-48 relative group">
+                    <div className="bg-[#040706] border border-[#1e2d27] rounded-2xl p-8 flex flex-col items-center justify-center h-48 relative group">
                       <div className="w-16 h-16">
                         {concept.svgMark()}
                       </div>
                       <span className="mt-4 text-xs font-bold tracking-widest text-white uppercase font-sans">
                         OAKIVO
                       </span>
-                      <span className="text-[8px] font-mono text-gray-400 tracking-[0.2em]">
+                      <span className="text-[8px] font-mono text-[#a8b0ad] tracking-[0.2em]">
                         SOLUTIONS
                       </span>
                     </div>
@@ -267,7 +267,7 @@ export const BrandShowcase: React.FC = () => {
 
                   {/* Test 2: White Background */}
                   <div className="space-y-3">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-gray-400 block font-bold">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#a8b0ad] block font-bold">
                       {isFr ? "2. Grand Symbole (#FFFFFF)" : "2. Large Mark (#FFFFFF)"}
                     </span>
                     <div className="bg-white border border-gray-200 rounded-2xl p-8 flex flex-col items-center justify-center h-48">
@@ -285,20 +285,20 @@ export const BrandShowcase: React.FC = () => {
 
                   {/* Test 3: Favicon 24px */}
                   <div className="space-y-3">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-gray-400 block font-bold">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#a8b0ad] block font-bold">
                       {isFr ? "3. Simulation Favicon 24px" : "3. Simulated 24px Favicon"}
                     </span>
-                    <div className="bg-[#0F172A] border border-white/10 rounded-2xl p-6 flex flex-col items-center justify-center h-48 space-y-4">
+                    <div className="bg-[#070a09] border border-[#1e2d27] rounded-2xl p-6 flex flex-col items-center justify-center h-48 space-y-4">
                       <div className="flex items-center gap-3">
                         {/* Browser Tab Preview */}
-                        <div className="bg-[#1E293B] px-3 py-1.5 rounded-t-lg border border-white/10 flex items-center gap-2">
+                        <div className="bg-[#0e1512] px-3 py-1.5 rounded-t-lg border border-[#1e2d27] flex items-center gap-2">
                           <div className="w-6 h-6 p-0.5 bg-black/40 rounded">
                             {concept.svgMark()}
                           </div>
-                          <span className="text-[10px] text-gray-300 font-medium">Oakivo Solutions</span>
+                          <span className="text-[10px] text-[#dce3e0] font-medium">Oakivo Solutions</span>
                         </div>
                       </div>
-                      <span className="text-[10px] text-cyan-400 font-mono text-center">
+                      <span className="text-[10px] text-[#23c694] font-mono text-center">
                         {isFr ? "✓ Lisible nettement à 24×24px" : "✓ Survives 24×24px micro reduction cleanly"}
                       </span>
                     </div>
@@ -306,14 +306,14 @@ export const BrandShowcase: React.FC = () => {
 
                   {/* Test 4: Flat Single Color */}
                   <div className="space-y-3">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-gray-400 block font-bold">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#a8b0ad] block font-bold">
                       {isFr ? "4. Teinte Unique (Monochrome)" : "4. Flat 1-Color (Monochrome)"}
                     </span>
-                    <div className="bg-gray-900 border border-white/10 rounded-2xl p-8 flex flex-col items-center justify-center h-48">
+                    <div className="bg-[#070a09] border border-[#1e2d27] rounded-2xl p-8 flex flex-col items-center justify-center h-48">
                       <div className="w-16 h-16">
                         {concept.svgMark('mono-dark')}
                       </div>
-                      <span className="mt-3 text-[10px] font-mono text-gray-400">
+                      <span className="mt-3 text-[10px] font-mono text-[#a8b0ad]">
                         {isFr ? "100% Monochrome Solide" : "100% Solid Single Color"}
                       </span>
                     </div>
@@ -326,25 +326,25 @@ export const BrandShowcase: React.FC = () => {
           </div>
 
           {/* QA Verification Banner */}
-          <div className="bg-gradient-to-r from-emerald-950/40 via-emerald-900/20 to-emerald-950/40 border border-cyan-500/30 rounded-3xl p-8 space-y-4">
-            <div className="flex items-center gap-3 text-cyan-400">
+          <div className="bg-gradient-to-r from-[#0f5e4a]/25 via-[#070a09] to-[#0f5e4a]/25 border border-[#23c694]/35 rounded-3xl p-8 space-y-4">
+            <div className="flex items-center gap-3 text-[#23c694]">
               <CheckCircle2 size={24} />
               <h3 className="text-xl font-bold">
                 {isFr ? "Audit & Approbation de Conformité Graphique" : "QA Reviewer Audit & Final Sign-Off"}
               </h3>
             </div>
-            <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs md:text-sm text-gray-300 font-mono">
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs md:text-sm text-[#dce3e0] font-mono">
               <li className="flex items-center gap-2">
-                <span className="text-cyan-400 font-bold">✓</span> {isFr ? "Aucun hexagone en dégradé ni forme 3D générique." : "No gradient hexagons or generic 3D shapes used."}
+                <span className="text-[#23c694] font-bold">✓</span> {isFr ? "Aucun hexagone en dégradé ni forme 3D générique." : "No gradient hexagons or generic 3D shapes used."}
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-cyan-400 font-bold">✓</span> {isFr ? "Zéro ligne de circuit imprimé, points nodaux ou courbes abstraites." : "Zero circuit-board lines, node dots, or complex swooshes."}
+                <span className="text-[#23c694] font-bold">✓</span> {isFr ? "Zéro ligne de circuit imprimé, points nodaux ou courbes abstraites." : "Zero circuit-board lines, node dots, or complex swooshes."}
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-cyan-400 font-bold">✓</span> {isFr ? "Aucune fusée clichée, flèches montantes ou coches artificielles." : "No generic rocket ships, upward arrows, or hidden checkmarks."}
+                <span className="text-[#23c694] font-bold">✓</span> {isFr ? "Aucune fusée clichée, flèches montantes ou coches artificielles." : "No generic rocket ships, upward arrows, or hidden checkmarks."}
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-cyan-400 font-bold">✓</span> {isFr ? "Tonalités authentiques : ambre atlantique, ardoise de baie et cuivre côtier." : "Replaced overused blue-cyan gradients with grounded Atlantic copper/amber & bay slate tones."}
+                <span className="text-[#23c694] font-bold">✓</span> {isFr ? "Tonalités authentiques : ambre atlantique, ardoise de baie et cuivre côtier." : "Replaced overused blue-cyan gradients with grounded Atlantic copper/amber & bay slate tones."}
               </li>
             </ul>
           </div>

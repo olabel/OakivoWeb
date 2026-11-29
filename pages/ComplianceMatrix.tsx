@@ -163,32 +163,32 @@ const ComplianceMatrix: React.FC = () => {
       />
       
       {/* Header */}
-      <section className="pt-32 pb-16 bg-[#070A0F] border-b border-slate-900 relative overflow-hidden">
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-cyan-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+      <section className="pt-32 pb-16 bg-[#000000] border-b border-[#1e2d27]/70 relative overflow-hidden">
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#0f5e4a]/20 blur-[120px] rounded-full pointer-events-none"></div>
         <div className="container mx-auto px-6 max-w-5xl relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 font-mono text-xs uppercase tracking-wider mb-6 border border-cyan-500/20">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0f5e4a]/20 text-[#23c694] font-mono text-xs uppercase tracking-wider mb-6 border border-[#23c694]/30">
             <Shield size={14} /> 
             {isFr ? "Architecture Réglementaire & Sécurité Canadienne" : "Canadian Regulatory & Security Architecture"}
           </div>
-          <h1 className="text-4xl md:text-6xl font-display font-bold text-slate-100 tracking-tight mb-6">
+          <h1 className="text-4xl md:text-6xl font-display font-light text-white tracking-[-0.03em] mb-6">
             {isFr ? "Matrice de Conformité & Préparation d'Audit" : "Canadian Compliance & Audit Matrix"}
           </h1>
-          <p className="text-lg md:text-xl text-slate-400 font-light max-w-3xl leading-relaxed mb-8">
+          <p className="text-lg md:text-xl text-[#a8b0ad] font-light max-w-3xl leading-relaxed mb-8">
             {isFr 
               ? "Démystifier le paysage réglementaire canadien (Loi C-26, LPRPDE, Loi 25) et les cadres internationaux (SOC 2, ISO 27001). Découvrez comment Oakivo automatise la conformité directement dans vos pipelines de déploiement."
               : "Demystifying Canadian data sovereignty (Bill C-26, PIPEDA, Law 25) and international compliance frameworks (SOC 2, ISO 27001). See how Oakivo engineers automated compliance directly into your deployment pipelines."}
           </p>
 
           {/* Interactive Compliance Readiness Grader Spotlight */}
-          <div className="mb-8 p-6 rounded-2xl bg-gradient-to-r from-cyan-950/40 via-slate-900/60 to-emerald-950/40 border border-cyan-500/30 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="mb-8 p-6 rounded-2xl bg-gradient-to-r from-[#0f5e4a]/30 via-[#070a09] to-[#0f5e4a]/20 border border-[#23c694]/35 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="space-y-1.5 max-w-2xl">
-              <div className="flex items-center gap-2 text-xs font-mono text-cyan-400">
+              <div className="flex items-center gap-2 text-xs font-mono text-[#23c694]">
                 <span>{isFr ? 'ÉVALUATION INTERACTIVE DE CONFORMITÉ' : 'INTERACTIVE COMPLIANCE AUDIT BENCHMARK'}</span>
               </div>
-              <h2 className="text-xl font-display font-bold text-white">
+              <h2 className="text-xl font-display font-medium text-white">
                 {isFr ? "Évaluez Votre Niveau de Préparation Réglementaire en 3 Minutes" : "Benchmark Your Regulatory Compliance Readiness in 3 Minutes"}
               </h2>
-              <p className="text-sm text-slate-300 font-light">
+              <p className="text-sm text-[#dce3e0] font-light">
                 {isFr 
                   ? "Testez votre infrastructure face aux exigences de la Loi C-26, des directives B-13 du BSIF, de SOC 2 et de la Loi 25. Obtenez un score chiffré et un plan de remédiation personnalisé."
                   : "Diagnose your infrastructure against Bill C-26, OSFI B-13, SOC 2, and Law 25 mandates. Get an instant readiness score (0-100%) and personalized remediation dossier."}
@@ -196,7 +196,7 @@ const ComplianceMatrix: React.FC = () => {
             </div>
             <Link
               to="/compliance-grader"
-              className="px-5 py-3 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold font-mono text-xs tracking-wider transition-colors flex items-center gap-2 shrink-0 shadow-lg shadow-cyan-500/10"
+              className="kpmg-primary-btn px-5 py-3 rounded-lg font-bold font-mono text-xs tracking-wider transition-colors flex items-center gap-2 shrink-0"
             >
               <span>{isFr ? "LANCER L'ÉVALUATION GRATUITE" : "LAUNCH COMPLIANCE GRADER"}</span>
               <ArrowRight size={14} />
@@ -205,24 +205,24 @@ const ComplianceMatrix: React.FC = () => {
 
           {/* Quick Landing Page Links */}
           <div className="flex flex-wrap gap-3 pt-2">
-            <span className="text-xs font-mono text-slate-500 self-center">
+            <span className="text-xs font-mono text-[#7c8581] self-center">
               {isFr ? "Guides Spécialisés :" : "Deep-Dive Landing Pages:"}
             </span>
             <Link 
               to="/compliance/bill-c26"
-              className="px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-mono font-medium hover:bg-cyan-500/20 transition-colors flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-lg bg-[#0f5e4a]/20 border border-[#23c694]/30 text-[#85e1bf] text-xs font-mono font-medium hover:bg-[#0f5e4a]/35 transition-colors flex items-center gap-1.5"
             >
               {isFr ? 'Feuille de route Loi C-26' : 'Bill C-26 (CCSPA) Roadmap'} <ArrowRight size={12} />
             </Link>
             <Link 
               to="/compliance/pipeda"
-              className="px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-mono font-medium hover:bg-cyan-500/20 transition-colors flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-lg bg-[#0f5e4a]/20 border border-[#23c694]/30 text-[#85e1bf] text-xs font-mono font-medium hover:bg-[#0f5e4a]/35 transition-colors flex items-center gap-1.5"
             >
               {isFr ? 'Cloud LPRPDE & Loi 25' : 'PIPEDA & Law 25 Cloud'} <ArrowRight size={12} />
             </Link>
             <Link 
               to="/compliance/soc2"
-              className="px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-mono font-medium hover:bg-cyan-500/20 transition-colors flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-lg bg-[#0f5e4a]/20 border border-[#23c694]/30 text-[#85e1bf] text-xs font-mono font-medium hover:bg-[#0f5e4a]/35 transition-colors flex items-center gap-1.5"
             >
               {isFr ? 'Automatisation SOC 2 Type II' : 'SOC 2 Type II Automation'} <ArrowRight size={12} />
             </Link>
@@ -231,16 +231,16 @@ const ComplianceMatrix: React.FC = () => {
       </section>
 
       {/* Search and Filter */}
-      <section className="py-6 bg-[#070A0F]/90 backdrop-blur-md border-b border-slate-900 sticky top-20 z-30">
+      <section className="py-6 bg-[#040706]/90 backdrop-blur-md border-b border-[#1e2d27] sticky top-20 z-30">
         <div className="container mx-auto px-6 max-w-5xl flex flex-col md:flex-row gap-4 items-center justify-between">
           <div className="relative w-full md:w-96">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-[#7c8581]" size={18} />
             <input 
               type="text" 
               placeholder={isFr ? "Rechercher (ex. Loi C-26, LPRPDE, SOC 2)..." : "Search frameworks (e.g., Bill C-26, PIPEDA, SOC 2)..."}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-slate-900/90 border border-slate-800 rounded-xl py-2.5 pl-12 pr-4 text-slate-200 text-sm focus:outline-none focus:border-cyan-500 transition-colors placeholder:text-slate-500 font-light"
+              className="w-full bg-[#070a09] border border-[#1e2d27] rounded-xl py-2.5 pl-12 pr-4 text-white text-sm focus:outline-none focus:border-[#23c694] transition-colors placeholder:text-[#7c8581] font-light"
             />
           </div>
           
@@ -258,10 +258,10 @@ const ComplianceMatrix: React.FC = () => {
                 <button
                   key={category}
                   onClick={() => setActiveCategory(category)}
-                  className={`px-3 py-1.5 text-xs font-mono font-medium rounded-lg transition-colors ${
+                  className={`px-3 py-1.5 text-xs font-mono font-medium rounded-lg transition-colors cursor-pointer ${
                     activeCategory === category 
-                      ? 'bg-cyan-400 text-slate-950 font-bold' 
-                      : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-slate-200'
+                      ? 'bg-[#23c694] text-[#040706] font-bold' 
+                      : 'bg-[#070a09] border border-[#1e2d27] text-[#a8b0ad] hover:text-white'
                   }`}
                 >
                   {label}
@@ -273,15 +273,15 @@ const ComplianceMatrix: React.FC = () => {
       </section>
 
       {/* Matrix Grid */}
-      <section className="py-16 bg-[#070A0F] min-h-[70vh]">
+      <section className="py-16 bg-[#000000] min-h-[70vh]">
         <div className="container mx-auto px-6 max-w-5xl">
           {filteredData.length === 0 ? (
-            <div className="text-center py-20 border border-dashed border-slate-800 rounded-2xl bg-slate-950/40">
-              <AlertTriangle className="mx-auto text-slate-500 mb-4" size={40} />
-              <h3 className="text-lg font-bold text-slate-300 mb-2">
+            <div className="text-center py-20 border border-dashed border-[#1e2d27] rounded-2xl bg-[#070a09]">
+              <AlertTriangle className="mx-auto text-[#7c8581] mb-4" size={40} />
+              <h3 className="text-lg font-bold text-[#dce3e0] mb-2">
                 {isFr ? "Aucun terme trouvé" : "No frameworks found"}
               </h3>
-              <p className="text-slate-500 text-sm">
+              <p className="text-[#7c8581] text-sm">
                 {isFr ? "Ajustez vos filtres ou termes de recherche." : "Try adjusting your search query or category filter."}
               </p>
             </div>
@@ -296,12 +296,12 @@ const ComplianceMatrix: React.FC = () => {
                 return (
                   <div 
                     key={item.id} 
-                    className="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-6 md:p-8 hover:border-slate-700 transition-colors"
+                    className="nova-card rounded-2xl p-6 md:p-8 hover:border-[#23c694]/40 transition-colors"
                   >
                     <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6">
                       <div>
-                        <h2 className="text-2xl font-bold text-slate-100 mb-2">{title}</h2>
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-950 border border-slate-800 text-[10px] font-mono text-cyan-400 uppercase tracking-wider">
+                        <h2 className="text-2xl font-display font-medium text-white mb-2">{title}</h2>
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#040706] border border-[#1e2d27] text-[10px] font-mono text-[#23c694] uppercase tracking-wider">
                           {item.category === 'Compliance Frameworks' && <FileCheck size={12} />}
                           {item.category === 'Data Privacy' && <Shield size={12} />}
                           {item.category === 'Cloud Security' && <Lock size={12} />}
@@ -313,7 +313,7 @@ const ComplianceMatrix: React.FC = () => {
                       {item.dedicatedUrl && (
                         <Link 
                           to={item.dedicatedUrl}
-                          className="self-start md:self-auto px-4 py-2 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-mono font-semibold hover:bg-cyan-500/20 transition-colors flex items-center gap-2 whitespace-nowrap"
+                          className="self-start md:self-auto px-4 py-2 rounded-xl bg-[#0f5e4a]/20 border border-[#23c694]/30 text-[#23c694] text-xs font-mono font-semibold hover:bg-[#0f5e4a]/35 transition-colors flex items-center gap-2 whitespace-nowrap"
                         >
                           {isFr ? "Guide Détaillé" : "Deep-Dive Guide"}
                           <ArrowRight size={14} />
@@ -324,35 +324,35 @@ const ComplianceMatrix: React.FC = () => {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="space-y-4">
                         <div>
-                          <h4 className="text-xs font-mono text-slate-500 uppercase tracking-widest mb-1.5 border-b border-slate-800/60 pb-1">
+                          <h4 className="text-xs font-mono text-[#7c8581] uppercase tracking-widest mb-1.5 border-b border-[#1e2d27]/60 pb-1">
                             {isFr ? "Définition Légale & Portée" : "Definition & Scope"}
                           </h4>
-                          <p className="text-slate-300 text-sm leading-relaxed font-light">{definition}</p>
+                          <p className="text-[#dce3e0] text-sm leading-relaxed font-light">{definition}</p>
                         </div>
                         <div>
-                          <h4 className="text-xs font-mono text-slate-500 uppercase tracking-widest mb-1.5 border-b border-slate-800/60 pb-1">
+                          <h4 className="text-xs font-mono text-[#7c8581] uppercase tracking-widest mb-1.5 border-b border-[#1e2d27]/60 pb-1">
                             {isFr ? "Impact Corporatif & Sanctions" : "Business Impact & Penalties"}
                           </h4>
-                          <p className="text-slate-400 text-sm leading-relaxed font-light">{importance}</p>
+                          <p className="text-[#a8b0ad] text-sm leading-relaxed font-light">{importance}</p>
                         </div>
                       </div>
                       
-                      <div className="bg-slate-950/80 p-6 rounded-xl border border-slate-800/60 flex flex-col justify-between">
+                      <div className="bg-[#040706] p-6 rounded-xl border border-[#1e2d27] flex flex-col justify-between">
                         <div>
                           <div className="flex items-center gap-2 mb-3">
-                            <CheckCircle2 size={16} className="text-cyan-400 shrink-0" />
+                            <CheckCircle2 size={16} className="text-[#23c694] shrink-0" />
                             <h4 className="text-sm font-bold text-white font-mono uppercase tracking-wide">
                               {isFr ? "L'Approche DevSecOps Oakivo" : "The Oakivo Approach"}
                             </h4>
                           </div>
-                          <p className="text-slate-300 text-sm leading-relaxed font-light">
+                          <p className="text-[#dce3e0] text-sm leading-relaxed font-light">
                             {approach}
                           </p>
                         </div>
 
-                        <div className="mt-4 pt-4 border-t border-slate-800/60 flex items-center justify-between text-xs font-mono text-slate-400">
+                        <div className="mt-4 pt-4 border-t border-[#1e2d27]/60 flex items-center justify-between text-xs font-mono text-[#a8b0ad]">
                           <span>{isFr ? 'Statut : Prêt pour audit' : 'Status: Audit-Ready'}</span>
-                          <Link to="/booking" className="text-cyan-400 hover:underline">
+                          <Link to="/booking" className="text-[#23c694] hover:underline">
                             {isFr ? "Consulter un Architecte →" : "Consult Architect →"}
                           </Link>
                         </div>

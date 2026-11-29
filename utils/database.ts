@@ -100,6 +100,62 @@ export interface IncidentRemediation {
   sourceIpOrActor?: string;
 }
 
+export type EmailAuditLogType =
+  | 'admin_audit_alert'
+  | 'client_thank_you'
+  | 'test_dispatch'
+  | 'lead_notification'
+  | 'contact_inquiry'
+  | 'applicant_notification'
+  | 'client_subscriber'
+  | 'client_contact'
+  | 'client_applicant'
+  | 'client_lead'
+  | 'client_risk_assessment';
+
+export interface EmailAuditLogRecord {
+  id: string;
+  timestamp: string;
+  type: EmailAuditLogType;
+  recipient: string;
+  sender: string;
+  subject: string;
+  provider: 'resend' | 'sendgrid' | 'brevo' | 'smtp' | 'preview_audit_log';
+  status: 'delivered' | 'sandbox_mode' | 'failed';
+  resendMessageId?: string;
+  error?: string;
+  metadata?: Record<string, any>;
+  syncedAt?: string;
+}
+
+const ALLOWED_EMAIL_TYPES = new Set<string>([
+  'admin_audit_alert',
+  'client_thank_you',
+  'test_dispatch',
+  'lead_notification',
+  'contact_inquiry',
+  'applicant_notification',
+  'client_subscriber',
+  'client_contact',
+  'client_applicant',
+  'client_lead',
+  'client_risk_assessment',
+]);
+
+const ALLOWED_EMAIL_PROVIDERS = new Set<string>([
+  'resend',
+  'sendgrid',
+  'brevo',
+  'smtp',
+  'preview_audit_log',
+]);
+
+const ALLOWED_EMAIL_STATUSES = new Set<string>([
+  'delivered',
+  'sandbox_mode',
+  'failed',
+]);
+
 class OakivoDatabase {
   private getCollection() {
     return collection(firestoreDb, 'entries');
@@ -387,6 +443,100 @@ class OakivoDatabase {
       }
     } catch (e) {
       console.warn("Seeding initial security data encountered notice:", e);
+    }
+  }
+
+  // --- Email Audit Logs Firestore Persistence ---
+
+  private sanitizeEmailAuditLog(entry: EmailAuditLogRecord): EmailAuditLogRecord | null {
+    const safeId = String(entry.id || '').replace(/[^a-zA-Z0-9_.-]/g, '_').slice(0, 128);
+    if (!safeId) return null;
+
+    const safeType = (ALLOWED_EMAIL_TYPES.has(entry.type) ? entry.type : 'lead_notification') as EmailAuditLogType;
+    const safeProvider = (ALLOWED_EMAIL_PROVIDERS.has(entry.provider) ? entry.provider : 'preview_audit_log') as EmailAuditLogRecord['provider'];
+    const safeStatus = (ALLOWED_EMAIL_STATUSES.has(entry.status) ? entry.status : 'delivered') as EmailAuditLogRecord['status'];
+
+    const cleaned: EmailAuditLogRecord = {
+      id: safeId,
+      timestamp: String(entry.timestamp || new Date().toISOString()).slice(0, 64),
+      type: safeType,
+      recipient: (String(entry.recipient || 'olabel@gmail.com').trim() || 'olabel@gmail.com').slice(0, 320),
+      sender: (String(entry.sender || 'preview_system').trim() || 'preview_system').slice(0, 320),
+      subject: (String(entry.subject || 'Oakivo Notification').trim() || 'Oakivo Notification').slice(0, 512),
+      provider: safeProvider,
+      status: safeStatus,
+      syncedAt: new Date().toISOString().slice(0, 64),
+    };
+
+    if (entry.resendMessageId) {
+      cleaned.resendMessageId = String(entry.resendMessageId).slice(0, 256);
+    }
+    if (entry.error) {
+      cleaned.error = String(entry.error).slice(0, 2000);
+    }
+    if (entry.metadata && typeof entry.metadata === 'object' && !Array.isArray(entry.metadata)) {
+      const sanitizedMeta: Record<string, string | number | boolean | null> = {};
+      const entries = Object.entries(entry.metadata).slice(0, 32);
+      for (const [k, v] of entries) {
+        if (v === undefined) continue;
+        const safeKey = String(k).slice(0, 64);
+        if (typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean' || v === null) {
+          sanitizedMeta[safeKey] = typeof v === 'string' ? v.slice(0, 512) : v;
+        } else {
+          try {
+            sanitizedMeta[safeKey] = JSON.stringify(v).slice(0, 512);
+          } catch {
+            sanitizedMeta[safeKey] = String(v).slice(0, 512);
+          }
+        }
+      }
+      if (Object.keys(sanitizedMeta).length > 0) {
+        cleaned.metadata = sanitizedMeta;
+      }
+    }
+
+    return cleaned;
+  }
+
+  public async getFirestoreEmailAuditLogs(): Promise<EmailAuditLogRecord[]> {
+    if (!auth.currentUser) return [];
+    try {
+      const q = query(collection(firestoreDb, 'email_audit_logs'), orderBy('timestamp', 'desc'), limit(200));
+      const snapshot = await getDocs(q);
+      return snapshot.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<EmailAuditLogRecord, 'id'>) }));
+    } catch (error) {
+      handleFirestoreError(error, OperationType.LIST, 'email_audit_logs');
+    }
+  }
+
+  public async syncEmailAuditLogsToFirestore(logs: EmailAuditLogRecord[], existingIds?: Set<string>): Promise<number> {
+    if (!auth.currentUser || !Array.isArray(logs) || logs.length === 0) return 0;
+    let syncedCount = 0;
+    for (const rawEntry of logs.slice(0, 100)) {
+      const sanitized = this.sanitizeEmailAuditLog(rawEntry);
+      if (!sanitized) continue;
+      if (existingIds && existingIds.has(sanitized.id)) continue;
+      try {
+        const docRef = doc(firestoreDb, 'email_audit_logs', sanitized.id);
+        await setDoc(docRef, sanitized);
+        syncedCount += 1;
+      } catch (error) {
+        handleFirestoreError(error, OperationType.WRITE, `email_audit_logs/${sanitized.id}`);
+      }
+    }
+    return syncedCount;
+  }
+
+  public async clearFirestoreEmailAuditLogs(): Promise<void> {
+    if (!auth.currentUser) return;
+    try {
+      const q = query(collection(firestoreDb, 'email_audit_logs'), limit(200));
+      const snapshot = await getDocs(q);
+      await Promise.all(
+        snapshot.docs.map((d) => deleteDoc(doc(firestoreDb, 'email_audit_logs', d.id)))
+      );
+    } catch (error) {
+      handleFirestoreError(error, OperationType.DELETE, 'email_audit_logs');
     }
   }
 }

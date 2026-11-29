@@ -54,12 +54,12 @@ export const FourteenDaySprint: React.FC = () => {
   };
 
   return (
-    <section id="sprint" className="py-24 bg-[#030610] border-t border-white/[0.08] relative overflow-hidden">
+    <section id="sprint" className="py-24 bg-[#000000] border-t border-[#1e2d27] relative overflow-hidden">
       <div className="container mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 text-xs font-mono font-medium tracking-widest text-emerald-400 uppercase mb-4">
+          <div className="inline-flex items-center gap-2 nova-eyebrow text-[#23c694] mb-4">
             <Clock size={14} />
             <span>{isFr ? 'MÉTHODOLOGIE RAPIDE & PRÉVISIBLE' : 'THE 14-DAY RAPID DEPLOYMENT SPRINT'}</span>
           </div>
@@ -69,7 +69,7 @@ export const FourteenDaySprint: React.FC = () => {
               : 'No 6-Month Consulting Overhauls. Production Live in 14 Days Flat.'
             }
           </h2>
-          <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
+          <p className="text-[#a8b0ad] text-sm sm:text-base leading-relaxed">
             {isFr
               ? 'Les PME n’ont pas le temps pour des réunions sans fin. Nous travaillons sur un périmètre fixe, à tarif fixe, avec un retour sur investissement garanti dès le premier mois.'
               : 'Small businesses don’t have time for endless agency discovery calls. We deploy working, high-converting AI micro-systems on a fixed sprint schedule with zero operational disruption.'
@@ -84,23 +84,23 @@ export const FourteenDaySprint: React.FC = () => {
             return (
               <div 
                 key={idx}
-                className="relative p-7 rounded-2xl bg-[#090E1F]/90 border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 flex flex-col justify-between"
+                className="nova-card relative p-7 hover:border-[#23c694]/40 transition-all duration-300 flex flex-col justify-between"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono font-bold text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-md border border-cyan-500/20">
+                    <span className="text-xs font-mono font-bold text-[#23c694] bg-[#0f5e4a]/25 px-3 py-1 rounded-md border border-[#23c694]/25">
                       {step.day}
                     </span>
-                    <Icon size={18} className="text-slate-400" />
+                    <Icon size={18} className="text-[#a8b0ad]" />
                   </div>
                   <h3 className="text-lg font-display font-bold text-white tracking-tight">
                     {step.title}
                   </h3>
-                  <p className="text-xs text-slate-400 font-light leading-relaxed">
+                  <p className="text-xs text-[#a8b0ad] font-light leading-relaxed">
                     {step.description}
                   </p>
                 </div>
-                <div className="pt-6 mt-6 border-t border-white/[0.06] text-[11px] font-mono text-slate-400">
+                <div className="pt-6 mt-6 border-t border-[#1e2d27] text-[11px] font-mono text-[#7c8581]">
                   {isFr ? `Étape ${idx + 1} validée par écrit` : `Milestone ${idx + 1} locked`}
                 </div>
               </div>
@@ -109,9 +109,9 @@ export const FourteenDaySprint: React.FC = () => {
         </div>
 
         {/* Risk Reversal Guarantee Card */}
-        <div className="p-8 sm:p-10 rounded-2xl bg-gradient-to-r from-emerald-950/30 via-slate-900 to-cyan-950/30 border border-emerald-500/30 flex flex-col md:flex-row items-center justify-between gap-8 shadow-2xl">
+        <div className="p-8 sm:p-10 rounded-2xl bg-gradient-to-r from-[#0f5e4a]/30 via-[#070a09] to-[#0f5e4a]/20 border border-[#23c694]/35 flex flex-col md:flex-row items-center justify-between gap-8 shadow-2xl">
           <div className="space-y-2 max-w-2xl text-left">
-            <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest">
+            <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#23c694] uppercase tracking-widest">
               <ShieldCheck size={16} />
               <span>{isFr ? 'LA GARANTIE OAKIVO 30 JOURS' : 'THE OAKIVO 30-DAY ZERO-RISK GUARANTEE'}</span>
             </div>
@@ -121,7 +121,7 @@ export const FourteenDaySprint: React.FC = () => {
                 : 'If you don’t reclaim at least 10 hours a week or close new business, we work for free.'
               }
             </h3>
-            <p className="text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#dce3e0] font-light leading-relaxed">
               {isFr
                 ? 'Nous prenons l’intégralité du risque à notre charge. Aucun engagement à long terme ni rétention captive.'
                 : 'We carry 100% of the implementation risk. No endless retainer lock-ins or vague advisory hours.'
@@ -132,7 +132,7 @@ export const FourteenDaySprint: React.FC = () => {
           <button
             type="button"
             onClick={handleOpenDrawer}
-            className="shrink-0 w-full md:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-white hover:bg-slate-200 text-slate-950 font-bold font-mono text-xs uppercase tracking-wider transition-all shadow-xl hover:shadow-cyan-400/20 cursor-pointer"
+            className="kpmg-primary-btn shrink-0 w-full md:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 text-xs uppercase tracking-wider cursor-pointer"
           >
             <span>{isFr ? 'Réserver Mon Audit de 45 Min' : 'Book Your 45-Min Audit Session'}</span>
             <ArrowRight size={14} />

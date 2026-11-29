@@ -81,16 +81,16 @@ export const ExecutiveCaseStudies: React.FC = () => {
     <section 
       id="case-studies" 
       aria-label={isFr ? "Études de Cas & Résultats" : "Case Studies & Measurable Outcomes"}
-      className="py-20 md:py-28 px-6 sm:px-8 lg:px-12 bg-[#030712] border-t border-white/[0.06]"
+      className="py-20 md:py-28 px-6 sm:px-8 lg:px-12 bg-[#000000] border-t border-[#1e2d27]"
     >
       <div className="container mx-auto max-w-6xl space-y-12">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-2 border-b border-white/[0.06]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-2 border-b border-[#1e2d27]">
           <div className="max-w-2xl space-y-3">
-            <div className="inline-flex items-center gap-2 text-xs font-mono font-medium tracking-widest text-cyan-400 uppercase select-none">
+            <div className="inline-flex items-center gap-2 text-xs font-mono font-medium tracking-widest text-[#23c694] uppercase select-none">
               <span>02</span>
-              <span className="text-slate-600" aria-hidden="true">·</span>
+              <span className="text-[#7c8581]" aria-hidden="true">·</span>
               <span>{isFr ? 'RÉSULTATS MESURABLES' : 'MEASURABLE OUTCOMES'}</span>
             </div>
 
@@ -100,7 +100,7 @@ export const ExecutiveCaseStudies: React.FC = () => {
                 : 'Proven Impact. Quantified Return on Investment.'}
             </h2>
 
-            <p className="text-slate-400 text-sm font-light leading-relaxed">
+            <p className="text-[#a8b0ad] text-sm font-light leading-relaxed">
               {isFr
                 ? 'Trois initiatives récentes menées pour des entreprises canadiennes en forte croissance.'
                 : 'Inspect how ambitious Canadian mid-market organizations eliminate manual friction, reduce cloud spend, and satisfy enterprise audits.'}
@@ -109,7 +109,7 @@ export const ExecutiveCaseStudies: React.FC = () => {
 
           <Link
             to="/case-studies"
-            className="inline-flex items-center gap-1.5 text-xs font-mono text-cyan-400 hover:text-cyan-300 transition-colors uppercase tracking-wider shrink-0"
+            className="inline-flex items-center gap-1.5 text-xs font-mono text-[#23c694] hover:text-[#85e1bf] transition-colors uppercase tracking-wider shrink-0"
           >
             <span>{isFr ? 'Voir Toutes les Études' : 'View All Case Studies'}</span>
             <ArrowRight size={13} />
@@ -128,17 +128,17 @@ export const ExecutiveCaseStudies: React.FC = () => {
                 onClick={() => setSelectedIdx(idx)}
                 className={`p-4 rounded-2xl text-left transition-all duration-200 cursor-pointer border flex items-center justify-between gap-3 ${
                   isSelected
-                    ? 'bg-[#090E1D] border-cyan-500/50 shadow-lg shadow-cyan-950/20 text-white'
-                    : 'bg-[#060A14]/70 border-white/[0.06] hover:border-white/[0.15] text-slate-400 hover:text-slate-200'
+                    ? 'bg-[#070a09] border-[#23c694]/50 shadow-lg shadow-[#23c694]/10 text-white'
+                    : 'bg-[#040706] border-[#1e2d27] hover:border-[#23c694]/30 text-[#a8b0ad] hover:text-white'
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <TabIcon size={16} className={isSelected ? 'text-cyan-400' : 'text-slate-500'} />
+                  <TabIcon size={16} className={isSelected ? 'text-[#23c694]' : 'text-[#7c8581]'} />
                   <span className="text-xs sm:text-sm font-display font-bold tracking-tight">
                     {isFr ? item.tabTitleFr : item.tabTitleEn}
                   </span>
                 </div>
-                <span className={`text-[11px] font-mono ${isSelected ? 'text-cyan-400 font-bold' : 'text-slate-600'}`}>
+                <span className={`text-[11px] font-mono ${isSelected ? 'text-[#23c694] font-bold' : 'text-[#7c8581]'}`}>
                   0{idx + 1}
                 </span>
               </button>
@@ -147,20 +147,20 @@ export const ExecutiveCaseStudies: React.FC = () => {
         </div>
 
         {/* The Focused Case Study Presentation Card */}
-        <div className="rounded-3xl bg-[#090E1D]/95 border border-white/[0.08] shadow-2xl p-8 sm:p-12 transition-all duration-300">
+        <div className="nova-card rounded-3xl shadow-2xl p-8 sm:p-12 transition-all duration-300">
           <div className="space-y-8">
             
             {/* Header info */}
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/[0.06]">
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#1e2d27]">
               <div className="space-y-1">
-                <span className="text-xs font-mono text-cyan-400 uppercase tracking-widest block">
+                <span className="text-xs font-mono text-[#23c694] uppercase tracking-widest block">
                   {isFr ? current.sectorFr : current.sectorEn}
                 </span>
-                <span className="text-xs font-mono text-slate-400">
+                <span className="text-xs font-mono text-[#a8b0ad]">
                   {isFr ? current.clientFr : current.clientEn}
                 </span>
               </div>
-              <div className="px-3.5 py-1.5 rounded-full bg-cyan-950/40 border border-cyan-500/30 text-xs font-mono text-cyan-300">
+              <div className="px-3.5 py-1.5 rounded-full bg-[#0f5e4a]/25 border border-[#23c694]/30 text-xs font-mono text-[#85e1bf]">
                 {isFr ? 'Dossier de Production Validé' : 'Production Verified'}
               </div>
             </div>
@@ -172,33 +172,33 @@ export const ExecutiveCaseStudies: React.FC = () => {
 
             {/* Two-column Comparison: The Bottleneck vs The Engineering Solution */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="p-5 rounded-2xl bg-[#050812] border border-white/[0.06] space-y-2">
+              <div className="p-5 rounded-2xl bg-[#040706] border border-[#1e2d27] space-y-2">
                 <div className="text-xs font-mono text-amber-400/90 font-bold uppercase tracking-wider">
                   {isFr ? 'Le Défi Initial (Friction)' : 'The Operational Friction'}
                 </div>
-                <p className="text-slate-300 text-xs sm:text-sm font-light leading-relaxed">
+                <p className="text-[#dce3e0] text-xs sm:text-sm font-light leading-relaxed">
                   {isFr ? current.challengeFr : current.challengeEn}
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-[#050812] border border-cyan-500/20 space-y-2">
-                <div className="text-xs font-mono text-cyan-400 font-bold uppercase tracking-wider">
+              <div className="p-5 rounded-2xl bg-[#040706] border border-[#23c694]/30 space-y-2">
+                <div className="text-xs font-mono text-[#23c694] font-bold uppercase tracking-wider">
                   {isFr ? 'La Solution d’Ingénierie Oakivo' : 'The Turnkey Engineering Solution'}
                 </div>
-                <p className="text-slate-300 text-xs sm:text-sm font-light leading-relaxed">
+                <p className="text-[#dce3e0] text-xs sm:text-sm font-light leading-relaxed">
                   {isFr ? current.solutionFr : current.solutionEn}
                 </p>
               </div>
             </div>
 
             {/* 3 Hard Quantified Numbers */}
-            <div className="grid grid-cols-3 gap-6 pt-6 border-t border-white/[0.08]">
+            <div className="grid grid-cols-3 gap-6 pt-6 border-t border-[#1e2d27]">
               {current.metrics.map((m, mIdx) => (
                 <div key={mIdx} className="space-y-1">
                   <div className="text-2xl sm:text-4xl font-mono font-bold text-white tracking-tight">
                     {m.val}
                   </div>
-                  <div className="text-xs text-slate-400 font-light">
+                  <div className="text-xs text-[#a8b0ad] font-light">
                     {isFr ? m.labelFr : m.labelEn}
                   </div>
                 </div>

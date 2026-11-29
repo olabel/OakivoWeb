@@ -97,6 +97,47 @@
         "forensicDetails": { "type": "string" }
       },
       "required": ["timestamp", "title", "severity", "actionTaken", "status"]
+    },
+    "EmailAuditLog": {
+      "title": "EmailAuditLog",
+      "description": "Transactional email delivery and Resend audit trail entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "timestamp": { "type": "string", "maxLength": 64 },
+        "type": {
+          "type": "string",
+          "enum": [
+            "admin_audit_alert",
+            "client_thank_you",
+            "test_dispatch",
+            "lead_notification",
+            "contact_inquiry",
+            "applicant_notification",
+            "client_subscriber",
+            "client_contact",
+            "client_applicant",
+            "client_lead",
+            "client_risk_assessment"
+          ]
+        },
+        "recipient": { "type": "string", "maxLength": 320 },
+        "sender": { "type": "string", "maxLength": 320 },
+        "subject": { "type": "string", "maxLength": 512 },
+        "provider": {
+          "type": "string",
+          "enum": ["resend", "sendgrid", "brevo", "smtp", "preview_audit_log"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["delivered", "sandbox_mode", "failed"]
+        },
+        "resendMessageId": { "type": "string", "maxLength": 256 },
+        "error": { "type": "string", "maxLength": 2000 },
+        "metadata": { "type": "object" },
+        "syncedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "timestamp", "type", "recipient", "sender", "subject", "provider", "status"]
     }
   },
   "firestore": {
@@ -123,6 +164,10 @@
     "/incident_remediations/{remediationId}": {
       "schema": { "$ref": "#/entities/IncidentRemediation" },
       "description": "Automated threat neutralizations and incident remediations"
+    },
+    "/email_audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/EmailAuditLog" },
+      "description": "Admin-only email dispatch audit trail synced from server"
     }
   }
 }

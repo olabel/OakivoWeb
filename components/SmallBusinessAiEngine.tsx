@@ -214,13 +214,13 @@ export const SmallBusinessAiEngine: React.FC<SmallBusinessAiEngineProps> = ({ on
   };
 
   return (
-    <section id="ai-engine" className="py-24 bg-[#05070D] border-t border-white/[0.08] relative overflow-hidden">
+    <section id="ai-engine" className="py-24 bg-[#040706] border-t border-[#1e2d27] relative overflow-hidden">
       <div className="container mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono font-medium tracking-widest text-emerald-400 uppercase mb-4">
-            <Sparkles size={14} />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0f5e4a]/25 border border-[#23c694]/30 text-xs font-mono font-medium tracking-widest text-[#85e1bf] uppercase mb-4">
+            <Sparkles size={14} className="text-[#23c694]" />
             <span>{isFr ? 'LES 4 DISCIPLINES OAKIVO' : 'THE 4 OAKIVO CAPABILITIES'}</span>
           </div>
 
@@ -231,7 +231,7 @@ export const SmallBusinessAiEngine: React.FC<SmallBusinessAiEngineProps> = ({ on
             }
           </h2>
 
-          <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+          <p className="text-[#a8b0ad] text-sm sm:text-base leading-relaxed">
             {isFr
               ? 'Pas de gadgets futiles ni de promesses exagérées. Nous construisons des systèmes d’IA pratiques et des logiciels robustes qui protègent votre temps et vos marges.'
               : 'No generic gimmicks or inflated claims. We engineer focused automations, custom software, and Canadian data security that deliver grounded, measurable business outcomes.'
@@ -241,14 +241,14 @@ export const SmallBusinessAiEngine: React.FC<SmallBusinessAiEngineProps> = ({ on
 
         {/* 4-Engine Switcher Tabs */}
         <div className="flex justify-center mb-14 overflow-x-auto pb-2">
-          <div className="inline-flex p-1.5 rounded-2xl bg-slate-900/90 border border-white/[0.1] shadow-2xl gap-1">
+          <div className="inline-flex p-1.5 rounded-2xl bg-[#070a09] border border-[#1e2d27] shadow-2xl gap-1">
             <button
               type="button"
               onClick={() => setActiveEngine('sales')}
               className={`flex items-center gap-2 sm:gap-2.5 px-4 sm:px-5 py-3 rounded-xl font-mono text-xs sm:text-sm font-bold tracking-wider transition-all duration-200 cursor-pointer whitespace-nowrap ${
                 activeEngine === 'sales'
-                  ? 'bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 shadow-lg'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-[#23c694] text-[#040706] shadow-lg shadow-[#23c694]/20'
+                  : 'text-[#a8b0ad] hover:text-white'
               }`}
             >
               <TrendingUp size={15} />
@@ -260,8 +260,8 @@ export const SmallBusinessAiEngine: React.FC<SmallBusinessAiEngineProps> = ({ on
               onClick={() => setActiveEngine('cost')}
               className={`flex items-center gap-2 sm:gap-2.5 px-4 sm:px-5 py-3 rounded-xl font-mono text-xs sm:text-sm font-bold tracking-wider transition-all duration-200 cursor-pointer whitespace-nowrap ${
                 activeEngine === 'cost'
-                  ? 'bg-gradient-to-r from-cyan-500 to-blue-500 text-slate-950 shadow-lg'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-[#23c694] text-[#040706] shadow-lg shadow-[#23c694]/20'
+                  : 'text-[#a8b0ad] hover:text-white'
               }`}
             >
               <Clock size={15} />
@@ -273,8 +273,8 @@ export const SmallBusinessAiEngine: React.FC<SmallBusinessAiEngineProps> = ({ on
               onClick={() => setActiveEngine('launch')}
               className={`flex items-center gap-2 sm:gap-2.5 px-4 sm:px-5 py-3 rounded-xl font-mono text-xs sm:text-sm font-bold tracking-wider transition-all duration-200 cursor-pointer whitespace-nowrap ${
                 activeEngine === 'launch'
-                  ? 'bg-gradient-to-r from-purple-500 to-indigo-500 text-white shadow-lg'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-[#23c694] text-[#040706] shadow-lg shadow-[#23c694]/20'
+                  : 'text-[#a8b0ad] hover:text-white'
               }`}
             >
               <Code2 size={15} />
@@ -286,8 +286,8 @@ export const SmallBusinessAiEngine: React.FC<SmallBusinessAiEngineProps> = ({ on
               onClick={() => setActiveEngine('security')}
               className={`flex items-center gap-2 sm:gap-2.5 px-4 sm:px-5 py-3 rounded-xl font-mono text-xs sm:text-sm font-bold tracking-wider transition-all duration-200 cursor-pointer whitespace-nowrap ${
                 activeEngine === 'security'
-                  ? 'bg-gradient-to-r from-amber-500 to-emerald-500 text-slate-950 shadow-lg'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-[#23c694] text-[#040706] shadow-lg shadow-[#23c694]/20'
+                  : 'text-[#a8b0ad] hover:text-white'
               }`}
             >
               <ShieldCheck size={15} />
@@ -303,14 +303,14 @@ export const SmallBusinessAiEngine: React.FC<SmallBusinessAiEngineProps> = ({ on
             return (
               <div 
                 key={pillar.id}
-                className="group p-8 rounded-2xl bg-gradient-to-b from-[#0B1120] to-[#070B16] border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 flex flex-col justify-between hover:shadow-xl hover:shadow-cyan-500/5"
+                className="group nova-card p-8 hover:border-[#23c694]/40 transition-all duration-300 flex flex-col justify-between"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 group-hover:scale-105 transition-transform">
+                    <div className="w-12 h-12 rounded-xl bg-[#0f5e4a]/25 border border-[#23c694]/30 flex items-center justify-center text-[#23c694] group-hover:scale-105 transition-transform">
                       <Icon size={22} />
                     </div>
-                    <span className="text-[11px] font-mono font-bold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+                    <span className="text-[11px] font-mono font-bold px-3 py-1 rounded-full bg-[#0f5e4a]/25 text-[#85e1bf] border border-[#23c694]/30">
                       {pillar.badge}
                     </span>
                   </div>
@@ -319,23 +319,23 @@ export const SmallBusinessAiEngine: React.FC<SmallBusinessAiEngineProps> = ({ on
                     {pillar.title}
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#a8b0ad] font-light leading-relaxed">
                     {pillar.description}
                   </p>
                 </div>
 
-                <div className="pt-6 mt-6 border-t border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono">
-                  <span className="text-cyan-300/90 flex items-center gap-1.5">
-                    <CheckCircle2 size={13} className="text-emerald-400 shrink-0" />
+                <div className="pt-6 mt-6 border-t border-[#1e2d27] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono">
+                  <span className="text-[#85e1bf] flex items-center gap-1.5">
+                    <CheckCircle2 size={13} className="text-[#23c694] shrink-0" />
                     <span>{pillar.metrics}</span>
                   </span>
                   <button
                     type="button"
                     onClick={() => handleCta(pillar.title)}
-                    className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white font-semibold transition-colors cursor-pointer group-hover:translate-x-1 duration-200"
+                    className="inline-flex items-center gap-1.5 text-[#a8b0ad] hover:text-white font-semibold transition-colors cursor-pointer group-hover:translate-x-1 duration-200"
                   >
                     <span>{isFr ? 'Explorer ce système' : 'Discuss this system'}</span>
-                    <ChevronRight size={14} className="text-cyan-400" />
+                    <ChevronRight size={14} className="text-[#23c694]" />
                   </button>
                 </div>
               </div>
@@ -344,13 +344,13 @@ export const SmallBusinessAiEngine: React.FC<SmallBusinessAiEngineProps> = ({ on
         </div>
 
         {/* The Golden Rule Callout Box */}
-        <div className="p-8 sm:p-10 rounded-2xl bg-gradient-to-r from-slate-900/90 via-[#0B1528] to-slate-900/90 border border-cyan-500/30 shadow-2xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="nova-card p-8 sm:p-10 border-[#23c694]/30 shadow-2xl relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-80 h-80 bg-[#23c694]/10 rounded-full blur-3xl pointer-events-none" />
           
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
             <div className="lg:col-span-8 space-y-3">
-              <div className="inline-flex items-center gap-2 text-[11px] font-mono text-cyan-400 uppercase tracking-widest font-bold">
-                <ShieldCheck size={14} className="text-emerald-400" />
+              <div className="inline-flex items-center gap-2 text-[11px] font-mono text-[#85e1bf] uppercase tracking-widest font-bold">
+                <ShieldCheck size={14} className="text-[#23c694]" />
                 <span>{isFr ? 'NOTRE STANDARD DE SÉCURITÉ' : 'THE OAKIVO SAFETY STANDARD'}</span>
               </div>
               <h3 className="text-2xl sm:text-3xl font-display font-bold text-white tracking-tight">
@@ -359,7 +359,7 @@ export const SmallBusinessAiEngine: React.FC<SmallBusinessAiEngineProps> = ({ on
                   : 'The Golden Rule: AI Prepares, Humans Approve.'
                 }
               </h3>
-              <p className="text-xs sm:text-sm text-slate-300 font-light leading-relaxed max-w-2xl">
+              <p className="text-xs sm:text-sm text-[#a8b0ad] font-light leading-relaxed max-w-2xl">
                 {isFr
                   ? "Nous ne laissons jamais une IA envoyer un courriel délicat, modifier un solde bancaire ou engager votre entreprise sans votre accord explicite. L’IA effectue le tri et la mise en forme en coulisses ; votre équipe clique sur « Approuver »."
                   : "We never give autonomous software free rein to send unchecked client emails, alter accounting balances, or make commitments on your behalf. The system handles the prep work in seconds; you and your staff retain 100% approval authority."
@@ -371,11 +371,11 @@ export const SmallBusinessAiEngine: React.FC<SmallBusinessAiEngineProps> = ({ on
               <button
                 type="button"
                 onClick={() => handleCta('Golden Rule Architecture Demo')}
-                className="w-full py-4 px-6 rounded-xl bg-white hover:bg-slate-200 text-slate-950 font-bold font-mono text-xs uppercase tracking-wider transition-all shadow-xl hover:shadow-cyan-400/20 text-center cursor-pointer"
+                className="kpmg-primary-btn w-full py-4 px-6 text-center cursor-pointer"
               >
                 {isFr ? 'Planifier une Découverte de 30 min' : 'Schedule 30-Min Discovery'}
               </button>
-              <div className="text-center text-[11px] font-mono text-slate-400">
+              <div className="text-center text-[11px] font-mono text-[#7c8581]">
                 {isFr ? 'Échange direct avec les fondateurs · Sans engagement' : 'Direct discussion with senior engineering founders'}
               </div>
             </div>

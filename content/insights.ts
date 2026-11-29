@@ -1,3 +1,5 @@
+import { insightsFrTranslations } from './insightsFrTranslations';
+
 export interface InsightPost {
   id: string;
   title: string;
@@ -23,7 +25,7 @@ export interface InsightPost {
   complianceStandards?: string[];
 }
 
-export const insightsData: InsightPost[] = [
+const baseInsightsData: InsightPost[] = [
   {
     id: "deterministic-systems-vs-stochastic-agents-enterprise-automation-2026",
     title: "Deterministic Systems vs. Stochastic Agents: Why 74% of Enterprise Automation Pilots Stall at Proof-of-Concept, and the Architectural Shift to Event-Driven State Machines",
@@ -1895,3 +1897,8 @@ When you can look a clinic director, medical director, or hospital procurement o
     coverImage: "/images/insights/bill-c26-compliance-roadmap.jpg"
   }
 ];
+
+export const insightsData: InsightPost[] = baseInsightsData.map((post) => ({
+  ...post,
+  ...(insightsFrTranslations[post.id] || {})
+}));

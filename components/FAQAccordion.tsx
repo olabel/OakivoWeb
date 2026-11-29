@@ -47,16 +47,16 @@ const FAQAccordion: React.FC = () => {
   };
 
   return (
-    <section className="py-24 px-6 border-t border-slate-900 bg-[#070A0F] relative">
+    <section className="py-24 px-6 border-t border-[#1e2d27] bg-[#000000] relative">
       <div className="container mx-auto max-w-4xl relative z-10">
         <div className="text-center mb-16">
-          <div className="text-xs font-mono font-medium tracking-widest text-cyan-400 uppercase mb-3">
+          <div className="nova-eyebrow text-[#23c694] mb-3">
             {isFr ? 'QUESTIONS FRÉQUEMMENT POSÉES' : 'FREQUENTLY ASKED QUESTIONS'}
           </div>
-          <h2 className="text-3xl md:text-5xl font-display font-bold tracking-tight mb-5 text-slate-100">
+          <h2 className="text-3xl md:text-5xl font-display font-bold tracking-tight mb-5 text-white">
             {isFr ? 'Questions Fréquentes' : 'Frequently Asked Questions'}
           </h2>
-          <p className="text-slate-400 font-light text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+          <p className="text-[#a8b0ad] font-light text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
             {isFr 
               ? 'Réponses claires sur les délais, les coûts de conformité et l\'accélération de vos équipes de développement.'
               : 'Clear answers on timelines, compliance costs, and how our process automation scales with your engineering team.'
@@ -73,16 +73,16 @@ const FAQAccordion: React.FC = () => {
             return (
               <div 
                 key={index} 
-                className="border border-slate-800/80 bg-slate-900/40 rounded-xl overflow-hidden transition-colors hover:border-slate-700/80"
+                className="border border-[#1e2d27] bg-[#070a09] rounded-xl overflow-hidden transition-colors hover:border-[#23c694]/40"
               >
                 <button
                   onClick={() => toggleOpen(index)}
                   className="w-full flex items-center justify-between p-6 text-left focus:outline-none cursor-pointer group"
                 >
-                  <span className={`text-base md:text-lg font-medium pr-6 transition-colors ${isOpen ? 'text-cyan-300' : 'text-slate-200 group-hover:text-white'}`}>
+                  <span className={`text-base md:text-lg font-medium pr-6 transition-colors ${isOpen ? 'text-[#85e1bf]' : 'text-[#dce3e0] group-hover:text-white'}`}>
                     {question}
                   </span>
-                  <div className={`shrink-0 w-8 h-8 rounded-lg bg-slate-800/80 border border-slate-700/50 flex items-center justify-center text-cyan-400 transition-transform duration-300 ${isOpen ? 'rotate-180 bg-cyan-950/60 border-cyan-500/30' : ''}`}>
+                  <div className={`shrink-0 w-8 h-8 rounded-lg bg-[#040706] border border-[#1e2d27] flex items-center justify-center text-[#23c694] transition-transform duration-300 ${isOpen ? 'rotate-180 bg-[#0f5e4a]/30 border-[#23c694]/40' : ''}`}>
                     <ChevronDown size={16} />
                   </div>
                 </button>
@@ -95,7 +95,7 @@ const FAQAccordion: React.FC = () => {
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.25, ease: 'easeInOut' }}
                     >
-                      <div className="px-6 pb-6 text-slate-300 font-light leading-relaxed text-sm md:text-base border-t border-slate-800/40 pt-4">
+                      <div className="px-6 pb-6 text-[#a8b0ad] font-light leading-relaxed text-sm md:text-base border-t border-[#1e2d27] pt-4">
                         {answer}
                       </div>
                     </motion.div>

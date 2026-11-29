@@ -23,7 +23,7 @@ interface AdminAnalyticsDashboardProps {
   summary?: AnalyticsSummary | null;
 }
 
-const COLORS = ['#0ea5e9', '#10b981', '#6366f1', '#f59e0b', '#8b5cf6'];
+const COLORS = ['#23c694', '#0f5e4a', '#85e1bf', '#d4a373', '#1e2d27'];
 
 const AdminAnalyticsDashboard: React.FC<AdminAnalyticsDashboardProps> = ({ events, summary }) => {
   const { language } = useLanguage();
@@ -94,11 +94,11 @@ const AdminAnalyticsDashboard: React.FC<AdminAnalyticsDashboardProps> = ({ event
                   {summary.diagnosticStarts ?? 0}
                 </span>
               </div>
-              <div className="p-4 rounded-2xl bg-cyan-50/70 border border-cyan-100">
-                <span className="text-[10px] font-mono uppercase text-cyan-700 block">
+              <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+                <span className="text-[10px] font-mono uppercase text-[#0f5e4a] block">
                   {isFr ? 'Complétés' : 'Completed'}
                 </span>
-                <span className="text-2xl font-bold font-display text-cyan-900 mt-1 block">
+                <span className="text-2xl font-bold font-display text-[#0f5e4a] mt-1 block">
                   {summary.diagnosticCompletions ?? 0}
                 </span>
               </div>
@@ -116,7 +116,7 @@ const AdminAnalyticsDashboard: React.FC<AdminAnalyticsDashboardProps> = ({ event
           <div className="lg:col-span-7 bg-white p-8 rounded-3xl border border-gray-100 shadow-sm space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-slate-900 font-display font-bold text-lg">
-                <Target size={20} className="text-cyan-500" />
+                <Target size={20} className="text-[#0f5e4a]" />
                 {isFr ? 'Attribution des Campagnes UTM' : 'UTM Campaign Attribution'}
               </div>
               <span className="text-[10px] font-mono text-gray-400 uppercase">
@@ -148,7 +148,7 @@ const AdminAnalyticsDashboard: React.FC<AdminAnalyticsDashboardProps> = ({ event
                         <td className="py-2.5 text-gray-600">{row.source} / {row.medium}</td>
                         <td className="py-2.5 text-right">{row.visits}</td>
                         <td className="py-2.5 text-right font-bold text-emerald-600">{row.conversions}</td>
-                        <td className="py-2.5 text-right font-bold text-cyan-700">{row.conversionRate}%</td>
+                        <td className="py-2.5 text-right font-bold text-[#0f5e4a]">{row.conversionRate}%</td>
                       </tr>
                     ))}
                   </tbody>
@@ -162,7 +162,7 @@ const AdminAnalyticsDashboard: React.FC<AdminAnalyticsDashboardProps> = ({ event
       {/* 1. Visitor Growth Line Chart */}
       <div className="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm">
         <div className="flex items-center gap-2 text-slate-900 font-display font-bold text-lg mb-6">
-          <Users size={20} className="text-cyan-500" />
+          <Users size={20} className="text-[#0f5e4a]" />
           {isFr ? 'Trajectoire de Croissance des Visiteurs (7 Derniers Jours)' : 'Visitor Growth (Last 7 Days)'}
         </div>
         <div className="h-[300px] w-full">
@@ -174,7 +174,7 @@ const AdminAnalyticsDashboard: React.FC<AdminAnalyticsDashboardProps> = ({ event
               <Tooltip 
                 contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
               />
-              <Line type="monotone" dataKey="visitors" stroke="#0ea5e9" strokeWidth={3} dot={{ r: 4, fill: '#0ea5e9' }} activeDot={{ r: 6 }} />
+              <Line type="monotone" dataKey="visitors" stroke="#23c694" strokeWidth={3} dot={{ r: 4, fill: '#23c694' }} activeDot={{ r: 6 }} />
             </LineChart>
           </ResponsiveContainer>
         </div>

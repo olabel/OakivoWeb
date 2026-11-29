@@ -25,11 +25,10 @@ import {
   Lock, 
   PhoneCall, 
   Laptop,
-  Layers,
   FileCheck2,
   CalendarCheck
 } from 'lucide-react';
-import { useLanguage, translations } from '../context/LanguageContext';
+import { useLanguage } from '../context/LanguageContext';
 import SEO from '../components/SEO';
 import Section from '../components/Section';
 import { db } from '../utils/database';
@@ -69,11 +68,20 @@ const getConsultationTopics = (isFr: boolean): ConsultationOption[] => [
   },
 ];
 
+const TZ_OFFSETS: Record<string, number> = {
+  AST: -4,
+  EST: -5,
+  CST: -6,
+  MST: -7,
+  PST: -8,
+  UTC: 0,
+};
+
 const getTimezones = (isFr: boolean) => [
-  { code: 'AST', label: isFr ? 'Heure de l\'Atlantique (Siège - Dieppe/Moncton/Halifax)' : 'Atlantic Time (HQ - Dieppe/Moncton/Halifax)', offset: 'UTC-4 / AST' },
-  { code: 'EST', label: isFr ? 'Heure de l\'Est (Toronto/Montréal/New York)' : 'Eastern Time (Toronto/New York)', offset: 'UTC-5 / EST' },
-  { code: 'CST', label: isFr ? 'Heure du Centre (Chicago/Winnipeg)' : 'Central Time (Chicago/Winnipeg)', offset: 'UTC-6 / CST' },
-  { code: 'MST', label: isFr ? 'Heure des Rocheuses (Calgary/Denver)' : 'Mountain Time (Calgary/Denver)', offset: 'UTC-7 / MST' },
+  { code: 'AST', label: isFr ? 'Heure de l’Atlantique (Siège - Dieppe/Moncton/Halifax)' : 'Atlantic Time (HQ - Dieppe/Moncton/Halifax)', offset: 'UTC-4 / AST' },
+  { code: 'EST', label: isFr ? 'Heure de l’Est (Toronto/Montréal/New York)' : 'Eastern Time (Toronto/Montreal/New York)', offset: 'UTC-5 / EST' },
+  { code: 'CST', label: isFr ? 'Heure du Centre (Winnipeg/Chicago)' : 'Central Time (Winnipeg/Chicago)', offset: 'UTC-6 / CST' },
+  { code: 'MST', label: isFr ? 'Heure des Rocheuses (Calgary/Edmonton)' : 'Mountain Time (Calgary/Edmonton)', offset: 'UTC-7 / MST' },
   { code: 'PST', label: isFr ? 'Heure du Pacifique (Vancouver/San Francisco)' : 'Pacific Time (Vancouver/San Francisco)', offset: 'UTC-8 / PST' },
   { code: 'UTC', label: isFr ? 'Temps Universel Coordonné (UTC/GMT)' : 'Coordinated Universal Time (UTC/GMT)', offset: 'UTC+0' }
 ];
@@ -87,6 +95,22 @@ const getMeetingFormats = (isFr: boolean) => [
 const MORNING_SLOTS = ['09:00 AM', '10:15 AM', '11:30 AM'];
 const AFTERNOON_SLOTS = ['01:30 PM', '02:45 PM', '04:00 PM', '05:15 PM'];
 
+function formatAtlanticTimeFromSlot(slot: string, selectedTz: string): string {
+  const match = slot.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+  if (!match) return slot;
+  let hour = parseInt(match[1], 10);
+  const minute = parseInt(match[2], 10);
+  const meridiem = match[3].toUpperCase();
+  if (meridiem === 'PM' && hour !== 12) hour += 12;
+  if (meridiem === 'AM' && hour === 12) hour = 0;
+
+  const deltaFromAst = -4 - (TZ_OFFSETS[selectedTz] ?? -4);
+  let astHour = (hour + deltaFromAst + 24) % 24;
+  const astMeridiem = astHour >= 12 ? 'PM' : 'AM';
+  const displayHour = astHour % 12 === 0 ? 12 : astHour % 12;
+  return `${String(displayHour).padStart(2, '0')}:${String(minute).padStart(2, '0')} ${astMeridiem} AST`;
+}
+
 export const Booking: React.FC = () => {
   const { language } = useLanguage();
   const isFr = language === 'fr';
@@ -95,22 +119,40 @@ export const Booking: React.FC = () => {
   const timezones = useMemo(() => getTimezones(isFr), [isFr]);
   const meetingFormats = useMemo(() => getMeetingFormats(isFr), [isFr]);
 
-  const langDict = translations[language] || translations['en'];
   const bData = {
     hero_title: isFr ? "Appel Découverte & Stratégie de 30 Minutes." : "30-Minute Discovery & Strategy Call.",
     hero_subtitle: isFr ? "Sélectionnez un créneau pratique pour échanger directement avec nos fondateurs seniors. Sans pression commerciale." : "Choose a time that works for you. You'll speak directly with our senior founders to explore your bottlenecks, software needs, or digital experience goals.",
     success_title: isFr ? "Appel Découverte Confirmé." : "Discovery Call Confirmed.",
-    success_message: isFr ? "Une invitation d'agenda avec les détails de la réunion a été envoyée à votre courriel professionnel." : "A calendar invitation with meeting details has been sent to your work email."
+    success_message: isFr ? "Une invitation d'agenda (.ics) avec les détails de la réunion a été envoyée à votre courriel professionnel." : "A calendar invitation (.ics) with meeting details has been sent to your work email."
   };
 
-  // Multi-step progression (1: Focus & Format, 2: Date & Time, 3: Organization Dossier, 4: Confirmed)
+  // Live Atlantic (Moncton/Dieppe) live clock
+  const [monctonTimeStr, setMonctonTimeStr] = useState<string>('');
+  useEffect(() => {
+    const updateClock = () => {
+      try {
+        const formatted = new Intl.DateTimeFormat(isFr ? 'fr-CA' : 'en-CA', {
+          timeZone: 'America/Moncton',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: !isFr,
+          timeZoneName: 'short'
+        }).format(new Date());
+        setMonctonTimeStr(formatted);
+      } catch {
+        setMonctonTimeStr('AST');
+      }
+    };
+    updateClock();
+    const timer = setInterval(updateClock, 30000);
+    return () => clearInterval(timer);
+  }, [isFr]);
+
   const [currentStep, setCurrentStep] = useState<number>(1);
 
-  // Dynamically generate the next 24 business dates
   const availableDates = useMemo(() => {
     const dates: { dayName: string; monthName: string; dayNum: number; fullDate: string; displayDate: string; isoDate: string; isWeekend: boolean }[] = [];
     const base = new Date();
-    // Offset days starting tomorrow
     base.setDate(base.getDate() + 1);
 
     let count = 0;
@@ -149,7 +191,6 @@ export const Booking: React.FC = () => {
   const diagnosticHours = searchParams.get('hours') || '';
   const urlFocusParam = searchParams.get('focus') || '';
 
-  // Step 1 State: Scope & Format (Initialized to valid topic or URL focus param)
   const validFocusIds = useMemo(
     () => new Set(['modern_erp_operations', 'workflow_billing_automation', 'digital_experiences_studio', 'sovereign_cloud_security']),
     []
@@ -160,12 +201,10 @@ export const Booking: React.FC = () => {
   const [meetingFormat, setMeetingFormat] = useState<string>('google_meet');
   const [timezone, setTimezone] = useState<string>('AST');
 
-  // Step 2 State: Calendar & Timeslots (pre-select first business day so Continue is active immediately)
   const [selectedDate, setSelectedDate] = useState<string | null>(() => availableDates[0]?.fullDate || null);
   const [selectedTime, setSelectedTime] = useState<string | null>('10:15 AM');
   const [monthOffset, setMonthOffset] = useState<number>(0);
 
-  // Step 3 State: Client Dossier
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -177,7 +216,6 @@ export const Booking: React.FC = () => {
     bottleneck: '',
   });
 
-  // Preload diagnostic summary from URL query params when coming from Calculators/Grader/Location hubs
   useEffect(() => {
     if (urlFocusParam && validFocusIds.has(urlFocusParam)) {
       setSelectedFocus(urlFocusParam);
@@ -191,13 +229,11 @@ export const Booking: React.FC = () => {
     }
   }, [urlFocusParam, diagnosticSource, diagnosticScore, diagnosticGrade, diagnosticSavings, diagnosticHours, validFocusIds]);
 
-  // Anti-bot Honeypot
   const [honeypot, setHoneypot] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [bookingConfirmationCode, setBookingConfirmationCode] = useState<string>('');
 
-  // Paginate dates by groups of 6
   const pagedDates = useMemo(() => {
     const startIndex = monthOffset * 6;
     return availableDates.slice(startIndex, startIndex + 6);
@@ -205,11 +241,9 @@ export const Booking: React.FC = () => {
 
   const maxPages = Math.ceil(availableDates.length / 6);
 
-  // Handle Complete Submission
   const handleComplete = async (e: React.FormEvent) => {
     e.preventDefault();
     if (honeypot) {
-      // Bot detected via honeypot
       setBookingConfirmationCode(`OAK-${Math.floor(100000 + Math.random() * 900000)}`);
       setCurrentStep(4);
       return;
@@ -220,13 +254,11 @@ export const Booking: React.FC = () => {
       return;
     }
 
-    // Strict work email validation
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
       setErrorMessage(isFr ? 'Veuillez saisir une adresse courriel professionnelle valide (ex. nom@entreprise.ca).' : 'Please enter a valid work email address (e.g. name@company.ca).');
       return;
     }
 
-    // If meeting format is phone, phone number is mandatory with at least 7 digits
     if (meetingFormat === 'phone' && form.phone.replace(/\D/g, '').length < 7) {
       setErrorMessage(isFr ? 'Veuillez renseigner un numéro de téléphone direct valide pour un appel téléphonique.' : 'Please provide a valid direct phone number for phone consultations.');
       return;
@@ -238,6 +270,7 @@ export const Booking: React.FC = () => {
     const generatedCode = `OAK-${Math.floor(100000 + Math.random() * 900000)}`;
     const matchedDateObj = availableDates.find(d => d.fullDate === selectedDate) || availableDates[0];
     const effectiveDate = matchedDateObj ? (isFr ? matchedDateObj.displayDate : matchedDateObj.fullDate) : 'Upcoming Business Day';
+    const effectiveIsoDate = matchedDateObj?.isoDate;
     const effectiveTime = selectedTime || '10:15 AM';
     const resolvedFocusLabel = consultationTopics.find(c => c.id === selectedFocus)?.title || selectedFocus;
     const resolvedFormatLabel = meetingFormats.find(m => m.id === meetingFormat)?.label || meetingFormat;
@@ -265,10 +298,8 @@ export const Booking: React.FC = () => {
     };
 
     try {
-      // 1. Persist to Firebase Firestore without triggering duplicate generic notify-form email
       await db.saveEntry('lead', submissionPayload, { skipAutoNotify: true, language });
 
-      // 2. Specialized /api/book-audit dispatcher handles internal alert + bilingual client confirmation
       const res = await fetch('/api/book-audit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -282,10 +313,12 @@ export const Booking: React.FC = () => {
           urgency: form.urgency,
           message: form.bottleneck.trim(),
           selectedDate: effectiveDate,
+          isoDate: effectiveIsoDate,
           selectedTime: effectiveTime,
           timezone,
           consultationFocus: resolvedFocusLabel,
           meetingFormat: resolvedFormatLabel,
+          confirmationCode: generatedCode,
           diagnosticSource: diagnosticSource || undefined,
           language,
         })
@@ -304,7 +337,7 @@ export const Booking: React.FC = () => {
       setBookingConfirmationCode(generatedCode);
       setCurrentStep(4);
       toast.success(isFr ? 'Session Confirmée !' : 'Discovery Call Confirmed', {
-        description: isFr ? 'Une invitation et un récapitulatif ont été envoyés à votre courriel.' : 'Confirmation dossier dispatched to your work email and our senior team.'
+        description: isFr ? 'Une invitation calendrier (.ics) et un récapitulatif ont été envoyés.' : 'Confirmation dossier & calendar invite (.ics) dispatched to your email.'
       });
     } catch (err: any) {
       console.error("Booking Error:", err);
@@ -321,16 +354,7 @@ export const Booking: React.FC = () => {
     }
   };
 
-  // Compute exact 30-minute UTC interval for Google Calendar & .ics export
   const calendarWindow = useMemo(() => {
-    const tzHoursOffset: Record<string, number> = {
-      AST: -4,
-      EST: -5,
-      CST: -6,
-      MST: -7,
-      PST: -8,
-      UTC: 0,
-    };
     const matchedDateObj = availableDates.find(d => d.fullDate === selectedDate) || availableDates[0];
     const [year, month, day] = matchedDateObj
       ? matchedDateObj.isoDate.split('-').map(Number)
@@ -348,7 +372,7 @@ export const Booking: React.FC = () => {
       if (meridiem === 'AM' && hour === 12) hour = 0;
     }
 
-    const offsetHrs = tzHoursOffset[timezone] ?? -4;
+    const offsetHrs = TZ_OFFSETS[timezone] ?? -4;
     const startMs = Date.UTC(year, month - 1, day, hour - offsetHrs, minute, 0);
     const endMs = startMs + 30 * 60 * 1000;
     const fmtUtc = (ms: number) => new Date(ms).toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
@@ -358,7 +382,6 @@ export const Booking: React.FC = () => {
     };
   }, [availableDates, selectedDate, selectedTime, timezone]);
 
-  // Generate Google Calendar Link
   const googleCalendarUrl = useMemo(() => {
     const focusLabel = consultationTopics.find(c => c.id === selectedFocus)?.title || selectedFocus;
     const formatLabel = meetingFormats.find(m => m.id === meetingFormat)?.label || meetingFormat;
@@ -372,7 +395,6 @@ export const Booking: React.FC = () => {
     return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${calendarWindow.startUtc}/${calendarWindow.endUtc}&details=${details}&location=${location}`;
   }, [form, selectedFocus, meetingFormat, timezone, isFr, calendarWindow, consultationTopics, meetingFormats]);
 
-  // Generate downloadable .ics iCalendar file
   const downloadIcsFile = () => {
     const focusLabel = consultationTopics.find(c => c.id === selectedFocus)?.title || selectedFocus;
     const formatLabel = meetingFormats.find(m => m.id === meetingFormat)?.label || meetingFormat;
@@ -417,44 +439,47 @@ export const Booking: React.FC = () => {
       />
 
       {/* Hero Header */}
-      <section className="bg-slate-950 text-white pt-36 pb-14 relative overflow-hidden border-b border-slate-900" aria-label="Appointment Hero">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-full max-w-6xl h-80 bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none" />
+      <section className="bg-[#000000] text-[#f7faf9] pt-36 pb-14 relative overflow-hidden border-b border-[#1e2d27]" aria-label="Appointment Hero">
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-full max-w-6xl h-80 bg-[#23c694]/10 rounded-full blur-[140px] pointer-events-none" />
 
         <div className="container mx-auto px-4 text-center max-w-3xl relative z-10">
-          <div className="inline-flex items-center gap-2 bg-slate-900/90 border border-cyan-500/30 px-4 py-1.5 rounded-full mb-6 shadow-lg shadow-cyan-950/40">
-            <Terminal size={14} className="text-cyan-400" />
-            <span className="text-[11px] font-mono text-cyan-300 font-semibold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 bg-[#070a09] border border-[#23c694]/35 px-4 py-1.5 rounded-full mb-6">
+            <Terminal size={14} className="text-[#23c694]" />
+            <span className="text-[11px] font-mono text-[#85e1bf] font-semibold uppercase tracking-wider">
               {isFr ? 'Session Stratégique & Découverte' : 'Senior Partner Discovery Desk'}
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-100 mb-4 leading-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#f7faf9] mb-4 leading-tight">
             {bData.hero_title}
           </h1>
-          <p className="text-sm md:text-base text-slate-400 font-normal leading-relaxed max-w-2xl mx-auto">
+          <p className="text-sm md:text-base text-[#a8b0ad] font-normal leading-relaxed max-w-2xl mx-auto">
             {bData.hero_subtitle}
           </p>
 
-          {/* Trust Highlights */}
-          <div className="mt-8 flex flex-wrap justify-center items-center gap-6 text-xs text-slate-400 font-mono">
+          {/* Trust Highlights + Live Atlantic Clock */}
+          <div className="mt-8 flex flex-wrap justify-center items-center gap-6 text-xs text-[#a8b0ad] font-mono">
             <div className="flex items-center gap-2">
-              <ShieldCheck size={16} className="text-emerald-400" />
+              <ShieldCheck size={16} className="text-[#23c694]" />
               <span>{isFr ? 'Protégé par Accord de Confidentialité (NDA)' : '100% Mutual NDA Protected'}</span>
             </div>
             <div className="flex items-center gap-2">
-              <Lock size={15} className="text-cyan-400" />
+              <Lock size={15} className="text-[#23c694]" />
               <span>{isFr ? 'Résidence des Données au Canada' : 'Canadian Data Residency'}</span>
             </div>
             <div className="flex items-center gap-2">
-              <Building2 size={15} className="text-blue-400" />
-              <span>{isFr ? 'Siège Régional à Dieppe, N.-B.' : 'Dieppe, NB Regional HQ'}</span>
+              <Building2 size={15} className="text-[#85e1bf]" />
+              <span>
+                {isFr ? 'Dieppe, N.-B.' : 'Dieppe, NB HQ'}
+                {monctonTimeStr ? ` · ${monctonTimeStr}` : ''}
+              </span>
             </div>
           </div>
         </div>
       </section>
 
       {/* Main Scheduling Application Canvas */}
-      <Section className="py-12 md:py-16 bg-[#070A0F] text-white">
+      <Section className="py-12 md:py-16 bg-[#000000] text-[#f7faf9]">
         <div className="container mx-auto px-4 md:px-6 max-w-6xl">
 
           {/* Stepper Progress Bar */}
@@ -478,27 +503,27 @@ export const Booking: React.FC = () => {
                     }}
                     className={`text-left p-3 rounded-2xl border transition-all cursor-pointer ${
                       isActive 
-                        ? 'bg-slate-900/90 border-cyan-500/60 shadow-lg shadow-cyan-950/50' 
+                        ? 'bg-[#070a09] border-[#23c694] shadow-lg shadow-[#23c694]/15' 
                         : isPassed 
-                        ? 'bg-slate-950/60 border-emerald-500/40 text-slate-300'
-                        : 'bg-slate-950/30 border-slate-900 text-slate-600 cursor-not-allowed'
+                        ? 'bg-[#070a09] border-[#0f5e4a] text-[#dce3e0]'
+                        : 'bg-[#040706] border-[#1e2d27] text-[#7c8581] cursor-not-allowed'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
                       <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-mono font-bold ${
                         isPassed 
-                          ? 'bg-emerald-500 text-slate-950' 
+                          ? 'bg-[#0f5e4a] text-[#dffff1]' 
                           : isActive 
-                          ? 'bg-cyan-400 text-slate-950' 
-                          : 'bg-slate-800 text-slate-500'
+                          ? 'bg-[#23c694] text-[#000000]' 
+                          : 'bg-[#1e2d27] text-[#7c8581]'
                       }`}>
                         {isPassed ? <Check size={11} /> : s.num}
                       </span>
-                      <span className="text-[10px] font-mono uppercase text-slate-500 hidden sm:inline-block">
+                      <span className="text-[10px] font-mono uppercase text-[#7c8581] hidden sm:inline-block">
                         {s.subtitle}
                       </span>
                     </div>
-                    <p className={`text-xs font-semibold truncate ${isActive ? 'text-white' : isPassed ? 'text-slate-300' : 'text-slate-600'}`}>
+                    <p className={`text-xs font-semibold truncate ${isActive ? 'text-[#f7faf9]' : isPassed ? 'text-[#a8b0ad]' : 'text-[#7c8581]'}`}>
                       {s.title}
                     </p>
                   </button>
@@ -507,21 +532,21 @@ export const Booking: React.FC = () => {
             </div>
           </div>
 
-          {/* Premium Form Container */}
-          <div className="max-w-5xl mx-auto bg-slate-950/80 border border-slate-800/80 rounded-3xl shadow-2xl overflow-hidden backdrop-blur-xl">
+          {/* Form Container */}
+          <div className="max-w-5xl mx-auto nova-card shadow-2xl overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[580px]">
 
-              {/* Left Architectural Dossier Sidebar */}
-              <div className="lg:col-span-4 bg-slate-950 p-6 md:p-8 border-b lg:border-b-0 lg:border-r border-slate-800 flex flex-col justify-between">
+              {/* Left Sidebar */}
+              <div className="lg:col-span-4 bg-[#040706] p-6 md:p-8 border-b lg:border-b-0 lg:border-r border-[#1e2d27] flex flex-col justify-between">
                 <div className="space-y-6">
                   <div>
-                    <div className="w-11 h-11 bg-cyan-500/10 rounded-2xl flex items-center justify-center text-cyan-400 mb-4 border border-cyan-500/30">
+                    <div className="w-11 h-11 bg-[#0f5e4a]/25 rounded-2xl flex items-center justify-center text-[#23c694] mb-4 border border-[#23c694]/35">
                       <Video size={22} />
                     </div>
-                    <h2 className="text-xl font-bold text-white tracking-tight">
+                    <h2 className="text-xl font-bold text-[#f7faf9] tracking-tight">
                       {isFr ? 'Session Découverte 30 Min' : '30-Min Discovery Session'}
                     </h2>
-                    <p className="text-xs text-slate-400 mt-1 font-light leading-relaxed">
+                    <p className="text-xs text-[#a8b0ad] mt-1 font-light leading-relaxed">
                       {isFr 
                         ? 'Session stratégique directe axée sur des gains opérationnels rapides.'
                         : 'Senior partner briefing focused on clear, actionable operational next steps.'
@@ -529,33 +554,44 @@ export const Booking: React.FC = () => {
                     </p>
                   </div>
 
+                  {/* Live Atlantic Clock Card */}
+                  {monctonTimeStr && (
+                    <div className="px-3.5 py-2.5 rounded-xl bg-[#070a09] border border-[#1e2d27] flex items-center justify-between text-[11px] font-mono">
+                      <span className="text-[#7c8581] flex items-center gap-1.5">
+                        <span className="w-2 h-2 rounded-full bg-[#23c694] animate-pulse" />
+                        {isFr ? 'Heure Moncton (Siège)' : 'Dieppe / Moncton HQ'}
+                      </span>
+                      <span className="text-[#23c694] font-bold">{monctonTimeStr}</span>
+                    </div>
+                  )}
+
                   {/* Summary Checklist */}
-                  <div className="space-y-3.5 pt-4 border-t border-slate-800/80 text-xs text-slate-300">
+                  <div className="space-y-3.5 pt-4 border-t border-[#1e2d27] text-xs text-[#a8b0ad]">
                     <div className="flex items-center gap-3">
-                      <Clock size={16} className="text-cyan-400 shrink-0" />
-                      <span><strong>{isFr ? 'Durée :' : 'Duration:'}</strong> {isFr ? '30 Minutes (Démarrage ponctuel)' : '30 Minutes (Prompt start)'}</span>
+                      <Clock size={16} className="text-[#23c694] shrink-0" />
+                      <span><strong className="text-[#f7faf9]">{isFr ? 'Durée :' : 'Duration:'}</strong> {isFr ? '30 Minutes (Démarrage ponctuel)' : '30 Minutes (Prompt start)'}</span>
                     </div>
                     <div className="flex items-center gap-3">
-                      <Globe size={16} className="text-cyan-400 shrink-0" />
-                      <span><strong>{isFr ? 'Fuseau horaire :' : 'Timezone:'}</strong> {timezone} {isFr ? 'Sélectionné' : 'Selected'}</span>
+                      <Globe size={16} className="text-[#23c694] shrink-0" />
+                      <span><strong className="text-[#f7faf9]">{isFr ? 'Fuseau horaire :' : 'Timezone:'}</strong> {timezone} {isFr ? 'Sélectionné' : 'Selected'}</span>
                     </div>
                     <div className="flex items-center gap-3">
-                      <Laptop size={16} className="text-cyan-400 shrink-0" />
-                      <span><strong>{isFr ? 'Format :' : 'Format:'}</strong> {meetingFormats.find(m => m.id === meetingFormat)?.label}</span>
+                      <Laptop size={16} className="text-[#23c694] shrink-0" />
+                      <span><strong className="text-[#f7faf9]">{isFr ? 'Format :' : 'Format:'}</strong> {meetingFormats.find(m => m.id === meetingFormat)?.label}</span>
                     </div>
                     <div className="flex items-center gap-3">
-                      <ShieldCheck size={16} className="text-emerald-400 shrink-0" />
-                      <span><strong>{isFr ? 'Intervenant :' : 'Lead:'}</strong> {isFr ? 'Associé Senior (Dieppe, N.-B.)' : 'Senior Partner (Dieppe, NB)'}</span>
+                      <ShieldCheck size={16} className="text-[#23c694] shrink-0" />
+                      <span><strong className="text-[#f7faf9]">{isFr ? 'Intervenant :' : 'Lead:'}</strong> {isFr ? 'Associé Senior (Dieppe, N.-B.)' : 'Senior Partner (Dieppe, NB)'}</span>
                     </div>
                   </div>
 
                   {/* Focus Capsule */}
                   {selectedFocus && (
-                    <div className="p-3.5 bg-slate-900/90 rounded-2xl border border-slate-800">
-                      <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-wider block mb-1">
+                    <div className="p-3.5 bg-[#070a09] rounded-2xl border border-[#1e2d27]">
+                      <span className="text-[10px] font-mono text-[#23c694] uppercase tracking-wider block mb-1">
                         {isFr ? 'Thème Sélectionné' : 'Selected Focus'}
                       </span>
-                      <p className="text-xs font-semibold text-slate-200">
+                      <p className="text-xs font-semibold text-[#f7faf9]">
                         {consultationTopics.find(c => c.id === selectedFocus)?.title}
                       </p>
                     </div>
@@ -563,27 +599,32 @@ export const Booking: React.FC = () => {
 
                   {/* Selection Preview */}
                   {selectedDate && selectedTime && (
-                    <div className="p-3.5 bg-cyan-950/30 border border-cyan-500/30 rounded-2xl">
-                      <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-wider block mb-1">
+                    <div className="p-3.5 bg-[#0f5e4a]/20 border border-[#23c694]/35 rounded-2xl space-y-1">
+                      <span className="text-[10px] font-mono text-[#23c694] uppercase tracking-wider block">
                         {isFr ? 'Créneau Réservé' : 'Reserved Slot'}
                       </span>
-                      <p className="text-xs font-bold text-white flex items-center gap-2">
-                        <CalendarCheck size={14} className="text-cyan-400" />
-                        {(isFr ? availableDates.find(d => d.fullDate === selectedDate)?.displayDate : selectedDate) || selectedDate} {isFr ? 'à' : 'at'} {selectedTime} ({timezone})
+                      <p className="text-xs font-bold text-[#f7faf9] flex items-center gap-2">
+                        <CalendarCheck size={14} className="text-[#23c694] shrink-0" />
+                        <span>{(isFr ? availableDates.find(d => d.fullDate === selectedDate)?.displayDate : selectedDate) || selectedDate} {isFr ? 'à' : 'at'} {selectedTime} ({timezone})</span>
                       </p>
+                      {timezone !== 'AST' && (
+                        <p className="text-[10px] font-mono text-[#85e1bf]">
+                          ≈ {formatAtlanticTimeFromSlot(selectedTime, timezone)} {isFr ? '(Dieppe/Moncton)' : '(Atlantic HQ)'}
+                        </p>
+                      )}
                     </div>
                   )}
                 </div>
 
                 {/* Footer Assurance */}
-                <div className="pt-6 border-t border-slate-900 mt-6">
+                <div className="pt-6 border-t border-[#1e2d27] mt-6">
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 bg-slate-900 border border-slate-800 rounded-full flex items-center justify-center text-cyan-400 font-mono text-xs font-bold">
+                    <div className="w-9 h-9 bg-[#070a09] border border-[#1e2d27] rounded-full flex items-center justify-center text-[#23c694] font-mono text-xs font-bold">
                       OS
                     </div>
                     <div>
-                      <p className="text-xs font-bold text-white">Oakivo Solutions Inc.</p>
-                      <p className="text-[10px] text-slate-500 font-mono">Dieppe, New Brunswick • Canada</p>
+                      <p className="text-xs font-bold text-[#f7faf9]">Oakivo Solutions Inc.</p>
+                      <p className="text-[10px] text-[#7c8581] font-mono">Dieppe, New Brunswick • Canada</p>
                     </div>
                   </div>
                 </div>
@@ -593,7 +634,7 @@ export const Booking: React.FC = () => {
               <div className="lg:col-span-8 p-6 md:p-8 flex flex-col justify-center">
                 <AnimatePresence mode="wait">
                   
-                  {/* STEP 1: FOCUS AREA & MEETING FORMAT */}
+                  {/* STEP 1 */}
                   {currentStep === 1 && (
                     <motion.div
                       key="step-1"
@@ -604,12 +645,12 @@ export const Booking: React.FC = () => {
                       className="space-y-6"
                     >
                       {diagnosticSource && (
-                        <div className="p-3.5 rounded-2xl bg-emerald-950/30 border border-emerald-500/40 flex flex-wrap items-center justify-between gap-2 text-xs">
-                          <div className="flex items-center gap-2 text-emerald-300 font-mono">
-                            <Sparkles size={14} className="shrink-0" />
+                        <div className="p-3.5 rounded-2xl bg-[#0f5e4a]/20 border border-[#23c694]/40 flex flex-wrap items-center justify-between gap-2 text-xs">
+                          <div className="flex items-center gap-2 text-[#85e1bf] font-mono">
+                            <Sparkles size={14} className="shrink-0 text-[#23c694]" />
                             <span>
                               {isFr ? 'Contexte diagnostique préchargé :' : 'Diagnostic Context Loaded:'}{' '}
-                              <strong className="text-white">{diagnosticSource}</strong>
+                              <strong className="text-[#f7faf9]">{diagnosticSource}</strong>
                               {diagnosticScore ? ` · ${diagnosticScore}/100` : ''}
                               {diagnosticSavings ? ` · $${Number(diagnosticSavings).toLocaleString()} CAD/yr` : ''}
                             </span>
@@ -619,19 +660,18 @@ export const Booking: React.FC = () => {
 
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                          <h3 className="text-lg font-bold text-white">
-                            {language === 'fr' ? '1. Sélectionnez le Thème d\'Intervention' : '1. Choose Consultation Objective'}
+                          <h3 className="text-lg font-bold text-[#f7faf9]">
+                            {isFr ? '1. Sélectionnez le Thème d\'Intervention' : '1. Choose Consultation Objective'}
                           </h3>
-                          <p className="text-xs text-slate-400">
-                            {language === 'fr' ? 'Personnalisez le périmètre de la revue technique selon les priorités de votre architecture.' : 'Tailor the technical evaluation to your architecture\'s priority.'}
+                          <p className="text-xs text-[#a8b0ad]">
+                            {isFr ? 'Personnalisez le périmètre de la revue technique selon les priorités de votre architecture.' : 'Tailor the technical evaluation to your architecture\'s priority.'}
                           </p>
                         </div>
-                        <span className="text-xs font-mono text-cyan-400 bg-cyan-950/60 px-2.5 py-1 rounded-full border border-cyan-500/30">
+                        <span className="text-xs font-mono text-[#23c694] bg-[#0f5e4a]/25 px-2.5 py-1 rounded-full border border-[#23c694]/35">
                           {isFr ? 'Étape 1 sur 3' : 'Step 1 of 3'}
                         </span>
                       </div>
 
-                      {/* Focus Topics Grid */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {consultationTopics.map((topic) => {
                           const isSelected = selectedFocus === topic.id;
@@ -642,17 +682,17 @@ export const Booking: React.FC = () => {
                               onClick={() => setSelectedFocus(topic.id)}
                               className={`text-left p-4 rounded-2xl border transition-all cursor-pointer ${
                                 isSelected 
-                                  ? 'bg-cyan-950/40 border-cyan-500 shadow-md shadow-cyan-950/40 text-white' 
-                                  : 'bg-slate-900/60 border-slate-800 text-slate-300 hover:border-slate-700 hover:bg-slate-900'
+                                  ? 'bg-[#0f5e4a]/25 border-[#23c694] shadow-md shadow-[#23c694]/10 text-[#f7faf9]' 
+                                  : 'bg-[#040706] border-[#1e2d27] text-[#a8b0ad] hover:border-[#23c694]/40 hover:text-[#f7faf9]'
                               }`}
                             >
                               <div className="flex items-center justify-between mb-2">
-                                <span className={`text-xs font-bold ${isSelected ? 'text-cyan-400' : 'text-slate-200'}`}>
+                                <span className={`text-xs font-bold ${isSelected ? 'text-[#23c694]' : 'text-[#f7faf9]'}`}>
                                   {topic.title}
                                 </span>
-                                {isSelected && <CheckCircle2 size={16} className="text-cyan-400 shrink-0" />}
+                                {isSelected && <CheckCircle2 size={16} className="text-[#23c694] shrink-0" />}
                               </div>
-                              <p className="text-[11px] text-slate-400 font-light leading-relaxed">
+                              <p className="text-[11px] text-[#a8b0ad] font-light leading-relaxed">
                                 {topic.desc}
                               </p>
                             </button>
@@ -660,10 +700,9 @@ export const Booking: React.FC = () => {
                         })}
                       </div>
 
-                      {/* Format & Timezone Selectors */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-800/80">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-[#1e2d27]">
                         <div>
-                          <label className="text-[11px] font-mono uppercase text-slate-400 block mb-2 font-semibold">
+                          <label className="text-[11px] font-mono uppercase text-[#7c8581] block mb-2 font-semibold">
                             {isFr ? 'Canal de Réunion' : 'Meeting Channel'}
                           </label>
                           <div className="space-y-2">
@@ -677,11 +716,11 @@ export const Booking: React.FC = () => {
                                   onClick={() => setMeetingFormat(fmt.id)}
                                   className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl border text-xs font-medium transition-all cursor-pointer ${
                                     isFmtSelected
-                                      ? 'bg-slate-800 border-cyan-500 text-white'
-                                      : 'bg-slate-900/50 border-slate-800 text-slate-400 hover:bg-slate-900 hover:text-slate-200'
+                                      ? 'bg-[#0f5e4a]/25 border-[#23c694] text-[#f7faf9]'
+                                      : 'bg-[#040706] border-[#1e2d27] text-[#a8b0ad] hover:border-[#23c694]/40 hover:text-[#f7faf9]'
                                   }`}
                                 >
-                                  <FormatIcon size={15} className={isFmtSelected ? 'text-cyan-400' : 'text-slate-500'} />
+                                  <FormatIcon size={15} className={isFmtSelected ? 'text-[#23c694]' : 'text-[#7c8581]'} />
                                   <span>{fmt.label}</span>
                                 </button>
                               );
@@ -690,44 +729,43 @@ export const Booking: React.FC = () => {
                         </div>
 
                         <div>
-                          <label className="text-[11px] font-mono uppercase text-slate-400 block mb-2 font-semibold">
+                          <label className="text-[11px] font-mono uppercase text-[#7c8581] block mb-2 font-semibold">
                             {isFr ? 'Votre Fuseau Horaire' : 'Your Timezone'}
                           </label>
                           <select
                             value={timezone}
                             onChange={(e) => setTimezone(e.target.value)}
-                            className="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-cyan-500 cursor-pointer font-mono"
+                            className="w-full bg-[#040706] border border-[#1e2d27] rounded-xl p-3 text-xs text-[#f7faf9] focus:outline-none focus:border-[#23c694] cursor-pointer font-mono"
                           >
                             {timezones.map((tz) => (
-                              <option key={tz.code} value={tz.code} className="bg-slate-950 text-white">
+                              <option key={tz.code} value={tz.code} className="bg-[#070a09] text-[#f7faf9]">
                                 {tz.label} ({tz.offset})
                               </option>
                             ))}
                           </select>
-                          <p className="text-[10px] text-slate-500 mt-2 font-light">
+                          <p className="text-[10px] text-[#7c8581] mt-2 font-light">
                             {isFr 
-                              ? 'Toutes les invitations s\'ajustent automatiquement à l\'horloge locale de votre agenda.' 
-                              : 'All calendar invites automatically adjust to your calendar client\'s local clock.'
+                              ? 'Chaque confirmation inclut une pièce jointe calendrier (.ics) calée sur votre fuseau horaire.' 
+                              : 'Every confirmation email attaches a synchronized (.ics) calendar invite for your timezone.'
                             }
                           </p>
                         </div>
                       </div>
 
-                      {/* Navigation CTA */}
                       <div className="pt-4 flex justify-end">
                         <button
                           type="button"
                           onClick={() => setCurrentStep(2)}
-                          className="px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs font-mono flex items-center gap-2 transition-all shadow-lg shadow-cyan-500/20 cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-400"
+                          className="kpmg-primary-btn px-6 py-3 text-xs"
                         >
-                          <span>{language === 'fr' ? 'Continuer vers les Créneaux' : 'Proceed to Timeslots'}</span>
+                          <span>{isFr ? 'Continuer vers les Créneaux' : 'Proceed to Timeslots'}</span>
                           <ArrowRight size={14} />
                         </button>
                       </div>
                     </motion.div>
                   )}
 
-                  {/* STEP 2: DYNAMIC CALENDAR & TIMESLOTS */}
+                  {/* STEP 2 */}
                   {currentStep === 2 && (
                     <motion.div
                       key="step-2"
@@ -739,29 +777,28 @@ export const Booking: React.FC = () => {
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                          <h3 className="text-lg font-bold text-white">
-                            {language === 'fr' ? '2. Choisissez la Date et l\'Heure' : '2. Select Date & Timeslot'}
+                          <h3 className="text-lg font-bold text-[#f7faf9]">
+                            {isFr ? '2. Choisissez la Date et l\'Heure' : '2. Select Date & Timeslot'}
                           </h3>
-                          <p className="text-xs text-slate-400">
+                          <p className="text-xs text-[#a8b0ad]">
                             {isFr 
-                              ? <>Heures au format <strong>{timezone}</strong> (Fuseau de l'équipe DevSecOps Oakivo)</>
-                              : <>Times formatted in <strong>{timezone}</strong> (Atlantic DevSecOps Operations Desk)</>
+                              ? <>Heures au format <strong className="text-[#23c694]">{timezone}</strong> (Équipe Dieppe : {monctonTimeStr || 'AST'})</>
+                              : <>Times formatted in <strong className="text-[#23c694]">{timezone}</strong> (Dieppe Desk: {monctonTimeStr || 'AST'})</>
                             }
                           </p>
                         </div>
                         
-                        {/* Month Page Navigation */}
-                        <div className="flex items-center gap-1.5 bg-slate-900 border border-slate-800 p-1 rounded-xl">
+                        <div className="flex items-center gap-1.5 bg-[#040706] border border-[#1e2d27] p-1 rounded-xl">
                           <button
                             type="button"
                             disabled={monthOffset === 0}
                             onClick={() => setMonthOffset(p => Math.max(0, p - 1))}
                             aria-label={isFr ? "Semaine précédente" : "Previous week"}
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                            className="p-1.5 rounded-lg text-[#a8b0ad] hover:text-[#f7faf9] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
                           >
                             <ChevronLeft size={16} />
                           </button>
-                          <span className="text-[11px] font-mono text-slate-300 px-2">
+                          <span className="text-[11px] font-mono text-[#dce3e0] px-2">
                             {isFr ? `Semaine ${monthOffset + 1} sur ${maxPages}` : `Week ${monthOffset + 1} of ${maxPages}`}
                           </span>
                           <button
@@ -769,14 +806,13 @@ export const Booking: React.FC = () => {
                             disabled={monthOffset >= maxPages - 1}
                             onClick={() => setMonthOffset(p => Math.min(maxPages - 1, p + 1))}
                             aria-label={isFr ? "Semaine suivante" : "Next week"}
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                            className="p-1.5 rounded-lg text-[#a8b0ad] hover:text-[#f7faf9] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
                           >
                             <ChevronRight size={16} />
                           </button>
                         </div>
                       </div>
 
-                      {/* Dynamic Dates Grid */}
                       <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
                         {pagedDates.map((item, idx) => {
                           const isSelected = selectedDate === item.fullDate;
@@ -787,17 +823,17 @@ export const Booking: React.FC = () => {
                               onClick={() => setSelectedDate(item.fullDate)}
                               className={`flex flex-col items-center p-3 rounded-2xl border transition-all cursor-pointer ${
                                 isSelected
-                                  ? 'bg-cyan-500 text-slate-950 border-cyan-400 font-bold shadow-lg shadow-cyan-500/25'
-                                  : 'bg-slate-900/60 text-slate-300 border-slate-800 hover:bg-slate-850 hover:border-slate-700'
+                                  ? 'bg-[#23c694] text-[#000000] border-[#85e1bf] font-bold shadow-lg shadow-[#23c694]/25'
+                                  : 'bg-[#040706] text-[#a8b0ad] border-[#1e2d27] hover:border-[#23c694]/40 hover:text-[#f7faf9]'
                               }`}
                             >
-                              <span className={`text-[10px] font-mono uppercase mb-1 ${isSelected ? 'text-slate-950 font-bold' : 'text-slate-400'}`}>
+                              <span className={`text-[10px] font-mono uppercase mb-1 ${isSelected ? 'text-[#000000] font-bold' : 'text-[#7c8581]'}`}>
                                 {item.dayName}
                               </span>
                               <span className="text-xl font-extrabold tracking-tight">
                                 {item.dayNum}
                               </span>
-                              <span className={`text-[10px] font-mono mt-1 ${isSelected ? 'text-slate-900' : 'text-slate-500'}`}>
+                              <span className={`text-[10px] font-mono mt-1 ${isSelected ? 'text-[#050807]' : 'text-[#7c8581]'}`}>
                                 {item.monthName}
                               </span>
                             </button>
@@ -805,21 +841,19 @@ export const Booking: React.FC = () => {
                         })}
                       </div>
 
-                      {/* Available Timeslots Section */}
-                      <div className="space-y-4 pt-4 border-t border-slate-800/80">
-                        <div className="flex items-center justify-between">
-                          <h4 className="text-[11px] font-mono uppercase text-slate-400 font-semibold flex items-center gap-2">
-                            <Clock size={13} className="text-cyan-400" />
+                      <div className="space-y-4 pt-4 border-t border-[#1e2d27]">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <h4 className="text-[11px] font-mono uppercase text-[#a8b0ad] font-semibold flex items-center gap-2">
+                            <Clock size={13} className="text-[#23c694]" />
                             <span>{selectedDate ? (isFr ? `Créneaux pour le ${availableDates.find(d => d.fullDate === selectedDate)?.displayDate || selectedDate}` : `Timeslots for ${selectedDate}`) : (isFr ? 'Créneaux Disponibles' : 'Available Timeslots')}</span>
                           </h4>
-                          <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950/40 border border-emerald-500/30 px-2 py-0.5 rounded-full">
+                          <span className="text-[10px] font-mono text-[#23c694] bg-[#0f5e4a]/25 border border-[#23c694]/35 px-2.5 py-0.5 rounded-full">
                             {isFr ? 'Associé Disponible' : 'Senior Partner Available'}
                           </span>
                         </div>
 
-                        {/* Morning Slots */}
                         <div>
-                          <p className="text-[10px] font-mono text-slate-500 mb-2 uppercase">{isFr ? 'Sessions du Matin' : 'Morning Sessions'}</p>
+                          <p className="text-[10px] font-mono text-[#7c8581] mb-2 uppercase">{isFr ? 'Sessions du Matin' : 'Morning Sessions'}</p>
                           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                             {MORNING_SLOTS.map((slot) => {
                               const isSelected = selectedTime === slot;
@@ -830,20 +864,24 @@ export const Booking: React.FC = () => {
                                   onClick={() => setSelectedTime(slot)}
                                   className={`py-2.5 px-3 rounded-xl border text-xs font-semibold font-mono transition-all cursor-pointer text-center ${
                                     isSelected
-                                      ? 'bg-emerald-400 text-slate-950 border-emerald-300 shadow-md shadow-emerald-950/40 font-bold'
-                                      : 'bg-slate-900/80 text-slate-300 border-slate-800 hover:border-slate-700 hover:bg-slate-850'
+                                      ? 'bg-[#23c694] text-[#000000] border-[#85e1bf] shadow-md shadow-[#23c694]/25 font-bold'
+                                      : 'bg-[#040706] text-[#dce3e0] border-[#1e2d27] hover:border-[#23c694]/40'
                                   }`}
                                 >
-                                  {slot}
+                                  <div>{slot}</div>
+                                  {timezone !== 'AST' && (
+                                    <div className={`text-[9px] mt-0.5 ${isSelected ? 'text-[#050807]' : 'text-[#7c8581]'}`}>
+                                      {formatAtlanticTimeFromSlot(slot, timezone)}
+                                    </div>
+                                  )}
                                 </button>
                               );
                             })}
                           </div>
                         </div>
 
-                        {/* Afternoon Slots */}
                         <div>
-                          <p className="text-[10px] font-mono text-slate-500 mb-2 uppercase">{isFr ? 'Sessions de l\'Après-Midi' : 'Afternoon Sessions'}</p>
+                          <p className="text-[10px] font-mono text-[#7c8581] mb-2 uppercase">{isFr ? 'Sessions de l\'Après-Midi' : 'Afternoon Sessions'}</p>
                           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                             {AFTERNOON_SLOTS.map((slot) => {
                               const isSelected = selectedTime === slot;
@@ -854,11 +892,16 @@ export const Booking: React.FC = () => {
                                   onClick={() => setSelectedTime(slot)}
                                   className={`py-2.5 px-3 rounded-xl border text-xs font-semibold font-mono transition-all cursor-pointer text-center ${
                                     isSelected
-                                      ? 'bg-emerald-400 text-slate-950 border-emerald-300 shadow-md shadow-emerald-950/40 font-bold'
-                                      : 'bg-slate-900/80 text-slate-300 border-slate-800 hover:border-slate-700 hover:bg-slate-850'
+                                      ? 'bg-[#23c694] text-[#000000] border-[#85e1bf] shadow-md shadow-[#23c694]/25 font-bold'
+                                      : 'bg-[#040706] text-[#dce3e0] border-[#1e2d27] hover:border-[#23c694]/40'
                                   }`}
                                 >
-                                  {slot}
+                                  <div>{slot}</div>
+                                  {timezone !== 'AST' && (
+                                    <div className={`text-[9px] mt-0.5 ${isSelected ? 'text-[#050807]' : 'text-[#7c8581]'}`}>
+                                      {formatAtlanticTimeFromSlot(slot, timezone)}
+                                    </div>
+                                  )}
                                 </button>
                               );
                             })}
@@ -866,12 +909,11 @@ export const Booking: React.FC = () => {
                         </div>
                       </div>
 
-                      {/* Navigation Actions */}
-                      <div className="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+                      <div className="pt-4 border-t border-[#1e2d27] flex items-center justify-between">
                         <button
                           type="button"
                           onClick={() => setCurrentStep(1)}
-                          className="px-4 py-2.5 rounded-xl border border-slate-800 hover:bg-slate-900 text-slate-400 hover:text-white text-xs font-mono flex items-center gap-2 cursor-pointer transition-all"
+                          className="px-4 py-2.5 rounded-full border border-[#1e2d27] hover:border-[#23c694]/40 text-[#a8b0ad] hover:text-[#f7faf9] text-xs font-mono flex items-center gap-2 cursor-pointer transition-all"
                         >
                           <ArrowLeft size={14} />
                           <span>{isFr ? 'Retour' : 'Back'}</span>
@@ -881,16 +923,16 @@ export const Booking: React.FC = () => {
                           type="button"
                           disabled={!selectedDate || !selectedTime}
                           onClick={() => setCurrentStep(3)}
-                          className="px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 font-bold text-xs font-mono flex items-center gap-2 transition-all shadow-lg shadow-cyan-500/20 cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-400"
+                          className="kpmg-primary-btn px-6 py-3 text-xs disabled:opacity-40"
                         >
-                          <span>{language === 'fr' ? 'Confirmer le Créneau' : 'Confirm Slot & Enter Details'}</span>
+                          <span>{isFr ? 'Confirmer le Créneau' : 'Confirm Slot & Enter Details'}</span>
                           <ArrowRight size={14} />
                         </button>
                       </div>
                     </motion.div>
                   )}
 
-                  {/* STEP 3: ORGANIZATION BRIEF & DOSSIER */}
+                  {/* STEP 3 */}
                   {currentStep === 3 && (
                     <motion.div
                       key="step-3"
@@ -900,7 +942,6 @@ export const Booking: React.FC = () => {
                       transition={{ duration: 0.2 }}
                     >
                       <form onSubmit={handleComplete} className="space-y-4">
-                        {/* Hidden honeypot for spam bots */}
                         <input
                           type="text"
                           name="b_office_phone"
@@ -914,10 +955,10 @@ export const Booking: React.FC = () => {
 
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div>
-                            <h3 className="text-lg font-bold text-white">
-                              {language === 'fr' ? '3. Dossier Technique de l\'Organisation' : '3. Organization & Architecture Brief'}
+                            <h3 className="text-lg font-bold text-[#f7faf9]">
+                              {isFr ? '3. Dossier Technique de l\'Organisation' : '3. Organization & Architecture Brief'}
                             </h3>
-                            <p className="text-xs text-slate-400">
+                            <p className="text-xs text-[#a8b0ad]">
                               {isFr 
                                 ? 'Permet à notre architecte senior d\'analyser les schémas d\'architecture pertinents avant l\'appel.'
                                 : 'Helps our senior architect review relevant blueprints before connecting.'
@@ -927,103 +968,100 @@ export const Booking: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => setCurrentStep(2)}
-                            className="text-xs font-mono text-cyan-400 hover:underline cursor-pointer"
+                            className="text-xs font-mono text-[#23c694] hover:underline cursor-pointer"
                           >
                             {isFr ? `Modifier l'heure (${selectedTime})` : `Edit Time (${selectedTime})`}
                           </button>
                         </div>
 
-                        {/* Name & Work Email */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           <div>
-                            <label className="text-[11px] font-mono uppercase text-slate-300 block mb-1.5 font-semibold">
+                            <label className="text-[11px] font-mono uppercase text-[#dce3e0] block mb-1.5 font-semibold">
                               {isFr ? 'Nom Complet *' : 'Full Name *'}
                             </label>
                             <div className="relative">
-                              <User size={14} className="absolute left-3.5 top-3.5 text-slate-500" />
+                              <User size={14} className="absolute left-3.5 top-3.5 text-[#7c8581]" />
                               <input
                                 type="text"
                                 required
                                 value={form.name}
                                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                                 placeholder={isFr ? "Sarah Tremblay" : "Sarah Jenkins"}
-                                className="w-full bg-slate-900 border border-slate-800 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500"
+                                className="w-full bg-[#040706] border border-[#1e2d27] rounded-xl pl-9 pr-3 py-2.5 text-xs text-[#f7faf9] placeholder-[#7c8581] focus:outline-none focus:border-[#23c694]"
                               />
                             </div>
                           </div>
 
                           <div>
-                            <label className="text-[11px] font-mono uppercase text-slate-300 block mb-1.5 font-semibold">
+                            <label className="text-[11px] font-mono uppercase text-[#dce3e0] block mb-1.5 font-semibold">
                               {isFr ? 'Courriel Professionnel *' : 'Work Email *'}
                             </label>
                             <div className="relative">
-                              <Mail size={14} className="absolute left-3.5 top-3.5 text-slate-500" />
+                              <Mail size={14} className="absolute left-3.5 top-3.5 text-[#7c8581]" />
                               <input
                                 type="email"
                                 required
                                 value={form.email}
                                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                                 placeholder="sarah@enterprise.ca"
-                                className="w-full bg-slate-900 border border-slate-800 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500"
+                                className="w-full bg-[#040706] border border-[#1e2d27] rounded-xl pl-9 pr-3 py-2.5 text-xs text-[#f7faf9] placeholder-[#7c8581] focus:outline-none focus:border-[#23c694]"
                               />
                             </div>
                           </div>
                         </div>
 
-                        {/* Phone Number & Company */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           <div>
-                            <label className="text-[11px] font-mono uppercase text-slate-300 block mb-1.5 font-semibold">
+                            <label className="text-[11px] font-mono uppercase text-[#dce3e0] block mb-1.5 font-semibold">
                               {meetingFormat === 'phone' 
                                 ? (isFr ? 'Numéro de Téléphone Direct *' : 'Direct Phone Number *')
                                 : (isFr ? 'Téléphone Direct (Optionnel)' : 'Direct Phone (Optional)')}
                             </label>
                             <div className="relative">
-                              <PhoneCall size={14} className="absolute left-3.5 top-3.5 text-slate-500" />
+                              <PhoneCall size={14} className="absolute left-3.5 top-3.5 text-[#7c8581]" />
                               <input
                                 type="tel"
                                 required={meetingFormat === 'phone'}
                                 value={form.phone}
                                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                                placeholder={isFr ? "+1 (506) 555-0199" : "+1 (506) 555-0199"}
-                                className="w-full bg-slate-900 border border-slate-800 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500"
+                                placeholder="+1 (506) 555-0199"
+                                className="w-full bg-[#040706] border border-[#1e2d27] rounded-xl pl-9 pr-3 py-2.5 text-xs text-[#f7faf9] placeholder-[#7c8581] focus:outline-none focus:border-[#23c694]"
                               />
                             </div>
                             {meetingFormat === 'phone' && (
-                              <p className="text-[10px] text-cyan-400 mt-1 font-mono">
+                              <p className="text-[10px] text-[#23c694] mt-1 font-mono">
                                 {isFr ? 'Requis pour l\'appel téléphonique direct.' : 'Required for direct telephone consultations.'}
                               </p>
                             )}
                           </div>
 
                           <div>
-                            <label className="text-[11px] font-mono uppercase text-slate-300 block mb-1.5 font-semibold">
+                            <label className="text-[11px] font-mono uppercase text-[#dce3e0] block mb-1.5 font-semibold">
                               {isFr ? 'Organisation / Entreprise *' : 'Organization / Company *'}
                             </label>
                             <div className="relative">
-                              <Building2 size={14} className="absolute left-3.5 top-3.5 text-slate-500" />
+                              <Building2 size={14} className="absolute left-3.5 top-3.5 text-[#7c8581]" />
                               <input
                                 type="text"
                                 required
                                 value={form.company}
                                 onChange={(e) => setForm({ ...form, company: e.target.value })}
                                 placeholder="Acme Logistics Corp"
-                                className="w-full bg-slate-900 border border-slate-800 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500"
+                                className="w-full bg-[#040706] border border-[#1e2d27] rounded-xl pl-9 pr-3 py-2.5 text-xs text-[#f7faf9] placeholder-[#7c8581] focus:outline-none focus:border-[#23c694]"
                               />
                             </div>
                           </div>
                         </div>
 
-                        {/* Team Size & Primary Cloud Environment */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           <div>
-                            <label className="text-[11px] font-mono uppercase text-slate-300 block mb-1.5 font-semibold">
+                            <label className="text-[11px] font-mono uppercase text-[#dce3e0] block mb-1.5 font-semibold">
                               {isFr ? 'Taille de l\'Équipe' : 'Team Size'}
                             </label>
                             <select
                               value={form.teamSize}
                               onChange={(e) => setForm({ ...form, teamSize: e.target.value })}
-                              className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-500 font-mono"
+                              className="w-full bg-[#040706] border border-[#1e2d27] rounded-xl px-3 py-2.5 text-xs text-[#f7faf9] focus:outline-none focus:border-[#23c694] font-mono"
                             >
                               <option value="1-20 engineers">{isFr ? '1 - 20 ingénieurs / employés' : '1 - 20 engineers / staff'}</option>
                               <option value="20-100 employees">{isFr ? '20 - 100 employés' : '20 - 100 employees'}</option>
@@ -1033,31 +1071,30 @@ export const Booking: React.FC = () => {
                           </div>
 
                           <div>
-                            <label className="text-[11px] font-mono uppercase text-slate-300 block mb-1.5 font-semibold">
+                            <label className="text-[11px] font-mono uppercase text-[#dce3e0] block mb-1.5 font-semibold">
                               {isFr ? 'Environnement Cloud Principal' : 'Primary Cloud Environment'}
                             </label>
                             <div className="relative">
-                              <Server size={14} className="absolute left-3.5 top-3.5 text-slate-500" />
+                              <Server size={14} className="absolute left-3.5 top-3.5 text-[#7c8581]" />
                               <input
                                 type="text"
                                 value={form.cloudProvider}
                                 onChange={(e) => setForm({ ...form, cloudProvider: e.target.value })}
                                 placeholder={isFr ? "AWS, Azure, GCP ou Hybride" : "AWS, Azure, GCP, or Hybrid"}
-                                className="w-full bg-slate-900 border border-slate-800 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500"
+                                className="w-full bg-[#040706] border border-[#1e2d27] rounded-xl pl-9 pr-3 py-2.5 text-xs text-[#f7faf9] placeholder-[#7c8581] focus:outline-none focus:border-[#23c694]"
                               />
                             </div>
                           </div>
                         </div>
 
-                        {/* Timeline / Urgency */}
                         <div>
-                          <label className="text-[11px] font-mono uppercase text-slate-300 block mb-1.5 font-semibold">
+                          <label className="text-[11px] font-mono uppercase text-[#dce3e0] block mb-1.5 font-semibold">
                             {isFr ? 'Échéance / Urgence' : 'Timeline / Urgency'}
                           </label>
                           <select
                             value={form.urgency}
                             onChange={(e) => setForm({ ...form, urgency: e.target.value })}
-                            className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-500 font-mono"
+                            className="w-full bg-[#040706] border border-[#1e2d27] rounded-xl px-3 py-2.5 text-xs text-[#f7faf9] focus:outline-none focus:border-[#23c694] font-mono"
                           >
                             <option value="Immediate (Active Audit/Remediation)">{isFr ? 'Immédiat (Audit actif / Remédiation urgente)' : 'Immediate (Active Audit / Remediation Needed)'}</option>
                             <option value="Standard (Within 2 Weeks)">{isFr ? 'Standard (Dans les 2 prochaines semaines)' : 'Standard (Within Next 2 Weeks)'}</option>
@@ -1065,9 +1102,8 @@ export const Booking: React.FC = () => {
                           </select>
                         </div>
 
-                        {/* Challenge / Bottleneck */}
                         <div>
-                          <label className="text-[11px] font-mono uppercase text-slate-300 block mb-1.5 font-semibold">
+                          <label className="text-[11px] font-mono uppercase text-[#dce3e0] block mb-1.5 font-semibold">
                             {isFr ? 'Défi Technique Principal / Objectif de Sécurité *' : 'Primary Infrastructure Challenge / Security Goal *'}
                           </label>
                           <textarea
@@ -1076,22 +1112,21 @@ export const Booking: React.FC = () => {
                             value={form.bottleneck}
                             onChange={(e) => setForm({ ...form, bottleneck: e.target.value })}
                             placeholder={isFr ? "ex. Préparation à l'audit SOC 2 Type II, automatisation des barrières de sécurité conteneurs dans GitLab/GitHub Actions, ou isolation de bases de données ERP multi-tenants..." : "e.g. Preparing for SOC 2 Type II audit, automating container security gating in GitLab/GitHub Actions, or isolating multi-tenant ERP databases..."}
-                            className="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 resize-none font-sans"
+                            className="w-full bg-[#040706] border border-[#1e2d27] rounded-xl p-3 text-xs text-[#f7faf9] placeholder-[#7c8581] focus:outline-none focus:border-[#23c694] resize-none font-sans"
                           />
                         </div>
 
                         {errorMessage && (
-                          <div className="text-red-400 text-xs font-semibold bg-red-400/10 border border-red-400/20 p-3 rounded-xl">
+                          <div className="text-rose-400 text-xs font-semibold bg-rose-500/10 border border-rose-500/25 p-3 rounded-xl">
                             {errorMessage}
                           </div>
                         )}
 
-                        {/* Navigation Actions */}
-                        <div className="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+                        <div className="pt-4 border-t border-[#1e2d27] flex items-center justify-between">
                           <button
                             type="button"
                             onClick={() => setCurrentStep(2)}
-                            className="px-4 py-2.5 rounded-xl border border-slate-800 hover:bg-slate-900 text-slate-400 hover:text-white text-xs font-mono flex items-center gap-2 cursor-pointer transition-all"
+                            className="px-4 py-2.5 rounded-full border border-[#1e2d27] hover:border-[#23c694]/40 text-[#a8b0ad] hover:text-[#f7faf9] text-xs font-mono flex items-center gap-2 cursor-pointer transition-all"
                           >
                             <ArrowLeft size={14} />
                             <span>{isFr ? 'Retour au Calendrier' : 'Back to Calendar'}</span>
@@ -1100,7 +1135,7 @@ export const Booking: React.FC = () => {
                           <button
                             type="submit"
                             disabled={isSubmitting}
-                            className="px-6 py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:opacity-50 text-slate-950 font-bold text-xs font-mono flex items-center justify-center gap-2 transition-all shadow-lg shadow-cyan-500/20 cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-400"
+                            className="kpmg-primary-btn px-6 py-3.5 text-xs disabled:opacity-50"
                           >
                             {isSubmitting ? (
                               <span className="animate-pulse">{isFr ? 'Confirmation du créneau...' : 'Confirming Discovery Slot...'}</span>
@@ -1116,7 +1151,7 @@ export const Booking: React.FC = () => {
                     </motion.div>
                   )}
 
-                  {/* STEP 4: WORLD-CLASS CONFIRMATION DOSSIER */}
+                  {/* STEP 4 */}
                   {currentStep === 4 && (
                     <motion.div
                       key="step-4"
@@ -1125,91 +1160,87 @@ export const Booking: React.FC = () => {
                       transition={{ duration: 0.3 }}
                       className="space-y-6"
                     >
-                      <div className="text-center pb-4 border-b border-slate-800">
-                        <div className="w-14 h-14 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <div className="text-center pb-4 border-b border-[#1e2d27]">
+                        <div className="w-14 h-14 bg-[#0f5e4a]/25 border border-[#23c694]/40 text-[#23c694] rounded-full flex items-center justify-center mx-auto mb-4">
                           <CheckCircle2 size={32} />
                         </div>
-                        <span className="text-[11px] font-mono text-emerald-400 font-bold uppercase tracking-widest block mb-1">
+                        <span className="text-[11px] font-mono text-[#23c694] font-bold uppercase tracking-widest block mb-1">
                           {isFr ? 'Consultation Confirmée et Transmise' : 'Consultation Confirmed & Dispatched'}
                         </span>
-                        <h3 className="text-2xl font-bold text-white tracking-tight">
+                        <h3 className="text-2xl font-bold text-[#f7faf9] tracking-tight">
                           {bData.success_title}
                         </h3>
-                        <p className="text-xs text-slate-400 max-w-md mx-auto mt-1 font-light">
+                        <p className="text-xs text-[#a8b0ad] max-w-md mx-auto mt-1 font-light">
                           {bData.success_message}
                         </p>
                       </div>
 
-                      {/* Confirmation Receipt Card */}
-                      <div className="p-5 bg-slate-900/90 rounded-2xl border border-slate-800 space-y-4">
-                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                      <div className="p-5 bg-[#040706] rounded-2xl border border-[#1e2d27] space-y-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e2d27] pb-3">
                           <div>
-                            <span className="text-[10px] font-mono text-slate-500 uppercase">{isFr ? 'Référence de Confirmation' : 'Confirmation Reference'}</span>
-                            <p className="text-sm font-mono font-bold text-cyan-400">{bookingConfirmationCode}</p>
+                            <span className="text-[10px] font-mono text-[#7c8581] uppercase">{isFr ? 'Référence de Confirmation' : 'Confirmation Reference'}</span>
+                            <p className="text-sm font-mono font-bold text-[#23c694]">{bookingConfirmationCode}</p>
                           </div>
                           <div className="text-right">
-                            <span className="text-[10px] font-mono text-slate-500 uppercase">{isFr ? 'Intervenant Assigné' : 'Consultation Lead'}</span>
-                            <p className="text-xs font-semibold text-white">{isFr ? 'Associé Senior (Dieppe, N.-B.)' : 'Senior Partner (Dieppe, NB)'}</p>
+                            <span className="text-[10px] font-mono text-[#7c8581] uppercase">{isFr ? 'Intervenant Assigné' : 'Consultation Lead'}</span>
+                            <p className="text-xs font-semibold text-[#f7faf9]">{isFr ? 'Associé Senior (Dieppe, N.-B.)' : 'Senior Partner (Dieppe, NB)'}</p>
                           </div>
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                           <div>
-                            <span className="text-slate-500 block text-[11px]">{isFr ? 'Créneau de la Réunion' : 'Appointment Slot'}</span>
-                            <span className="font-semibold text-white">{(isFr ? availableDates.find(d => d.fullDate === selectedDate)?.displayDate : selectedDate) || selectedDate} {isFr ? 'à' : 'at'} {selectedTime} ({timezone})</span>
+                            <span className="text-[#7c8581] block text-[11px]">{isFr ? 'Créneau de la Réunion' : 'Appointment Slot'}</span>
+                            <span className="font-semibold text-[#f7faf9]">{(isFr ? availableDates.find(d => d.fullDate === selectedDate)?.displayDate : selectedDate) || selectedDate} {isFr ? 'à' : 'at'} {selectedTime} ({timezone})</span>
                           </div>
                           <div>
-                            <span className="text-slate-500 block text-[11px]">{isFr ? 'Canal de Réunion' : 'Meeting Channel'}</span>
-                            <span className="font-semibold text-white">{meetingFormats.find(m => m.id === meetingFormat)?.label}</span>
+                            <span className="text-[#7c8581] block text-[11px]">{isFr ? 'Canal de Réunion' : 'Meeting Channel'}</span>
+                            <span className="font-semibold text-[#f7faf9]">{meetingFormats.find(m => m.id === meetingFormat)?.label}</span>
                           </div>
                           <div>
-                            <span className="text-slate-500 block text-[11px]">{isFr ? 'Organisation Cliente' : 'Client Organization'}</span>
-                            <span className="font-semibold text-white">{form.company} ({form.name})</span>
+                            <span className="text-[#7c8581] block text-[11px]">{isFr ? 'Organisation Cliente' : 'Client Organization'}</span>
+                            <span className="font-semibold text-[#f7faf9]">{form.company} ({form.name})</span>
                           </div>
                           <div>
-                            <span className="text-slate-500 block text-[11px]">{isFr ? 'Objectif' : 'Objective'}</span>
-                            <span className="font-semibold text-white">{consultationTopics.find(c => c.id === selectedFocus)?.title}</span>
+                            <span className="text-[#7c8581] block text-[11px]">{isFr ? 'Objectif' : 'Objective'}</span>
+                            <span className="font-semibold text-[#f7faf9]">{consultationTopics.find(c => c.id === selectedFocus)?.title}</span>
                           </div>
                         </div>
                       </div>
 
-                      {/* Calendar Action Buttons */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                         <a
                           href={googleCalendarUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-850 border border-slate-800 text-white font-mono text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer"
+                          className="nova-outline-btn w-full py-3 px-4 font-mono text-xs font-semibold"
                         >
-                          <CalendarIcon size={14} className="text-cyan-400" />
+                          <CalendarIcon size={14} className="text-[#23c694]" />
                           <span>{isFr ? 'Ajouter à Google Agenda' : 'Add to Google Calendar'}</span>
-                          <ExternalLink size={12} className="text-slate-500" />
+                          <ExternalLink size={12} className="text-[#7c8581]" />
                         </a>
 
                         <button
                           type="button"
                           onClick={downloadIcsFile}
-                          className="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-850 border border-slate-800 text-white font-mono text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer"
+                          className="w-full py-3 px-4 rounded-full bg-[#040706] hover:bg-[#0f5e4a]/20 border border-[#1e2d27] hover:border-[#23c694]/50 text-[#f7faf9] font-mono text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer"
                         >
-                          <Download size={14} className="text-emerald-400" />
+                          <Download size={14} className="text-[#23c694]" />
                           <span>{isFr ? 'Télécharger le fichier .ics (Outlook/Apple)' : 'Download .ics File (Outlook/Apple)'}</span>
                         </button>
                       </div>
 
-                      {/* Preparation Tips */}
-                      <div className="p-4 bg-slate-950/80 rounded-2xl border border-slate-800 text-xs text-slate-400">
-                        <p className="font-mono text-cyan-400 text-[11px] font-semibold uppercase mb-1.5 flex items-center gap-1.5">
+                      <div className="p-4 bg-[#040706] rounded-2xl border border-[#1e2d27] text-xs text-[#a8b0ad]">
+                        <p className="font-mono text-[#23c694] text-[11px] font-semibold uppercase mb-1.5 flex items-center gap-1.5">
                           <FileCheck2 size={13} />
                           <span>{isFr ? 'Préparation Recommandée pour Optimiser la Session' : 'Recommended Preparation for Maximum Value'}</span>
                         </p>
-                        <ul className="space-y-1 list-disc list-inside text-slate-300 font-light text-[11px]">
+                        <ul className="space-y-1 list-disc list-inside text-[#a8b0ad] font-light text-[11px]">
                           <li>{isFr ? 'Identifiez les principaux outils ou tableurs que votre équipe souhaite remplacer ou relier.' : 'Have a quick list of core software tools or spreadsheets your team wants to streamline.'}</li>
                           <li>{isFr ? 'Notez vos priorités de croissance, vos cibles d’expériences numériques ou vos exigences de conformité (LPRPDE, Loi 25, SOC 2).' : 'Note key growth targets, digital experience priorities, or compliance requirements (SOC 2, PIPEDA, Law 25).'}</li>
                           <li>{isFr ? 'Invitez les décideurs clés qui bénéficieraient d’une démonstration ou feuille de route directe.' : 'Include any operational leads who would benefit from a practical architecture roadmap.'}</li>
                         </ul>
                       </div>
 
-                      {/* Start New Booking CTA */}
                       <div className="pt-2 text-center">
                         <button
                           type="button"
@@ -1229,7 +1260,7 @@ export const Booking: React.FC = () => {
                               bottleneck: '',
                             });
                           }}
-                          className="text-xs font-mono text-slate-400 hover:text-white transition-colors cursor-pointer"
+                          className="text-xs font-mono text-[#7c8581] hover:text-[#f7faf9] transition-colors cursor-pointer"
                         >
                           {isFr ? 'Planifier une autre session découverte' : 'Schedule another discovery consultation'}
                         </button>

@@ -8,11 +8,23 @@ import {
 import { toast } from 'sonner';
 import { useLanguage } from '../context/LanguageContext';
 import { auth } from '../utils/firebase';
+import { db } from '../utils/database';
 
 export interface EmailAuditLogEntry {
   id: string;
   timestamp: string;
-  type: 'admin_audit_alert' | 'client_thank_you' | 'test_dispatch' | 'lead_notification' | 'contact_inquiry' | 'applicant_notification';
+  type:
+    | 'admin_audit_alert'
+    | 'client_thank_you'
+    | 'test_dispatch'
+    | 'lead_notification'
+    | 'contact_inquiry'
+    | 'applicant_notification'
+    | 'client_subscriber'
+    | 'client_contact'
+    | 'client_applicant'
+    | 'client_lead'
+    | 'client_risk_assessment';
   recipient: string;
   sender: string;
   subject: string;
@@ -81,11 +93,56 @@ const EmailAuditLogSection: React.FC = () => {
       if (token) {
         headers['Authorization'] = `Bearer ${token}`;
       }
-      const res = await fetch('/api/email-audit-logs', { headers });
-      if (res.ok) {
-        const json = await res.json();
-        setData(json);
+
+      const [serverRes, firestoreLogs] = await Promise.all([
+        fetch('/api/email-audit-logs', { headers }).catch(() => null),
+        db.getFirestoreEmailAuditLogs().catch((err) => {
+          console.warn('Firestore email_audit_logs read skipped:', err);
+          return [] as EmailAuditLogEntry[];
+        }),
+      ]);
+
+      const serverJson: AuditLogResponse | null = serverRes && serverRes.ok ? await serverRes.json() : null;
+      const serverLogs: EmailAuditLogEntry[] = serverJson?.logs || [];
+
+      const firestoreIds = new Set(firestoreLogs.map((l) => l.id));
+      if (serverLogs.length > 0 && auth.currentUser) {
+        db.syncEmailAuditLogsToFirestore(serverLogs as any, firestoreIds).catch((err) => {
+          console.warn('Firestore email_audit_logs background sync notice:', err);
+        });
       }
+
+      const mergedMap = new Map<string, EmailAuditLogEntry>();
+      for (const fsLog of firestoreLogs) {
+        mergedMap.set(fsLog.id, fsLog as EmailAuditLogEntry);
+      }
+      for (const srvLog of serverLogs) {
+        mergedMap.set(srvLog.id, srvLog);
+      }
+
+      const mergedLogs = Array.from(mergedMap.values()).sort(
+        (a, b) => (Date.parse(b.timestamp) || 0) - (Date.parse(a.timestamp) || 0)
+      );
+
+      const computedStats = {
+        total: mergedLogs.length,
+        delivered: mergedLogs.filter((l) => l.status === 'delivered').length,
+        sandbox: mergedLogs.filter((l) => l.status === 'sandbox_mode').length,
+        failed: mergedLogs.filter((l) => l.status === 'failed').length,
+        resendCount: mergedLogs.filter((l) => l.provider === 'resend').length,
+      };
+
+      setData({
+        logs: mergedLogs,
+        stats: computedStats,
+        serviceConfig: serverJson?.serviceConfig || {
+          provider: 'resend',
+          hasResendKey: false,
+          configuredFrom: 'Oakivo Security <hello@oakivo.com>',
+          primaryRecipient: 'olabel@gmail.com',
+          sandboxSender: 'Oakivo Security <onboarding@resend.dev>',
+        },
+      });
     } catch (e) {
       console.error('Failed to load email audit logs:', e);
       toast.error(isFr ? 'Impossible de charger le journal des e-mails.' : 'Failed to load email audit logs.');
@@ -139,7 +196,12 @@ const EmailAuditLogSection: React.FC = () => {
       if (token) {
         headers['Authorization'] = `Bearer ${token}`;
       }
-      const res = await fetch('/api/email-audit-logs/clear', { method: 'POST', headers });
+      const [res] = await Promise.all([
+        fetch('/api/email-audit-logs/clear', { method: 'POST', headers }),
+        db.clearFirestoreEmailAuditLogs().catch((err) => {
+          console.warn('Firestore email_audit_logs clear notice:', err);
+        }),
+      ]);
       if (res.ok) {
         toast.success(isFr ? 'Journal des e-mails vidé.' : 'Email audit logs cleared.');
         await fetchLogs();
@@ -182,31 +244,31 @@ const EmailAuditLogSection: React.FC = () => {
     switch (type) {
       case 'client_thank_you':
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-[#0f5e4a]/15 text-[#0f5e4a] border border-[#23c694]/30">
             <UserCheck size={12} /> {isFr ? 'Accusé Client Automatique' : 'Client Thank You Auto-Reply'}
           </span>
         );
       case 'admin_audit_alert':
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-emerald-500/10 text-emerald-700 border border-emerald-500/30">
             <Shield size={12} /> {isFr ? 'Alerte Consultation Admin' : 'Admin Consultation Alert'}
           </span>
         );
       case 'test_dispatch':
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-purple-500/10 text-purple-400 border border-purple-500/20">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-purple-500/10 text-purple-700 border border-purple-500/20">
             <Activity size={12} /> {isFr ? 'Test de Vérification' : 'Verification Test Dispatch'}
           </span>
         );
       case 'contact_inquiry':
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-blue-500/10 text-blue-700 border border-blue-500/20">
             <Mail size={12} /> {isFr ? 'Alerte Formulaire Contact' : 'Contact Inquiry Alert'}
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-amber-500/10 text-amber-700 border border-amber-500/20">
             <Inbox size={12} /> {isFr ? 'Alerte Nouveau Prospect' : 'Lead Intake Alert'}
           </span>
         );
@@ -217,20 +279,20 @@ const EmailAuditLogSection: React.FC = () => {
     switch (status) {
       case 'delivered':
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-            <CheckCircle2 size={12} className="text-emerald-400" /> {isFr ? 'Distribué' : 'Delivered'}
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-emerald-500/15 text-emerald-700 border border-emerald-500/30">
+            <CheckCircle2 size={12} className="text-emerald-600" /> {isFr ? 'Distribué' : 'Delivered'}
           </span>
         );
       case 'sandbox_mode':
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30" title="Delivered safely in Resend Sandbox to olabel@gmail.com">
-            <CheckCircle2 size={12} className="text-cyan-400" /> {isFr ? 'Distribué (Mode Sandbox)' : 'Delivered (Sandbox Mode)'}
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-[#0f5e4a]/15 text-[#0f5e4a] border border-[#23c694]/35" title="Delivered safely in Resend Sandbox to olabel@gmail.com">
+            <CheckCircle2 size={12} className="text-[#0f5e4a]" /> {isFr ? 'Distribué (Mode Sandbox)' : 'Delivered (Sandbox Mode)'}
           </span>
         );
       case 'failed':
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-red-500/15 text-red-400 border border-red-500/30">
-            <AlertCircle size={12} className="text-red-400" /> {isFr ? 'Échec d\'Envoi' : 'Delivery Failed'}
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-red-500/15 text-red-600 border border-red-500/30">
+            <AlertCircle size={12} className="text-red-500" /> {isFr ? 'Échec d\'Envoi' : 'Delivery Failed'}
           </span>
         );
     }
@@ -246,75 +308,75 @@ const EmailAuditLogSection: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         
         {/* Total Dispatches */}
-        <div className="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 relative overflow-hidden group hover:border-slate-700 transition-all">
+        <div className="nova-card p-6 relative overflow-hidden group hover:border-[#23c694]/40 transition-all">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-mono uppercase tracking-widest text-slate-400 font-bold">{isFr ? 'Total des Envois' : 'Total Dispatches'}</span>
-            <div className="w-10 h-10 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#a8b0ad] font-bold">{isFr ? 'Total des Envois' : 'Total Dispatches'}</span>
+            <div className="w-10 h-10 rounded-2xl bg-[#0f5e4a]/25 border border-[#23c694]/30 flex items-center justify-center text-[#23c694]">
               <Mail size={18} />
             </div>
           </div>
           <div className="mt-4 flex items-baseline gap-3">
             <span className="text-3xl lg:text-4xl font-mono font-black text-white">{stats.total}</span>
-            <span className="text-xs font-mono text-cyan-400 font-semibold">Resend API</span>
+            <span className="text-xs font-mono text-[#23c694] font-semibold">Resend API</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-2 font-mono">
+          <p className="text-[11px] text-[#7c8581] mt-2 font-mono">
             {isFr ? `${stats.resendCount} routés via le SDK Resend officiel` : `${stats.resendCount} routed via Official Resend SDK`}
           </p>
         </div>
 
         {/* Live Inbox Deliveries */}
-        <div className="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 relative overflow-hidden group hover:border-slate-700 transition-all">
+        <div className="nova-card p-6 relative overflow-hidden group hover:border-[#23c694]/40 transition-all">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-mono uppercase tracking-widest text-emerald-400 font-bold">{isFr ? 'Taux de Distribution' : 'Inbox Delivery Rate'}</span>
-            <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#23c694] font-bold">{isFr ? 'Taux de Distribution' : 'Inbox Delivery Rate'}</span>
+            <div className="w-10 h-10 rounded-2xl bg-[#0f5e4a]/25 border border-[#23c694]/30 flex items-center justify-center text-[#23c694]">
               <CheckCircle2 size={18} />
             </div>
           </div>
           <div className="mt-4 flex items-baseline gap-3">
-            <span className="text-3xl lg:text-4xl font-mono font-black text-emerald-400">
+            <span className="text-3xl lg:text-4xl font-mono font-black text-[#23c694]">
               {stats.total > 0 ? Math.round(((stats.delivered + stats.sandbox) / stats.total) * 100) : 100}%
             </span>
-            <span className="text-xs font-mono text-emerald-400/80 font-semibold">{isFr ? '0% Rejet' : '0% Dropped'}</span>
+            <span className="text-xs font-mono text-[#85e1bf] font-semibold">{isFr ? '0% Rejet' : '0% Dropped'}</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-2 font-mono">
-            {isFr ? 'Destinataire: ' : 'Target: '}<span className="text-slate-300">olabel@gmail.com</span>
+          <p className="text-[11px] text-[#7c8581] mt-2 font-mono">
+            {isFr ? 'Destinataire: ' : 'Target: '}<span className="text-[#dce3e0]">olabel@gmail.com</span>
           </p>
         </div>
 
         {/* Sandbox Protection */}
-        <div className="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 relative overflow-hidden group hover:border-slate-700 transition-all">
+        <div className="nova-card p-6 relative overflow-hidden group hover:border-[#23c694]/40 transition-all">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-mono uppercase tracking-widest text-cyan-400 font-bold">{isFr ? 'Protection Sandbox' : 'Sandbox Protected'}</span>
-            <div className="w-10 h-10 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#85e1bf] font-bold">{isFr ? 'Protection Sandbox' : 'Sandbox Protected'}</span>
+            <div className="w-10 h-10 rounded-2xl bg-[#0f5e4a]/25 border border-[#23c694]/30 flex items-center justify-center text-[#23c694]">
               <Shield size={18} />
             </div>
           </div>
           <div className="mt-4 flex items-baseline gap-3">
-            <span className="text-3xl lg:text-4xl font-mono font-black text-cyan-300">{stats.sandbox}</span>
-            <span className="text-xs font-mono text-cyan-400 font-semibold">{isFr ? 'Sans Risque' : 'Zero-Drop Fallback'}</span>
+            <span className="text-3xl lg:text-4xl font-mono font-black text-[#85e1bf]">{stats.sandbox}</span>
+            <span className="text-xs font-mono text-[#23c694] font-semibold">{isFr ? 'Sans Risque' : 'Zero-Drop Fallback'}</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-2 font-mono">
-            {isFr ? 'Expéditeur: ' : 'Sender: '}<span className="text-slate-300">onboarding@resend.dev</span>
+          <p className="text-[11px] text-[#7c8581] mt-2 font-mono">
+            {isFr ? 'Expéditeur: ' : 'Sender: '}<span className="text-[#dce3e0]">onboarding@resend.dev</span>
           </p>
         </div>
 
         {/* Failed / Suppressed */}
-        <div className="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 relative overflow-hidden group hover:border-slate-700 transition-all">
+        <div className="nova-card p-6 relative overflow-hidden group hover:border-[#23c694]/40 transition-all">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-mono uppercase tracking-widest text-slate-400 font-bold">{isFr ? 'Échecs / Supprimés' : 'Failed / Suppressed'}</span>
-            <div className="w-10 h-10 rounded-2xl bg-slate-800 flex items-center justify-center text-slate-400">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#a8b0ad] font-bold">{isFr ? 'Échecs / Supprimés' : 'Failed / Suppressed'}</span>
+            <div className="w-10 h-10 rounded-2xl bg-[#040706] border border-[#1e2d27] flex items-center justify-center text-[#a8b0ad]">
               <AlertCircle size={18} />
             </div>
           </div>
           <div className="mt-4 flex items-baseline gap-3">
-            <span className={`text-3xl lg:text-4xl font-mono font-black ${stats.failed > 0 ? 'text-red-400' : 'text-slate-300'}`}>
+            <span className={`text-3xl lg:text-4xl font-mono font-black ${stats.failed > 0 ? 'text-red-400' : 'text-[#dce3e0]'}`}>
               {stats.failed}
             </span>
-            <span className="text-xs font-mono text-slate-400 font-semibold">
+            <span className="text-xs font-mono text-[#a8b0ad] font-semibold">
               {stats.failed === 0 ? (isFr ? 'Tout Fonctionne' : 'All Clear') : (isFr ? 'Erreurs à Vérifier' : 'Review Errors')}
             </span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-2 font-mono">
+          <p className="text-[11px] text-[#7c8581] mt-2 font-mono">
             {isFr ? 'Télémétrie de santé continue' : 'Continuous health telemetry'}
           </p>
         </div>
@@ -322,36 +384,36 @@ const EmailAuditLogSection: React.FC = () => {
       </div>
 
       {/* SECTION 2: PRODUCTION DOMAIN & INTEGRATION NOTIFICATION CARD */}
-      <div className="bg-slate-900 border border-slate-800 rounded-3xl p-8 relative overflow-hidden">
+      <div className="nova-card p-8 relative overflow-hidden">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-3 max-w-3xl">
             <div className="flex items-center gap-3">
-              <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-              <span className="text-xs font-mono font-bold uppercase tracking-widest text-emerald-400">
+              <span className="w-2 h-2 rounded-full bg-[#23c694]"></span>
+              <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#23c694]">
                 {isFr ? 'Intégration Resend API Active & Vérifiée' : 'Resend API Integration Active & Verified'}
               </span>
             </div>
             <h3 className="text-xl lg:text-2xl font-bold font-display text-white">
               {isFr ? 'Flux d\'Envoi et Journal d\'Audit Resend en Temps Réel' : 'Resend Real-Time Delivery Stream & Audit Trail'}
             </h3>
-            <p className="text-sm text-slate-300 leading-relaxed">
+            <p className="text-sm text-[#dce3e0] leading-relaxed">
               {isFr ? (
                 <>Chaque réservation d'audit déclenche automatiquement un double envoi : une <strong>alerte exécutive à olabel@gmail.com</strong> et un <strong>e-mail automatique de confirmation au client</strong> garantissant une prise en charge sous 30 minutes.</>
               ) : (
                 <>Every audit booking automatically dispatches a dual stream: an <strong>executive alert to olabel@gmail.com</strong> and an <strong>automatic client 'Thank You' confirmation</strong> setting 30-minute expectations.</>
               )}
             </p>
-            <div className="flex flex-wrap items-center gap-4 pt-1 text-xs font-mono text-slate-400">
-              <div className="flex items-center gap-2 bg-slate-950 px-3 py-1.5 rounded-xl border border-slate-800">
-                <Server size={14} className="text-cyan-400" />
+            <div className="flex flex-wrap items-center gap-4 pt-1 text-xs font-mono text-[#a8b0ad]">
+              <div className="flex items-center gap-2 bg-[#040706] px-3 py-1.5 rounded-xl border border-[#1e2d27]">
+                <Server size={14} className="text-[#23c694]" />
                 <span>{isFr ? 'Fournisseur Actif: ' : 'Active Provider: '}<strong className="text-white">Resend API</strong></span>
               </div>
-              <div className="flex items-center gap-2 bg-slate-950 px-3 py-1.5 rounded-xl border border-slate-800">
-                <Inbox size={14} className="text-emerald-400" />
+              <div className="flex items-center gap-2 bg-[#040706] px-3 py-1.5 rounded-xl border border-[#1e2d27]">
+                <Inbox size={14} className="text-[#23c694]" />
                 <span>{isFr ? 'Alertes Admin: ' : 'Admin Alerts: '}<strong className="text-white">olabel@gmail.com</strong></span>
               </div>
-              <div className="flex items-center gap-2 bg-slate-950 px-3 py-1.5 rounded-xl border border-slate-800">
-                <Shield size={14} className="text-cyan-400" />
+              <div className="flex items-center gap-2 bg-[#040706] px-3 py-1.5 rounded-xl border border-[#1e2d27]">
+                <Shield size={14} className="text-[#23c694]" />
                 <span>{isFr ? 'Domaine Expéditeur: ' : 'Sender Domain: '}<strong className="text-white">{serviceConfig?.configuredFrom || 'hello@oakivo.com'}</strong></span>
               </div>
             </div>
@@ -361,7 +423,7 @@ const EmailAuditLogSection: React.FC = () => {
             <button
               onClick={handleTestDispatch}
               disabled={isTestingEmail}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-mono text-xs font-bold transition-all shadow-lg shadow-cyan-500/20 disabled:opacity-50 cursor-pointer"
+              className="kpmg-primary-btn inline-flex items-center justify-center gap-2 px-6 py-3 text-xs disabled:opacity-50 cursor-pointer"
             >
               {isTestingEmail ? (
                 <>
@@ -379,21 +441,21 @@ const EmailAuditLogSection: React.FC = () => {
               href="https://resend.com/emails"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-slate-800 hover:bg-slate-750 text-slate-300 hover:text-white font-mono text-xs font-medium border border-slate-700 transition-all"
+              className="nova-outline-btn inline-flex items-center justify-center gap-2 px-6 py-3 text-xs font-medium"
             >
               <span>{isFr ? 'Tableau Resend' : 'Resend Dashboard'}</span>
-              <ExternalLink size={14} />
+              <ExternalLink size={14} className="text-[#23c694]" />
             </a>
           </div>
         </div>
 
         {testResult && (
-          <div className="mt-6 p-4 rounded-2xl bg-cyan-950/40 border border-cyan-500/30 text-cyan-300 text-xs font-mono flex items-center justify-between animate-in fade-in duration-300">
+          <div className="mt-6 p-4 rounded-2xl bg-[#0f5e4a]/25 border border-[#23c694]/35 text-[#85e1bf] text-xs font-mono flex items-center justify-between animate-in fade-in duration-300">
             <div className="flex items-center gap-3">
-              <CheckCircle2 size={16} className="text-cyan-400 shrink-0" />
+              <CheckCircle2 size={16} className="text-[#23c694] shrink-0" />
               <span>{testResult}</span>
             </div>
-            <button onClick={() => setTestResult(null)} className="text-slate-400 hover:text-white text-sm font-bold ml-4">✕</button>
+            <button onClick={() => setTestResult(null)} className="text-[#a8b0ad] hover:text-white text-sm font-bold ml-4 cursor-pointer">✕</button>
           </div>
         )}
       </div>
@@ -409,7 +471,7 @@ const EmailAuditLogSection: React.FC = () => {
             placeholder={isFr ? 'Recherche par destinataire, sujet, ID Resend...' : 'Search by recipient, subject, Resend ID...'}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-11 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-2xl text-xs font-mono text-slate-900 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all"
+            className="w-full pl-11 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-2xl text-xs font-mono text-slate-900 focus:outline-none focus:border-[#0f5e4a] focus:ring-1 focus:ring-[#23c694] transition-all"
           />
           {searchQuery && (
             <button
@@ -430,7 +492,7 @@ const EmailAuditLogSection: React.FC = () => {
               <button
                 key={st}
                 onClick={() => setStatusFilter(st)}
-                className={`px-3 py-1.5 rounded-xl text-[11px] font-mono font-bold transition-all ${
+                className={`px-3 py-1.5 rounded-xl text-[11px] font-mono font-bold transition-all cursor-pointer ${
                   statusFilter === st 
                     ? 'bg-white text-slate-900 shadow-sm' 
                     : 'text-gray-500 hover:text-slate-900'
@@ -451,7 +513,7 @@ const EmailAuditLogSection: React.FC = () => {
           <select
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
-            className="px-3 py-2 bg-gray-50 border border-gray-200 rounded-2xl text-xs font-mono text-slate-800 focus:outline-none focus:border-cyan-500"
+            className="px-3 py-2 bg-gray-50 border border-gray-200 rounded-2xl text-xs font-mono text-slate-800 focus:outline-none focus:border-[#0f5e4a]"
           >
             <option value="all">{isFr ? 'Tous Types d\'Événements' : 'All Event Types'}</option>
             <option value="client_thank_you">{isFr ? 'Accusé Client' : 'Client Thank You'}</option>
@@ -487,11 +549,11 @@ const EmailAuditLogSection: React.FC = () => {
       <div className="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
         <div className="p-6 border-b border-gray-100 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Activity size={18} className="text-cyan-600" />
+            <Activity size={18} className="text-[#0f5e4a]" />
             <h4 className="font-bold text-slate-900 text-base font-display">
               {isFr ? 'Journal de Distribution Resend' : 'Resend Delivery Audit Trail'}
             </h4>
-            <span className="text-xs font-mono text-gray-400 bg-gray-100 px-2.5 py-0.5 rounded-full">
+            <span className="text-xs font-mono text-gray-500 bg-gray-100 px-2.5 py-0.5 rounded-full">
               {isFr ? `Affichage de ${filteredLogs.length} sur ${data?.logs?.length || 0} événements` : `Showing ${filteredLogs.length} of ${data?.logs?.length || 0} events`}
             </span>
           </div>
@@ -516,7 +578,7 @@ const EmailAuditLogSection: React.FC = () => {
             <button
               onClick={handleTestDispatch}
               disabled={isTestingEmail}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-cyan-500 text-slate-950 font-mono text-xs font-bold hover:bg-cyan-400 transition-all cursor-pointer"
+              className="kpmg-primary-btn inline-flex items-center gap-2 px-5 py-2.5 text-xs cursor-pointer"
             >
               <Send size={14} /> {isFr ? 'Envoyer Premier E-mail Test' : 'Send First Test Email'}
             </button>
@@ -566,7 +628,7 @@ const EmailAuditLogSection: React.FC = () => {
                           <button
                             onClick={() => copyToClipboard(log.resendMessageId!, log.id)}
                             title={isFr ? 'Copier l\'ID Resend complet' : 'Copy full Resend ID'}
-                            className="text-gray-400 hover:text-slate-900 p-0.5"
+                            className="text-gray-400 hover:text-slate-900 p-0.5 cursor-pointer"
                           >
                             {copiedId === log.id ? (
                               <Check size={13} className="text-emerald-500" />
@@ -579,7 +641,7 @@ const EmailAuditLogSection: React.FC = () => {
 
                       <button
                         onClick={() => setSelectedEntry(log)}
-                        className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-mono text-xs font-semibold transition-all cursor-pointer"
+                        className="px-4 py-2 rounded-xl bg-[#070a09] hover:bg-[#0f5e4a] text-white font-mono text-xs font-semibold transition-all cursor-pointer"
                       >
                         {isFr ? 'Inspecter Payload' : 'Inspect Payload'}
                       </button>
@@ -630,7 +692,7 @@ const EmailAuditLogSection: React.FC = () => {
                           <label className="text-[10px] font-bold font-mono text-gray-500 uppercase tracking-wider block mb-1">
                             {isFr ? 'Métadonnées Client / Interaction Associées :' : 'Associated Client / Interaction Metadata:'}
                           </label>
-                          <pre className="bg-slate-950 text-cyan-300 p-4 rounded-xl text-xs font-mono overflow-x-auto border border-slate-800">
+                          <pre className="bg-[#040706] text-[#85e1bf] p-4 rounded-xl text-xs font-mono overflow-x-auto border border-[#1e2d27]">
                             {JSON.stringify(log.metadata, null, 2)}
                           </pre>
                         </div>
@@ -650,10 +712,10 @@ const EmailAuditLogSection: React.FC = () => {
           <div className="bg-white w-full max-w-2xl rounded-[36px] shadow-2xl overflow-hidden relative animate-in zoom-in-95 duration-300">
             
             {/* Modal Header */}
-            <div className="bg-black p-8 text-white relative">
+            <div className="bg-[#040706] p-8 text-white relative">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-[#23c694]">
+                  <div className="w-12 h-12 rounded-2xl bg-[#0f5e4a]/25 border border-[#23c694]/30 flex items-center justify-center text-[#23c694]">
                     <Mail size={24} />
                   </div>
                   <div>
@@ -704,7 +766,7 @@ const EmailAuditLogSection: React.FC = () => {
                 {selectedEntry.resendMessageId && (
                   <div>
                     <span className="text-[10px] font-mono uppercase text-gray-400 block font-bold">{isFr ? 'ID Message Resend' : 'Resend Message ID'}</span>
-                    <p className="text-xs font-mono text-cyan-600 font-bold mt-0.5 break-all">{selectedEntry.resendMessageId}</p>
+                    <p className="text-xs font-mono text-[#0f5e4a] font-bold mt-0.5 break-all">{selectedEntry.resendMessageId}</p>
                   </div>
                 )}
               </div>
@@ -712,8 +774,8 @@ const EmailAuditLogSection: React.FC = () => {
               {selectedEntry.metadata && (
                 <div className="space-y-2">
                   <span className="text-[10px] font-mono uppercase text-gray-400 block font-bold">{isFr ? 'Attributs du Payload' : 'Payload Attributes'}</span>
-                  <div className="bg-slate-950 p-4 rounded-2xl border border-slate-800 overflow-x-auto">
-                    <pre className="text-cyan-300 text-xs font-mono">
+                  <div className="bg-[#040706] p-4 rounded-2xl border border-[#1e2d27] overflow-x-auto">
+                    <pre className="text-[#85e1bf] text-xs font-mono">
                       {JSON.stringify(selectedEntry.metadata, null, 2)}
                     </pre>
                   </div>
@@ -743,7 +805,7 @@ const EmailAuditLogSection: React.FC = () => {
               )}
               <button
                 onClick={() => setSelectedEntry(null)}
-                className="px-6 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-2xl font-mono text-xs font-bold transition-all ml-auto cursor-pointer"
+                className="px-6 py-2.5 bg-[#070a09] hover:bg-[#0f5e4a] text-white rounded-2xl font-mono text-xs font-bold transition-all ml-auto cursor-pointer"
               >
                 {isFr ? 'Fermer l\'Inspecteur' : 'Close Inspector'}
               </button>

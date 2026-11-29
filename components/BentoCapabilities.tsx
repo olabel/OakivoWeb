@@ -108,16 +108,16 @@ export const BentoCapabilities: React.FC<BentoCapabilitiesProps> = ({ onSchedule
     <section 
       id="core-disciplines" 
       aria-label={isFr ? "Disciplines d'Ingénierie" : "Engineering Disciplines"}
-      className="py-20 md:py-28 px-6 sm:px-8 lg:px-12 bg-[#040815] border-t border-white/[0.06]"
+      className="py-20 md:py-28 px-6 sm:px-8 lg:px-12 bg-[#040706] border-t border-[#1e2d27]"
     >
       <div className="container mx-auto max-w-6xl space-y-12">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-2 border-b border-white/[0.06]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-2 border-b border-[#1e2d27]">
           <div className="max-w-2xl space-y-3">
-            <div className="inline-flex items-center gap-2 text-xs font-mono font-medium tracking-widest text-cyan-400 uppercase select-none">
+            <div className="inline-flex items-center gap-2 text-xs font-mono font-medium tracking-widest text-[#23c694] uppercase select-none">
               <span>01</span>
-              <span className="text-slate-600" aria-hidden="true">·</span>
+              <span className="text-[#7c8581]" aria-hidden="true">·</span>
               <span>{isFr ? 'DISCIPLINES D’INGÉNIERIE CLÉS' : 'CORE ENGINEERING DISCIPLINES'}</span>
             </div>
 
@@ -127,7 +127,7 @@ export const BentoCapabilities: React.FC<BentoCapabilitiesProps> = ({ onSchedule
                 : 'Three Focused Disciplines. Measurable Velocity.'}
             </h2>
 
-            <p className="text-slate-400 text-sm font-light leading-relaxed">
+            <p className="text-[#a8b0ad] text-sm font-light leading-relaxed">
               {isFr
                 ? 'Une architecture de services conçue pour éliminer les frictions administratives, réduire les coûts d’infrastructure et sécuriser vos données au Canada.'
                 : 'A clean, modular delivery model designed to eliminate manual administrative toil, optimize cloud bills, and guarantee audit-ready data sovereignty.'}
@@ -135,8 +135,8 @@ export const BentoCapabilities: React.FC<BentoCapabilitiesProps> = ({ onSchedule
           </div>
 
           {/* Quick Stat Line */}
-          <div className="text-xs font-mono text-slate-400 flex items-center gap-2 shrink-0">
-            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
+          <div className="text-xs font-mono text-[#a8b0ad] flex items-center gap-2 shrink-0">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#23c694]" />
             <span>{isFr ? 'Mise en production < 90 jours' : 'Production Go-Live < 90 Days'}</span>
           </div>
         </div>
@@ -152,19 +152,19 @@ export const BentoCapabilities: React.FC<BentoCapabilitiesProps> = ({ onSchedule
                 onClick={() => setActiveTab(d.id)}
                 className={`p-4 rounded-2xl text-left transition-all duration-200 cursor-pointer border flex flex-col justify-between gap-2 ${
                   isSelected
-                    ? 'bg-[#090E1D] border-cyan-500/50 shadow-lg shadow-cyan-950/20'
-                    : 'bg-[#060A14]/70 border-white/[0.06] hover:border-white/[0.15] text-slate-400 hover:text-slate-200'
+                    ? 'bg-[#070a09] border-[#23c694]/50 shadow-lg shadow-[#23c694]/10'
+                    : 'bg-[#000000]/70 border-[#1e2d27] hover:border-[#23c694]/30 text-[#a8b0ad] hover:text-white'
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className={`text-xs font-mono font-bold ${isSelected ? 'text-cyan-400' : 'text-slate-500'}`}>
+                  <span className={`text-xs font-mono font-bold ${isSelected ? 'text-[#23c694]' : 'text-[#7c8581]'}`}>
                     {d.number}
                   </span>
-                  <span className={`text-[11px] font-mono ${isSelected ? 'text-emerald-400 font-semibold' : 'text-slate-500'}`}>
+                  <span className={`text-[11px] font-mono ${isSelected ? 'text-[#85e1bf] font-semibold' : 'text-[#7c8581]'}`}>
                     {d.badge}
                   </span>
                 </div>
-                <div className={`text-sm font-display font-bold tracking-tight ${isSelected ? 'text-white' : 'text-slate-300'}`}>
+                <div className={`text-sm font-display font-bold tracking-tight ${isSelected ? 'text-white' : 'text-[#dce3e0]'}`}>
                   {d.tabLabel.split(' · ')[1]}
                 </div>
               </button>
@@ -173,17 +173,17 @@ export const BentoCapabilities: React.FC<BentoCapabilitiesProps> = ({ onSchedule
         </div>
 
         {/* The Focused Discipline Showcase Card (Single Pristine Stage, Zero Clutter) */}
-        <div className="rounded-3xl bg-[#090E1D]/95 border border-white/[0.08] shadow-2xl p-8 sm:p-12 transition-all duration-300">
+        <div className="nova-card rounded-3xl shadow-2xl p-8 sm:p-12 transition-all duration-300">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             
             {/* Left Column: Scope, Value Proposition & Key Metrics */}
             <div className="lg:col-span-7 space-y-6">
               
               <div className="flex items-center gap-3">
-                <span className="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-cyan-950/50 text-cyan-300 border border-cyan-500/30">
+                <span className="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-[#0f5e4a]/25 text-[#85e1bf] border border-[#23c694]/30">
                   {current.highlightTag}
                 </span>
-                <span className="text-xs font-mono text-slate-400">
+                <span className="text-xs font-mono text-[#a8b0ad]">
                   {current.badge}
                 </span>
               </div>
@@ -192,26 +192,26 @@ export const BentoCapabilities: React.FC<BentoCapabilitiesProps> = ({ onSchedule
                 {current.headline}
               </h3>
 
-              <p className="text-slate-300 text-sm sm:text-base font-light leading-relaxed">
+              <p className="text-[#dce3e0] text-sm sm:text-base font-light leading-relaxed">
                 {current.description}
               </p>
 
               {/* Concrete Points */}
-              <div className="space-y-2.5 pt-2 text-xs sm:text-sm font-mono text-slate-300">
+              <div className="space-y-2.5 pt-2 text-xs sm:text-sm font-mono text-[#a8b0ad]">
                 {current.points.map((pt, idx) => (
                   <div key={idx} className="flex items-start gap-2.5">
-                    <CheckCircle2 size={15} className="text-cyan-400 shrink-0 mt-0.5" />
+                    <CheckCircle2 size={15} className="text-[#23c694] shrink-0 mt-0.5" />
                     <span>{pt}</span>
                   </div>
                 ))}
               </div>
 
               {/* Quantified Metrics Row */}
-              <div className="grid grid-cols-3 gap-4 pt-6 border-t border-white/[0.08]">
+              <div className="grid grid-cols-3 gap-4 pt-6 border-t border-[#1e2d27]">
                 {current.metrics.map((m, idx) => (
                   <div key={idx} className="space-y-1">
                     <div className="text-2xl sm:text-3xl font-mono font-bold text-white">{m.val}</div>
-                    <div className="text-[11px] text-slate-400 font-light">{m.label}</div>
+                    <div className="text-[11px] text-[#7c8581] font-light">{m.label}</div>
                   </div>
                 ))}
               </div>
@@ -221,13 +221,13 @@ export const BentoCapabilities: React.FC<BentoCapabilitiesProps> = ({ onSchedule
                 <button
                   type="button"
                   onClick={() => onSchedule(current.streamId)}
-                  className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-white hover:bg-slate-200 text-slate-950 font-mono font-semibold text-xs uppercase tracking-wider transition-all duration-150 cursor-pointer shadow-md"
+                  className="kpmg-primary-btn inline-flex items-center gap-2.5 px-7 py-3.5 cursor-pointer"
                 >
                   <span>{current.buttonText}</span>
                   <ArrowRight size={13} />
                 </button>
 
-                <span className="text-xs font-mono text-slate-500">
+                <span className="text-xs font-mono text-[#7c8581]">
                   {isFr ? 'Discussion directe avec les fondateurs · Sans engagement' : 'Direct senior engineering conversation · Non-binding'}
                 </span>
               </div>
@@ -236,7 +236,7 @@ export const BentoCapabilities: React.FC<BentoCapabilitiesProps> = ({ onSchedule
 
             {/* Right Column: Visual Telemetry / Operations Graphic */}
             <div className="lg:col-span-5">
-              <div className="rounded-2xl overflow-hidden border border-white/[0.08] bg-[#050811] shadow-xl relative group">
+              <div className="rounded-2xl overflow-hidden border border-[#1e2d27] bg-[#000000] shadow-xl relative group">
                 <img 
                   src={bentoConsoleImg} 
                   alt={isFr ? "Console d'opérations et ERP moderne" : "Modern Operations & Composable ERP Console"}
@@ -244,15 +244,15 @@ export const BentoCapabilities: React.FC<BentoCapabilitiesProps> = ({ onSchedule
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#090E1D] via-transparent to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#070a09] via-transparent to-transparent pointer-events-none" />
                 
                 {/* Live System Indicator Badge */}
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs font-mono text-cyan-300 bg-[#090E1D]/90 px-3.5 py-2 rounded-xl border border-white/[0.08] backdrop-blur-md">
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs font-mono text-[#85e1bf] bg-[#070a09]/90 px-3.5 py-2 rounded-xl border border-[#1e2d27] backdrop-blur-md">
                   <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#23c694]" />
                     <span>{current.highlightTag}</span>
                   </div>
-                  <span className="text-emerald-400 font-semibold">{current.badge}</span>
+                  <span className="text-[#23c694] font-semibold">{current.badge}</span>
                 </div>
               </div>
             </div>

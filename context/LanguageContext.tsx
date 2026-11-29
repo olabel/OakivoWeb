@@ -1257,14 +1257,43 @@ export const translations: Record<Language, Record<string, any>> = {
   }
 };
 
+const LANG_STORAGE_KEY = 'oakivo_language';
+
 export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [language, setLanguage] = useState<Language>(() => {
+  const [language, setLanguageState] = useState<Language>(() => {
     if (typeof window !== 'undefined') {
       const langParam = new URLSearchParams(window.location.search).get('lang');
-      if (langParam === 'fr') return 'fr';
+      if (langParam === 'fr' || langParam === 'en') {
+        try {
+          localStorage.setItem(LANG_STORAGE_KEY, langParam);
+        } catch {}
+        return langParam;
+      }
+      try {
+        const stored = localStorage.getItem(LANG_STORAGE_KEY);
+        if (stored === 'fr' || stored === 'en') return stored;
+      } catch {}
     }
     return 'en';
   });
+
+  const setLanguage = React.useCallback((nextLang: Language) => {
+    setLanguageState(nextLang);
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, nextLang);
+      } catch {}
+      try {
+        const url = new URL(window.location.href);
+        if (nextLang === 'fr') {
+          url.searchParams.set('lang', 'fr');
+        } else {
+          url.searchParams.delete('lang');
+        }
+        window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+      } catch {}
+    }
+  }, []);
 
   // Update html lang attribute when language changes
   React.useEffect(() => {

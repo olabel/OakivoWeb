@@ -1,11 +1,10 @@
 import React, { useEffect } from 'react';
-import { 
-  TrendingUp, ArrowRight, Sparkles
-} from 'lucide-react';
+import { TrendingUp, ArrowRight, Sparkles } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { useLanguage } from '../context/LanguageContext';
 import DownloadBrochureButton from '../components/DownloadBrochureButton';
+import CaseStudyBeforeAfter from '../components/CaseStudyBeforeAfter';
 import { caseStudiesData, caseStudiesDataFr, CaseStudyItem } from '../content/caseStudies';
 
 export { caseStudiesData, caseStudiesDataFr, type CaseStudyItem };
@@ -88,33 +87,33 @@ const CaseStudies: React.FC = () => {
       />
 
       {/* Hero Section */}
-      <section className="relative pt-12 pb-20 md:pt-20 md:pb-28 border-b border-white/[0.08] overflow-hidden">
+      <section className="relative pt-14 pb-20 md:pt-24 md:pb-28 border-b border-[#1e2d27] bg-[#000000] overflow-hidden">
+        <div className="absolute top-0 right-0 w-[520px] h-[360px] bg-[#23c694]/10 blur-[140px] rounded-full pointer-events-none" />
         <div className="container mx-auto px-4 md:px-6 relative z-10 max-w-7xl">
           <div className="max-w-4xl space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0f5e4a]/25 border border-[#23c694]/35 backdrop-blur-md">
+            <span className="nova-eyebrow inline-flex items-center gap-2 text-[#23c694]">
               <TrendingUp size={13} className="text-[#23c694]" />
-              <span className="text-[11px] font-mono font-medium text-[#dce3e0]">
-                {isFr ? 'Schémas d’Architecture & Benchmarks Réalistes' : 'Architecture Blueprints & Grounded Benchmarks'}
-              </span>
-            </div>
+              {isFr ? 'Schémas d’Architecture & Benchmarks Vérifiés' : 'Architecture Blueprints & Verified Benchmarks'}
+            </span>
 
-            <h1 className="text-4xl sm:text-6xl xl:text-7xl font-extrabold tracking-tight text-slate-100 leading-[1.06]">
+            <h1 className="text-4xl sm:text-6xl xl:text-7xl font-extrabold tracking-tight text-[#f7faf9] leading-[1.06]">
               {isFr ? 'Gains Concrets & Chiffrés pour les ' : 'Measurable Operational Wins for '}{' '}
               <span className="text-[#23c694] font-semibold">
-                {isFr ? 'PME Canadiennes' : 'Canadian Small Businesses'}
+                {isFr ? 'Entreprises Canadiennes' : 'Canadian Enterprises'}
               </span>
             </h1>
 
-            <p className="text-lg md:text-xl text-[#8A8F98] font-normal leading-relaxed max-w-3xl">
+            <p className="text-lg md:text-xl text-[#a8b0ad] font-normal leading-relaxed max-w-3xl">
               {isFr
-                ? 'Pas de battage publicitaire ni de fausses promesses. Découvrez nos schémas techniques rigoureux pour accroître vos ventes, réduire vos coûts administratifs et verrouiller votre cybersécurité au Canada.'
-                : 'No vanity hype or inflated promises. Explore our verified technical architectures designed to accelerate sales, slash 10+ hours of weekly admin toil, and lock down Canadian cybersecurity.'}
+                ? 'Des déploiements mesurables sans promesses exagérées. Explorez nos architectures techniques et comparez l’avant et l’après sur vos flux de facturation, d’ERP et de cybersécurité souveraine.'
+                : 'Measured production outcomes with zero inflated claims. Explore our technical architectures and inspect the before-and-after impact across workflow automation, modern ERP, and sovereign cloud security.'}
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-4">
               <button 
+                type="button"
                 onClick={() => window.dispatchEvent(new CustomEvent('open-lead-drawer'))}
-                className="px-7 py-4 rounded-full bg-white hover:bg-gray-100 text-black font-semibold text-xs tracking-wide transition-all shadow-[0_0_25px_rgba(255,255,255,0.25)] flex items-center gap-2 group cursor-pointer"
+                className="kpmg-primary-btn px-7 py-4 text-xs flex items-center gap-2 group"
               >
                 <span>{isFr ? 'Planifier une Découverte (30 min)' : 'Schedule 30-Min Discovery'}</span>
                 <ArrowRight size={15} className="group-hover:translate-x-0.5 transition-transform" />
@@ -127,24 +126,24 @@ const CaseStudies: React.FC = () => {
       </section>
 
       {/* Case Studies Cards */}
-      <section className="py-16 md:py-24 relative border-b border-white/[0.08]">
+      <section className="py-16 md:py-24 relative border-b border-[#1e2d27] bg-[#000000]">
         <div className="container mx-auto px-4 md:px-6 max-w-7xl">
-          <div className="space-y-16">
+          <div className="space-y-14">
             {activeStudies.map((study, idx) => (
               <div 
                 key={study.id}
                 id={study.id}
-                className="bg-slate-900/40 backdrop-blur-md rounded-2xl md:rounded-3xl p-6 md:p-10 border border-white/[0.08] relative overflow-hidden scroll-mt-28"
+                className="nova-card p-6 md:p-10 relative overflow-hidden scroll-mt-28"
               >
                 <div className="space-y-8">
                   
                   {/* Card Header */}
-                  <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/[0.08]">
+                  <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#1e2d27]">
                     <div>
-                      <span className="text-xs font-mono text-cyan-400 uppercase tracking-wider block">
+                      <span className="text-xs font-mono text-[#23c694] uppercase tracking-wider block">
                         {isFr ? `Étude de Cas 0${idx + 1}` : `Case Study 0${idx + 1}`} • {study.location}
                       </span>
-                      <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-white mt-1">
+                      <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-[#f7faf9] mt-1">
                         {study.client}: {study.title}
                       </h2>
                     </div>
@@ -152,12 +151,11 @@ const CaseStudies: React.FC = () => {
                     <Link
                       to={`/insights?category=${
                         study.id === 'atlantic-health-informatics' ? 'healthcare' : 
-                        study.id === 'fundy-digital-capital' ? 'security' : 
-                        study.id === 'maritime-equipment-supplier' ? 'erp' : 'erp'
+                        study.id === 'fundy-digital-capital' ? 'security' : 'erp'
                       }`}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 text-xs font-mono font-medium transition-all group"
+                      className="nova-outline-btn px-4 py-2 text-xs font-mono group"
                     >
-                      <Sparkles size={13} />
+                      <Sparkles size={13} className="text-[#23c694]" />
                       <span>{isFr ? 'Rapports Techniques Associés' : 'Related Sector Intelligence'}</span>
                       <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" />
                     </Link>
@@ -166,47 +164,50 @@ const CaseStudies: React.FC = () => {
                   {/* Quantitative Metric Badges */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     {study.results.map((res, rIdx) => (
-                      <div key={rIdx} className="p-4 rounded-xl bg-white/[0.04] border border-white/[0.08] text-center">
-                        <span className="text-2xl md:text-3xl font-extrabold font-mono text-white block">
+                      <div key={rIdx} className="p-4 rounded-xl bg-[#040706] border border-[#1e2d27] text-center">
+                        <span className="text-2xl md:text-3xl font-extrabold font-mono text-[#f7faf9] block">
                           {res.metric}
                         </span>
-                        <span className="text-xs font-mono text-cyan-400 mt-1 block">
+                        <span className="text-xs font-mono text-[#23c694] mt-1 block">
                           {res.label}
                         </span>
                       </div>
                     ))}
                   </div>
 
+                  {/* Interactive Before / After Comparison */}
+                  <CaseStudyBeforeAfter studyId={study.id} isFr={isFr} />
+
                   {/* Challenge & Solution Grid */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div className="space-y-2 p-5 rounded-xl bg-black/40 border border-white/[0.06]">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-2 p-5 rounded-xl bg-[#040706] border border-[#1e2d27]">
                       <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-amber-400">
                         {isFr ? 'Défi Opérationnel' : 'Operational Challenge'}
                       </h3>
-                      <p className="text-xs md:text-sm text-gray-300 leading-relaxed">
+                      <p className="text-xs md:text-sm text-[#a8b0ad] leading-relaxed">
                         {study.challenge}
                       </p>
                     </div>
 
-                    <div className="space-y-2 p-5 rounded-xl bg-black/40 border border-white/[0.06]">
-                      <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-cyan-400">
+                    <div className="space-y-2 p-5 rounded-xl bg-[#040706] border border-[#1e2d27]">
+                      <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#23c694]">
                         {isFr ? 'Architecture Déployée Clé en Main' : 'Turnkey Applied Solution'}
                       </h3>
-                      <p className="text-xs md:text-sm text-gray-300 leading-relaxed">
+                      <p className="text-xs md:text-sm text-[#a8b0ad] leading-relaxed">
                         {study.solution}
                       </p>
                     </div>
                   </div>
 
                   {/* Testimonial Quote */}
-                  <div className="p-6 rounded-xl bg-cyan-500/10 border border-cyan-500/20 space-y-3">
-                    <p className="text-sm md:text-base text-gray-200 italic font-normal leading-relaxed">
+                  <div className="p-6 rounded-xl bg-[#0f5e4a]/15 border border-[#23c694]/30 space-y-3">
+                    <p className="text-sm md:text-base text-[#f7faf9] italic font-normal leading-relaxed">
                       "{study.testimonial.quote}"
                     </p>
-                    <div className="flex items-center gap-2 text-xs font-mono text-gray-400">
-                      <span className="text-white font-bold">{study.testimonial.author}</span>
-                      <span> - </span>
-                      <span className="text-cyan-400">{study.testimonial.role}, {study.client}</span>
+                    <div className="flex items-center gap-2 text-xs font-mono text-[#7c8581]">
+                      <span className="text-[#f7faf9] font-bold">{study.testimonial.author}</span>
+                      <span>—</span>
+                      <span className="text-[#23c694]">{study.testimonial.role}, {study.client}</span>
                     </div>
                   </div>
 
@@ -218,14 +219,14 @@ const CaseStudies: React.FC = () => {
       </section>
 
       {/* Bottom CTA Banner */}
-      <section className="py-16 md:py-24 relative">
+      <section className="py-16 md:py-24 relative bg-[#000000]">
         <div className="container mx-auto px-4 md:px-6 max-w-7xl">
-          <div className="bg-slate-900/40 backdrop-blur-md rounded-2xl md:rounded-3xl p-8 md:p-14 border border-white/[0.08] text-center space-y-6 relative overflow-hidden">
+          <div className="nova-card p-8 md:p-14 text-center space-y-6 relative overflow-hidden">
             <div className="max-w-3xl mx-auto space-y-4">
-              <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-100">
+              <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-[#f7faf9]">
                 {isFr ? 'Prêt à Libérer les Heures de Votre Équipe ?' : 'Ready to Reclaim Your Staff Hours?'}
               </h2>
-              <p className="text-sm md:text-base text-[#8A8F98] max-w-2xl mx-auto">
+              <p className="text-sm md:text-base text-[#a8b0ad] max-w-2xl mx-auto">
                 {isFr
                   ? 'Réservez dès aujourd’hui une session d’audit de facturation et de processus de 15 minutes avec notre équipe du Canada atlantique.'
                   : 'Book a complimentary 15-minute workflow and invoice audit with our Atlantic Canada engineering team today.'}
@@ -234,8 +235,9 @@ const CaseStudies: React.FC = () => {
 
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
               <button
+                type="button"
                 onClick={() => window.dispatchEvent(new CustomEvent('open-lead-drawer'))}
-                className="w-full sm:w-auto px-8 py-4 rounded-full bg-white hover:bg-gray-100 text-black font-semibold text-xs tracking-wide shadow-[0_0_25px_rgba(255,255,255,0.25)] flex items-center justify-center gap-2 group transition-all cursor-pointer"
+                className="w-full sm:w-auto kpmg-primary-btn px-8 py-4 text-xs flex items-center justify-center gap-2 group"
               >
                 <span>{isFr ? 'Réserver Votre Audit de 15 Minutes' : 'Book Your Free 15-Minute Workflow Audit'}</span>
                 <ArrowRight size={15} className="group-hover:translate-x-0.5 transition-transform" />
