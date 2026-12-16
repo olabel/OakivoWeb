@@ -11,95 +11,95 @@ interface BentoCapabilitiesProps {
 export const BentoCapabilities: React.FC<BentoCapabilitiesProps> = ({ onSchedule }) => {
   const { language } = useLanguage();
   const isFr = language === 'fr';
-  const [activeTab, setActiveTab] = useState<'erp' | 'cloud' | 'security'>('erp');
+  const [activeTab, setActiveTab] = useState<'quoting' | 'billing' | 'approval'>('quoting');
 
   const disciplines = [
     {
-      id: 'erp' as const,
+      id: 'quoting' as const,
       number: '01',
-      streamId: 'Modern ERP & Operations',
-      tabLabel: isFr ? '01 · ERP Moderne & Opérations' : '01 · Modern ERP & Operations',
-      badge: isFr ? '< 90 Jours en Production' : '< 90 Days Production Go-Live',
+      streamId: 'Fast Quote & Order Intake',
+      tabLabel: isFr ? '01 · Préparation Rapide des Devis' : '01 · Fast Quote & Order Intake',
+      badge: isFr ? 'Devis prêt en < 2 min' : 'Draft Ready in < 2 Min',
       headline: isFr
-        ? 'Éliminez les Erreurs de Tableurs & Récupérez 25+ Heures par Semaine'
-        : 'Eliminate Spreadsheet Chaos & Reclaim 25+ Hours Weekly per Department',
+        ? 'Préparez Vos Soumissions en Moins de 2 Minutes Depuis Vos Courriels & PDF'
+        : 'Turn Incoming Emails & PDF Specs into Accurate Draft Quotes in Under 2 Minutes',
       description: isFr
-        ? 'Centralisez commandes, inventaires multi-entrepôts et comptabilité dans un ERP Odoo clé en main. Nous remplaçons les tableurs fragiles par des flux de facturation automatisés et synchronisés avec Helcim, Stripe et virements EFT canadiens.'
-        : 'Centralize sales orders, multi-warehouse inventory, and accounting in a turnkey, composable Odoo ERP. We eliminate fragmented spreadsheets and connect disjointed tools into reliable quote-to-cash pipelines.',
+        ? 'Cessez de faire attendre vos clients trois jours pendant que votre équipe recopie des listes de pièces dans Excel. Le système lit la demande, applique votre grille tarifaire et prépare un devis propre prêt à valider.'
+        : 'Stop making buyers wait days while estimators copy parts and specs into spreadsheets. Incoming requests are read, priced against your current rate sheet, and staged as clean draft quotes.',
       metrics: [
-        { val: '25+ hrs', label: isFr ? 'Récupérées par semaine' : 'Recovered weekly / dept' },
-        { val: '0', label: isFr ? 'Erreurs de saisie manuelle' : 'Manual spreadsheet errors' },
-        { val: '< 90 d', label: isFr ? 'Délai moyen de bascule' : 'Turnkey production cutover' }
+        { val: '< 2 min', label: isFr ? 'Temps pour un brouillon' : 'Time to draft quote' },
+        { val: '0', label: isFr ? 'Recopie de courriels/PDF' : 'Manual RFQ re-typing' },
+        { val: '100%', label: isFr ? 'Selon vos prix actuels' : 'Matched to your price sheet' }
       ],
       points: isFr ? [
-        'Centralisation Odoo ERP sur mesure (CRM, Ventes, Stocks, Comptabilité)',
-        'Synchronisation bancaire EFT canadienne & facturation automatisée',
-        'Zéro interruption d’affaires lors de la bascule en production'
+        'Lecture automatique des courriels, plans et listes de pièces PDF',
+        'Calcul des marges et remises selon votre catalogue interne',
+        'Envoi possible uniquement après votre validation en 1 clic'
       ] : [
-        'Custom Odoo ERP implementation (CRM, Inventory, Billing, Dispatch)',
-        'Canadian EFT bank reconciliations & automated Stripe/Helcim billing',
-        'Zero daily operational downtime during live data migration'
+        'Reads incoming quote emails, PDF spec sheets, and parts lists automatically',
+        'Applies your customer pricing tiers, markups, and tax rules accurately',
+        'Stages the quote for your 1-click sign-off before anything reaches the buyer'
       ],
-      buttonText: isFr ? 'Planifier cette Initiative ERP' : 'Schedule ERP Discovery',
-      highlightTag: 'Turnkey Odoo Engine'
+      buttonText: isFr ? 'Auditer Mon Flux de Devis' : 'Audit My Quoting Workflow',
+      highlightTag: isFr ? 'Prise de Devis Automatisée' : 'Automated Quote Intake'
     },
     {
-      id: 'cloud' as const,
+      id: 'billing' as const,
       number: '02',
-      streamId: 'Cloud Architecture & FinOps',
-      tabLabel: isFr ? '02 · Cloud & FinOps (-35%)' : '02 · Cloud FinOps (-35% Spend)',
-      badge: isFr ? '-35% Dépenses Infonuagiques' : '-35% Cloud Spend Reduction',
+      streamId: 'PO, Invoice & Accounting Sync',
+      tabLabel: isFr ? '02 · Saisie Auto Commandes & Factures' : '02 · PO, Invoice & Accounting Sync',
+      badge: isFr ? '10–15h libérées / semaine' : '10–15 Hours Saved Weekly',
       headline: isFr
-        ? 'Baisse Garantie de 30–40% des Factures AWS et Azure'
-        : 'Guaranteed 30–40% Reduction in AWS and Azure Cloud Bills',
+        ? 'Zéro Double Saisie Entre Vos Bons de Commande, Livraisons et Factures'
+        : 'Eliminate Manual Re-Typing Across Purchase Orders, Jobs, and Invoices',
       description: isFr
-        ? 'Cessez de gaspiller votre budget dans des serveurs surdimensionnés. Nous restructurons vos environnements dans les régions canadiennes avec Terraform IaC et des déploiements sans coupure.'
-        : 'Stop overspending on idle, over-provisioned cloud infrastructure. We refactor your cloud footprint in Canadian sovereign zones using immutable Terraform IaC, deploying automated canary CI/CD with instant rollbacks.',
+        ? 'Reliez vos outils existants sans tout remplacer. Les bons de commande clients et factures fournisseurs sont extraits, vérifiés contre les devis, puis synchronisés directement dans QuickBooks, Xero, Odoo ou Jobber.'
+        : 'Keep the tools your team already knows. Customer purchase orders and vendor bills are extracted, checked against approved quotes, and synced directly into QuickBooks, Xero, Odoo, or Jobber.',
       metrics: [
-        { val: '30–40%', label: isFr ? 'Baisse de facture garantie' : 'Guaranteed bill reduction' },
-        { val: '$18k–$94k', label: isFr ? 'Économies annuelles moyennes' : 'Annual client budget saved' },
-        { val: '99.99%', label: isFr ? 'Disponibilité SLA' : 'Operational uptime SLA' }
+        { val: '10–15h', label: isFr ? 'Économisées / semaine / équipe' : 'Saved weekly per team' },
+        { val: '90%', label: isFr ? 'Moins d’erreurs de facturation' : 'Fewer billing errors' },
+        { val: '14 j', label: isFr ? 'Premier flux en direct' : 'First workflow live' }
       ],
       points: isFr ? [
-        'Audit exhaustif FinOps du gaspillage et des instances inactives',
-        'Infrastructures immuables codifiées avec Terraform / OpenTofu',
-        'Pipelines CI/CD automatisés avec retours arrière instantanés'
+        'Connexion directe à QuickBooks, Xero, Odoo, Jobber et Microsoft 365',
+        'Rapprochement automatique entre soumission, bon de commande et facture',
+        'Aucune migration forcée : vos employés gardent leurs logiciels actuels'
       ] : [
-        'Exhaustive FinOps rightsizing audit & idle cloud resource cleanup',
-        'Immutable infrastructure codified with Terraform / OpenTofu IaC',
-        'Automated zero-downtime canary CI/CD with instant rollbacks'
+        'Direct sync with QuickBooks, Xero, Odoo, Jobber, and Microsoft 365',
+        'Automatic line-item matching across quote, PO, delivery slip, and invoice',
+        'Zero forced migration: staff keep working inside software they know'
       ],
-      buttonText: isFr ? 'Planifier l’Audit Infonuagique' : 'Schedule Cloud FinOps Audit',
-      highlightTag: 'Terraform IaC & FinOps'
+      buttonText: isFr ? 'Auditer Mon Flux Facturation' : 'Audit My Billing Workflow',
+      highlightTag: isFr ? 'Synchro Comptable & ERP' : 'Accounting & ERP Bridge'
     },
     {
-      id: 'security' as const,
+      id: 'approval' as const,
       number: '03',
-      streamId: 'Cybersecurity & Canadian Sovereignty',
-      tabLabel: isFr ? '03 · Souveraineté & Sécurité' : '03 · Sovereign Security & Compliance',
-      badge: isFr ? '100% Données au Canada' : '100% Canadian Data Residency',
+      streamId: '1-Click Approval & Canadian Privacy',
+      tabLabel: isFr ? '03 · Validation 1-Clic & Hébergement Canada' : '03 · 1-Click Approval & Canada Hosting',
+      badge: isFr ? '100 % Données au Canada' : '100% Hosted in Canada',
       headline: isFr
-        ? 'Verrouillez Vos Données & Réussissez les Audits de Sécurité en Moins de 14 Jours'
-        : 'Lock Down Corporate Data & Pass Enterprise Customer Security Reviews in < 14 Days',
+        ? 'Contrôle Humain Total en 1 Clic & Données Strictement Hébergées au Canada'
+        : 'Mandatory 1-Click Human Approval with 100% Canadian Data Privacy',
       description: isFr
-        ? 'Remportez des contrats corporatifs majeurs et répondez aux exigences des assureurs. Nous déployons le Zéro Confiance, la collecte continue des preuves pour LPRPDE, Loi 25 (Québec) et SOC 2, avec résidence garantie 100% au Canada.'
-        : 'Win larger enterprise contracts and satisfy cyber insurance mandates smoothly. We enforce Zero Trust identity, continuous audit evidence generation, and 100% sovereign Canadian data residency in AWS/Azure ca-central.',
+        ? 'Aucune facture n’est comptabilisée ni aucun prix envoyé automatiquement à l’aveugle. Votre responsable approuve en un clic sur mobile ou ordinateur, et toutes vos données restent chiffrées à Montréal (conforme LPRPDE et Loi 25).'
+        : 'Nothing posts to your books or emails a customer automatically. A manager taps Approve in seconds on phone or desktop, while all records stay encrypted in Montreal under PIPEDA and Quebec Law 25.',
       metrics: [
-        { val: '< 14 d', label: isFr ? 'Délai de préparation audit' : 'Audit readiness horizon' },
-        { val: '100%', label: isFr ? 'Résidence ca-central' : 'Canadian ca-central residency' },
-        { val: 'Zero', label: isFr ? 'Exposition CLOUD Act' : 'Foreign cloud risk exposure' }
+        { val: '1-Clic', label: isFr ? 'Validation avant chaque envoi' : 'Sign-off before every post' },
+        { val: '100%', label: isFr ? 'Données au Canada (Montréal)' : 'Canadian cloud residency' },
+        { val: '30 j', label: isFr ? 'Garantie pilote sans risque' : 'Risk-free pilot guarantee' }
       ],
       points: isFr ? [
-        'Résidence stricte dans les centres de données canadiens (Montréal / Calgary)',
-        'Architecture Zéro Confiance (mTLS, clés gérées par le client)',
-        'Collecte automatisée des preuves d’audit pour SOC 2, LPRPDE et Loi 25'
+        'Règle stricte : le logiciel prépare, votre équipe approuve en un clic',
+        'Hébergement exclusif au Canada (AWS Montréal) conforme LPRPDE et Loi 25',
+        'Journal complet de qui a approuvé chaque devis, commande et facture'
       ] : [
-        'Strict domestic residency in Canadian zones (Montreal / Calgary)',
-        'Zero Trust IAM architecture with Customer Managed Keys (CMK)',
-        'Continuous automated evidence generation for SOC 2, PIPEDA, & Law 25'
+        'Strict safeguard: software prepares, your team approves in 1 click',
+        'Hosted strictly in AWS Montreal for full PIPEDA and Quebec Law 25 compliance',
+        'Complete approval audit trail for every quote, PO, and invoice'
       ],
-      buttonText: isFr ? 'Planifier l’Audit Sécurité' : 'Schedule Security Discovery',
-      highlightTag: 'Zero Trust & Law 25'
+      buttonText: isFr ? 'Vérifier Nos Contrôles' : 'Review Safety & Privacy Controls',
+      highlightTag: isFr ? 'Contrôle 1-Clic & Loi 25' : '1-Click Sign-Off & Law 25'
     }
   ];
 
@@ -108,7 +108,7 @@ export const BentoCapabilities: React.FC<BentoCapabilitiesProps> = ({ onSchedule
   return (
     <section 
       id="core-disciplines" 
-      aria-label={isFr ? "Disciplines d'Ingénierie" : "Engineering Disciplines"}
+      aria-label={isFr ? "Fonctionnement Devis-à-Facturation" : "Quote-to-Billing Capabilities"}
       className="py-20 md:py-28 px-6 sm:px-8 lg:px-12 bg-[#040706] border-t border-[#1e2d27]"
     >
       <div className="container mx-auto max-w-6xl space-y-12">
@@ -117,32 +117,29 @@ export const BentoCapabilities: React.FC<BentoCapabilitiesProps> = ({ onSchedule
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-2 border-b border-[#1e2d27]">
           <div className="max-w-2xl space-y-3">
             <div className="inline-flex items-center gap-2 text-xs font-mono font-medium tracking-widest text-[#23c694] uppercase select-none">
-              <span>01</span>
-              <span className="text-[#7c8581]" aria-hidden="true">·</span>
-              <span>{isFr ? 'DISCIPLINES D’INGÉNIERIE CLÉS' : 'CORE ENGINEERING DISCIPLINES'}</span>
+              <span>{isFr ? 'LE FLUX UNIFIÉ' : 'ONE CONNECTED SYSTEM'}</span>
             </div>
 
             <h2 className="text-3xl sm:text-4xl font-display font-bold text-white tracking-tight leading-tight">
               {isFr 
-                ? 'Trois Piliers Modulaires. Zéro Jargon Inutile.' 
-                : 'Three Focused Disciplines. Measurable Velocity.'}
+                ? 'Trois Étapes Reliées. Zéro Jargon Technique.' 
+                : 'Three Connected Stages. Zero Software Replacement.'}
             </h2>
 
             <p className="text-[#a8b0ad] text-sm font-light leading-relaxed">
               {isFr
-                ? 'Une architecture de services conçue pour éliminer les frictions administratives, réduire les coûts d’infrastructure et sécuriser vos données au Canada.'
-                : 'A clean, modular delivery model designed to eliminate manual administrative toil, optimize cloud bills, and guarantee audit-ready data sovereignty.'}
+                ? 'Chaque étape relie automatiquement la précédente : du courriel de demande jusqu’à la facture approuvée dans votre comptabilité canadienne.'
+                : 'Each step feeds directly into the next—from incoming customer request to approved invoice inside your existing accounting software.'}
             </p>
           </div>
 
           {/* Quick Stat Line */}
-          <div className="text-xs font-mono text-[#a8b0ad] flex items-center gap-2 shrink-0">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#23c694]" />
-            <span>{isFr ? 'Mise en production < 90 jours' : 'Production Go-Live < 90 Days'}</span>
+          <div className="text-xs font-mono text-[#23c694] shrink-0">
+            {isFr ? 'Premier flux en ligne en 14 jours' : 'First workflow live in 14 days'}
           </div>
         </div>
 
-        {/* Minimalist Interactive Tab Switcher (Quiet, Zero-Noise Navigation) */}
+        {/* Minimalist Interactive Tab Switcher */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {disciplines.map((d) => {
             const isSelected = activeTab === d.id;
@@ -173,7 +170,7 @@ export const BentoCapabilities: React.FC<BentoCapabilitiesProps> = ({ onSchedule
           })}
         </div>
 
-        {/* The Focused Discipline Showcase Card (Single Pristine Stage, Zero Clutter) */}
+        {/* The Focused Discipline Showcase Card */}
         <NovaCard className="rounded-3xl shadow-2xl p-8 sm:p-12" hoverLift={-2}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             
@@ -229,30 +226,27 @@ export const BentoCapabilities: React.FC<BentoCapabilitiesProps> = ({ onSchedule
                 </button>
 
                 <span className="text-xs font-mono text-[#7c8581]">
-                  {isFr ? 'Discussion directe avec les fondateurs · Sans engagement' : 'Direct senior engineering conversation · Non-binding'}
+                  {isFr ? '15 min directement avec nos associés · Sans engagement' : '15-min call directly with partners · Non-binding'}
                 </span>
               </div>
 
             </div>
 
-            {/* Right Column: Visual Telemetry / Operations Graphic */}
+            {/* Right Column: Visual Operations Graphic */}
             <div className="lg:col-span-5">
               <div className="rounded-2xl overflow-hidden border border-[#1e2d27] bg-[#000000] shadow-xl relative group">
                 <img 
                   src={bentoConsoleImg} 
-                  alt={isFr ? "Console d'opérations et ERP moderne" : "Modern Operations & Composable ERP Console"}
-                  className="w-full aspect-[4/3] object-cover object-center group-hover:scale-[1.02] transition-transform duration-500"
+                  alt={isFr ? "Écran d'approbation devis et facturation" : "Quote and Invoice 1-Click Approval Console"}
+                  className="w-full aspect-[4/3] object-cover object-center group-hover:scale-[1.02] transition-transform duration-300"
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#070a09] via-transparent to-transparent pointer-events-none" />
                 
-                {/* Live System Indicator Badge */}
+                {/* Clean System Indicator */}
                 <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs font-mono text-[#85e1bf] bg-[#070a09]/90 px-3.5 py-2 rounded-xl border border-[#1e2d27] backdrop-blur-md">
-                  <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#23c694]" />
-                    <span>{current.highlightTag}</span>
-                  </div>
+                  <span>{current.highlightTag}</span>
                   <span className="text-[#23c694] font-semibold">{current.badge}</span>
                 </div>
               </div>

@@ -21,79 +21,79 @@ export const SmallBizCaseStudies: React.FC = () => {
       imageAlt: isFr ? 'Atelier de fabrication de précision et robotique à Montréal' : 'Precision robotics and machining facility in Canada',
       icon: Wrench,
       targetGoal: isFr 
-        ? 'Stopper les devis perdus & supprimer 6 à 10 h de paperasse par semaine' 
-        : 'Stop lost leads after-hours & eliminate 6 to 10h of weekly paperwork',
+        ? 'Rédiger des devis en 2 min et éliminer 8 à 12 h de saisie chaque semaine' 
+        : 'Draft accurate quotes in under 2 minutes and cut 8–12h of weekly paperwork',
       problem: isFr
-        ? 'Les demandes de prix reçues le soir ou le week-end attendent souvent plusieurs jours. Les fiches de spécifications traînent dans les ateliers, et les soumissions envoyées ne sont jamais relancées par manque de temps.'
-        : 'Evening and weekend quote inquiries sit in inboxes for days while shop managers are on the floor. Detailed parts specifications get lost, and sent estimates are rarely followed up on due to time constraints.',
+        ? 'Les demandes de prix reçues par courriel ou PDF attendent plusieurs jours avant d’être chiffrées. Les listes de pièces sont recopiées à la main dans les feuilles de calcul, puis retapées une deuxième fois lors de la facturation.'
+        : 'Quote requests arrive by email and PDF while estimators are on the floor. Parts lists get re-typed into spreadsheets to build a quote, then re-typed again into accounting once approved.',
       solution: isFr
-        ? 'Répondeur d’ingénierie instantané, pré-génération automatique des soumissions à partir de votre catalogue tarifaire, et validation mobile en 1 clic par le directeur d’usine.'
-        : 'Instant quote drafting from your bill of materials and price sheet, with 1-click mobile approval before final dispatch to customers.',
+        ? 'Lecture automatique des courriels et plans, calcul du devis selon votre grille tarifaire, validation mobile en 1 clic par le responsable et transfert direct vers votre logiciel de facturation.'
+        : 'Reads incoming quote emails and spec sheets, calculates pricing from your price list, sends you a 1-tap approval on phone or desktop, and pushes approved jobs straight to billing.',
       realisticExpectations: [
-        { val: '< 45s', label: isFr ? 'Délai de brouillon de devis' : 'Draft quote generated (was 3 days)' },
-        { val: isFr ? '8 à 12h' : '8 to 12h', label: isFr ? 'Heures administratives économisées / sem' : 'Weekly admin desk hours saved' },
-        { val: isFr ? '2 à 4' : '2 to 4', label: isFr ? 'Contrats supplémentaires gagnés / mois' : 'Additional high-margin bids won / mo' }
+        { val: '< 2 min', label: isFr ? 'Brouillon de devis prêt (au lieu de 3 jours)' : 'Draft quote ready (was 2–3 days)' },
+        { val: isFr ? '8 à 12h' : '8 to 12h', label: isFr ? 'Saisie manuelle économisée / sem.' : 'Weekly office admin hours saved' },
+        { val: isFr ? '2 à 4' : '2 to 4', label: isFr ? 'Soumissions rentables gagnées / mois' : 'Additional jobs won / month' }
       ],
       stackArchitecture: isFr
-        ? 'Passerelle API Devis + Analyseur CAO/BOM + Synchronisation ERP/QuickBooks + Sas de Validation Mobile'
-        : 'Quote Webhook Parser + CAD/BOM Ingestion + ERP/QuickBooks Sync + Secure Mobile Human Gateway',
+        ? 'Lecture Courriels & PDF + Grille Tarifaire + Synchro QuickBooks / Odoo + Validation 1-Clic'
+        : 'Email & PDF Quote Reader + Price Sheet Lookup + QuickBooks / Odoo Sync + 1-Tap Mobile Approval',
       milestonePromise: isFr
-        ? 'Déploiement complet en 14 jours. Essai dans un environnement bac à sable avant toute mise en production.'
-        : '14-day sprint deployment. Fully verified in a sandbox environment before touching live operations.'
+        ? 'Premier flux testé en bac à sable en 14 jours avant toute connexion à vos dossiers réels.'
+        : 'First workflow tested in 14 days in a safe sandbox before touching live accounting records.'
     },
     {
-      sector: isFr ? 'Distribution B2B & Chaîne Logistique' : 'B2B Wholesale & Distribution Logistics',
-      subSector: isFr ? 'Matériaux, Équipements & Produits Régionaux (Entrepôts & Flottes)' : 'Building Supplies, Industrial Parts & Fleet Warehouses',
+      sector: isFr ? 'Distribution B2B & Entrepôts' : 'B2B Wholesale & Distribution',
+      subSector: isFr ? 'Matériaux, Pièces Industrielles & Équipements' : 'Building Supplies, Industrial Parts & Equipment',
       image: '/assets/images/logistics_warehouse.jpg',
-      imageAlt: isFr ? 'Entrepôt logistique automatisé et centres de tri' : 'Modern automated distribution warehouse in Canada',
+      imageAlt: isFr ? 'Entrepôt logistique canadien organisé et moderne' : 'Modern distribution warehouse in Canada',
       icon: Truck,
       targetGoal: isFr 
-        ? 'Zéro double saisie manuelle & bons de livraison générés instantanément' 
-        : 'Zero manual order retyping & instant bilingual delivery manifests',
+        ? 'Zéro double saisie des bons de commande et factures fournisseurs' 
+        : 'Zero manual re-typing of customer purchase orders and supplier bills',
       problem: isFr
-        ? 'Les commandes arrivent par PDF, courriel ou message texte. Le personnel passe 2 à 4 heures chaque matin à les retaper dans la comptabilité, causant des erreurs de commande et des retards d’expédition.'
-        : 'Orders arrive via mixed emails, PDFs, and text messages. Staff spend 2 to 4 hours every morning re-typing orders into accounting, causing shipping errors and inventory mismatches.',
+        ? 'Les bons de commande arrivent en PDF, par courriel ou télécopie. Le bureau passe 2 à 4 heures chaque matin à recopier chaque ligne dans la comptabilité, provoquant des écarts de prix et des retards de livraison.'
+        : 'Customer POs and vendor invoices arrive as mixed PDFs and emails. Office staff spend 2 to 4 hours every morning copying line items into accounting, causing pricing errors and shipping delays.',
       solution: isFr
-        ? 'Module d’extraction OCR intelligent qui lit les bons de commande, prépare les lignes dans un sas de révision sécurisé, et imprime automatiquement les bordereaux de livraison.'
-        : 'Automated order extraction reading incoming POs, staging line items in a secure review console, and automatically generating delivery slips and inventory allocations.',
+        ? 'Extraction automatique des lignes de commande et factures PDF, vérification rapide à l’écran en un clic, puis mise à jour directe des stocks, bons de livraison et factures.'
+        : 'Reads incoming POs and vendor bills automatically, flags mismatches in a 1-click review screen, and posts approved orders directly to accounting and warehouse packing slips.',
       realisticExpectations: [
-        { val: '20 min', label: isFr ? 'Temps de saisie matinale (au lieu de 3h)' : 'Morning order processing (was 3+ hours)' },
-        { val: '90%', label: isFr ? 'Diminution des erreurs de frappe' : 'Fewer order typing & quantity errors' },
-        { val: isFr ? '8 à 14h' : '8 to 14h', label: isFr ? 'Heures de bureau économisées / sem' : 'Weekly office hours reclaimed' }
+        { val: '20 min', label: isFr ? 'Traitement matinal (au lieu de 3h)' : 'Morning order review (was 3+ hours)' },
+        { val: '90%', label: isFr ? 'Moins d’erreurs de quantité ou de prix' : 'Fewer order typing & pricing errors' },
+        { val: isFr ? '10 à 15h' : '10 to 15h', label: isFr ? 'Heures de bureau libérées / sem.' : 'Weekly office hours reclaimed' }
       ],
       stackArchitecture: isFr
-        ? 'Analyseur de Documents PDF + Sas de Contrôle Intégré + Synchronisation Odoo / ERP + Impression d’Entrepôt'
-        : 'PDF Document Parser + Staging Review Console + ERP/Accounting Ledger Sync + Warehouse Dispatch Automation',
+        ? 'Lecture Bons de Commande PDF + Écran de Validation + Synchro QuickBooks / Xero / Odoo + Bordereaux'
+        : 'PO & Invoice PDF Reader + 1-Click Review Screen + QuickBooks / Xero / Odoo Sync + Packing Slips',
       milestonePromise: isFr
-        ? 'Garantie anti-erreur : aucun bon de commande n’est injecté sans validation humaine en 1 clic.'
-        : 'Error-proof safeguard: zero order records are committed without 1-click operator verification.'
+        ? 'Zéro risque comptable : aucune facture ni commande n’est enregistrée sans votre clic de confirmation.'
+        : 'Accounting-safe rule: zero POs or invoices are posted to your ledger without 1-click staff approval.'
     },
     {
-      sector: isFr ? 'Cliniques Médicales & Cabinets Professionnels' : 'Healthcare Clinics & Professional Practices',
-      subSector: isFr ? 'Cliniques Médicales, Réadaptation, Cabinets Comptables & Juridiques' : 'Medical Clinics, Allied Health & Accounting/Legal Offices',
+      sector: isFr ? 'Services Terrain, Cliniques & Cabinets' : 'Field Contractors, Clinics & Advisory Firms',
+      subSector: isFr ? 'CVC, Électricité, Cliniques & Cabinets Comptables' : 'HVAC, Electrical, Multi-Site Clinics & Accounting Firms',
       image: '/assets/images/health_clinic.jpg',
-      imageAlt: isFr ? 'Clinique médicale canadienne moderne et accueil soigné' : 'Modern Canadian diagnostic and healthcare clinic interior',
+      imageAlt: isFr ? 'Accueil professionnel d’une entreprise de services canadienne' : 'Modern Canadian clinic and professional service office',
       icon: Stethoscope,
       targetGoal: isFr 
-        ? 'Prise de rendez-vous 24/7 & dossiers numériques conformes à la LPRPDE' 
-        : '24/7 self-scheduling & zero-touch PIPEDA/Law 25 compliant intake',
+        ? 'Collecte client simplifiée, facturation immédiate et données hébergées au Canada' 
+        : 'Paperless intake, same-day job billing, and Canadian-hosted client records',
       problem: isFr
-        ? 'La réception est submergée par les appels pour déplacer des rendez-vous. Les taux d’absence de 10 à 15% créent des trous financiers, et les formulaires papier sont numérisés avec retard.'
-        : 'Front desk staff spend hours answering repetitive booking inquiries and making confirmation calls. A 10-15% no-show rate leaves expensive vacant time slots.',
+        ? 'Les bons de travail, formulaires papier et heures facturables s’accumulent entre les techniciens, la réception et la comptabilité, retardant les factures de plusieurs jours ou semaines.'
+        : 'Work orders, paper intake sheets, and billable hours get stuck between field teams, reception, and accounting—delaying customer invoices by days or weeks.',
       solution: isFr
-        ? 'Portail de réservation en ligne synchronisé à l’agenda, rappels SMS interactifs à 48h et 24h, et formulaires d’admission sécurisés hébergés au Canada (AWS ca-central-1).'
-        : '24/7 calendar booking, smart 2-way SMS reminder sequences, and digital intake questionnaires hosted strictly within Canadian sovereign cloud regions.',
+        ? 'Capture automatique des demandes clients et fiches d’intervention, préparation immédiate de la facture après approbation, et stockage chiffré exclusivement au Canada (Montréal).'
+        : 'Captures client requests and completed job sheets automatically, prepares clean invoices ready for 1-click sign-off, and keeps all client files hosted strictly in Canada (Montreal).',
       realisticExpectations: [
-        { val: '< 4%', label: isFr ? 'Taux d’absence visé (était 14%)' : 'Target no-show rate (down from 12-15%)' },
-        { val: isFr ? '10 à 14h' : '10 to 14h', label: isFr ? 'Heures de téléphone sauvées / sem' : 'Weekly phone-tag hours reclaimed' }
-        ,{ val: '100%', label: isFr ? 'Souveraineté des données canadiennes' : 'Canadian data sovereignty (ca-central-1)' }
+        { val: 'Même jour', label: isFr ? 'Facturation prête dès la fin des travaux' : 'Invoices ready same-day on job completion' },
+        { val: isFr ? '10 à 14h' : '10 to 14h', label: isFr ? 'Heures administratives économisées / sem.' : 'Weekly admin & follow-up hours saved' },
+        { val: '100%', label: isFr ? 'Hébergement au Canada (LPRPDE / Loi 25)' : 'Hosted in Canada (PIPEDA / Law 25)' }
       ],
       stackArchitecture: isFr
-        ? 'Moteur de Prise de RDV + Passerelle SMS Bilingue + Chiffrement KMS Canadien + Intégration Logiciel Clinique'
-        : 'Online Scheduling Engine + Bilingual SMS Gateway + KMS Canadian Cloud Encryption + CRM/EHR API Sync',
+        ? 'Capture Demandes & Bons + Préparation Factures + Synchro Jobber / QuickBooks + Stockage Montréal'
+        : 'Intake & Job Capture + Invoice Drafting + Jobber / QuickBooks Sync + Canadian Cloud Storage',
       milestonePromise: isFr
-        ? 'Garantie stricte de souveraineté des données personnelles conformément aux lois canadiennes et à la Loi 25.'
-        : 'Strict data residency guarantee: 100% compliant with Canadian PIPEDA and Quebec Law 25.'
+        ? 'Conformité complète à la LPRPDE et à la Loi 25 : aucune donnée client ne quitte le Canada.'
+        : 'Full PIPEDA and Quebec Law 25 residency: client and billing records never leave Canada.'
     }
   ];
 
@@ -107,29 +107,29 @@ export const SmallBizCaseStudies: React.FC = () => {
         {/* Section Header */}
         <div className="max-w-3xl mb-16">
           <span className="nova-eyebrow text-[#23c694] mb-3">
-            {isFr ? 'ARCHITECTURES ÉPROUVÉES & RÉSULTATS RÉALISTES' : 'TESTED BLUEPRINTS & REALISTIC BENCHMARKS'}
+            {isFr ? 'EXEMPLES DE DÉPLOIEMENT PAR SECTEUR' : 'REAL WORKFLOWS BY SECTOR'}
           </span>
 
           <h2 className="text-3xl sm:text-5xl font-display font-light text-white tracking-[-0.035em] mb-4">
             {isFr 
-              ? 'Pas de battage publicitaire. Des systèmes qui fonctionnent.'
-              : 'Zero vanity hype. Grounded, realistic systems.'
+              ? 'Comment nous supprimons la double saisie dans votre secteur.'
+              : 'How teams cut manual quoting and billing across sectors.'
             }
           </h2>
 
           <p className="text-[#a8b0ad] text-sm sm:text-base leading-relaxed font-light">
             {isFr
-              ? 'Nous sommes un studio d’ingénierie rigoureux. Plutôt que de fausses promesses ou des chiffres gonflés, nous exposons exactement notre architecture technique, nos objectifs réalistes et notre engagement de livraison sans risque.'
-              : 'As a specialized engineering studio, we believe in radical transparency. Instead of inflated marketing claims, here are our exact operational blueprints, realistic time-saving benchmarks, and zero-risk pilot commitments.'
+              ? 'Pas de promesses gonflées : voici exactement comment nous relions vos courriels, soumissions, bons de commande et factures dans des opérations canadiennes réelles.'
+              : 'No inflated claims—here is exactly how we connect incoming requests, quoting, purchase orders, and invoicing inside real Canadian businesses.'
             }
           </p>
 
           <div className="mt-4 flex flex-wrap items-center gap-3 text-xs font-mono text-[#7c8581]">
-            <span className="text-[#23c694] font-medium">{isFr ? 'Sprint de livraison en 14 jours' : '14-Day Delivery Sprint'}</span>
+            <span className="text-[#23c694] font-medium">{isFr ? 'Premier flux en 14 jours' : 'First Workflow in 14 Days'}</span>
             <span className="text-[#1e2d27]" aria-hidden="true">·</span>
-            <span>{isFr ? 'Jalon pilote de 30 jours sans risque' : '30-Day Risk-Free Pilot Milestone'}</span>
+            <span>{isFr ? 'Garantie pilote de 30 jours' : '30-Day Pilot Guarantee'}</span>
             <span className="text-[#1e2d27]" aria-hidden="true">·</span>
-            <span>{isFr ? 'Testé d’abord en environnement bac à sable' : 'Tested in Sandbox First'}</span>
+            <span>{isFr ? 'Testé d’abord sur copie sécurisée' : 'Tested on Safe Copy First'}</span>
           </div>
         </div>
 
@@ -199,12 +199,11 @@ export const SmallBizCaseStudies: React.FC = () => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#070a09] via-transparent to-transparent opacity-80" />
                 <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-[11px] font-mono text-[#e1e7e4]">
-                  <span className="bg-[#000000]/80 px-3 py-1 rounded-md border border-white/10 backdrop-blur-md flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#23c694]" />
-                    <span>{isFr ? 'Environnement de production réel' : 'Live production environment'}</span>
+                  <span className="bg-[#000000]/80 px-3 py-1 rounded-md border border-white/10 backdrop-blur-md">
+                    {isFr ? 'Hébergé au Canada' : 'Hosted in Canada'}
                   </span>
                   <span className="bg-[#000000]/80 px-2.5 py-1 rounded-full border border-white/10 backdrop-blur-md text-[#a8b0ad]">
-                    AWS ca-central-1
+                    AWS Montreal
                   </span>
                 </div>
               </div>
@@ -213,7 +212,7 @@ export const SmallBizCaseStudies: React.FC = () => {
               <div className="space-y-4 text-xs sm:text-sm font-light leading-relaxed">
                 <div className="p-5 rounded-2xl bg-[#0a0e0c] border border-[#1e2d27]">
                   <span className="text-[11px] font-mono text-rose-400 uppercase tracking-wider block mb-1 font-semibold">
-                    {isFr ? 'Friction Opérationnelle Initiale :' : 'Initial Operational Friction:'}
+                    {isFr ? 'Ce qui bloque aujourd’hui :' : 'Where Time Gets Lost Today:'}
                   </span>
                   <p className="text-[#a8b0ad]">
                     {current.problem}
@@ -222,7 +221,7 @@ export const SmallBizCaseStudies: React.FC = () => {
 
                 <div className="p-5 rounded-2xl bg-[#0f5e4a]/15 border border-[#23c694]/40">
                   <span className="text-[11px] font-mono text-[#23c694] uppercase tracking-wider block mb-1 font-semibold">
-                    {isFr ? 'Architecture Déployée en 14 Jours :' : '14-Day Applied Architecture:'}
+                    {isFr ? 'Ce que nous connectons en 14 jours :' : 'What We Connect in 14 Days:'}
                   </span>
                   <p className="text-[#dce3e0]">
                     {current.solution}
@@ -234,7 +233,7 @@ export const SmallBizCaseStudies: React.FC = () => {
               <div className="p-4 rounded-xl bg-[#000000]/50 border border-[#1e2d27] space-y-1">
                 <div className="text-[11px] font-mono text-[#7c8581] uppercase tracking-wider flex items-center gap-1.5">
                   <Code2 size={13} className="text-[#23c694]" />
-                  <span>{isFr ? 'Composants Techniques Déployés :' : 'Integrated Technical Pipeline:'}</span>
+                  <span>{isFr ? 'Chaîne reliée :' : 'Connected Workflow Steps:'}</span>
                 </div>
                 <p className="text-xs font-mono text-[#dce3e0]">
                   {current.stackArchitecture}

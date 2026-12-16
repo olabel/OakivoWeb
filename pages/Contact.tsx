@@ -13,70 +13,70 @@ import { SuccessModal } from '../components/SuccessModal';
 const getFaqs = (isFr: boolean) => [
   {
     question: isFr
-      ? 'Pourquoi choisir Oakivo plutôt qu’un grand cabinet conseil ou un technicien informatique classique ?'
-      : 'Why choose Oakivo over big consulting firms or commodity IT shops?',
+      ? 'Devons-nous remplacer QuickBooks, Xero, Odoo ou Jobber ?'
+      : 'Do we have to replace QuickBooks, Xero, Odoo, or Jobber?',
     answer: isFr
-      ? 'Les grands cabinets vendent avec des associés seniors mais vous confient à des profils juniors à prix d’or. Les dépanneurs locaux se limitent au matériel. Oakivo vous offre un accès direct aux fondateurs qui bâtissent des ERP modernes, automatisent votre facturation, conçoivent des expériences numériques performantes et sécurisent votre infrastructure — avec des résultats mesurables en quelques semaines.'
-      : 'Big national firms sell with senior partners, hand you off to junior staff, and charge six-figure retainers for slide decks. Local IT shops only fix hardware and reset passwords. Oakivo gives you direct, hands-on access to senior founders who build modern ERP systems, automate your invoicing, craft high-converting digital experiences, and lock down cloud security—with measurable results in weeks.'
+      ? 'Jamais. Nous relions votre boîte de réception, vos PDF et vos grilles de prix directement aux logiciels comptables et de gestion que votre équipe utilise déjà. Zéro migration pénible.'
+      : 'No. We connect your email inbox, PDFs, and price lists directly to the accounting and job tools your team already uses—no costly software migration required.'
   },
   {
     question: isFr
-      ? 'La modernisation de nos outils va-t-elle perturber nos ventes quotidiennes ?'
-      : 'Will modernizing our software or automating workflows disrupt our daily sales?',
+      ? 'Comment évitez-vous les erreurs dans nos devis et nos factures ?'
+      : 'How do you guarantee accuracy on quotes, POs, and vendor bills?',
     answer: isFr
-      ? 'Non. Nous configurons et testons tous vos modules ERP, automatisations et expériences numériques dans des bacs à sable isolés. Les données historiques sont migrées en toute sécurité sans interruption de service.'
-      : 'No. We configure, customize, and test all ERP modules, automated workflow bridges, and digital experiences in isolated sandbox environments. Historical data is safely migrated, and go-live is executed with zero downtime to your daily operations.'
+      ? 'Chaque document passe par notre sas de validation en 1 clic : le système prépare les lignes et calculs selon vos règles, puis votre équipe relit et approuve avant tout envoi ou écriture.'
+      : 'Every quote, purchase order, and vendor bill stops in your 1-click approval queue. The system prepares the draft using your own rules and price lists, and your staff signs off before anything goes out.'
   },
   {
     question: isFr
-      ? 'Comment se déroule l’appel découverte gratuit de 30 minutes ?'
-      : 'How does the free 30-minute discovery call work?',
+      ? 'Comment se déroule l’audit gratuit de 15 minutes ?'
+      : 'How does the free 15-minute workflow audit work?',
     answer: isFr
-      ? 'C’est un échange confidentiel et direct avec nos fondateurs seniors à l’heure de l’Atlantique. Nous analysons vos blocages actuels, vos logiciels ou vos objectifs numériques, puis vous présentons une feuille de route claire avec coûts et échéanciers nets. Zéro pression commerciale.'
-      : 'It is a friendly, confidential conversation directly with our senior founders in Atlantic Standard Time. We review your current bottlenecks, software stack, or digital experience goals. If we are a great fit, we outline a plain-English roadmap with clear costs and timelines. Zero sales pressure.'
+      ? 'Vous nous montrez une soumission, un bon de commande ou une facture que votre équipe retape encore à la main. Nous chiffrons les heures récupérables par semaine et traçons le plan d’un pilote de 14 jours.'
+      : 'You walk us through one quote, PO, or invoice workflow your team still types manually. We calculate weekly hours recovered and outline a flat-scope 14-day pilot in plain English.'
   },
   {
     question: isFr
-      ? 'Où sont hébergées nos données d’entreprise et celles de nos clients ?'
-      : 'Where is our business and customer data stored?',
+      ? 'Où sont hébergées nos données d’entreprise et nos dossiers clients ?'
+      : 'Where are our quotes, invoices, and customer files hosted?',
     answer: isFr
-      ? 'Strictement sur le sol canadien. Toutes les bases de données et sauvegardes résident dans des régions cloud souveraines canadiennes certifiées (AWS ca-central-1 ou Azure Canada Central), conformes à la LPRPDE, à la Loi 25 et à SOC 2.'
-      : 'Strictly on Canadian soil. All primary databases, automated backups, and file storage reside in certified Canadian sovereign cloud regions (AWS ca-central-1 or Azure Canada Central), fully compliant with PIPEDA, Law 25, and SOC 2.'
+      ? 'Strictement sur le sol canadien (AWS Montréal ca-central-1), conformément à la Loi 25 du Québec et à la LPRPDE. Aucune donnée client n’est utilisée pour entraîner des modèles publics.'
+      : 'Strictly on Canadian soil (AWS Montreal ca-central-1), aligned with Quebec Law 25 and PIPEDA. Your business records are never shared or used to train outside models.'
   }
 ];
 
 const getPillars = (isFr: boolean) => [
   {
-    id: 'Modern ERP & Operations',
-    title: isFr ? 'ERP Moderne & Opérations' : 'Modern ERP & Operations',
-    subtitle: isFr ? 'Unifier tableurs, Odoo/ERPNext, stocks et comptabilité' : 'Consolidate spreadsheets, Odoo/ERPNext, inventory & accounting',
-    icon: Building2
-  },
-  {
-    id: 'Workflow & Billing Automation',
-    title: isFr ? 'Automatisation des Flux' : 'Workflow Automation',
-    subtitle: isFr ? 'Devis-facturation, synchronisation des paiements et stocks' : 'Quote-to-cash, automated invoicing upon fulfillment, payment syncing',
+    id: 'Fast Quote Drafting (< 2 min)',
+    title: isFr ? 'Devis Rapides (< 2 Min)' : 'Fast Quote Drafting (< 2 Min)',
+    subtitle: isFr ? 'Lire demandes & PDF, préparer le devis avec vos prix' : 'Read customer emails/PDFs & draft quotes from your price list',
     icon: Zap
   },
   {
-    id: 'Digital Experiences & Web Studio',
-    title: isFr ? 'Expériences Numériques & Studio Web' : 'Digital Experiences & Web Studio',
-    subtitle: isFr ? 'Portails clients sur mesure, SEO régional et haute conversion' : 'High-converting custom digital portals, performance SEO, web apps',
+    id: 'Zero-Typing PO & Invoice Entry',
+    title: isFr ? 'Bons de Commande & Factures' : 'Zero-Typing PO & Invoice Entry',
+    subtitle: isFr ? 'Supprimer la ressaisie entre courriels, PDF et comptabilité' : 'Pull line items & vendor bills cleanly without manual re-typing',
+    icon: Building2
+  },
+  {
+    id: 'Accounting & ERP Software Sync',
+    title: isFr ? 'Synchro Logiciels Actuels' : 'Accounting & Job Tool Sync',
+    subtitle: isFr ? 'Connexion QuickBooks, Xero, Odoo, Jobber & Microsoft 365' : 'Connect QuickBooks, Xero, Odoo, Jobber, and Excel cleanly',
     icon: Globe
   },
   {
-    id: 'Sovereign Cloud & Security',
-    title: isFr ? 'Sécurité Cloud & Conformité' : 'Cloud Security & Compliance',
-    subtitle: isFr ? 'Résidence canadienne, SOC 2, Loi 25, LPRPDE et Zéro Confiance' : 'Canadian data residency, SOC 2, Law 25, PIPEDA, Zero-Trust defense',
+    id: '1-Click Approval & Canada Hosting',
+    title: isFr ? 'Validation 1 Clic & Canada' : '1-Click Sign-Off & Canada Privacy',
+    subtitle: isFr ? 'Contrôle humain total, hébergement Montréal (Loi 25 / LPRPDE)' : 'Human approval before posting; Montreal hosting (Law 25 / PIPEDA)',
     icon: ShieldCheck
   }
 ];
 
 const getTimelines = (isFr: boolean) => [
-  { id: 'Immediate (< 2 weeks)', label: isFr ? 'Immédiat (< 2 semaines)' : 'Immediate (< 2 weeks)' },
+  { id: 'Immediate (< 2 weeks)', label: isFr ? 'Pilote 14 jours (Immédiat)' : '14-Day Pilot (ASAP)' },
   { id: 'Within 30 Days', label: isFr ? 'D’ici 30 jours' : 'Within 30 Days' },
   { id: '1–3 Months', label: isFr ? '1 à 3 mois' : '1–3 Months' },
-  { id: 'Exploratory / Planning', label: isFr ? 'Exploratoire / Planification' : 'Exploratory / Planning' }
+  { id: 'Exploratory / Planning', label: isFr ? 'Exploratoire' : 'Exploring Options' }
 ];
 
 const getTeamSizes = (isFr: boolean) => [
@@ -88,16 +88,16 @@ const getTeamSizes = (isFr: boolean) => [
 
 const getPromptSuggestions = (isFr: boolean) => isFr
   ? [
-      'Nous souhaitons automatiser la facturation et le traitement des commandes sans ressaisie.',
-      'Nous voulons remplacer nos tableurs et logiciels comptables dispersés par un système unifié.',
-      'Nous cherchons une expérience numérique rapide avec portail client sur mesure.',
-      'Nous avons besoin d’un audit de sécurité infonuagique au Canada (Loi 25 / LPRPDE).'
+      'Notre équipe passe trop d’heures à préparer des devis à la main depuis les courriels et PDF.',
+      'Nous retapons encore les bons de commande et factures fournisseurs dans QuickBooks / Odoo.',
+      'Nous voulons relier nos soumissions approuvées à la facturation avec validation en 1 clic.',
+      'Nous avons besoin d’héberger nos flux au Canada (Loi 25 / LPRPDE) sans changer de logiciel.'
     ]
   : [
-      'We want to automate our invoices & order fulfillment without manual data entry.',
-      'Looking to replace legacy accounting/ERP spreadsheets with a unified system.',
-      'Need an ultra-fast, high-converting digital experience redesign and custom client portal.',
-      'Looking for an audit of our Canadian cloud security and Law 25 / PIPEDA compliance.'
+      'Our team loses hours building customer quotes from emailed specs and PDFs.',
+      'We still re-type purchase orders and vendor bills into QuickBooks, Xero, or Odoo.',
+      'We want approved quotes to sync straight into jobs and billing with 1-click sign-off.',
+      'We need automated billing workflows hosted strictly in Canada (Law 25 / PIPEDA).'
     ];
 
 const Contact: React.FC = () => {
@@ -114,7 +114,7 @@ const Contact: React.FC = () => {
     email: '',
     phone: '',
     company: '',
-    inquiryType: 'Modern ERP & Operations',
+    inquiryType: 'Fast Quote Drafting (< 2 min)',
     timeline: 'Within 30 Days',
     teamSize: '11–50 employees',
     message: ''
@@ -207,7 +207,7 @@ const Contact: React.FC = () => {
       email: '',
       phone: '',
       company: '',
-      inquiryType: 'Modern ERP & Operations',
+      inquiryType: 'Fast Quote Drafting (< 2 min)',
       timeline: 'Within 30 Days',
       teamSize: '11–50 employees',
       message: ''
@@ -227,12 +227,12 @@ const Contact: React.FC = () => {
 
       <SEO 
         title={isFr
-          ? "Contacter Oakivo | Logiciels Modernes, ERP & Expériences Numériques au Canada Atlantique"
-          : "Contact Oakivo | Modern Software, ERP & Digital Experiences in Atlantic Canada"}
+          ? "Contacter Oakivo | Automatisation Devis-Facturation au Canada"
+          : "Contact Oakivo | Quote-to-Billing Workflow Automation in Canada"}
         description={isFr
-          ? "Échangez avec Oakivo. Conseil direct des fondateurs pour votre ERP moderne, automatisation de processus, expériences numériques et sécurité cloud au Canada."
-          : "Connect with Oakivo. Direct senior founder advice on modern ERP implementations, workflow automation, digital experiences, and Canadian cloud security."}
-        keywords="Contact Oakivo, Modern ERP Atlantic Canada, Business Automation Dieppe, Digital Experiences Moncton, Cloud Security Canada"
+          ? "Échangez avec Oakivo à Dieppe, N.-B. Préparation rapide des devis, saisie automatique des bons et factures et hébergement au Canada."
+          : "Connect with Oakivo in Dieppe, NB. Faster quoting, zero-typing PO and invoice sync, and 1-click human approval hosted in Canada."}
+        keywords="Contact Oakivo, Quote to Billing Automation Canada, QuickBooks Sync Moncton, Odoo Automation Dieppe, Canadian Law 25 Hosting"
         canonical="/contact"
       />
 
@@ -247,20 +247,20 @@ const Contact: React.FC = () => {
             </div>
             
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-display font-light tracking-[-0.03em] text-white leading-tight">
-              {isFr ? 'Démarrons une ' : 'Start a '}
-              <span className="text-[#23c694] font-normal">{isFr ? 'Conversation' : 'Conversation'}</span>
+              {isFr ? 'Parlons de Vos ' : 'Show Us Your '}
+              <span className="text-[#23c694] font-normal">{isFr ? 'Devis et Factures' : 'Manual Bottlenecks'}</span>
             </h1>
             
             <p className="text-sm sm:text-base text-[#a8b0ad] font-light leading-relaxed max-w-2xl">
               {isFr
-                ? 'Que vous souhaitiez unifier vos logiciels internes, automatiser vos devis et factures, concevoir une expérience numérique performante ou auditer votre sécurité cloud, nos associés sont à votre écoute.'
-                : 'Whether you need to unify your operational software, automate tedious billing busywork, build a high-converting digital experience, or lock down cloud security—we’re ready to help.'}
+                ? 'Dites-nous combien d’heures votre équipe passe à préparer des soumissions ou à retaper des bons de commande et factures dans votre logiciel comptable.'
+                : 'Tell us where your team spends the most hours copying quotes, purchase orders, and vendor bills into your accounting or job tools.'}
             </p>
 
             {/* Live Operational Status Strip */}
             <div className="pt-2 flex flex-wrap items-center gap-4 text-xs font-mono text-[#a8b0ad]">
               <span className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#23c694] inline-block"></span>
+                <Clock size={13} className="text-[#23c694]" />
                 <span>{isFr ? 'Heure de Dieppe (HNA) :' : 'Dieppe AST:'} <strong className="text-white">{astTime || (isFr ? 'Chargement...' : 'Loading...')}</strong></span>
               </span>
               <span className="text-[#7c8581] hidden sm:inline">|</span>
@@ -472,8 +472,8 @@ const Contact: React.FC = () => {
                       value={formState.message}
                       onChange={handleChange}
                       placeholder={isFr
-                        ? 'Décrivez vos freins logiciels, vos tableurs dispersés, vos cibles d’expérience numérique ou vos objectifs de conformité...'
-                        : 'Tell us about your current software bottlenecks, spreadsheet silos, digital experience goals, or compliance targets...'}
+                        ? 'Indiquez vos logiciels actuels (ex. QuickBooks, Xero, Odoo, Jobber) et l’étape la plus manuelle (devis, bons de commande ou factures)...'
+                        : 'Mention your current tools (e.g. QuickBooks, Xero, Odoo, Jobber) and which manual quote, PO, or invoice task takes the most hours...'}
                       className="w-full bg-[#040706] border border-[#1e2d27] focus:border-[#23c694]/80 rounded-xl px-3.5 py-3 text-xs sm:text-sm text-white placeholder-[#7c8581] focus:outline-none transition-colors resize-none"
                     />
                   </div>
@@ -531,13 +531,13 @@ const Contact: React.FC = () => {
                 </div>
 
                 <h3 className="text-lg font-display font-medium text-white leading-snug">
-                  {isFr ? 'Planifier un Appel Découverte (30 Min)' : 'Schedule a 30-Minute Architecture Discovery'}
+                  {isFr ? 'Réserver un Audit Gratuit (15 Min)' : 'Book a Free 15-Minute Workflow Audit'}
                 </h3>
 
                 <p className="text-xs text-[#dce3e0] font-light leading-relaxed">
                   {isFr
-                    ? 'Évitez les allers-retours par courriel. Réservez directement un créneau dans l’agenda de nos fondateurs pour une consultation Google Meet ou téléphonique confidentielle.'
-                    : 'Skip the email back-and-forth. Pick an open slot directly on our founders\' calendar for a confidential Google Meet or phone consultation.'}
+                    ? 'Montrez-nous une soumission ou une facture retapée à la main. Choisissez directement un créneau avec nos fondateurs en vidéo ou par téléphone.'
+                    : 'Show us one manual quote or invoice workflow. Pick an open slot directly on our founders\' calendar for a focused Google Meet or phone walkthrough.'}
                 </p>
 
                 <Link

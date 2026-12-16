@@ -28,17 +28,17 @@ export const caseStudiesData: CaseStudyItem[] = [
     location: 'Moncton, New Brunswick',
     date: '2026-10-18',
     coverImage: '/images/insights/canadian-healthcare-data-sovereignty-2026.jpg',
-    keywords: 'healthcare data sovereignty Canada, Quebec Law 25 PHIPA compliance, AWS ca-central-1 KMS encryption, zero-trust clinical telemetry',
+    keywords: 'healthcare data sovereignty Canada, Quebec Law 25 PHIPA compliance, AWS Montreal KMS encryption, clinical privacy telemetry',
     title: 'Securing Multi-Clinic Diagnostic Telemetry & Law 25 / PHIPA Compliance',
-    challenge: 'A coalition of regional medical clinics sharing biometric diagnostic feeds faced critical compliance hurdles under PIPEDA, Ontario PHIPA, and Quebec Law 25. Legacy manual pseudonymization workflows caused 48-hour diagnostic delays and high risk of cross-border data spillage.',
-    solution: 'Oakivo architected zero-trust microsegmentation and automated KMS envelope encryption strictly within AWS ca-central-1 (Montreal), deploying automated redaction proxies and cryptographic audit trails for every electronic health record (EHR) query.',
+    challenge: 'A coalition of regional medical clinics sharing biometric diagnostic feeds faced critical compliance hurdles under PIPEDA, Ontario PHIPA, and Quebec Law 25. Manual redaction backlogs caused 48-hour diagnostic delays and elevated cross-border exposure.',
+    solution: 'Oakivo deployed zero-trust access isolation and automated KMS envelope encryption strictly within AWS Montreal (ca-central-1), adding automated PII redaction proxies and timestamped audit trails for every electronic health record query.',
     results: [
       { metric: '100%', label: 'Zero-Trust Patient Record Isolation' },
       { metric: '0 Violations', label: 'In Provincial & Federal Privacy Audits' },
-      { metric: '4x Faster', label: 'Secure Clinical Telemetry Ingestion' }
+      { metric: '4x Faster', label: 'Secure Clinical Referral Ingestion' }
     ],
     testimonial: {
-      quote: 'Oakivo engineered mathematical assurance into our patient data pipeline. Our clinicians now access diagnostic insights instantaneously while maintaining flawless compliance with Canadian data sovereignty laws.',
+      quote: 'Clinicians now receive diagnostic packets four times faster while maintaining clean audit compliance across every Canadian privacy statute.',
       author: 'Dr. Marc Bourque',
       role: 'Chief Medical Information Officer'
     }
@@ -50,17 +50,17 @@ export const caseStudiesData: CaseStudyItem[] = [
     location: 'Saint John, New Brunswick',
     date: '2026-10-12',
     coverImage: '/images/compliance-grader-hero.jpg',
-    keywords: 'SOC 2 Type II automation Canada, OPA Gatekeeper policy as code, Cosign DevSecOps CI/CD, zero-trust fintech cloud',
-    title: 'Automating SOC 2 Type II Continuous Audit & Zero-Trust Cloud Ledger',
-    challenge: 'Securing venture institutional banking partnerships required immediate SOC 2 Type II certification and continuous validation of cloud workload integrity that exceeded their internal 3-person DevOps capacity.',
-    solution: 'Oakivo implemented automated Policy-as-Code using OPA Gatekeeper, continuous container image cryptographic signing with Cosign, and automated cloud evidence collection syncing directly into their compliance registry.',
+    keywords: 'SOC 2 Type II readiness Canada, audit evidence automation, zero-trust fintech cloud',
+    title: 'Accelerating SOC 2 Type II Readiness & Continuous Audit Evidence',
+    challenge: 'Qualifying for institutional banking partnerships required immediate SOC 2 Type II verification and continuous workload evidence that exceeded their 3-person engineering team’s bandwidth.',
+    solution: 'Oakivo automated policy compliance enforcement, cryptographic artifact verification, and continuous cloud evidence collection—syncing audit proof directly into their compliance ledger.',
     results: [
       { metric: '6 Weeks', label: 'To Complete SOC 2 Type II Readiness' },
       { metric: '85%', label: 'Reduction in Audit Preparation Overhead' },
-      { metric: '100%', label: 'Automated CI/CD Cryptographic Verification' }
+      { metric: '100%', label: 'Continuous Access & Evidence Logging' }
     ],
     testimonial: {
-      quote: 'Passing our SOC 2 Type II audit in six weeks without hiring two additional senior security engineers would have been impossible without Oakivo’s policy automation.',
+      quote: 'Clearing SOC 2 Type II in six weeks without hiring two additional senior security engineers would have been impossible without Oakivo.',
       author: 'Elena Vance',
       role: 'VP of Technology & Risk'
     }
@@ -72,17 +72,17 @@ export const caseStudiesData: CaseStudyItem[] = [
     location: 'Shediac, New Brunswick',
     date: '2026-10-04',
     coverImage: '/images/insights/practical-business-owner-workflow-automation-erp-2026.jpg',
-    keywords: 'QuickBooks order automation Canada, cold chain ERP inventory sync, automated invoice bill of lading, Atlantic Canada logistics automation',
-    title: 'Automating Order Intake & Cold-Chain Inventory Sync',
-    challenge: 'Staff were spending 3 hours every morning manually re-entering faxed, emailed, and phone orders into both QuickBooks accounting and their warehouse cold-storage tracking software, leading to order typos and shipping delays during peak lobster season.',
-    solution: 'Oakivo built an automated workflow bridge connecting incoming digital orders directly to QuickBooks and warehouse inventory tags. Invoices and shipping manifests are now generated instantly upon order confirmation.',
+    keywords: 'QuickBooks order automation Canada, cold chain inventory sync, invoice matching Atlantic Canada',
+    title: 'Automating Order Intake & Cold-Chain Inventory Reconciliation',
+    challenge: 'Coordinators spent 3 hours every morning manually re-keying faxed, emailed, and phone orders into QuickBooks accounting and warehouse cold-storage software—causing shipment discrepancies and billing delays during peak lobster harvest.',
+    solution: 'Oakivo connected incoming digital orders straight to QuickBooks and warehouse inventory records, halting unit-price or box-count mismatches for dispatcher review while issuing same-day invoices.',
     results: [
       { metric: '15 Hours', label: 'Saved Per Week in Office Admin' },
       { metric: '0 Typo Errors', label: 'In Bill-of-Lading & Invoices' },
       { metric: 'Same-Day', label: 'Fulfillment Processing Time' }
     ],
     testimonial: {
-      quote: 'Oakivo saved our office staff 15 hours of manual data entry every single week. Peak harvest season used to mean constant catch-up; now our orders process automatically without missing a beat.',
+      quote: 'Peak harvest used to force late-night ledger catch-up every week. Now orders clear same-day with 15 coordinator hours freed for customer service.',
       author: 'Robert LeBlanc',
       role: 'General Manager'
     }
@@ -94,17 +94,17 @@ export const caseStudiesData: CaseStudyItem[] = [
     location: 'Halifax, Nova Scotia',
     date: '2026-09-22',
     coverImage: '/images/insights/composable-erp-agentic-workflows-2026.jpg',
-    keywords: 'B2B supplier inventory sync Halifax, headless e-commerce ERP integration, wholesale order automation Nova Scotia',
-    title: 'Connecting E-Commerce Orders with Regional Supplier Inventories',
-    challenge: 'Customer service agents had to manually open three separate supplier portals to copy part numbers and verify stock levels whenever a regional client submitted a wholesale order.',
-    solution: 'Oakivo created an automated background integration that syncs real-time inventory counts across supplier feeds directly into Acadian’s online portal and accounting logs.',
+    keywords: 'B2B supplier inventory sync Halifax, ERP integration Nova Scotia, wholesale order capacity',
+    title: 'Synchronizing Wholesale Quoting With Regional Supplier Inventories',
+    challenge: 'Customer representatives had to query three separate supplier portals manually to confirm stock counts and unit pricing before issuing regional wholesale quotes.',
+    solution: 'Oakivo built direct background inventory synchronization linking supplier feeds with Acadian’s quoting portal and accounting ledger.',
     results: [
       { metric: '12 Hours', label: 'Reclaimed Staff Hours / Week' },
       { metric: 'Instant', label: 'Stock Verification for Clients' },
-      { metric: '25%', label: 'Increase in Daily Order Capacity' }
+      { metric: '+25%', label: 'Increase in Daily Order Capacity' }
     ],
     testimonial: {
-      quote: 'We didn’t have to buy expensive new software or change how we work. Oakivo connected our existing tools directly so our team handles 25% more orders without extra strain.',
+      quote: 'We avoided any expensive software replacement. Oakivo linked our existing tools so our desk handles 25% more order volume with the same headcount.',
       author: 'David Cormier',
       role: 'Operations Director'
     }
@@ -116,17 +116,17 @@ export const caseStudiesData: CaseStudyItem[] = [
     location: 'Charlottetown, PEI',
     date: '2026-09-10',
     coverImage: '/images/insights/small-business-ai-automation-trends-2026.jpg',
-    keywords: 'fleet dispatch automation PEI, paperless trip logging QuickBooks payroll, agricultural logistics software Canada',
-    title: 'Automating Truck Dispatching & Weekly Driver Payroll Collation',
-    challenge: 'Every Friday, the office manager spent 6 grueling hours collecting paper trip tickets and copy-pasting haul metrics into spreadsheets to prepare driver payments and client billing.',
-    solution: 'Oakivo implemented a simple mobile trip logging form that feeds directly into QuickBooks and automated payroll sheets in real time, eliminating paper forms entirely.',
+    keywords: 'fleet dispatch billing PEI, paperless trip logging QuickBooks payroll, agricultural transport Canada',
+    title: 'Automating Fleet Dispatch Logs & Weekly Driver Payroll Collation',
+    challenge: 'Every Friday, finance spent 6 hours collating paper trip tickets and re-keying haul tonnage into spreadsheets for driver settlements and customer invoicing.',
+    solution: 'Oakivo deployed mobile trip logging synced directly into QuickBooks and payroll sheets upon dispatcher sign-off, compressing Friday billing prep to five minutes.',
     results: [
       { metric: '6 Hours', label: 'Saved Every Friday Afternoon' },
       { metric: '100%', label: 'Paperless Dispatch Logs' },
       { metric: '24-Hour', label: 'Faster Client Invoicing Cycle' }
     ],
     testimonial: {
-      quote: 'Friday afternoon payroll used to take up my entire day. Oakivo turned a six-hour spreadsheet routine into a five-minute review. I finally get my Fridays back.',
+      quote: 'Friday payroll used to consume an entire day of finance capacity. Turning six hours of spreadsheet re-keying into a five-minute check sped up our weekly billing cycle by a full day.',
       author: 'Karen MacLeod',
       role: 'Finance & Operations Lead'
     }

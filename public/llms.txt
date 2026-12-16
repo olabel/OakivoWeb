@@ -1,35 +1,31 @@
 # Oakivo Solutions Inc.
-> Applied automation, high-impact digital experiences, custom software, and sovereign cyber security for Canadian SMBs and mid-market enterprises. We design quiet, deterministic micro-systems and bespoke digital portals that accelerate sales, eliminate manual overhead, and protect Canadian business data.
+> Oakivo Solutions Inc. is a technical AI engineering and data-security advisory firm (not a software product) based in Atlantic Canada. Our engineers connect and govern AI capabilities directly inside clients' existing software (QuickBooks, Jobber, Odoo, Microsoft 365, Google Workspace) to reduce weekly hours, protect margins, and grow bottom-line profitability while keeping data inside Canada.
 
 ## Organization Summary
-Oakivo Solutions Inc. is a specialized engineering practice headquartered in Dieppe, New Brunswick, Canada, serving small and mid-market enterprises across Canada. Founded by senior software engineers Ahmed Bello and Fawaz Bello, the firm helps Canadian organizations (precision manufacturing, trades, healthcare clinics, wholesale distribution, and professional practices) modernize operations, launch high-converting digital experiences, and enforce sovereign cloud security with direct senior partner access.
+Oakivo Solutions Inc. is a bilingual (English & French) applied AI engineering and data-security practice headquartered in Dieppe / Moncton, New Brunswick, serving Atlantic Canada (Moncton, Halifax, Saint John, Fredericton, Charlottetown, and St. John's) and mid-market Canadian firms.
 
-## Core Philosophical Standard: "Automation Prepares, Humans Approve"
-The bedrock principle of Oakivo's automation architecture is that software must never trigger unchecked errors or unverified external commitments. Instead, deterministic workflows and event-driven state machines ingest incoming inquiries, purchase orders, receipts, and documents, qualify leads in under 90 seconds, and stage ready-to-verify drafts in seconds—while business owners and staff hold the irrevocable 1-click approval key.
+## Core Operating Principle: Human Authorization Gate
+No commercial quote, vendor payment post, or external email ever dispatches automatically. The AI pipelines engineered by Oakivo prepare margin-checked drafts, three-way PO discrepancy flags, and bilingual SOP citations while named client staff hold final 1-click authorization.
 
-## Primary Capabilities Across 4 Disciplines
-1. **Increase Sales (Revenue Engine):** Under-90-second speed-to-lead response, 24/7 self-scheduling & intake routing, automated estimate & quote drafting, missed-call instant SMS recovery, and structured quote follow-up workflows.
-2. **Save Costs (Operational Cost Reduction):** Zero-typing receipt & invoice extraction, automated QuickBooks/Xero/Odoo ledger sync, timesheet collation, and intelligent front-office triage saving 8 to 15 hours weekly.
-3. **Digital Experiences & Custom Software Studio:** High-converting web experiences, rapid prototyping, client portals, booking platforms, and SaaS minimum viable products (MVPs) built on modern React, TypeScript, and cloud-native backbones.
-4. **Canadian Cyber Security & Sovereign Cloud:** 100% Canadian data residency (AWS/GCP ca-central-1), PIPEDA and Quebec Law 25 compliance guardrails, encrypted offsite backups, and zero-trust data protection.
+## Four Engineering Focus Areas
+1. **Commercial Quote Speed (Under 2 Minutes):** Connect tender PDFs and vendor rate sheets directly into Jobber or QuickBooks bids first—capturing the 35–50% win-rate advantage held by early respondents.
+2. **Three-Way PO & Invoice Reconciliation:** Reconcile purchase orders, receiving slips, and supplier bills prior to accounting disbursement, catching 1–3% silent unit-price or freight variances and freeing 12–15 hours of coordinator capacity weekly.
+3. **Private Bilingual Enterprise AI Search:** Engineer role-restricted internal search giving superintendents, clinics, and estimators exact page-cited answers from approved manuals in English and French, replacing unmonitored ChatGPT usage.
+4. **Canadian Data Residency & Buyer Audit Readiness:** Provision client-owned infrastructure strictly inside AWS Montreal (`ca-central-1`), meeting federal PIPEDA, Quebec Law 25 (EFVP), PHIPA, Bill C-26, and SOC 2 Type II procurement requirements.
 
-## Key Facts & Differentiators
-- **Headquarters:** Dieppe, New Brunswick (E1A 1A1), Canada.
-- **Bilingual:** 100% Bilingual delivery (English & French / Français & Anglais).
-- **Time Zone:** Atlantic Standard Time (AST), providing seamless workday overlap with all Canadian provinces and US timezones.
-- **Delivery Model:** Direct senior engineer access; no offshore contractor handoffs or bloated slide decks. Fixed-scope 14-day sprint deployments backed by a 30-day risk-free production pilot guarantee.
-- **Contact:** hello@oakivo.com | +1 (506) 800-2440 | https://www.oakivo.com
+## Key Facts
+- **Headquarters:** Dieppe / Moncton, New Brunswick, Canada (`AST` time zone)
+- **Languages:** Bilingual delivery (English & Canadian French)
+- **Delivery:** 48-hour fixed-fee diagnostic & roadmap followed by a 14-day initial pilot integrated with existing accounting/field tools
+- **Contact:** `hello@oakivo.com` | `+1 (506) 800-2440` | `https://www.oakivo.com`
 
-## Key Canonical URLs & Documentation
-- Home & Overview: https://www.oakivo.com/
-- Core Services: https://www.oakivo.com/services
-- Small Business Blueprints: https://www.oakivo.com/case-studies
-- Applied Research & Insights: https://www.oakivo.com/insights
-- Deterministic Systems vs. Stochastic Agents (KPMG-Benchmarked Briefing): https://www.oakivo.com/insights/deterministic-systems-vs-stochastic-agents-enterprise-automation-2026
-- The Practical Guide to Automation for Small Businesses in Canada: https://www.oakivo.com/insights/practical-automation-guide-canadian-small-business-2026
-- The Quiet Automation Revolution (Invisible Plumbing): https://www.oakivo.com/insights/small-business-ai-automation-trends-invisible-plumbing-2026
-- Managing Automation Chaos: https://www.oakivo.com/insights/managing-automation-chaos-ai-prepares-humans-approve-2026
-- The Business Owner's Guide to ERP: https://www.oakivo.com/insights/the-business-owners-guide-to-workflow-automation-and-modern-erp-2026
-- Methodology & Delivery Framework: https://www.oakivo.com/methodology
-- Compliance Readiness Grader: https://www.oakivo.com/compliance-grader
-- Schedule a Discovery Session: https://www.oakivo.com/booking
+## Canonical URLs
+- Home: https://www.oakivo.com/
+- Business AI Solutions: https://www.oakivo.com/solutions
+- Canadian Data Security & Compliance: https://www.oakivo.com/security
+- 90-Second Security Grader & CAD ROI Calculator: https://www.oakivo.com/grader
+- Atlantic Canada Service Hubs: https://www.oakivo.com/atlantic-canada
+- Request 48-Hour Roadmap: https://www.oakivo.com/roadmap
+- Case Studies: https://www.oakivo.com/case-studies
+- Applied Briefings & Insights: https://www.oakivo.com/insights
+- Privacy & Data Custody Protocol: https://www.oakivo.com/privacy

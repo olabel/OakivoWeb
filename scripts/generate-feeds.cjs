@@ -143,9 +143,9 @@ const buildRssXml = (selfFileName) => {
   xmlns:content="http://purl.org/rss/1.0/modules/content/"
   xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
-    <title>Oakivo Insights &amp; Case Studies | Agentic Automation, Modern ERP &amp; Sovereign Cloud</title>
+    <title>Oakivo Insights &amp; Case Studies | Quote-to-Billing Automation &amp; Canadian Data Privacy</title>
     <link>${siteUrl}/insights</link>
-    <description>Executive research briefings and verified Canadian case studies on agentic AI workflow governance, modern ERP architectures, digital experiences, Quebec Law 25, PIPEDA, and sovereign cloud security by Oakivo Solutions.</description>
+    <description>Practical briefings and Canadian case studies on automating quote drafting, purchase orders, and vendor invoices across QuickBooks, Xero, Odoo, and Jobber—with 1-click human approval and Law 25 / PIPEDA compliance.</description>
     <language>en-ca</language>
     <copyright>Copyright ${new Date().getFullYear()} Oakivo Solutions Inc. All rights reserved.</copyright>
     <managingEditor>hello@oakivo.com (Oakivo Editorial Team)</managingEditor>
@@ -162,10 +162,10 @@ fs.writeFileSync(path.join(publicDir, 'feed.xml'), buildRssXml('feed.xml').trim(
 // 2. Build JSON Feed 1.1
 const jsonFeed = {
   version: 'https://jsonfeed.org/version/1.1',
-  title: 'Oakivo Insights & Case Studies | Agentic Automation, Modern ERP & Sovereign Cloud',
+  title: 'Oakivo Insights & Case Studies | Quote-to-Billing Automation & Canadian Data Privacy',
   home_page_url: `${siteUrl}/insights`,
   feed_url: `${siteUrl}/feed.json`,
-  description: 'Executive research briefings and verified Canadian case studies on agentic AI workflow governance, modern ERP, digital experiences, Quebec Law 25, and sovereign cloud security by Oakivo Solutions.',
+  description: 'Practical briefings and Canadian case studies on automating quote drafting, purchase orders, and vendor invoices across QuickBooks, Xero, Odoo, and Jobber—with 1-click human approval and Law 25 / PIPEDA compliance.',
   language: 'en-CA',
   authors: [{ name: 'Oakivo Editorial Team', url: `${siteUrl}/about` }],
   items: allFeedItems.map((item) => {

@@ -11,51 +11,51 @@ export const SmallBizFaq: React.FC = () => {
   const faqs = [
     {
       q: isFr
-        ? "L'automatisation risque-t-elle de commettre des erreurs embarrassantes ou d'envoyer des courriels bizarres à mes clients ?"
-        : "Will automation make embarrassing mistakes or send weird messages to my customers?",
+        ? "Le système risque-t-il d'envoyer un mauvais prix ou de fausser ma comptabilité ?"
+        : "Will the software ever send a wrong quote or post bad numbers into accounting?",
       a: isFr
-        ? "Non, absolument pas. C'est précisément pour cela que nous appliquons la Règle d'Or Oakivo : « L'automatisation prépare, l'humain valide ». Le système n'a jamais l'autorisation d'envoyer un courriel, d'émettre un devis ou de modifier une écriture comptable de façon autonome. Il analyse le document ou la demande, rédige une proposition impeccable en 40 secondes, et vous présente un bouton « Approuver » sur votre téléphone. Vous gardez 100% du contrôle."
-        : "No, never. This is why we strictly enforce our Golden Rule: 'Automation Prepares, Humans Approve'. Software is never given permission to hit send on client communications, commit financial transactions, or alter inventory without human oversight. The system does the heavy lifting in seconds, and you or your staff simply tap 'Approve'. You retain 100% control."
+        ? "Jamais. C'est précisément pour cela que nous appliquons notre règle d'or : « Le logiciel prépare, votre équipe valide ». Le système lit le courriel ou le PDF, prépare le brouillon du devis ou la saisie comptable selon vos tarifs, et attend votre validation en 1 clic sur votre téléphone ou ordinateur. Vous gardez 100 % du contrôle."
+        : "Never. That is why every workflow follows our Golden Rule: 'Software Prepares, Your Team Approves.' The system reads incoming emails or PDFs, drafts the quote or invoice using your pricing rules, and waits for your 1-click approval before anything is sent to a customer or posted to QuickBooks, Xero, or Odoo."
     },
     {
       q: isFr
-        ? "Devons-nous changer nos logiciels actuels comme QuickBooks, Jobber ou Gmail ?"
-        : "Do we need to replace our current software like QuickBooks, Jobber, or Gmail?",
+        ? "Devons-nous remplacer nos logiciels actuels comme QuickBooks, Xero, Odoo ou Jobber ?"
+        : "Do we need to replace our current software like QuickBooks, Xero, Odoo, or Jobber?",
       a: isFr
-        ? "Non. Nous ne vous demandons jamais de tout jeter pour réapprendre un nouvel outil complexe. Nous créons des ponts invisibles et discrets directement entre vos outils existants : QuickBooks, Xero, Jobber, Google Workspace, Outlook ou votre téléphonie mobile. Rien ne change dans vos habitudes, tout va simplement 10 fois plus vite."
-        : "No. You do not need to discard your existing tech stack or learn complicated enterprise software. We build quiet, direct integrations between your current tools—QuickBooks, Xero, Jobber, Google Calendar, Outlook, and your business phone. Your daily workflow stays familiar, just 10x faster."
+        ? "Non. Nous ne vous demandons jamais de changer vos outils comptables ou de terrain. Nous relions directement votre boîte courriel, vos PDF et vos feuilles de prix à QuickBooks, Xero, Odoo, Jobber ou Microsoft 365. Vos employés continuent d'utiliser les logiciels qu'ils connaissent déjà."
+        : "No. You never have to rip out accounting or field software your staff already know. We connect your email inbox, PDFs, and price sheets directly into QuickBooks, Xero, Odoo, Jobber, or Microsoft 365 so your daily tools stay familiar while the manual re-typing disappears."
     },
     {
       q: isFr
-        ? "Combien de temps cela prendra-t-il à mon équipe pour apprendre à l'utiliser ?"
-        : "How much time will this take away from my team to learn?",
+        ? "Combien de temps faudra-t-il à mon équipe pour apprendre à l'utiliser ?"
+        : "How long does it take our office and field staff to learn?",
       a: isFr
-        ? "Moins de 30 minutes au total. Nous concevons nos interfaces pour des entrepreneurs et des techniciens occupés sur le terrain, pas pour des ingénieurs informatiques. Si vous savez lire un SMS et cliquer sur un bouton de validation sur votre smartphone, vous êtes immédiatement opérationnel."
-        : "Under 30 minutes in total. We engineer our workflows for busy trade contractors, clinic staff, and owners on the move—not tech enthusiasts. If your team can read a text message and tap an 'Approve' button on their smartphone, they are fully trained on day one."
+        ? "Moins de 30 minutes. Il n'y a aucun nouveau progiciel complexe à maîtriser : si votre équipe sait lire un courriel et cliquer sur « Approuver » à l'écran ou sur mobile, elle est prête dès le premier jour."
+        : "Under 30 minutes. There is no complicated new dashboard for staff to learn. If your team can review a drafted quote or bill on screen and tap 'Approve', they are ready on day one."
     },
     {
       q: isFr
-        ? "À quelle vitesse allons-nous constater un retour sur investissement concret ?"
-        : "How quickly will we see a concrete return on investment?",
+        ? "À quelle vitesse allons-nous voir des résultats concrets ?"
+        : "How fast will we see measurable time and cost savings?",
       a: isFr
-        ? "Dès les 14 premiers jours suivant la mise en production. Grâce au moteur de résurrection automatique des devis sans réponse et à la réponse aux prospects en 90 secondes, la grande majorité de nos clients récupèrent entre 1 et 3 contrats supplémentaires dès le premier mois d'activité."
-        : "Within the first 14 days of go-live. By immediately capturing after-hours leads in under 90 seconds and automatically reactivating dormant estimates, the vast majority of our clients secure 1 to 3 additional high-ticket jobs in their very first month."
+        ? "Votre premier flux automatisé (devis, bons de commande ou facturation) est testé et fonctionnel en 14 jours. La majorité des équipes récupèrent 10 à 15 heures de travail administratif par semaine dès le premier mois, tout en préparant leurs devis en moins de 2 minutes."
+        : "Your first live workflow is tested and connected within 14 days. Most operations teams save 10 to 15 hours of weekly admin re-typing within the first month and draft customer quotes in under 2 minutes instead of days."
     },
     {
       q: isFr
-        ? "Quelle est la garantie si le système ne fonctionne pas pour notre entreprise ?"
-        : "What is your guarantee if this doesn't work for our business?",
+        ? "Quelle est votre garantie si le système ne nous fait pas gagner de temps ?"
+        : "What happens if the system does not save us the promised hours?",
       a: isFr
-        ? "Nous offrons la Garantie Zéro Risque 30 Jours : si votre micro-système d’automatisation ne vous fait pas gagner au moins 10 heures par semaine ou ne vous rapporte pas de nouveau contrat au cours des 30 premiers jours, nous continuons à travailler gratuitement jusqu'à ce que vous obteniez ces résultats, sans frais supplémentaires."
-        : "We stand behind our work with the Oakivo 30-Day Zero-Risk Guarantee: if your custom automation micro-system doesn't save at least 10 hours a week or win new business in the first 30 days, we work completely free until it does. You carry zero financial downside."
+        ? "Nous offrons une garantie pilote de 30 jours : si votre premier flux ne réduit pas vos saisies manuelles ou ne libère pas au moins 10 heures par semaine au cours du premier mois, nous poursuivons l'ajustement sans frais supplémentaires jusqu'à l'atteinte de l'objectif."
+        : "We back every rollout with a 30-day pilot guarantee: if your first workflow does not save at least 10 hours a week or cut manual quoting and billing work in your first 30 days, we continue tuning and fixing it at zero extra cost until it does."
     },
     {
       q: isFr
-        ? "Pourquoi faire appel à Oakivo plutôt qu'à une agence marketing classique ou une embauche interne ?"
-        : "Why hire Oakivo instead of a traditional agency or an internal tech hire?",
+        ? "Pourquoi choisir Oakivo plutôt qu'un logiciel générique ou un développeur à temps plein ?"
+        : "Why work with Oakivo instead of buying another SaaS tool or hiring an internal developer?",
       a: isFr
-        ? "Les agences marketing facturent des abonnements mensuels sans s'intéresser à vos opérations réelles, tandis qu'un développeur interne coûte cher et demande du temps de recrutement. Chez Oakivo, vous travaillez directement avec des associés fondateurs et ingénieurs seniors, sur des livrables clairs, à tarif fixe, sans mauvaise surprise."
-        : "Traditional marketing agencies charge monthly retainers without touching your backend operational leaks, while hiring an in-house developer costs $90k+ plus benefits. With Oakivo, you get direct senior engineering partners, fixed-scope delivery, and guaranteed outcomes without endless retainer lock-ins."
+        ? "Un nouvel abonnement logiciel rajoute souvent plus de saisies manuelles, tandis qu'un développeur interne coûte plus de 90 000 $/an. Avec Oakivo, vous travaillez directement avec nos associés basés au Canada, à prix fixe, pour connecter ce que vous utilisez déjà—avec vos données hébergées strictement au Canada."
+        : "Adding another off-the-shelf SaaS app usually creates another place to re-type data, and an internal hire costs $90k+ per year. With Oakivo, senior Canadian partners connect your existing software on a fixed-scope sprint—with all records hosted strictly in Canada."
     }
   ];
 

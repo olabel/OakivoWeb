@@ -31,8 +31,8 @@ export const CANADIAN_CITIES: Record<string, CanadianCityProfile> = {
     timezone: 'America/Moncton',
     economicFocusEn: 'Greater Moncton logistics, distribution, fintech, and bilingual enterprise operations',
     economicFocusFr: 'Logistique, distribution, FinTech et opérations bilingues du Grand Moncton',
-    hubHighlightEn: 'Automated CI/CD security gating, modern ERP deployments, and 45-second speed-to-lead engines.',
-    hubHighlightFr: 'Portails CI/CD automatisés, déploiements ERP modernes et moteurs de réponse commerciale en 45 secondes.'
+    hubHighlightEn: '2-minute quote preparation, QuickBooks & Odoo invoice sync with 1-click staff approval, and Canadian Law 25 data residency.',
+    hubHighlightFr: 'Préparation de devis en 2 minutes, synchronisation QuickBooks et Odoo avec validation en 1 clic et hébergement Loi 25.'
   },
   dieppe: {
     slug: 'dieppe',
@@ -46,10 +46,10 @@ export const CANADIAN_CITIES: Record<string, CanadianCityProfile> = {
     longitude: -64.6873,
     postalRegion: 'E1A',
     timezone: 'America/Moncton',
-    economicFocusEn: 'Oakivo Atlantic Headquarters — Aerospace, manufacturing, and bilingual cloud engineering',
-    economicFocusFr: 'Siège social atlantique d’Oakivo — Aérospatiale, fabrication et ingénierie cloud bilingue',
-    hubHighlightEn: 'Home to Oakivo Solutions Inc. headquarters, delivering direct founder access and 14-day automation sprints.',
-    hubHighlightFr: 'Siège social d’Oakivo Solutions Inc., offrant un accès direct aux fondateurs et des sprints de 14 jours.'
+    economicFocusEn: 'Oakivo Atlantic Headquarters — Distribution, custom manufacturing, and bilingual B2B operations',
+    economicFocusFr: 'Siège social atlantique d’Oakivo — Distribution, fabrication sur mesure et opérations B2B bilingues',
+    hubHighlightEn: 'Home to Oakivo Solutions Inc. headquarters, delivering 14-day quote-to-billing pilots connected to QuickBooks, Xero, and Odoo.',
+    hubHighlightFr: 'Siège social d’Oakivo Solutions Inc., déployant en 14 jours l’automatisation devis-facturation sur QuickBooks, Xero et Odoo.'
   },
   fredericton: {
     slug: 'fredericton',
@@ -63,10 +63,10 @@ export const CANADIAN_CITIES: Record<string, CanadianCityProfile> = {
     longitude: -66.6431,
     postalRegion: 'E3B',
     timezone: 'America/Moncton',
-    economicFocusEn: 'Cybersecurity corridor, provincial public sector vendors, and R&D scale-ups',
-    economicFocusFr: 'Corridor cybersécurité, fournisseurs du secteur public et entreprises en R&D',
-    hubHighlightEn: 'Continuous SOC 2 Type II evidence automation, Protected B cloud readiness, and GovTech hardening.',
-    hubHighlightFr: 'Collecte continue de preuves SOC 2 Type II, préparation Protégé B et durcissement GovTech.'
+    economicFocusEn: 'Commercial contractors, public-sector vendors, and bilingual B2B service firms',
+    economicFocusFr: 'Entrepreneurs commerciaux, fournisseurs du secteur public et services B2B bilingues',
+    hubHighlightEn: 'Automated RFP quote prep, zero-typing vendor bill entry, and Canadian cloud privacy compliance.',
+    hubHighlightFr: 'Préparation rapide de soumissions, saisie auto des factures fournisseurs et hébergement conforme au Canada.'
   },
   'saint-john': {
     slug: 'saint-john',
@@ -80,10 +80,10 @@ export const CANADIAN_CITIES: Record<string, CanadianCityProfile> = {
     longitude: -66.0633,
     postalRegion: 'E2L',
     timezone: 'America/Moncton',
-    economicFocusEn: 'Port logistics, industrial supply chains, energy infrastructure, and marine enterprises',
-    economicFocusFr: 'Logistique portuaire, chaînes industrielles, énergie et entreprises maritimes',
-    hubHighlightEn: 'Bill C-26 critical infrastructure compliance, Terraform AWS EKS hardening, and dispatch automation.',
-    hubHighlightFr: 'Conformité Loi C-26 pour infrastructures critiques, durcissement AWS EKS et automatisation logistique.'
+    economicFocusEn: 'Port logistics, industrial supply chains, and regional distribution teams',
+    economicFocusFr: 'Logistique portuaire, chaînes industrielles et équipes de distribution régionales',
+    hubHighlightEn: 'Fast freight quote drafting, purchase order matching, and Canadian-hosted approval logs.',
+    hubHighlightFr: 'Rédaction rapide de devis de fret, rapprochement des bons de commande et journaux d’approbation au Canada.'
   },
   miramichi: {
     slug: 'miramichi',
@@ -97,10 +97,10 @@ export const CANADIAN_CITIES: Record<string, CanadianCityProfile> = {
     longitude: -65.5019,
     postalRegion: 'E1V',
     timezone: 'America/Moncton',
-    economicFocusEn: 'Regional trades, forestry, healthcare clinics, and field service operations',
-    economicFocusFr: 'Métiers spécialisés, foresterie, cliniques de santé et opérations de terrain',
-    hubHighlightEn: 'Zero-typing invoice automation, paperless field dispatch, and bilingual customer portals.',
-    hubHighlightFr: 'Facturation zéro saisie, répartition sans papier et portails clients bilingues.'
+    economicFocusEn: 'Regional trades, forestry supply, multi-site clinics, and field service contractors',
+    economicFocusFr: 'Métiers spécialisés, fournitures forestières, cliniques et entrepreneurs de terrain',
+    hubHighlightEn: 'Zero-typing invoice entry, Jobber & QuickBooks sync, and 1-click estimate sign-off.',
+    hubHighlightFr: 'Saisie zéro frappe des factures, synchronisation Jobber & QuickBooks et validation des devis en 1 clic.'
   },
   halifax: {
     slug: 'halifax',
@@ -114,10 +114,10 @@ export const CANADIAN_CITIES: Record<string, CanadianCityProfile> = {
     longitude: -63.5752,
     postalRegion: 'B3J',
     timezone: 'America/Halifax',
-    economicFocusEn: 'Ocean tech, defense contractors, health-tech clinics, and Atlantic SaaS scale-ups',
-    economicFocusFr: 'Technologies océaniques, défense, santé numérique et SaaS en Nouvelle-Écosse',
-    hubHighlightEn: 'PIPEDA/PHIA sovereign cloud architecture, high-yield digital experiences, and DevSecOps automation.',
-    hubHighlightFr: 'Architecture cloud souveraine LPRPDE/PHIA, expériences numériques d’élite et automatisation DevSecOps.'
+    economicFocusEn: 'Marine supply, commercial distributors, health clinics, and Atlantic service firms',
+    economicFocusFr: 'Fournitures maritimes, distributeurs commerciaux, cliniques de santé et firmes de services',
+    hubHighlightEn: 'Automated quote preparation, supplier invoice matching, and PIPEDA-compliant Canadian cloud storage.',
+    hubHighlightFr: 'Préparation automatisée de devis, rapprochement des factures fournisseurs et hébergement conforme LPRPDE.'
   },
   dartmouth: {
     slug: 'dartmouth',
@@ -131,10 +131,10 @@ export const CANADIAN_CITIES: Record<string, CanadianCityProfile> = {
     longitude: -63.5772,
     postalRegion: 'B2Y',
     timezone: 'America/Halifax',
-    economicFocusEn: 'Burnside industrial distribution, aerospace, defense, and wholesale logistics',
-    economicFocusFr: 'Parc industriel de Burnside, aérospatiale, défense et logistique de gros',
-    hubHighlightEn: 'Zero-trust microsegmentation, automated inventory ERP sync, and continuous container scanning.',
-    hubHighlightFr: 'Microsegmentation Zero-Trust, synchronisation ERP des stocks et analyse continue de conteneurs.'
+    economicFocusEn: 'Burnside industrial distribution, equipment suppliers, and wholesale logistics',
+    economicFocusFr: 'Parc industriel de Burnside, fournisseurs d’équipement et distribution de gros',
+    hubHighlightEn: '2-minute price-list quoting, automated PO-to-accounting sync, and 1-click staff approvals.',
+    hubHighlightFr: 'Devis en 2 minutes selon votre liste de prix, synchronisation auto des bons de commande et validation 1 clic.'
   },
   sydney: {
     slug: 'sydney',
@@ -148,10 +148,10 @@ export const CANADIAN_CITIES: Record<string, CanadianCityProfile> = {
     longitude: -60.1942,
     postalRegion: 'B1P',
     timezone: 'America/Halifax',
-    economicFocusEn: 'Cape Breton marine engineering, clean energy, and regional commercial services',
-    economicFocusFr: 'Ingénierie maritime du Cap-Breton, énergie propre et services commerciaux',
-    hubHighlightEn: 'Resilient edge telemetry security, quote-to-cash automation, and sovereign cloud backups.',
-    hubHighlightFr: 'Sécurité télémétrique résiliente, automatisation devis-facturation et sauvegardes souveraines.'
+    economicFocusEn: 'Cape Breton marine contractors, trades, and regional commercial distributors',
+    economicFocusFr: 'Entrepreneurs maritimes du Cap-Breton, métiers spécialisés et distributeurs commerciaux',
+    hubHighlightEn: 'Quote-to-billing automation, QuickBooks receipt capture, and Canadian-hosted data backups.',
+    hubHighlightFr: 'Automatisation devis-facturation, capture de factures QuickBooks et sauvegardes hébergées au Canada.'
   },
   charlottetown: {
     slug: 'charlottetown',
@@ -165,10 +165,10 @@ export const CANADIAN_CITIES: Record<string, CanadianCityProfile> = {
     longitude: -63.1311,
     postalRegion: 'C1A',
     timezone: 'America/Halifax',
-    economicFocusEn: 'Bioscience, fintech, agri-food processing, and island financial services',
-    economicFocusFr: 'Biosciences, FinTech, agroalimentaire et services financiers insulaires',
-    hubHighlightEn: 'Encrypted sovereign data pipelines, SOC 2 Type II readiness, and modern ERP modernization.',
-    hubHighlightFr: 'Pipelines de données souverains chiffrés, préparation SOC 2 Type II et modernisation ERP.'
+    economicFocusEn: 'Agri-food wholesalers, bioscience suppliers, and island accounting firms',
+    economicFocusFr: 'Grossistes agroalimentaires, fournisseurs biosciences et cabinets comptables insulaires',
+    hubHighlightEn: 'Automated vendor bill extraction, clean Xero & QuickBooks sync, and strict Canadian data privacy.',
+    hubHighlightFr: 'Extraction auto des factures fournisseurs, synchronisation Xero et QuickBooks et confidentialité canadienne.'
   },
   summerside: {
     slug: 'summerside',
@@ -182,10 +182,10 @@ export const CANADIAN_CITIES: Record<string, CanadianCityProfile> = {
     longitude: -63.7902,
     postalRegion: 'C1N',
     timezone: 'America/Halifax',
-    economicFocusEn: 'Clean energy innovation, agri-food manufacturing, and commercial aerospace',
-    economicFocusFr: 'Énergie propre, transformation agroalimentaire et aéronautique commerciale',
-    hubHighlightEn: 'Secure IoT telemetry, automated vendor invoice intake, and deterministic billing workflows.',
-    hubHighlightFr: 'Télémétrie IoT sécurisée, saisie automatisée des factures et flux de facturation déterministes.'
+    economicFocusEn: 'Agri-food manufacturing, contractors, and regional aerospace suppliers',
+    economicFocusFr: 'Transformation agroalimentaire, entrepreneurs et fournisseurs aéronautiques',
+    hubHighlightEn: 'Zero-typing vendor invoice intake, fast customer quoting, and 1-click approval controls.',
+    hubHighlightFr: 'Saisie automatisée des factures fournisseurs, devis rapides et contrôle de validation en 1 clic.'
   },
   'st-johns': {
     slug: 'st-johns',
@@ -199,10 +199,10 @@ export const CANADIAN_CITIES: Record<string, CanadianCityProfile> = {
     longitude: -52.7126,
     postalRegion: 'A1C',
     timezone: 'America/St_Johns',
-    economicFocusEn: 'Offshore energy, ocean technology, fleet logistics, and multi-site field engineering',
-    economicFocusFr: 'Énergie extracôtière, technologies marines, flottes logistiques et ingénierie terrain',
-    hubHighlightEn: '2-hour field-to-invoice billing automation, rugged remote telemetry, and sovereign cloud controls.',
-    hubHighlightFr: 'Cycle de facturation terrain réduit à 2 heures, télémétrie distante et contrôles cloud souverains.'
+    economicFocusEn: 'Marine suppliers, fleet service teams, and multi-site field contractors',
+    economicFocusFr: 'Fournisseurs maritimes, flottes de service et entrepreneurs multi-sites',
+    hubHighlightEn: 'Same-day field-to-invoice billing sync, PDF quote drafting, and Canadian cloud privacy.',
+    hubHighlightFr: 'Facturation terrain le jour même, préparation de devis PDF et confidentialité infonuagique canadienne.'
   },
   'corner-brook': {
     slug: 'corner-brook',
@@ -218,8 +218,8 @@ export const CANADIAN_CITIES: Record<string, CanadianCityProfile> = {
     timezone: 'America/St_Johns',
     economicFocusEn: 'Western Newfoundland supply chains, forestry, industrial distribution, and healthcare',
     economicFocusFr: 'Chaînes d’approvisionnement, distribution industrielle et santé dans l’Ouest de T.-N.-L.',
-    hubHighlightEn: 'Automated purchase order matching, ERP inventory synchronization, and paperless job costing.',
-    hubHighlightFr: 'Rapprochement automatisé des bons de commande, synchronisation des stocks et coût de revient sans papier.'
+    hubHighlightEn: 'Automated purchase order matching, accounting ledger sync, and paperless job costing.',
+    hubHighlightFr: 'Rapprochement automatisé des bons de commande, synchronisation comptable et suivi sans papier.'
   },
   montreal: {
     slug: 'montreal',
@@ -233,10 +233,10 @@ export const CANADIAN_CITIES: Record<string, CanadianCityProfile> = {
     longitude: -73.5673,
     postalRegion: 'H3B',
     timezone: 'America/Toronto',
-    economicFocusEn: 'Quebec Law 25 governance, AWS ca-central-1 sovereign cloud, FinTech, and bilingual SaaS',
-    economicFocusFr: 'Gouvernance Loi 25, cloud souverain AWS ca-central-1, FinTech et SaaS bilingues',
-    hubHighlightEn: 'Native Montreal ca-central-1 infrastructure, automated EFVP/PIA readiness, and Law 25 consent governance.',
-    hubHighlightFr: 'Infrastructure native AWS ca-central-1 à Montréal, automatisation EFVP et gouvernance Loi 25.'
+    economicFocusEn: 'Quebec Law 25 operations, wholesale distributors, custom manufacturers, and bilingual B2B firms',
+    economicFocusFr: 'Opérations Loi 25, grossistes, manufacturiers sur mesure et entreprises B2B bilingues',
+    hubHighlightEn: 'Bilingual quote-to-billing automation hosted strictly in AWS Montreal (ca-central-1) with Law 25 consent logs.',
+    hubHighlightFr: 'Automatisation bilingue devis-facturation hébergée à Montréal (ca-central-1) avec registre Loi 25.'
   },
   'quebec-city': {
     slug: 'quebec-city',
@@ -250,10 +250,10 @@ export const CANADIAN_CITIES: Record<string, CanadianCityProfile> = {
     longitude: -71.2080,
     postalRegion: 'G1R',
     timezone: 'America/Toronto',
-    economicFocusEn: 'Insurance, optics/industrial tech, public sector suppliers, and Loi 25 compliance',
-    economicFocusFr: 'Assurances, technologies industrielles, secteur public et conformité Loi 25',
-    hubHighlightEn: 'Bilingual digital experiences, Law 25 incident registers, and deterministic ERP modernization.',
-    hubHighlightFr: 'Expériences numériques bilingues, registre d’incidents Loi 25 et modernisation ERP déterministe.'
+    economicFocusEn: 'Commercial contractors, industrial distributors, clinics, and Law 25 compliant offices',
+    economicFocusFr: 'Entrepreneurs commerciaux, distributeurs industriels, cliniques et bureaux conformes Loi 25',
+    hubHighlightEn: 'French/English quote drafting, automated PO & invoice sync, and strict Quebec Law 25 hosting.',
+    hubHighlightFr: 'Rédaction de devis FR/EN, synchronisation des bons et factures et hébergement strict Loi 25.'
   },
   toronto: {
     slug: 'toronto',
@@ -267,10 +267,10 @@ export const CANADIAN_CITIES: Record<string, CanadianCityProfile> = {
     longitude: -79.3832,
     postalRegion: 'M5J',
     timezone: 'America/Toronto',
-    economicFocusEn: 'OSFI B-13 regulated FinTech, Bay Street enterprise SaaS, and SOC 2 Type II procurement',
-    economicFocusFr: 'FinTech régie par BSIF B-13, SaaS d’entreprise et audits SOC 2 Type II',
-    hubHighlightEn: 'Continuous SOC 2 & PCI-DSS v4.0 automation, high-conversion B2B digital experiences, and Policy-as-Code.',
-    hubHighlightFr: 'Automatisation continue SOC 2 et PCI-DSS v4.0, expériences B2B à forte conversion et Policy-as-Code.'
+    economicFocusEn: 'GTA wholesale distribution, accounting firms, custom shops, and multi-site clinics',
+    economicFocusFr: 'Distributeurs du Grand Toronto, cabinets comptables, manufacturiers et cliniques multi-sites',
+    hubHighlightEn: 'Automated quote preparation, multi-invoice reconciliation into QuickBooks & Xero, and 1-click sign-off.',
+    hubHighlightFr: 'Préparation de devis, rapprochement comptable QuickBooks & Xero et validation en 1 clic.'
   },
   ottawa: {
     slug: 'ottawa',
@@ -284,10 +284,10 @@ export const CANADIAN_CITIES: Record<string, CanadianCityProfile> = {
     longitude: -75.6972,
     postalRegion: 'K1P',
     timezone: 'America/Toronto',
-    economicFocusEn: 'Federal GovTech, Protected B cloud enclaves, defense contractors, and bilingual SaaS',
-    economicFocusFr: 'GovTech fédéral, enclaves Protégé B, défense et SaaS bilingues',
-    hubHighlightEn: 'Bill C-26 CCSPA compliance pipelines, FedRAMP / Protected B enclaves, and bilingual engineering.',
-    hubHighlightFr: 'Pipelines de conformité Loi C-26, enclaves Protégé B / FedRAMP et ingénierie bilingue.'
+    economicFocusEn: 'Bilingual commercial suppliers, service contractors, and regional professional practices',
+    economicFocusFr: 'Fournisseurs commerciaux bilingues, entrepreneurs et cabinets professionnels régionaux',
+    hubHighlightEn: 'Bilingual quote-to-billing workflows hosted strictly in Canada with PIPEDA audit trails.',
+    hubHighlightFr: 'Flux bilingues devis-facturation hébergés au Canada avec pistes d’audit conformes LPRPDE.'
   },
   waterloo: {
     slug: 'waterloo',
@@ -301,10 +301,10 @@ export const CANADIAN_CITIES: Record<string, CanadianCityProfile> = {
     longitude: -80.5204,
     postalRegion: 'N2L',
     timezone: 'America/Toronto',
-    economicFocusEn: 'B2B software scale-ups, high-velocity DevSecOps, and enterprise security readiness',
-    economicFocusFr: 'Scale-ups logicielles B2B, DevSecOps à haute vélocité et préparation aux audits',
-    hubHighlightEn: 'Shift-left SAST/DAST container security gates, Cosign provenance, and 4-week SOC 2 readiness.',
-    hubHighlightFr: 'Portails de sécurité SAST/DAST intégrés, signature Cosign et préparation SOC 2 en 4 semaines.'
+    economicFocusEn: 'Custom fabrication shops, regional logistics, and B2B industrial equipment distributors',
+    economicFocusFr: 'Ateliers de fabrication sur mesure, logistique régionale et distributeurs industriels B2B',
+    hubHighlightEn: '14-day quote-to-billing rollout connected directly to Odoo, QuickBooks, Microsoft 365, and Jobber.',
+    hubHighlightFr: 'Déploiement devis-facturation en 14 jours relié à Odoo, QuickBooks, Microsoft 365 et Jobber.'
   },
   calgary: {
     slug: 'calgary',
@@ -318,10 +318,10 @@ export const CANADIAN_CITIES: Record<string, CanadianCityProfile> = {
     longitude: -114.0719,
     postalRegion: 'T2P',
     timezone: 'America/Edmonton',
-    economicFocusEn: 'Energy SaaS, AWS ca-west-1 sovereign workloads, and Bill C-26 critical infrastructure',
-    economicFocusFr: 'SaaS énergétique, cloud souverain AWS ca-west-1 et infrastructures critiques Loi C-26',
-    hubHighlightEn: 'Terraform AWS EKS hardening, 99.99% SLA energy telemetry, and zero-finding SOC 2 Type II audits.',
-    hubHighlightFr: 'Durcissement Terraform AWS EKS, télémétrie énergétique 99,99 % et audits SOC 2 sans réserve.'
+    economicFocusEn: 'Energy service contractors, industrial equipment supply, and transport fleets',
+    economicFocusFr: 'Entrepreneurs en services énergétiques, équipement industriel et flottes de transport',
+    hubHighlightEn: '2-minute field quote assembly, zero-typing vendor bill sync, and 100% Canadian cloud residency.',
+    hubHighlightFr: 'Montage de devis en 2 minutes, saisie auto des factures et résidence infonuagique 100 % canadienne.'
   },
   edmonton: {
     slug: 'edmonton',
@@ -335,10 +335,10 @@ export const CANADIAN_CITIES: Record<string, CanadianCityProfile> = {
     longitude: -113.4938,
     postalRegion: 'T5J',
     timezone: 'America/Edmonton',
-    economicFocusEn: 'Industrial automation, energy supply chains, public infrastructure, and AI governance',
-    economicFocusFr: 'Automatisation industrielle, énergie, secteur public et gouvernance IA',
-    hubHighlightEn: 'Bill C-26 critical cyber systems defense, multi-account AWS sovereignty, and ERP automation.',
-    hubHighlightFr: 'Défense Loi C-26 des systèmes critiques, souveraineté AWS multi-comptes et automatisation ERP.'
+    economicFocusEn: 'Industrial fabrication, oilfield supply chains, contractors, and distribution warehouses',
+    economicFocusFr: 'Fabrication industrielle, chaînes d’approvisionnement, entrepreneurs et entrepôts',
+    hubHighlightEn: 'Automated PO-to-invoice matching, price-list quote prep, and staff 1-click sign-off.',
+    hubHighlightFr: 'Rapprochement bons de commande et factures, devis selon liste de prix et validation 1 clic.'
   },
   vancouver: {
     slug: 'vancouver',
@@ -352,10 +352,10 @@ export const CANADIAN_CITIES: Record<string, CanadianCityProfile> = {
     longitude: -123.1207,
     postalRegion: 'V6B',
     timezone: 'America/Vancouver',
-    economicFocusEn: 'Pacific Rim SaaS, clean-tech, logistics, and FIPPA/PIPEDA sovereign cloud security',
-    economicFocusFr: 'SaaS du Pacifique, technologies propres, logistique et sécurité cloud LPRPDE/FIPPA',
-    hubHighlightEn: 'Sovereign cloud architecture, high-conversion digital experiences, and automated compliance.',
-    hubHighlightFr: 'Architecture cloud souveraine, expériences numériques performantes et conformité automatisée.'
+    economicFocusEn: 'Pacific Rim import/wholesale distributors, contractors, and multi-clinic healthcare groups',
+    economicFocusFr: 'Distributeurs et importateurs du Pacifique, entrepreneurs et cliniques multi-sites',
+    hubHighlightEn: 'Zero-typing supplier bill sync, fast customer quotes, and PIPEDA / FIPPA Canadian data residency.',
+    hubHighlightFr: 'Saisie auto des factures fournisseurs, devis rapides et hébergement canadien conforme LPRPDE/FIPPA.'
   }
 };
 
@@ -439,11 +439,11 @@ export function buildCityLocalBusinessSchema(
 
   const description = resolved
     ? isFr
-      ? `Oakivo Solutions — ${resolved.hubHighlightFr} Au service de ${city} (${provinceCode}) pour les expériences numériques, l’ERP moderne, l’automatisation des flux et la sécurité infonuagique souveraine.`
-      : `Oakivo Solutions — ${resolved.hubHighlightEn} Serving ${city}, ${provinceCode} with high-impact digital experiences, modern ERP, workflow automation, and sovereign Canadian cloud security.`
+      ? `Oakivo Solutions — ${resolved.hubHighlightFr} Au service de ${city} (${provinceCode}) pour l’accélération des devis, le contrôle des factures et la conformité Loi 25.`
+      : `Oakivo Solutions — ${resolved.hubHighlightEn} Serving ${city}, ${provinceCode} with private AI for commercial quoting, invoice matching, and Canadian data protection.`
     : isFr
-    ? `Oakivo Solutions à ${city} (${province}) — Expériences numériques, automatisation des processus, ERP moderne et cybersécurité infonuagique souveraine au Canada.`
-    : `Oakivo Solutions in ${city}, ${province} — Digital experiences, deterministic workflow automation, modern ERP, and sovereign Canadian cloud security.`;
+    ? `Oakivo Solutions à ${city} (${province}) — Accélération des devis, rapprochement des factures et hébergement privé au Canada conforme Loi 25.`
+    : `Oakivo Solutions in ${city}, ${province} — Commercial quoting, vendor bill matching, and Montreal-hosted AI security connected to QuickBooks, Xero, and Jobber.`;
 
   return {
     '@context': 'https://schema.org',
@@ -508,25 +508,24 @@ export function buildCityLocalBusinessSchema(
       areaServed: 'CA'
     },
     knowsAbout: [
-      `Digital Experiences & Web Studio ${city}`,
-      `Modern ERP Implementation ${city}`,
-      `Workflow Automation ${city}`,
-      `DevSecOps & Cloud Security ${city}`,
-      'PIPEDA & Quebec Law 25 Compliance',
-      'SOC 2 Type II Audit Readiness',
-      'Bill C-26 Critical Infrastructure Security'
+      `Commercial Quoting Automation ${city}`,
+      `QuickBooks Xero Jobber Integration ${city}`,
+      `Purchase Order & Vendor Bill Matching ${city}`,
+      `Shadow AI Prevention & Data Protection ${city}`,
+      'PIPEDA & Quebec Law 25 Data Residency',
+      'SOC 2 Type II Buyer Readiness'
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: isFr ? `Services Oakivo à ${city}` : `Oakivo Enterprise Services — ${city}`,
+      name: isFr ? `IA d'Affaires & Sécurité à ${city}` : `Oakivo Business AI & Security — ${city}`,
       itemListElement: [
         {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
             name: isFr
-              ? `Expériences Numériques & Studio Web (${city})`
-              : `High-Impact Digital Experiences (${city})`
+              ? `Préparation de Devis en Moins de 2 Minutes (${city})`
+              : `Under 2-Minute Commercial Quote Drafting (${city})`
           }
         },
         {
@@ -534,8 +533,8 @@ export function buildCityLocalBusinessSchema(
           itemOffered: {
             '@type': 'Service',
             name: isFr
-              ? `ERP Moderne & Automatisation des Flux (${city})`
-              : `Modern ERP & Workflow Automation (${city})`
+              ? `Rapprochement Bons de Commande & Factures (${city})`
+              : `PO & Vendor Invoice Exception Matching (${city})`
           }
         },
         {
@@ -543,8 +542,8 @@ export function buildCityLocalBusinessSchema(
           itemOffered: {
             '@type': 'Service',
             name: isFr
-              ? `Cloud Souverain & Conformité LPRPDE / Loi 25 (${city})`
-              : `Sovereign Cloud & PIPEDA / Law 25 Compliance (${city})`
+              ? `Protection Shadow AI & Hébergement Canadien (${city})`
+              : `Montreal-Hosted Private AI & Audit Logs (${city})`
           }
         }
       ]

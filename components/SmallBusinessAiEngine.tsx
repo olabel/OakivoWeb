@@ -373,7 +373,7 @@ export const SmallBusinessAiEngine: React.FC<SmallBusinessAiEngineProps> = ({ on
                 onClick={() => handleCta('Golden Rule Architecture Demo')}
                 className="kpmg-primary-btn w-full py-4 px-6 text-center cursor-pointer"
               >
-                {isFr ? 'Planifier une Découverte de 30 min' : 'Schedule 30-Min Discovery'}
+                {isFr ? 'Audit Gratuit de Vos Flux (15 min)' : 'Book Free 15-Min Workflow Audit'}
               </button>
               <div className="text-center text-[11px] font-mono text-[#7c8581]">
                 {isFr ? 'Échange direct avec les fondateurs · Sans engagement' : 'Direct discussion with senior engineering founders'}

@@ -1,14 +1,14 @@
 {
   "id": "/",
-  "name": "Oakivo Solutions - DevSecOps & Cloud Security",
+  "name": "Oakivo | Business AI Engineering Firm — Atlantic Canada",
   "short_name": "Oakivo",
-  "description": "Elite DevSecOps, Cloud Security, and Compliance Intelligence for Atlantic Canada and enterprise organizations.",
+  "description": "Atlantic Canada's technical AI & security firm helping companies put AI to work inside existing tools to cut cycle times and raise net profit.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#070A0F",
-  "theme_color": "#070A0F",
+  "background_color": "#F8F7F4",
+  "theme_color": "#0B192C",
   "categories": ["business", "productivity", "utilities"],
   "icons": [
     {
@@ -26,24 +26,31 @@
   ],
   "shortcuts": [
     {
-      "name": "Insights & Research",
-      "short_name": "Insights",
-      "description": "Access technical whitepapers and regulatory security frameworks",
-      "url": "/insights",
+      "name": "Business AI Solutions",
+      "short_name": "Solutions",
+      "description": "2-minute commercial quoting and three-way invoice matching",
+      "url": "/solutions",
       "icons": [{ "src": "/favicon.svg", "sizes": "any" }]
     },
     {
-      "name": "Compliance Matrix",
-      "short_name": "Compliance",
-      "description": "Evaluate SOC 2, Bill C-26, and Law 25 compliance requirements",
-      "url": "/compliance-matrix",
+      "name": "AI Data Security",
+      "short_name": "Security",
+      "description": "Canadian data residency, PIPEDA, Law 25, and SOC 2 compliance",
+      "url": "/security",
       "icons": [{ "src": "/favicon.svg", "sizes": "any" }]
     },
     {
-      "name": "Compliance Grader",
+      "name": "ROI & Security Grader",
       "short_name": "Grader",
-      "description": "Interactive enterprise compliance readiness benchmark",
-      "url": "/compliance-grader",
+      "description": "90-second leak exposure score and CAD payroll savings benchmark",
+      "url": "/grader",
+      "icons": [{ "src": "/favicon.svg", "sizes": "any" }]
+    },
+    {
+      "name": "48-Hr Roadmap",
+      "short_name": "Roadmap",
+      "description": "Request a fixed-fee 48-hour operating and security plan",
+      "url": "/roadmap",
       "icons": [{ "src": "/favicon.svg", "sizes": "any" }]
     }
   ]

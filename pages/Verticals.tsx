@@ -26,7 +26,7 @@ const IndustryDeepDive: React.FC<{ title: string; desc: string; impact: string; 
         onClick={onOpenDrawer} 
         className="nova-outline-btn w-full py-3.5 justify-center cursor-pointer text-xs"
       >
-        <span>{isFr ? "Discuter d'Intégration d'Architecture" : "Discuss Architectural Integration"}</span> <ArrowRight size={14} className="text-[#23c694]" />
+        <span>{isFr ? "Auditer Ce Flux Sectoriel" : "Review This Industry Workflow"}</span> <ArrowRight size={14} className="text-[#23c694]" />
       </button>
     </div>
   </div>
@@ -50,10 +50,10 @@ const Verticals: React.FC = () => {
   return (
     <>
       <SEO 
-        title={isFr ? "Secteurs Industriels DevSecOps & Infonuagique | Oakivo Canada atlantique" : "Cloud Security & DevSecOps Industries | Oakivo Atlantic Canada"}
+        title={isFr ? "Secteurs Industriels & Flux Devis-Facturation | Oakivo Canada" : "Industries Served — Quote-to-Billing Automation | Oakivo Canada"}
         description={isFr
-          ? "DevSecOps et sécurité infonuagique sur mesure, conçus pour les exigences réglementaires et l'automatisation des processus des industries clés du Canada atlantique."
-          : "Bespoke DevSecOps and cloud security engineered for complex regulatory compliance environments and process automation across critical Atlantic Canada industries."}
+          ? "Automatisation des devis, bons de commande et facturation reliée à vos logiciels actuels pour les industries canadiennes, avec hébergement strict au Canada."
+          : "Automated quoting, purchase orders, and billing connected to your existing software across Canadian wholesale, manufacturing, trades, clinics, and advisory firms."}
         canonical="/verticals"
       />
 
@@ -64,21 +64,21 @@ const Verticals: React.FC = () => {
         </div>
         <div className="container mx-auto px-6 relative z-10 text-center max-w-4xl">
           <span className="nova-eyebrow text-[#23c694] mb-4">
-            {isFr ? "Focus Sectoriel Canada Atlantique" : "Atlantic Canada Sector Focus"}
+            {isFr ? "SECTEURS DESSERVIS AU CANADA" : "INDUSTRIES WE SERVE ACROSS CANADA"}
           </span>
           <h1 className="text-4xl md:text-6xl font-display font-light text-white tracking-[-0.035em] mb-6">
-            {isFr ? "Conçu pour la Complexité" : "Architected for Complexity"}
+            {isFr ? "Moins de Saisie Manuelle dans Vos Opérations Réelles" : "Built for Real Operations That Run on Quotes, Orders, and Invoices"}
           </h1>
           <p className="text-base md:text-xl text-[#a8b0ad] max-w-2xl mx-auto font-light leading-relaxed mb-10">
             {isFr 
-              ? "Nous concevons des pipelines sécurisés et conformes, ainsi que des réseaux Zéro Confiance adaptés aux impératifs réglementaires stricts de votre secteur."
-              : "We engineer secure, compliant pipelines and zero-trust networks tailored to the exact regulatory demands of your specific industry vertical."}
+              ? "Chaque secteur a ses propres formats de bons de commande, de fiches techniques et d’obligations Loi 25 / LPRPDE. Nous relions vos logiciels existants sans perturber le terrain."
+              : "Every sector handles different PDFs, parts sheets, and compliance rules. We connect your inbox, quotes, purchase orders, and billing without disrupting field or office staff."}
           </p>
           <button
             onClick={() => setIsDrawerOpen(true)}
             className="nova-outline-btn cursor-pointer py-3.5 px-7"
           >
-            <span>{isFr ? "Prendre Rendez-vous" : "Book Consultation"}</span>
+            <span>{isFr ? "Réserver un Audit Gratuit (15 Min)" : "Book Free 15-Min Workflow Audit"}</span>
             <ArrowRight size={14} className="text-[#23c694]" />
           </button>
         </div>
@@ -87,15 +87,15 @@ const Verticals: React.FC = () => {
       <section className="bg-[#040706] text-[#f7faf9] py-24 border-b border-[#1e2d27]">
         <div className="mb-16 text-center max-w-3xl mx-auto space-y-3 px-6">
           <span className="nova-eyebrow text-[#23c694]">
-            {isFr ? "Plan Opérationnel" : "Operational Blueprint"}
+            {isFr ? "Cas d’Usage Sectoriels" : "Sector Workflows"}
           </span>
           <h2 className="text-3xl md:text-5xl font-display font-bold text-white">
-            {isFr ? "Sécurité Sur Mesure par Industrie" : "Tailored Security by Industry"}
+            {isFr ? "Où Nous Éliminons les Heures Perdues" : "Where Each Industry Reclaims 10–15 Hours Weekly"}
           </h2>
           <p className="text-sm text-[#a8b0ad] font-light max-w-2xl mx-auto">
             {isFr
-              ? "Peu importe votre infrastructure existante, nous construisons des garde-fous automatisés qui se connectent de manière sécurisée à vos flux opérationnels."
-              : "Regardless of your legacy infrastructure, we build automated guardrails that connect securely to your existing operational workflows."}
+              ? "Peu importe vos logiciels actuels (QuickBooks, Xero, Odoo, Jobber), chaque flux intègre la validation humaine en 1 clic et reste hébergé au Canada."
+              : "No matter what tools you run today—QuickBooks, Xero, Odoo, Jobber, or spreadsheets—every connection enforces 1-click sign-off and Canadian hosting."}
           </p>
         </div>
 
@@ -118,21 +118,21 @@ const Verticals: React.FC = () => {
         <div className="container mx-auto px-6">
           <div className="nova-card p-10 md:p-14 text-[#f7faf9] max-w-5xl mx-auto text-center space-y-6">
             <span className="nova-eyebrow text-[#23c694] block">
-              {isFr ? "Audit de Sécurité Gratuit" : "Free Security Audit"}
+              {isFr ? "Audit Gratuit de 15 Minutes" : "Free 15-Minute Workflow Audit"}
             </span>
             <h2 className="text-3xl md:text-5xl font-display font-bold text-white">
-              {isFr ? "Prêt à sécuriser votre infrastructure d'entreprise ?" : "Ready to secure your enterprise infrastructure?"}
+              {isFr ? "Prêt à couper la double saisie dans votre secteur ?" : "Ready to cut manual quoting and billing busywork?"}
             </h2>
             <p className="text-sm md:text-base text-[#a8b0ad] font-light max-w-2xl mx-auto">
               {isFr
-                ? "Nous interconnectons vos environnements infonuagiques et logiciels actuels dans un pipeline sécurisé unique pour permettre à vos ingénieurs de déployer en toute sérénité."
-                : "We connect your existing cloud environments and software into a single secure pipeline so your engineers can deploy with confidence."}
+                ? "Montrez-nous comment circulent vos devis, bons de commande et factures aujourd’hui. En 14 jours, votre premier flux est testé sur une copie sécurisée."
+                : "Walk us through how quotes, POs, and bills move through your team today. Within 14 days, your first connected workflow is tested safely against real records."}
             </p>
             <button
               onClick={() => setIsDrawerOpen(true)}
               className="kpmg-primary-btn px-8 py-4 inline-flex items-center gap-2 mt-4 cursor-pointer"
             >
-              {isFr ? "Réserver Mon Audit d'Architecture" : "Book My Architectural Audit"}
+              {isFr ? "Réserver Mon Audit de Flux" : "Book My Workflow Audit"}
             </button>
           </div>
         </div>

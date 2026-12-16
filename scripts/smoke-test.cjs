@@ -38,6 +38,11 @@ async function main() {
 
   const htmlRoutes = [
     '/',
+    '/solutions',
+    '/security',
+    '/grader',
+    '/atlantic-canada',
+    '/roadmap',
     '/services',
     '/case-studies',
     '/insights',

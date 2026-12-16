@@ -374,7 +374,7 @@ export const TransformationShowcase: React.FC = () => {
               onClick={handleOpenDiscovery}
               className="kpmg-primary-btn inline-flex items-center justify-center gap-2 px-6 py-3.5 cursor-pointer shrink-0"
             >
-              <span>{isFr ? 'Discuter de ce Projet (30 min)' : 'Explore This Solution (30 min)'}</span>
+              <span>{isFr ? 'Audit Gratuit de ce Flux (15 min)' : 'Book Free 15-Min Workflow Audit'}</span>
               <ArrowRight size={14} />
             </button>
           </div>

@@ -13,12 +13,11 @@ interface LeadDrawerProps {
 }
 
 const VALID_FOCUS_AREAS = [
-  'Speed-to-Lead & Lead Capture (< 90s)',
-  'Automated Quote Resurrection & Revival',
-  'Zero-Typing Receipt & Invoice Sync',
-  'Digital Experiences & Web Software Studio',
-  'Executive Advisory & Applied Systems Deployment',
-  'Modern ERP Implementation & Migration'
+  'Fast Quote Drafting (< 2 min)',
+  'Zero-Typing PO & Invoice Entry',
+  'Connect QuickBooks, Xero, Odoo or Jobber',
+  '1-Click Approval & Canadian Data Privacy',
+  '14-Day Quote-to-Billing Pilot'
 ] as const;
 
 const LeadDrawer: React.FC<LeadDrawerProps> = ({ isOpen, onClose, defaultTopic, defaultFocus }) => {
@@ -29,7 +28,7 @@ const LeadDrawer: React.FC<LeadDrawerProps> = ({ isOpen, onClose, defaultTopic, 
     name: '',
     email: '',
     company: '',
-    focusArea: 'Speed-to-Lead & Lead Capture (< 90s)',
+    focusArea: 'Fast Quote Drafting (< 2 min)',
     bottleneck: ''
   });
   const [honeypot, setHoneypot] = useState('');
@@ -41,17 +40,20 @@ const LeadDrawer: React.FC<LeadDrawerProps> = ({ isOpen, onClose, defaultTopic, 
     setFormData(prev => {
       let nextFocus = prev.focusArea;
       if (defaultFocus) {
+        const lower = defaultFocus.toLowerCase();
         const matched = VALID_FOCUS_AREAS.find(
-          opt => opt.toLowerCase() === defaultFocus.toLowerCase()
+          opt => opt.toLowerCase() === lower
         );
         if (matched) {
           nextFocus = matched;
-        } else if (defaultFocus.toLowerCase().includes('advisory') || defaultFocus.toLowerCase().includes('consultation')) {
-          nextFocus = 'Executive Advisory & Applied Systems Deployment';
-        } else if (defaultFocus.toLowerCase().includes('quote')) {
-          nextFocus = 'Automated Quote Resurrection & Revival';
-        } else if (defaultFocus.toLowerCase().includes('invoice') || defaultFocus.toLowerCase().includes('erp') || defaultFocus.toLowerCase().includes('workflow')) {
-          nextFocus = 'Zero-Typing Receipt & Invoice Sync';
+        } else if (lower.includes('quote') || lower.includes('billing') || lower.includes('workflow')) {
+          nextFocus = '14-Day Quote-to-Billing Pilot';
+        } else if (lower.includes('invoice') || lower.includes('po') || lower.includes('receipt')) {
+          nextFocus = 'Zero-Typing PO & Invoice Entry';
+        } else if (lower.includes('odoo') || lower.includes('erp') || lower.includes('quickbooks')) {
+          nextFocus = 'Connect QuickBooks, Xero, Odoo or Jobber';
+        } else if (lower.includes('law 25') || lower.includes('pipeda') || lower.includes('compliance') || lower.includes('privacy')) {
+          nextFocus = '1-Click Approval & Canadian Data Privacy';
         }
       }
       return {
@@ -68,7 +70,7 @@ const LeadDrawer: React.FC<LeadDrawerProps> = ({ isOpen, onClose, defaultTopic, 
       name: '', 
       email: '', 
       company: '', 
-      focusArea: 'Speed-to-Lead & Lead Capture (< 90s)',
+      focusArea: 'Fast Quote Drafting (< 2 min)',
       bottleneck: '' 
     });
     setErrors({});
@@ -264,23 +266,20 @@ const LeadDrawer: React.FC<LeadDrawerProps> = ({ isOpen, onClose, defaultTopic, 
                       onChange={(e) => setFormData({ ...formData, focusArea: e.target.value })}
                       className="w-full bg-[#070a09] border border-[#1e2d27] focus:border-[#23c694] rounded-xl px-4 py-3 text-xs text-white focus:outline-none transition-colors cursor-pointer"
                     >
-                      <option value="Speed-to-Lead & Lead Capture (< 90s)">
-                        {isFr ? 'Vitesse de Réponse < 90s (Moteur de Ventes)' : 'Speed-to-Lead Under 90s (Sales Engine)'}
+                      <option value="Fast Quote Drafting (< 2 min)">
+                        {isFr ? 'Préparation Rapide de Devis (< 2 min)' : 'Fast Quote Drafting (< 2 min)'}
                       </option>
-                      <option value="Automated Quote Resurrection & Revival">
-                        {isFr ? 'Relance Automatisée & Rédaction de Devis' : 'Automated Quote Resurrection & Drafting'}
+                      <option value="Zero-Typing PO & Invoice Entry">
+                        {isFr ? 'Saisie Auto des Bons & Factures' : 'Zero-Typing PO & Invoice Entry'}
                       </option>
-                      <option value="Zero-Typing Receipt & Invoice Sync">
-                        {isFr ? 'Facturation & Reçus Zéro Saisie' : 'Zero-Typing Invoices & Bookkeeping'}
+                      <option value="Connect QuickBooks, Xero, Odoo or Jobber">
+                        {isFr ? 'Connexion QuickBooks, Xero, Odoo ou Jobber' : 'Connect QuickBooks, Xero, Odoo or Jobber'}
                       </option>
-                      <option value="Digital Experiences & Web Software Studio">
-                        {isFr ? 'Expériences Numériques & Studio Logiciel' : 'Digital Experiences & Web Software Studio'}
+                      <option value="1-Click Approval & Canadian Data Privacy">
+                        {isFr ? 'Validation 1 Clic & Données au Canada' : '1-Click Approval & Canadian Data Privacy'}
                       </option>
-                      <option value="Executive Advisory & Applied Systems Deployment">
-                        {isFr ? 'Conseil Exécutif & Déploiement Appliqué' : 'Executive Advisory & Applied Systems Deployment'}
-                      </option>
-                      <option value="Modern ERP Implementation & Migration">
-                        {isFr ? 'ERP Moderne & Architecture Modulaire' : 'Modern ERP & Composable Architecture'}
+                      <option value="14-Day Quote-to-Billing Pilot">
+                        {isFr ? 'Pilote Complet Devis-Facturation (14 jours)' : '14-Day Quote-to-Billing Pilot'}
                       </option>
                     </select>
                   </div>

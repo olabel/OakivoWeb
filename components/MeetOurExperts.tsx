@@ -10,20 +10,20 @@ export const MeetOurExperts: React.FC = () => {
   const experts = [
     {
       name: 'Alexandre Roy',
-      roleEn: 'Founding Partner & Principal Cloud Architect',
-      roleFr: 'Associé Fondateur & Architecte Cloud Principal',
-      bioEn: '14+ years in sovereign cloud engineering, Terraform infrastructure-as-code, and FinOps optimization across Canadian mid-market organizations.',
-      bioFr: '14+ ans d’expérience en infonuagique souveraine, infrastructure Terraform et FinOps auprès d’entreprises canadiennes.',
-      spec: 'AWS / Azure ca-central · FinOps · Zero Trust',
+      roleEn: 'Founding Partner & Cloud Hosting Lead',
+      roleFr: 'Associé Fondateur & Responsable Hébergement Canada',
+      bioEn: '14+ years building reliable, PIPEDA and Law 25 compliant Canadian cloud hosting and security controls so client quotes, orders, and invoices never leave Canada.',
+      bioFr: '14+ ans d’expérience en hébergement infonuagique canadien conforme LPRPDE et Loi 25 pour garder vos devis, commandes et factures strictement au Canada.',
+      spec: 'AWS Montreal · PIPEDA & Law 25 · Access Controls',
       location: 'Dieppe, NB (AST)'
     },
     {
       name: 'Mathieu Cormier',
-      roleEn: 'Partner & Lead Enterprise Systems Architect',
-      roleFr: 'Associé & Architecte Systèmes ERP d’Entreprise',
-      bioEn: 'Specializes in turnkey Odoo ERP deployments, multi-warehouse automated logistics, and Canadian banking & accounting automation.',
-      bioFr: 'Spécialiste des déploiements Odoo ERP clés en main, logistique multi-entrepôts et flux bancaires canadiens automatisés.',
-      spec: 'Odoo Enterprise · EFT Reconciliations · Workflow Automation',
+      roleEn: 'Partner & Quote-to-Billing Automation Lead',
+      roleFr: 'Associé & Responsable Automatisation Devis-Facturation',
+      bioEn: 'Connects email, PDFs, quoting sheets, and inventory directly into QuickBooks, Xero, Odoo, and Jobber—replacing hours of manual office re-typing with 1-click approvals.',
+      bioFr: 'Relie courriels, PDF, grilles de devis et stocks à QuickBooks, Xero, Odoo et Jobber—remplaçant la saisie manuelle par une validation humaine en 1 clic.',
+      spec: 'QuickBooks / Odoo / Jobber · PO & Billing Sync',
       location: 'Dieppe, NB (AST)'
     }
   ];
@@ -33,15 +33,15 @@ export const MeetOurExperts: React.FC = () => {
       <div className="container mx-auto max-w-6xl space-y-12">
         <div className="max-w-2xl space-y-3">
           <div className="nova-eyebrow text-[#23c694]">
-            {isFr ? 'DIRECTION TECHNIQUE' : 'ENGINEERING LEADERSHIP'}
+            {isFr ? 'VOS INTERLOCUTEURS DIRECTS' : 'DIRECT PARTNER OWNERSHIP'}
           </div>
           <h2 className="text-3xl sm:text-4xl font-display font-bold text-white tracking-tight">
-            {isFr ? 'Rencontrez Vos Architectes Dédiés' : 'Direct Access to Senior Engineering Principals'}
+            {isFr ? 'Travaillez Directement Avec Nos Associés' : 'Work Directly With the Partners Building Your System'}
           </h2>
           <p className="text-[#a8b0ad] text-sm font-light leading-relaxed">
             {isFr
-              ? 'Aucune délégation à des centres d’appels ou analystes juniors. Vous collaborez directement avec des fondateurs expérimentés.'
-              : 'Zero delegation to call centers or junior ticket queues. You work directly with veteran architects who take direct ownership.'}
+              ? 'Aucune sous-traitance ni file d’attente anonyme. Vous collaborez directement avec nos associés bilingues basés à Dieppe, Nouveau-Brunswick.'
+              : 'No offshore handoffs or junior ticket queues. You collaborate directly with our bilingual partners in Dieppe, New Brunswick from audit to cutover.'}
           </p>
         </div>
 

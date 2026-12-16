@@ -39,126 +39,126 @@ const ROADMAP_STAGES: RoadmapStage[] = [
   {
     id: 'discovery',
     step: '01',
-    durationEn: 'Weeks 1–2',
-    durationFr: 'Semaines 1–2',
-    shortLabelEn: 'Discovery & Blueprint',
-    shortLabelFr: 'Découverte & Plan',
-    titleEn: 'Discovery & Systems Architecture Blueprint',
-    titleFr: 'Découverte & Architecture des Systèmes',
+    durationEn: 'Days 1–3',
+    durationFr: 'Jours 1–3',
+    shortLabelEn: 'Workflow Mapping',
+    shortLabelFr: 'Cartographie des Flux',
+    titleEn: 'Workflow & Software Mapping',
+    titleFr: 'Cartographie des Devis, Commandes & Logiciels',
     summaryEn:
-      'We shadow key workflows, map data flows across existing software, and audit your cloud and security posture before writing production code.',
+      'We trace how quotes, purchase orders, and bills currently move between email, PDFs, spreadsheets, and accounting—and pick the biggest 10-hour weekly time sink to fix first.',
     summaryFr:
-      'Nous observons vos opérations réelles, cartographions vos logiciels existants et évaluons votre posture infonuagique avant toute mise en production.',
+      'Nous observons comment circulent vos soumissions, bons de commande et factures entre courriels, PDF et comptabilité—et ciblons la tâche la plus chronophage à automatiser en premier.',
     icon: Compass,
     deliverablesEn: [
-      'Current-state workflow and bottleneck map across sales, ops, and finance',
-      'Fixed-price implementation scope, milestones, and ROI timeline',
-      'Cloud architecture blueprint pinned to Canadian regions (ca-central-1)',
-      'SOC 2, PIPEDA, and Quebec Law 25 gap checklist'
+      'Step-by-step map of how requests, quotes, POs, and invoices flow today',
+      'Fixed-price pilot scope and clear weekly hours-saved target',
+      'Direct connection plan for QuickBooks, Xero, Odoo, Jobber, or spreadsheets',
+      'Canadian data privacy checklist (PIPEDA, Quebec Law 25, and Montreal hosting)'
     ],
     deliverablesFr: [
-      'Cartographie des flux et des goulots entre ventes, opérations et finances',
-      'Portée à prix fixe, jalons datés et estimation réaliste des gains',
-      'Schéma d’architecture Cloud hébergé au Canada (ca-central-1)',
-      'Liste des écarts de conformité SOC 2, LPRPDE et Loi 25'
+      'Schéma clair de vos flux actuels entre demandes clients, devis et factures',
+      'Portée à prix fixe et objectif précis d’heures libérées par semaine',
+      'Plan de connexion directe à QuickBooks, Xero, Odoo, Jobber ou Excel',
+      'Vérification LPRPDE / Loi 25 et hébergement strict au Canada'
     ],
-    clientRoleEn: 'Two 45-minute working sessions with operations and IT leads; read-only access to sample records.',
-    clientRoleFr: 'Deux ateliers de 45 minutes avec les responsables opérationnels et TI; accès en lecture seule aux flux types.',
-    exitGateEn: 'Signed architecture blueprint and fixed milestone schedule approved by your leadership team.',
-    exitGateFr: 'Validation formelle du schéma d’architecture et du calendrier de livraison par votre direction.'
+    clientRoleEn: 'One 30-minute walkthrough with your office manager or estimator plus 5 sample quotes or POs.',
+    clientRoleFr: 'Une revue de 30 minutes avec votre responsable administratif plus 5 exemples de devis ou bons de commande.',
+    exitGateEn: 'Signed 1-page workflow map and fixed 14-day rollout schedule approved by your team.',
+    exitGateFr: 'Validation du plan d’une page et du calendrier de livraison de 14 jours.'
   },
   {
     id: 'build',
     step: '02',
-    durationEn: 'Weeks 3–6',
-    durationFr: 'Semaines 3–6',
-    shortLabelEn: 'Sandbox Build & IaC',
-    shortLabelFr: 'Bac à Sable & IaC',
-    titleEn: 'Sandbox Build & Infrastructure as Code',
-    titleFr: 'Construction en Bac à Sable & Code d’Infrastructure',
+    durationEn: 'Days 4–9',
+    durationFr: 'Jours 4–9',
+    shortLabelEn: 'Sandbox Build',
+    shortLabelFr: 'Montage Bac à Sable',
+    titleEn: 'Isolated Sandbox Build Connected to Your Price Sheet',
+    titleFr: 'Montage en Environnement Test Connecté à Vos Tarifs',
     summaryEn:
-      'Our senior engineers build every ERP workflow, API bridge, custom digital portal, and Terraform stack inside an isolated staging environment.',
+      'We connect incoming emails and PDFs to your catalog and accounting copy inside an isolated Canadian sandbox—never touching live customer invoices while building.',
     summaryFr:
-      'Nos ingénieurs seniors assemblent chaque flux ERP, passerelle API, portail numérique sur mesure et pile Terraform dans un environnement isolé.',
+      'Nous relions vos courriels et PDF à votre liste de prix et à une copie sécurisée de votre comptabilité au Canada—sans jamais toucher vos dossiers réels pendant les tests.',
     icon: Server,
     deliverablesEn: [
-      'Declarative Terraform modules provisioned strictly in Canadian cloud zones',
-      'Integrated ERP, billing, and quote-to-cash automation pipelines',
-      'Custom digital experience staging URL for hands-on stakeholder testing',
-      'Policy-as-Code CI/CD checks blocking exposed keys or misconfigurations'
+      'Automated reader for customer RFQs, PDF purchase orders, and vendor bills',
+      'Price sheet and tax rules lookup matching how your estimators quote',
+      'Clean 1-click mobile & desktop approval screen before anything posts or sends',
+      'Hosted strictly in Montreal (AWS ca-central-1) with encrypted backups'
     ],
     deliverablesFr: [
-      'Modules Terraform déclaratifs déployés strictement dans les zones canadiennes',
-      'Pipelines intégrés pour ERP, facturation et automatisation devis-encaissement',
-      'Environnement de prévisualisation pour tester vos expériences numériques',
-      'Contrôles automatisés CI/CD bloquant les clés exposées et dérives réseau'
+      'Lecture automatique des demandes de prix, bons de commande et factures PDF',
+      'Calcul automatique basé sur vos tarifs, rabais et taxes applicables',
+      'Écran de validation en 1 clic sur mobile ou ordinateur avant tout envoi',
+      'Hébergement exclusif à Montréal (AWS ca-central-1) avec sauvegardes chiffrées'
     ],
-    clientRoleEn: 'Weekly 20-minute sandbox demo reviews using real test invoices, quotes, and customer journeys.',
-    clientRoleFr: 'Revue hebdomadaire de 20 minutes sur vos cas réels : devis, factures et parcours clients.',
-    exitGateEn: 'All core workflows pass end-to-end staging tests with your team using real sample data.',
-    exitGateFr: 'Tous les flux critiques réussissent les tests en bac à sable avec vos données représentatives.'
+    clientRoleEn: 'One 15-minute check-in on Day 7 to review live test quote drafts built from your real templates.',
+    clientRoleFr: 'Un point rapide de 15 minutes au jour 7 pour valider les premiers brouillons de devis.',
+    exitGateEn: 'End-to-end quote and invoice test runs match your manual formatting and pricing.',
+    exitGateFr: 'Les tests complets correspondent exactement à vos prix et à votre présentation.'
   },
   {
     id: 'verification',
     step: '03',
-    durationEn: 'Weeks 7–10',
-    durationFr: 'Semaines 7–10',
-    shortLabelEn: 'Parallel Testing',
-    shortLabelFr: 'Tests Parallèles',
-    titleEn: 'Parallel Runs & Security Verification',
-    titleFr: 'Exécution Parallèle & Vérification de Sécurité',
+    durationEn: 'Days 10–13',
+    durationFr: 'Jours 10–13',
+    shortLabelEn: 'Parallel Check',
+    shortLabelFr: 'Double Vérification',
+    titleEn: 'Side-by-Side Number Verification & Team Walkthrough',
+    titleFr: 'Vérification Parallèle des Chiffres & Prise en Main',
     summaryEn:
-      'We run the new platform alongside legacy tools without interrupting daily operations, verifying every reconciliation and security boundary.',
+      'Your team reviews drafted quotes, POs, and ledger entries alongside existing records to verify every penny matches before flipping the live switch.',
     summaryFr:
-      'Nous faisons tourner la nouvelle architecture en parallèle de vos anciens outils sans aucune coupure, en validant chaque chiffre et barrière de sécurité.',
+      'Votre équipe compare les devis et factures préparés avec vos dossiers habituels pour confirmer une exactitude au cent près avant le lancement.',
     icon: ShieldCheck,
     deliverablesEn: [
-      'Non-disruptive parallel data runs verifying accounting and inventory totals',
-      'Load testing, failover drills, and Zero-Trust IAM access verification',
-      'Cryptographic audit log capture and encrypted backup restore test',
-      'Plain-language operator playbooks in English and French'
+      'Side-by-side parallel run proving zero tax, quantity, or subtotal variance',
+      'Permission verification so only authorized managers can tap Approve',
+      'Complete timestamped audit log of every draft and human sign-off',
+      '30-minute practical training guide in English and French for office staff'
     ],
     deliverablesFr: [
-      'Exécutions parallèles vérifiant l’exactitude comptable et des stocks au cent près',
-      'Tests de charge, bascule de secours et contrôle d’accès Zéro Confiance',
-      'Vérification des journaux d’audit et test complet de restauration de sauvegarde',
-      'Guides opérateurs clairs en français et en anglais pour vos équipes'
+      'Test parallèle confirmant zéro écart de taxe, quantité ou sous-total comptable',
+      'Contrôle des permissions pour que seuls vos responsables puissent approuver',
+      'Journal d’audit complet horodaté de chaque validation humaine en 1 clic',
+      'Formation pratique de 30 minutes et guide simple en français et en anglais'
     ],
-    clientRoleEn: 'Department leads confirm parallel ledger reconciliation matches historical tools; staff complete 30-min training.',
-    clientRoleFr: 'Les chefs d’équipe confirment la concordance comptable; le personnel suit une formation pratique de 30 minutes.',
-    exitGateEn: 'Zero reconciliation variance across parallel runs and verified security sign-off.',
-    exitGateFr: 'Zéro écart de réconciliation en parallèle et approbation complète des tests de sécurité.'
+    clientRoleEn: 'Finance or operations lead confirms parallel totals match; staff spend 30 minutes practicing 1-click approvals.',
+    clientRoleFr: 'La direction valide la concordance comptable; l’équipe teste la validation en 1 clic pendant 30 minutes.',
+    exitGateEn: 'Zero variance across parallel test invoices and confident staff sign-off.',
+    exitGateFr: 'Zéro écart comptable et prise en main confirmée par votre équipe.'
   },
   {
     id: 'cutover',
     step: '04',
-    durationEn: 'Weeks 11–12',
-    durationFr: 'Semaines 11–12',
-    shortLabelEn: 'Cutover & Support',
-    shortLabelFr: 'Bascule & Soutien',
-    titleEn: 'Controlled Cutover & Senior Support',
-    titleFr: 'Bascule Contrôlée & Soutien Senior',
+    durationEn: 'Day 14 & Ongoing',
+    durationFr: 'Jour 14 & Suivi',
+    shortLabelEn: 'Go-Live & Support',
+    shortLabelFr: 'Lancement & Soutien',
+    titleEn: 'Smooth Cutover & Direct Bilingual Partner Support',
+    titleFr: 'Mise en Ligne Sans Coupure & Soutien Bilingue Direct',
     summaryEn:
-      'We execute production switchover over a planned off-peak window with instant rollback readiness, followed by direct bilingual Atlantic Time support.',
+      'We connect the verified workflow to your live QuickBooks, Xero, Odoo, or Jobber account with instant rollback protection—backed by our 30-day pilot guarantee.',
     summaryFr:
-      'Nous basculons en production lors d’une fenêtre planifiée avec retour arrière immédiat possible, suivi d’un soutien bilingue direct à l’heure de l’Atlantique.',
+      'Nous activons le flux vérifié sur votre logiciel réel (QuickBooks, Xero, Odoo ou Jobber) avec retour arrière immédiat possible et garantie pilote de 30 jours.',
     icon: Rocket,
     deliverablesEn: [
-      'Zero-downtime production cutover with tested rollback checkpoint',
-      'Live monitoring dashboards tracking response time, uptime, and audit logs',
-      'Hyper-care floor support with founding engineers during launch week',
-      'Ongoing bilingual SLA oversight and quarterly optimization reviews'
+      'Zero-downtime live activation with instant off-switch fallback safety',
+      '30-day pilot guarantee: we tune free until you save 10+ hours/week',
+      'Weekly check-ins during Month 1 to catch edge-case vendor PDF formats',
+      'Direct phone and email support in Atlantic Standard Time (EN/FR)'
     ],
     deliverablesFr: [
-      'Mise en production sans interruption avec point de retour arrière vérifié',
-      'Tableaux de bord de surveillance en direct : disponibilité, temps de réponse et audits',
-      'Accompagnement rapproché avec nos ingénieurs fondateurs durant la semaine de lancement',
-      'Soutien continu bilingue sous SLA garanti et revues trimestrielles d’optimisation'
+      'Activation en production sans arrêt d’activité et interrupteur de repli instantané',
+      'Garantie pilote de 30 jours : ajustements sans frais jusqu’à 10+ h économisées/sem.',
+      'Suivis hebdomadaires le premier mois pour adapter tout nouveau format PDF',
+      'Soutien direct par téléphone et courriel à l’heure de l’Atlantique (FR/EN)'
     ],
-    clientRoleEn: 'Final go/no-go approval prior to cutover window; normal day-to-day operations from Monday morning.',
-    clientRoleFr: 'Feu vert final avant la fenêtre de bascule; reprise des activités courantes dès le lundi matin.',
-    exitGateEn: 'Live production metrics verified at 99.99% stability and team operating independently.',
-    exitGateFr: 'Métriques de production stables à 99,99 % et équipe autonome sur les nouveaux outils.'
+    clientRoleEn: 'Final go-live approval; your office immediately cuts manual quoting and bill entry.',
+    clientRoleFr: 'Feu vert final; votre bureau réduit dès le lendemain la saisie manuelle des devis et factures.',
+    exitGateEn: 'Measured 10–15 hours weekly saved and smooth daily operations.',
+    exitGateFr: 'Gain mesuré de 10 à 15 heures par semaine et fonctionnement fluide.'
   }
 ];
 
@@ -184,7 +184,7 @@ export const MethodologyTimeline: React.FC<MethodologyTimelineProps> = ({ onSele
     window.dispatchEvent(
       new CustomEvent('open-lead-drawer', {
         detail: {
-          focus: 'Executive Advisory & Applied Systems Deployment',
+          focus: 'Quote-to-Billing Workflow Automation',
           topic: isFr
             ? `Méthodologie — Étape ${activeStage.step} : ${stageTitle}`
             : `Methodology — Stage ${activeStage.step}: ${stageTitle}`
@@ -220,12 +220,12 @@ export const MethodologyTimeline: React.FC<MethodologyTimelineProps> = ({ onSele
             </div>
 
             <div className="flex items-center gap-3 text-xs font-mono text-[#a8b0ad] shrink-0">
-              <span>{isFr ? 'Cycle complet :' : 'Full Cycle:'}</span>
+              <span>{isFr ? 'Premier flux :' : 'First Workflow:'}</span>
               <span className="text-[#23c694] font-semibold tabular-nums">
-                {isFr ? '12 Semaines' : '12 Weeks'}
+                {isFr ? '14 Jours' : '14 Days'}
               </span>
               <span className="text-[#1e2d27]" aria-hidden="true">/</span>
-              <span>{isFr ? 'Tarif Fixe' : 'Fixed Scope'}</span>
+              <span>{isFr ? 'Garantie 30 Jours' : '30-Day Guarantee'}</span>
             </div>
           </div>
 

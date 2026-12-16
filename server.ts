@@ -392,7 +392,7 @@ async function startServer() {
           },
           body: JSON.stringify({
             sender: { 
-              name: 'Oakivo DevSecOps Platform', 
+              name: 'Oakivo Engineering Alerts', 
               email: process.env.BREVO_FROM_EMAIL || 'notifications@oakivo.com' 
             },
             to: recipientList.map(email => ({ email })),
@@ -532,7 +532,7 @@ async function startServer() {
 
     const offsetHrs = TZ_OFFSETS_HOURS[timezone] ?? -4;
     const startMs = Date.UTC(year, month - 1, day, hour - offsetHrs, minute, 0);
-    const endMs = startMs + 30 * 60 * 1000;
+    const endMs = startMs + 15 * 60 * 1000;
     const fmtUtc = (ms: number) => new Date(ms).toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
     const startUtc = fmtUtc(startMs);
     const endUtc = fmtUtc(endMs);
@@ -540,11 +540,11 @@ async function startServer() {
     const uid = `${confirmationCode || `OAK-${Date.now()}`}@oakivo.com`;
 
     const summary = isFr
-      ? `Session Découverte Oakivo - ${clientCompany}`
-      : `Oakivo Discovery & Strategy Session - ${clientCompany}`;
+      ? `Audit Gratuit de Vos Flux Oakivo - ${clientCompany}`
+      : `Oakivo 15-Min Workflow Audit - ${clientCompany}`;
     const desc = isFr
-      ? `Session découverte avec Oakivo Solutions.\\nClient: ${clientName} (${clientCompany})\\nThème: ${consultationFocus}\\nCanal: ${meetingFormat}\\nFuseau: ${timezone}`
-      : `Confidential Discovery & Strategy Session with Oakivo Senior Partners.\\nClient: ${clientName} (${clientCompany})\\nFocus: ${consultationFocus}\\nFormat: ${meetingFormat}\\nTimezone: ${timezone}`;
+      ? `Audit gratuit de 15 minutes (devis et facturation) avec Oakivo Solutions.\\nClient: ${clientName} (${clientCompany})\\nThème: ${consultationFocus}\\nCanal: ${meetingFormat}\\nFuseau: ${timezone}`
+      : `15-Minute Quote-to-Billing Workflow Audit with Oakivo Solutions.\\nClient: ${clientName} (${clientCompany})\\nFocus: ${consultationFocus}\\nFormat: ${meetingFormat}\\nTimezone: ${timezone}`;
 
     const icsContent = [
       'BEGIN:VCALENDAR',
@@ -623,63 +623,63 @@ async function startServer() {
     };
 
     const subject = isFr
-      ? `Confirmation : Votre Session Découverte avec Oakivo Solutions (${clientCompany})`
-      : `Confirmation: Your Discovery & Strategy Session with Oakivo Solutions`;
+      ? `Confirmation : Votre Audit de Flux de 15 Min avec Oakivo (${clientCompany})`
+      : `Confirmation: Your 15-Min Workflow Audit with Oakivo Solutions`;
 
     const agendaSteps = isFr
       ? (isSecurityFocus
         ? [
-            { title: 'Cartographie Rapide', desc: 'Revue de votre empreinte infonuagique (AWS, Azure, GCP), contrôles d’accès et résidence des données canadiennes.' },
-            { title: 'Évaluation Conformité & Risques', desc: 'Analyse ciblée par rapport aux normes LPRPDE, Loi 25, SOC 2 Type II et Loi C-26.' },
-            { title: 'Feuille de Route Concrète', desc: 'Recommandations pragmatiques à fort ROI sans perturber vos équipes.' },
+            { title: 'Vérification des Flux & Données', desc: 'Revue rapide de vos envois de devis, bons de commande et de l’hébergement au Canada (ca-central-1).' },
+            { title: 'Conformité Loi 25 & LPRPDE', desc: 'Validation de la journalisation et du contrôle d’approbation en 1 clic par vos employés.' },
+            { title: 'Plan Pilote de 14 Jours', desc: 'Feuille de route claire pour automatiser un flux prioritaire sans changer vos logiciels.' },
           ]
         : [
-            { title: 'Diagnostic des Flux', desc: 'Revue de vos processus actuels (ERP, facturation, portails ou expériences numériques) et identification des gains rapides.' },
-            { title: 'Architecture & Portée', desc: 'Alignement technique entre vos systèmes existants et des modules pragmatiques livrables rapidement.' },
-            { title: 'Feuille de Route Transparente', desc: 'Plan d’action clair avec jalons, coûts fixes et retour sur investissement estimé.' },
+            { title: 'Mesure des Ressaisies', desc: 'Identification des 10 à 15 heures perdues chaque semaine entre courriels, PDF, devis et factures.' },
+            { title: 'Connexion à Vos Logiciels', desc: 'Validation de l’intégration avec QuickBooks, Xero, Odoo, Jobber, Microsoft 365 ou Google Workspace.' },
+            { title: 'Pilote Garanti en 14 Jours', desc: 'Portée fixe et validation en 1 clic pour lancer votre premier flux automatisé.' },
           ])
       : (isSecurityFocus
         ? [
-            { title: 'Rapid Topology Mapping', desc: 'Review of your multi-cloud footprint (AWS, GCP, Azure), access controls, and Canadian data residency.' },
-            { title: 'Risk & Compliance Review', desc: 'High-level check against SOC 2, PIPEDA, Law 25, ISO 27001, and zero-trust posture.' },
-            { title: 'Actionable Roadmap', desc: 'Pragmatic hardening recommendations without slowing down your engineering or staff velocity.' },
+            { title: 'Workflow & Residency Check', desc: 'Quick review of your quote/invoice flow and 100% Canadian AWS Montreal (ca-central-1) residency.' },
+            { title: 'Law 25 & 1-Click Sign-Off', desc: 'Review of staff approval gates and audit logging so nothing is sent or posted without human verification.' },
+            { title: '14-Day Pilot Scope', desc: 'Clear rollout steps to automate one workflow connected to your existing accounting or job tools.' },
           ]
         : [
-            { title: 'Workflow & Friction Mapping', desc: 'Focused review of your current operations (ERP, billing workflows, or digital experience goals) to spot quick wins.' },
-            { title: 'Pragmatic Scope & Fit', desc: 'Clear alignment on how clean software modules or automation bridges integrate with zero disruption.' },
-            { title: 'Transparent Action Plan', desc: 'Plain-English implementation milestones, clear pricing, and projected operational ROI.' },
+            { title: 'Spot Weekly Re-Typing Bottlenecks', desc: 'Pinpoint where staff spend 10–15 hrs/week moving quotes, POs, and vendor bills between emails, PDFs, and spreadsheets.' },
+            { title: 'Existing Software Compatibility', desc: 'Confirm direct sync with the tools you already own (QuickBooks, Xero, Odoo, Jobber, Microsoft 365, Google Workspace).' },
+            { title: '14-Day Pilot Plan', desc: 'Fixed-scope rollout plan with mandatory 1-click staff approval before anything goes to customers or accounting.' },
           ]);
 
     const text = `
 ${isFr ? 'Bonjour' : 'Hello'} ${clientName},
 
 ${isFr
-  ? 'Merci d’avoir planifié une session découverte stratégique de 30 minutes avec Oakivo Solutions Inc.'
-  : 'Thank you for booking a 30-minute Discovery & Strategy Session with Oakivo Solutions Inc.'}
+  ? 'Merci d’avoir réservé un audit gratuit de vos flux (15 minutes) avec Oakivo Solutions Inc.'
+  : 'Thank you for booking a free 15-minute Quote-to-Billing Workflow Audit with Oakivo Solutions Inc.'}
 
 ${isFr
-  ? 'Votre créneau est confirmé et assigné à notre équipe de direction technique à Dieppe.'
-  : 'Your session has been confirmed and assigned directly to our senior partner team in Dieppe.'}
+  ? 'Votre créneau est confirmé et assigné à notre équipe à Dieppe (Nouveau-Brunswick).'
+  : 'Your audit slot has been confirmed and assigned directly to our team in Dieppe, NB.'}
 
-${isFr ? 'DÉTAILS DE VOTRE SESSION :' : 'YOUR SESSION DETAILS:'}
+${isFr ? 'DÉTAILS DE VOTRE AUDIT :' : 'YOUR AUDIT DETAILS:'}
 ---------------------
 ${isFr ? 'Date :' : 'Date:'} ${selectedDate}
 ${isFr ? 'Heure :' : 'Time:'} ${selectedTime} (${timezone || 'AST'})
-${isFr ? 'Organisation :' : 'Organization:'} ${clientCompany}
-${isFr ? 'Thème principal :' : 'Consultation Focus:'} ${consultationFocus || (isFr ? 'Stratégie & Architecture Numérique' : 'Strategy & Systems Architecture')}
+${isFr ? 'Entreprise :' : 'Company:'} ${clientCompany}
+${isFr ? 'Priorité :' : 'Audit Focus:'} ${consultationFocus || (isFr ? 'Devis & Facturation Automatisés' : 'Quote-to-Billing Automation')}
 ${isFr ? 'Format :' : 'Meeting Format:'} ${meetingFormat || 'Google Meet'}
 
-${isFr ? 'AU PROGRAMME DE CES 30 MINUTES :' : 'WHAT TO EXPECT DURING YOUR 30 MINUTES:'}
+${isFr ? 'AU PROGRAMME DE CES 15 MINUTES :' : 'WHAT WE WILL COVER IN 15 MINUTES:'}
 1. ${agendaSteps[0].title}: ${agendaSteps[0].desc}
 2. ${agendaSteps[1].title}: ${agendaSteps[1].desc}
 3. ${agendaSteps[2].title}: ${agendaSteps[2].desc}
 
-${isFr ? 'BESOIN D’AJUSTER VOTRE HORAIRE OU D’INVITER DES COLLÈGUES ?' : 'NEED TO ADJUST YOUR SCHEDULE OR INVITE COLLEAGUES?'}
+${isFr ? 'BESOIN D’AJUSTER VOTRE HORAIRE OU D’INVITER DES COLLÈGUES ?' : 'NEED TO ADJUST YOUR TIME OR INVITE COLLEAGUES?'}
 ${isFr ? 'Répondez directement à ce courriel ou écrivez-nous à hello@oakivo.com.' : 'Simply reply directly to this email or reach us at hello@oakivo.com.'}
 
 ${isFr ? 'Cordialement,' : 'Best regards,'}
 
-${isFr ? 'L’Équipe Associée Senior' : 'Senior Partner & Architecture Team'}
+${isFr ? 'L’Équipe Oakivo Solutions' : 'Oakivo Solutions Team'}
 Oakivo Solutions Inc.
 Dieppe, New Brunswick (Atlantic Canada)
 https://www.oakivo.com
@@ -721,30 +721,30 @@ https://www.oakivo.com
 <body>
   <div class="wrapper">
     <div class="header">
-      <div class="status-pill">${isFr ? 'Session Confirmée · Invitation .ICS Jointe' : 'Consultation Confirmed · .ICS Invite Attached'}</div>
-      <h1 class="title">${isFr ? 'Session Découverte & Stratégie' : 'Discovery & Strategy Session'}</h1>
+      <div class="status-pill">${isFr ? 'Audit Confirmé · Invitation .ICS Jointe' : 'Audit Confirmed · .ICS Invite Attached'}</div>
+      <h1 class="title">${isFr ? 'Audit de Flux de 15 Minutes' : '15-Minute Workflow Audit'}</h1>
       <p class="subtitle">Oakivo Solutions Inc. • Dieppe, New Brunswick (Atlantic Canada)</p>
     </div>
     <div class="body">
       <div class="greeting">${isFr ? 'Bonjour' : 'Hello'} ${escapeHtml(clientName)},</div>
       <p class="lead-text">
         ${isFr
-          ? 'Merci d’avoir réservé une session découverte de 30 minutes avec Oakivo Solutions. Votre créneau est confirmé, assigné à notre équipe associée senior à Dieppe et accompagné d’une invitation calendrier (.ics) ci-jointe.'
-          : 'Thank you for booking a 30-minute Discovery & Strategy Consultation with Oakivo Solutions. Your request has been confirmed, assigned to our senior partner team, and includes an attached (.ics) calendar invite.'}
+          ? 'Merci d’avoir réservé un audit gratuit de 15 minutes avec Oakivo Solutions. Votre créneau est confirmé, assigné à notre équipe à Dieppe et accompagné d’une invitation calendrier (.ics) ci-jointe.'
+          : 'Thank you for booking a free 15-minute Workflow Audit with Oakivo Solutions. Your slot is confirmed, assigned to our team in Dieppe, and includes an attached (.ics) calendar invite.'}
       </p>
 
       <div class="card-session">
-        <div class="card-session-title">${isFr ? 'Détails de Votre Session' : 'Your Session Details'}</div>
+        <div class="card-session-title">${isFr ? 'Détails de Votre Audit' : 'Your Audit Details'}</div>
         <table class="session-grid">
           <tr><td class="prop">${isFr ? 'Date prévue :' : 'Scheduled Date:'}</td><td class="val" style="color: #0f5e4a;">${escapeHtml(selectedDate)}</td></tr>
           <tr><td class="prop">${isFr ? 'Heure prévue :' : 'Scheduled Time:'}</td><td class="val" style="color: #0f5e4a;">${escapeHtml(selectedTime)} (${escapeHtml(timezone || 'AST')})</td></tr>
-          <tr><td class="prop">${isFr ? 'Organisation :' : 'Organization:'}</td><td class="val">${escapeHtml(clientCompany)}</td></tr>
-          <tr><td class="prop">${isFr ? 'Thème principal :' : 'Session Focus:'}</td><td class="val">${escapeHtml(consultationFocus || (isFr ? 'Architecture & Opérations' : 'Operations & Architecture Strategy'))}</td></tr>
+          <tr><td class="prop">${isFr ? 'Entreprise :' : 'Company:'}</td><td class="val">${escapeHtml(clientCompany)}</td></tr>
+          <tr><td class="prop">${isFr ? 'Thème principal :' : 'Audit Focus:'}</td><td class="val">${escapeHtml(consultationFocus || (isFr ? 'Devis & Facturation Automatisés' : 'Quote-to-Billing Automation'))}</td></tr>
           <tr><td class="prop">${isFr ? 'Format :' : 'Format:'}</td><td class="val">${escapeHtml(meetingFormat || 'Google Meet')}</td></tr>
         </table>
       </div>
 
-      <div class="section-title">${isFr ? 'Au Programme de Ces 30 Minutes' : 'What to Expect During Your 30 Minutes'}</div>
+      <div class="section-title">${isFr ? 'Au Programme de Ces 15 Minutes' : 'What We Cover in 15 Minutes'}</div>
       
       <div class="step-item">
         <div class="step-num">1</div>
@@ -760,9 +760,9 @@ https://www.oakivo.com
       </div>
 
       <div class="prep-box">
-        <strong>${isFr ? 'Préparation utile (optionnelle) :' : 'Optional Preparation Tip:'}</strong> ${isFr
-          ? 'Avoir sous la main la liste de vos principaux outils actuels (ERP, tableurs, facturation ou portails web) nous permettra de cibler les meilleurs leviers dès les premières minutes.'
-          : 'Having a brief list of your core current tools (ERP, spreadsheets, billing stack, or cloud providers) ready helps us focus immediately on highest-value improvements.'}
+        <strong>${isFr ? 'Préparation utile (optionnelle) :' : 'Optional Prep Tip:'}</strong> ${isFr
+          ? 'Avoir sous la main un exemple de demande client (PDF ou courriel) et vos logiciels comptables actuels (QuickBooks, Xero, Odoo, Jobber) nous permet d’identifier vos gains immédiatement.'
+          : 'Having one sample quote request or vendor bill plus the names of your current tools (QuickBooks, Xero, Odoo, Jobber) helps us pinpoint time savings immediately.'}
       </div>
 
       <p style="font-size: 13px; color: #64748b; margin: 24px 0 0 0;">
@@ -773,7 +773,7 @@ https://www.oakivo.com
     </div>
     <div class="footer">
       <div><strong>Oakivo Solutions Inc.</strong> • Dieppe, New Brunswick (<a href="https://www.oakivo.com">www.oakivo.com</a>)</div>
-      <div style="margin-top: 4px; font-size: 11px; color: #475569;">Modern ERP • Workflow Automation • Digital Experiences • Sovereign Cloud Security</div>
+      <div style="margin-top: 4px; font-size: 11px; color: #475569;">Quote-to-Billing Automation • QuickBooks / Xero / Odoo / Jobber • 1-Click Approval • Canadian Hosting</div>
     </div>
   </div>
 </body>
@@ -958,11 +958,11 @@ ${isFr
 ${isFr ? 'Consultez nos dernières publications :' : 'Explore our latest publications:'}
 https://www.oakivo.com/insights
 
-${isFr ? 'Besoin d’un échange immédiat avec nos fondateurs ? Planifiez une session découverte de 30 minutes :' : 'Need an immediate review with our founders? Schedule a 30-minute discovery session:'}
+${isFr ? 'Besoin d’un échange immédiat avec nos fondateurs ? Planifiez un audit gratuit de 15 minutes :' : 'Need an immediate review? Book a free 15-minute workflow audit:'}
 https://www.oakivo.com/booking
 
 ${isFr ? 'Cordialement,' : 'Best regards,'}
-${isFr ? 'L’Équipe d’Ingénierie & Recherche' : 'Architecture & Research Team'}
+${isFr ? 'L’Équipe d’Ingénierie & Recherche' : 'Oakivo Engineering & Research Team'}
 Oakivo Solutions Inc. • Dieppe, New Brunswick (Atlantic Canada)
 https://www.oakivo.com
       `.trim();
@@ -996,32 +996,32 @@ https://www.oakivo.com
     <div class="header">
       <div class="status-pill">${isFr ? 'Abonnement Confirmé' : 'Subscription Confirmed'}</div>
       <h1 class="title">Oakivo Security Intelligence</h1>
-      <p class="subtitle">Oakivo Solutions Inc. • Atlantic Canada Cybersecurity &amp; DevSecOps Authority</p>
+      <p class="subtitle">Oakivo Solutions Inc. • Dieppe, New Brunswick</p>
     </div>
     <div class="body">
       <p class="lead-text">
         ${isFr 
-          ? `Merci de votre inscription à <strong>Oakivo Security Insights</strong>. Vous recevrez dorénavant nos analyses d'ingénierie et nos veilles de conformité réglementaire canadienne.` 
-          : `Thank you for subscribing to <strong>Oakivo Security Insights</strong>. You are now verified to receive our bi-weekly architectural whitepapers, compliance advisories, and DevSecOps blueprints.`}
+          ? `Merci de votre inscription à <strong>Oakivo Security Insights</strong>. Vous recevrez dorénavant nos guides pratiques et veilles réglementaires canadiennes.` 
+          : `Thank you for subscribing to <strong>Oakivo Security Insights</strong>. You are verified to receive our practical operational briefings and Canadian privacy advisories.`}
       </p>
 
       <div class="briefing-box">
         <div class="briefing-title">${isFr ? 'AU PROGRAMME DE NOS PUBLICATIONS' : 'WHAT OUR BRIEFINGS COVER'}</div>
         <ul class="topic-list">
-          <li><strong>${isFr ? 'Loi C-26 (LSPCY)' : 'Bill C-26 (CCSPA)'}:</strong> ${isFr ? 'Durcissement des systèmes cybernétiques critiques et protocoles de signalement obligatoires' : 'Mandatory cyber incident reporting and critical infrastructure hardening'}</li>
-          <li><strong>${isFr ? 'LPRPDE & Loi 25' : 'PIPEDA & Law 25'}:</strong> ${isFr ? 'Souveraineté des données et enclaves cloud canadiennes sécurisées (ca-central-1)' : 'Canadian data sovereignty and zero-trust patient/financial record protection'}</li>
-          <li><strong>${isFr ? 'SOC 2 Type II' : 'SOC 2 Type II'}:</strong> ${isFr ? 'Collecte continue de preuves d’audit et prévention de la dérive Terraform' : 'Continuous automated audit readiness and multi-cloud Kubernetes drift prevention'}</li>
-          <li><strong>${isFr ? 'Défense Multi-Cloud' : 'Zero Trust SRE'}:</strong> ${isFr ? 'Pipelines CI/CD signés cryptographiquement et isolation d’API' : 'Cryptographically signed pipelines, SBOM scanning, and automated incident runbooks'}</li>
+          <li><strong>${isFr ? 'Loi C-26 (LSPCY)' : 'Bill C-26 (CCSPA)'}:</strong> ${isFr ? 'Durcissement des systèmes critiques et signalement obligatoire' : 'Mandatory cyber incident reporting and critical infrastructure hardening'}</li>
+          <li><strong>${isFr ? 'LPRPDE & Loi 25' : 'PIPEDA & Law 25'}:</strong> ${isFr ? 'Souveraineté des données et hébergement au Canada (ca-central-1)' : 'Canadian data residency and secure customer record handling'}</li>
+          <li><strong>${isFr ? 'SOC 2 Type II' : 'SOC 2 Type II'}:</strong> ${isFr ? 'Collecte continue de preuves d’audit et contrôles d’accès' : 'Continuous automated audit readiness and access governance'}</li>
+          <li><strong>${isFr ? 'Flux Devis-Facturation' : 'Quote-to-Billing'}:</strong> ${isFr ? 'Automatisation avec validation humaine en 1 clic et zéro double saisie' : '1-click human-approved quote drafting and accounting sync'}</li>
         </ul>
       </div>
 
       <div class="cta-card">
-        <strong>${isFr ? '🚀 Besoin d’une revue technique ?' : '🚀 Need an immediate architecture review?'}</strong><br>
+        <strong>${isFr ? 'Besoin d’une revue rapide ?' : 'Need an immediate workflow check?'}</strong><br>
         ${isFr 
-          ? 'Nos architectes principaux offrent des sessions de diagnostic de 30 minutes sans frais pour évaluer votre posture multi-cloud.' 
-          : 'Our principal DevSecOps architects conduct 30-minute diagnostic reviews to benchmark your current multi-cloud security posture.'}
+          ? 'Nos fondateurs offrent un audit gratuit de 15 minutes pour évaluer vos délais de devis, vos factures et votre conformité canadienne.' 
+          : 'Our founders offer a complimentary 15-minute workflow audit to review quoting speed, invoice sync, and Canadian privacy.'}
         <div style="margin-top: 12px;">
-          <a href="https://www.oakivo.com/booking" class="btn-action" style="color:#070a0f !important;">${isFr ? 'Réserver une Session' : 'Schedule 30-Min Discovery'}</a>
+          <a href="https://www.oakivo.com/booking" class="btn-action" style="color:#070a0f !important;">${isFr ? 'Audit Gratuit (15 min)' : 'Book Free 15-Min Audit'}</a>
         </div>
       </div>
 
@@ -1363,11 +1363,11 @@ https://www.oakivo.com
         return res.status(400).json({ error: 'Invalid email format.' });
       }
 
-      const formattedSubject = `[Oakivo Discovery] Strategy Session - ${clientCompany} (${clientName})`;
+      const formattedSubject = `[Oakivo 15-Min Audit] Workflow Review - ${clientCompany} (${clientName})`;
       
       const textContent = `
-NEW DISCOVERY & STRATEGY SESSION SCHEDULED
-==========================================
+NEW 15-MINUTE WORKFLOW AUDIT SCHEDULED
+======================================
 Recipient: olabel@gmail.com
 Status: Confirmed & Logged
 Language: ${resolvedLang.toUpperCase()}
@@ -1378,19 +1378,19 @@ Client Information:
 • Phone: ${clientPhone}
 • Company: ${clientCompany}
 • Team Size: ${teamSize || 'N/A'}
-• Cloud Infrastructure: ${cloudProvider || 'N/A'}
+• Current Accounting / Job Software: ${cloudProvider || 'N/A'}
 
 Appointment Details:
 • Scheduled Date: ${selectedDate || 'Pending confirmation'}
 • Scheduled Time: ${selectedTime || 'Pending confirmation'} (${timezone || 'AST'})
 • Format: ${meetingFormat || 'Google Meet'}
-• Focus Area: ${consultationFocus || 'Operations & Systems Architecture'}
+• Audit Focus: ${consultationFocus || 'Quote-to-Billing Workflow Automation'}
 • Urgency: ${urgency || 'Normal'}
 
 Notes & Priorities:
 ${clientNotes}
 
-Assigned Lead: Senior Partner Team (Dieppe, NB)
+Assigned Lead: Founding Engineering Team (Dieppe, NB)
 Timestamp: ${new Date().toISOString()}
       `.trim();
 
@@ -1417,8 +1417,8 @@ Timestamp: ${new Date().toISOString()}
 <body>
   <div class="card">
     <div class="header">
-      <div class="badge">Discovery Session Scheduled</div>
-      <h1 class="title">Consultation Briefing</h1>
+      <div class="badge">15-Min Workflow Audit Scheduled</div>
+      <h1 class="title">Workflow Audit Briefing</h1>
       <p style="margin: 4px 0 0 0; font-size: 13px; color: #a8b0ad;">Oakivo Solutions Advisory Desk • ${resolvedLang.toUpperCase()}</p>
     </div>
     <div class="body">
@@ -1429,14 +1429,14 @@ Timestamp: ${new Date().toISOString()}
         <tr><td class="label">Phone:</td><td class="value">${escapeHtml(clientPhone)}</td></tr>
         <tr><td class="label">Company / Org:</td><td class="value">${escapeHtml(clientCompany)}</td></tr>
         <tr><td class="label">Team Size:</td><td class="value">${escapeHtml(teamSize || 'Unspecified')}</td></tr>
-        <tr><td class="label">Cloud Environment:</td><td class="value">${escapeHtml(cloudProvider || 'Unspecified')}</td></tr>
+        <tr><td class="label">Current Software / Cloud:</td><td class="value">${escapeHtml(cloudProvider || 'Unspecified')}</td></tr>
       </table>
 
       <div class="section-title">Meeting Specifics</div>
       <table class="grid">
         <tr><td class="label">Proposed Date:</td><td class="value" style="color:#0f5e4a;">${escapeHtml(selectedDate || 'Pending')}</td></tr>
         <tr><td class="label">Proposed Time:</td><td class="value" style="color:#0f5e4a;">${escapeHtml(selectedTime || 'Pending')} (${escapeHtml(timezone || 'AST')})</td></tr>
-        <tr><td class="label">Session Focus:</td><td class="value">${escapeHtml(consultationFocus || 'Operations & Systems Architecture')}</td></tr>
+        <tr><td class="label">Audit Focus:</td><td class="value">${escapeHtml(consultationFocus || 'Quote-to-Billing Workflow Automation')}</td></tr>
         <tr><td class="label">Meeting Channel:</td><td class="value">${escapeHtml(meetingFormat || 'Google Meet')}</td></tr>
         <tr><td class="label">Priority / Urgency:</td><td class="value">${escapeHtml(urgency || 'Normal')}</td></tr>
       </table>
@@ -1872,7 +1872,7 @@ Timestamp: ${new Date().toISOString()}
       <p style="font-size: 15px; color: #334155; margin-top: 0;">${safeExcerpt}</p>
       <div class="cta-row">
         <a href="${articleUrl}" class="btn-primary">${isFr ? 'Lire l’analyse complète →' : 'Read Full Briefing →'}</a>
-        <a href="${bookingUrl}" class="btn-secondary">${isFr ? 'Planifier un Appel (30 min)' : 'Book 30-Min Discovery Call'}</a>
+        <a href="${bookingUrl}" class="btn-secondary">${isFr ? 'Audit Gratuit (15 min)' : 'Book Free 15-Min Audit'}</a>
       </div>
       <p style="font-size: 12px; color: #64748b; margin-top: 20px;">
         ${isFr ? 'Diagnostic rapide :' : 'Self-serve diagnostic:'} <a href="${graderUrl}" style="color: #0284c7;">${isFr ? 'Évaluateur de conformité Loi 25 & SOC 2' : 'Canadian Law 25 & SOC 2 Grader'}</a>
@@ -1885,7 +1885,7 @@ Timestamp: ${new Date().toISOString()}
 </body>
 </html>`.trim();
 
-      const text = `${title}\n\n${excerpt}\n\nRead full briefing: ${articleUrl}\nCompliance Grader: ${graderUrl}\nBook Discovery Call: ${bookingUrl}\n\nOakivo Solutions Inc. (Dieppe, NB)`;
+      const text = `${title}\n\n${excerpt}\n\nRead full briefing: ${articleUrl}\nCompliance Grader: ${graderUrl}\nBook 15-Min Workflow Audit: ${bookingUrl}\n\nOakivo Solutions Inc. (Dieppe, NB)`;
 
       const delivery = await sendThirdPartyEmail({
         type: 'lead_notification',
@@ -1965,12 +1965,12 @@ Timestamp: ${new Date().toISOString()}
         : '';
 
       const systemGuardrail =
-        'You are an experienced, approachable engineering advisor for Oakivo Solutions Inc., a boutique software engineering and digital experiences practice headquartered in Dieppe, New Brunswick (Atlantic Canada). ' +
-        'Oakivo focuses on four core areas: (1) Modern ERP & Clean Operations (unified system replacing spreadsheet sprawl in under 90 days), ' +
-        '(2) Business Workflow & Billing Automation (quote-to-cash, automated invoicing, EFT & payment reconciliation with mandatory human 1-click approval), ' +
-        '(3) High-Impact Digital Experiences & Client Portals (custom fast digital experiences built for authority and lead conversion), and ' +
-        '(4) Sovereign Cloud & Practical Security (Zero Trust, AWS ca-central-1 Montreal residency, 24/7 compliance proof for SOC 2 Type II, PIPEDA, Quebec Law 25, and Bill C-26). ' +
-        'Format answers clearly with short paragraphs or concise markdown bullet points when helpful. Avoid generic corporate jargon. Never use the word "Bulletproof". Do not force mention of Odoo unless the visitor brings it up. Encourage booking a free 30-minute Discovery Call with our senior founders when ready.' +
+        'You are a technical AI engineering and Canadian data-security advisor at Oakivo Solutions Inc. in Dieppe, New Brunswick, serving Atlantic Canada (Moncton, Halifax, Fredericton, Saint John, Charlottetown, St. John’s). ' +
+        'CRITICAL POSITIONING: Oakivo Solutions Inc. is NOT a software product or SaaS subscription—it is a technical engineering and advisory firm with deep expertise helping businesses integrate and govern AI capabilities directly inside their existing software (QuickBooks, Jobber, Odoo, Microsoft 365, Google Workspace) to reduce operating time and improve their bottom line. ' +
+        'Our engineers deliver three measurable operating outcomes: (1) Cut commercial tender-to-quote turnaround from 60 minutes to under 2 minutes inside QuickBooks, Jobber, or Odoo under 1-click estimator approval; ' +
+        '(2) Reclaim 12–15 hours weekly per coordinator while flagging 1–3% supplier invoice variances against purchase orders before payment; ' +
+        '(3) Replace unmonitored ChatGPT usage with an encrypted, client-owned Montreal AI environment (AWS ca-central-1) meeting PIPEDA, Quebec Law 25, PHIPA, Bill C-26, and SOC 2 Type II procurement questionnaires. ' +
+        'Communicate in direct, executive business economics—state concrete CAD time, margin, and compliance proof rather than buzzwords. Guide visitors to the 90-second self-check (/grader) or 48-hour operating roadmap (/roadmap).' +
         routeHint;
 
       const deriveActions = (userText: string, replyText: string) => {
@@ -1978,27 +1978,27 @@ Timestamp: ${new Date().toISOString()}
         const isFr = language === 'fr';
         const actions: { label: string; to: string }[] = [];
 
-        if (/law 25|loi 25|pipeda|lprpde|soc 2|compliance|residency|souverain/.test(combined)) {
+        if (/law 25|loi 25|pipeda|lprpde|soc 2|security|sécurité|shadow|residency|souverain/.test(combined)) {
           actions.push({
-            label: isFr ? 'Évaluateur Conformité' : 'Run Compliance Grader',
-            to: '/compliance-grader'
+            label: isFr ? 'Sécurité & Garde-fous' : 'Explore Security',
+            to: '/security'
           });
         }
-        if (/risk|security|sécurité|zero[- ]trust|c-26|ebpf|audit/.test(combined)) {
+        if (/score|grade|évalu|roi|cost|coût|saving|économie|hour|heure/.test(combined)) {
           actions.push({
-            label: isFr ? 'Calculateur de Risque' : 'Run Risk Calculator',
-            to: '/risk-calculator'
+            label: isFr ? 'Évaluateur ROI & Sécurité' : 'Run ROI & Security Grader',
+            to: '/grader'
           });
         }
-        if (/roi|cost|coût|saving|économie|hour|heure|erp|invoice|factur/.test(combined)) {
+        if (/quote|devis|invoice|factur|quickbooks|xero|odoo|jobber|workflow|flux/.test(combined)) {
           actions.push({
-            label: isFr ? 'Estimer Votre ROI' : 'Estimate Operations ROI',
-            to: '/services#roi-calculator'
+            label: isFr ? 'Voir les Solutions IA' : 'View AI Solutions',
+            to: '/solutions'
           });
         }
         actions.push({
-          label: isFr ? 'Appel Découverte (30m)' : 'Book 30-Min Discovery',
-          to: '/booking'
+          label: isFr ? 'Feuille de route 48 h' : 'Request 48-Hr Roadmap',
+          to: '/roadmap'
         });
 
         return actions.slice(0, 3);
@@ -2152,9 +2152,9 @@ Timestamp: ${new Date().toISOString()}
   xmlns:content="http://purl.org/rss/1.0/modules/content/"
   xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
-    <title>Oakivo Insights &amp; Case Studies | Agentic Automation, Modern ERP &amp; Sovereign Cloud</title>
+    <title>Oakivo Insights &amp; Case Studies | Quote-to-Billing Automation &amp; Canadian Data Privacy</title>
     <link>${siteUrl}/insights</link>
-    <description>Executive research briefings and verified Canadian case studies on agentic AI workflow governance, modern ERP architectures, digital experiences, Quebec Law 25, PIPEDA, and sovereign cloud security by Oakivo Solutions.</description>
+    <description>Practical briefings and Canadian case studies on automating quote drafting, purchase orders, and vendor invoices across QuickBooks, Xero, Odoo, and Jobber—with 1-click human approval and Law 25 / PIPEDA compliance.</description>
     <language>en-ca</language>
     <copyright>Copyright ${new Date().getFullYear()} Oakivo Solutions Inc. All rights reserved.</copyright>
     <managingEditor>hello@oakivo.com (Oakivo Editorial Team)</managingEditor>
@@ -2174,10 +2174,10 @@ Timestamp: ${new Date().toISOString()}
     const items = buildUnifiedFeedItems();
     const jsonFeed = {
       version: 'https://jsonfeed.org/version/1.1',
-      title: 'Oakivo Insights & Case Studies | Agentic Automation, Modern ERP & Sovereign Cloud',
+      title: 'Oakivo Insights & Case Studies | Quote-to-Billing Automation & Canadian Data Privacy',
       home_page_url: `${siteUrl}/insights`,
       feed_url: `${siteUrl}/feed.json`,
-      description: 'Executive research briefings and verified Canadian case studies on agentic AI workflow governance, modern ERP, digital experiences, Quebec Law 25, and sovereign cloud security by Oakivo Solutions.',
+      description: 'Practical briefings and Canadian case studies on automating quote drafting, purchase orders, and vendor invoices across QuickBooks, Xero, Odoo, and Jobber—with 1-click human approval and Law 25 / PIPEDA compliance.',
       language: 'en-CA',
       authors: [{ name: 'Oakivo Editorial Team', url: `${siteUrl}/about` }],
       items: items.map(item => {
@@ -2206,6 +2206,11 @@ Timestamp: ${new Date().toISOString()}
   app.get('/sitemap.xml', (req, res) => {
     const coreRoutes = [
       '/',
+      '/solutions',
+      '/security',
+      '/grader',
+      '/atlantic-canada',
+      '/roadmap',
       '/services',
       '/case-studies',
       '/contact',
@@ -2217,7 +2222,6 @@ Timestamp: ${new Date().toISOString()}
       '/privacy',
       '/compliance-matrix',
       '/compliance-grader',
-      '/brand-identity',
       '/client-portal',
       '/insights',
       '/risk-calculator'
@@ -2256,6 +2260,15 @@ Timestamp: ${new Date().toISOString()}
       if (route === '/') {
         priority = '1.0';
         changefreq = 'daily';
+      } else if (
+        route === '/solutions' ||
+        route === '/security' ||
+        route === '/grader' ||
+        route === '/atlantic-canada' ||
+        route === '/roadmap'
+      ) {
+        priority = '0.95';
+        changefreq = 'weekly';
       } else if (route === '/insights' || route === '/services' || route === '/compliance-matrix') {
         priority = '0.9';
         changefreq = 'daily';
@@ -2294,8 +2307,31 @@ ${sitemapUrls}
   });
 
   app.get('/robots.txt', (req, res) => {
-    res.header('Content-Type', 'text/plain');
-    res.send(`User-agent: *\nAllow: /\nDisallow: /admin-portal\nDisallow: /client-portal-demo\nDisallow: /api/\nDisallow: /404\n\nSitemap: https://www.oakivo.com/sitemap.xml\n`);
+    res.header('Content-Type', 'text/plain; charset=utf-8');
+    res.send(`User-agent: *
+Allow: /
+Disallow: /admin-portal
+Disallow: /client-portal-demo
+Disallow: /api/
+Disallow: /404
+
+# AI Answer Engines & Search Agent Indexers
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://www.oakivo.com/sitemap.xml
+# Answer Engine Knowledge Specification
+# https://www.oakivo.com/llms.txt
+`);
   });
 
   // Health check
@@ -2312,17 +2348,17 @@ ${sitemapUrls}
     const canonicalUrl = `${canonicalBase}${normalizedPath === '/' ? '/' : normalizedPath}`;
 
     let title = isFr
-      ? 'Oakivo | Automatisation IA, ERP Moderne & Sécurité Cloud Canada'
-      : 'Oakivo | Agentic AI Automation, ERP & Cloud Security Canada';
+      ? 'Oakivo | Firme d’Automatisation IA & Sécurité — Atlantique'
+      : 'Oakivo | Business AI Engineering Firm — Atlantic Canada';
     let description = isFr
-      ? 'Automatisation des flux, ERP moderne, expériences numériques performantes et sécurité cloud souveraine (SOC 2, LPRPDE, Loi 25) au Canada.'
-      : 'Agentic workflow automation, modern ERP, high-converting digital experiences, and sovereign Canadian cloud security (SOC 2, PIPEDA, Law 25) engineered in Canada.';
+      ? 'Firme technique en IA et sécurité au Canada atlantique. Nous intégrons l’IA dans vos outils pour réduire vos coûts, délais et risques de fuite.'
+      : "Atlantic Canada's technical AI & security firm. We wire AI into your tools to cut cycle times, protect margins, and keep company data in Canada.";
     let ogType = 'website';
     let image = `${origin}/og-image.png`;
     let noindex = normalizedPath === '/admin-portal' || normalizedPath === '/client-portal-demo';
     let h1 = isFr
-      ? 'Automatisation Déterministe, ERP Moderne & Cloud Souverain'
-      : 'Agentic Workflow Automation, Modern ERP & Sovereign Cloud Security';
+      ? 'Soumissionnez en 2 min. Libérez 15 h par semaine. Améliorez vos marges nettes.'
+      : 'Quote in 2 Minutes. Cut 15 Hours Weekly. Improve Your Bottom Line.';
     let summaryCopy = description;
     let extraSchemaScripts = '';
     let articleDetailHtml = '';
@@ -2389,89 +2425,137 @@ ${sitemapUrls}
         const focusLabel = isFr ? city.economicFocusFr : city.economicFocusEn;
         const highlightLabel = isFr ? city.hubHighlightFr : city.hubHighlightEn;
         title = isFr
-          ? `Automatisation, ERP & Sécurité Cloud à ${cityLabel}, ${city.provinceCode} | Oakivo`
-          : `Workflow Automation, ERP & Cloud Security in ${cityLabel}, ${city.provinceCode} | Oakivo`;
-        description = `${focusLabel}. ${highlightLabel}`.slice(0, 160);
+          ? `IA & Sécurité à ${cityLabel}, ${city.provinceCode} | Oakivo`
+          : `Business AI & Security — ${cityLabel}, ${city.provinceCode} | Oakivo`;
+        description = `${focusLabel}. ${highlightLabel}`.slice(0, 158);
         h1 = isFr
-          ? `Automatisation d’Entreprise, Expériences Numériques & Cloud Souverain — ${cityLabel}, ${provLabel}`
-          : `Enterprise Automation, Digital Experiences & Sovereign Cloud in ${cityLabel}, ${provLabel}`;
+          ? `Devis Rapides, Comptabilité & Sécurité des Données à ${cityLabel}, ${provLabel}`
+          : `Faster Quoting, Clean Books & Canadian Data Safety in ${cityLabel}, ${provLabel}`;
         summaryCopy = `${focusLabel}. ${highlightLabel}`;
         const citySchema = buildCityLocalBusinessSchema(city.slug, isFr ? 'fr' : 'en');
         extraSchemaScripts = `\n    <script type="application/ld+json">${JSON.stringify(citySchema).replace(/</g, '\\u003c')}</script>`;
       } else {
         const prettyLoc = slug.replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase());
         title = isFr
-          ? `Automatisation & Cloud Souverain à ${prettyLoc} | Oakivo`
-          : `Enterprise Automation & Sovereign Cloud in ${prettyLoc} | Oakivo`;
+          ? `IA & Sécurité — ${prettyLoc} | Oakivo`
+          : `Business AI & Security — ${prettyLoc} | Oakivo`;
         h1 = isFr
-          ? `Automatisation, ERP Moderne & Sécurité Cloud — ${prettyLoc}`
-          : `Applied Automation, Modern ERP & Cloud Security — ${prettyLoc}`;
+          ? `IA d’Affaires & Protection des Données — ${prettyLoc}`
+          : `Applied Business AI & Data Safety — ${prettyLoc}`;
       }
     } else if (complianceMatch) {
       const fwSlug = complianceMatch[1].toUpperCase();
       title = isFr
-        ? `Conformité Cloud ${fwSlug} & Gouvernance Continue Canada | Oakivo`
-        : `${fwSlug} Cloud Compliance & Continuous Governance Canada | Oakivo`;
+        ? `Conformité ${fwSlug} au Canada | Oakivo`
+        : `${fwSlug} Cloud Compliance Canada | Oakivo`;
       description = isFr
-        ? `Automatisez la collecte de preuves ${fwSlug}, le Policy-as-Code et la résidence souveraine au Canada (AWS ca-central-1) avec Oakivo Solutions.`
-        : `Automate ${fwSlug} evidence collection, Policy-as-Code enforcement, and Canadian sovereign cloud residency (AWS ca-central-1) with Oakivo Solutions.`;
+        ? `Collecte automatisée de preuves ${fwSlug} et résidence des données à Montréal (Canada) selon LPRPDE et Loi 25 avec Oakivo Solutions.`
+        : `Automate ${fwSlug} audit evidence collection and Montreal Canadian data residency aligned with PIPEDA and Law 25 via Oakivo Solutions.`;
       h1 = isFr
-        ? `Conformité Cloud ${fwSlug} & Gouvernance Souveraine`
-        : `${fwSlug} Cloud Compliance & Sovereign Governance Blueprint`;
+        ? `Conformité ${fwSlug} & Résidence Canadienne`
+        : `${fwSlug} Compliance & Canadian Data Custody`;
     } else if (solutionMatch) {
       const solName = solutionMatch[1].replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase());
-      title = `${solName} Solutions for Canadian Enterprise | Oakivo`;
-      description = `Production-grade ${solName} architecture designed for Canadian enterprises—deterministic execution, zero-trust governance, and rapid 14-day deployment.`;
-      h1 = `${solName} — Turnkey Enterprise Architecture`;
+      title = `${solName} Solutions | Oakivo Canada`;
+      description = `Production-ready ${solName} systems for Canadian enterprises—2-minute commercial quoting, invoice matching, and 14-day pilot rollout.`;
+      h1 = `${solName} — Operating Economics`;
     } else if (normalizedPath === '/insights') {
       title = isFr
-        ? 'Perspectives Technologiques & Dossiers d’Ingénierie | Oakivo'
-        : 'Engineering Insights & Agentic AI Briefings | Oakivo';
+        ? 'Guides Pratiques & Perspectives | Oakivo Solutions'
+        : 'Operational Guides & Briefings | Oakivo Solutions';
       description = isFr
-        ? 'Analyses sur la gouvernance IA, la sécurité MCP, l’ERP moderne, eBPF et la souveraineté infonuagique canadienne.'
-        : 'Research briefings on agentic AI governance, MCP security, modern headless ERP, eBPF runtime security, and Canadian sovereign cloud architecture.';
-      h1 = isFr ? 'Perspectives Technologiques & Analyses Stratégiques' : 'Engineering Insights & Strategic Technology Briefings';
+        ? 'Guides concrets sur l’automatisation des devis et factures, la synchronisation avec vos logiciels comptables et la protection Loi 25.'
+        : 'Clear briefings on automating commercial quotes and vendor bills, connecting QuickBooks and Jobber, and Canadian Law 25 / PIPEDA security.';
+      h1 = isFr ? 'Analyses & Guides Pratiques' : 'Operational Guides & Briefings';
     } else if (normalizedPath === '/case-studies') {
       title = isFr
-        ? 'Études de Cas & Architectures PME | Oakivo'
-        : 'Enterprise Automation & Security Case Studies | Oakivo';
+        ? 'Études de Cas : Devis & Facturation | Oakivo Solutions'
+        : 'Quote-to-Billing Case Studies | Oakivo Solutions';
       description = isFr
-        ? 'Déploiements canadiens vérifiés : conformité SOC 2 Type II, télémétrie clinique Loi 25, synchronisation ERP QuickBooks et logistique.'
-        : 'Verified Canadian deployments: SOC 2 Type II automation, Law 25 healthcare telemetry, QuickBooks ERP inventory sync, and fleet dispatch automation.';
-      h1 = isFr ? 'Gains Opérationnels Mesurés pour les Entreprises Canadiennes' : 'Measurable Operational Wins for Canadian Enterprises';
+        ? 'Résultats vérifiés au Canada : soumissions en 2 minutes, rapprochement QuickBooks sans ressaisie et hébergement conforme Loi 25.'
+        : 'Verified Canadian deployments: 2-minute customer quote drafting, zero-typing QuickBooks and Odoo bill sync, and Law 25 compliance.';
+      h1 = isFr ? 'Gains Concrets et Mesurés pour les PME Canadiennes' : 'Measurable Operating Results for Canadian Teams';
     } else if (normalizedPath === '/compliance-grader') {
       title = isFr
-        ? 'Évaluateur de Conformité & Souveraineté Cloud | Oakivo Solutions'
-        : 'Regulatory Compliance Readiness Grader | Oakivo Solutions';
+        ? 'Évaluateur Sécurité IA & ROI ($ CAD) | Oakivo'
+        : 'AI Security Grader & CAD ROI Calculator | Oakivo';
       description = isFr
-        ? 'Évaluez votre posture cloud selon Loi C-26, BSIF B-13, SOC 2 Type II, LPRPDE et Loi 25 avec calcul instantané d’écarts.'
-        : 'Benchmark your cloud security against Bill C-26, OSFI B-13, SOC 2 Type II, PIPEDA / Law 25, and ISO 27001 with instant executive gap scoring.';
+        ? 'Évaluez votre conformité LPRPDE, Loi 25 et exposition aux fuites IA, et calculez vos économies annuelles en $ CAD en 90 secondes.'
+        : "Score your company's PIPEDA, Law 25, and Shadow AI leak exposure and calculate annual CAD payroll savings in under 90 seconds.";
       image = `${origin}/images/compliance-grader-hero.jpg`;
-      h1 = isFr ? 'Évaluateur Canadien de Conformité Réglementaire' : 'Canadian Regulatory Compliance Readiness Grader';
+      h1 = isFr ? 'Évaluateur Canadien de Conformité & ROI' : 'Canadian Security Readiness & ROI Grader';
     } else if (normalizedPath === '/compliance-matrix') {
       title = isFr
-        ? 'Matrice Multi-Référentiels de Conformité Cloud | Oakivo Solutions'
-        : 'Multi-Framework Cloud Compliance Matrix | Oakivo Solutions';
+        ? 'Matrice de Conformité Cloud Canada | Oakivo Solutions'
+        : 'Canadian Cloud Compliance Matrix | Oakivo Solutions';
       description = isFr
         ? 'Comparez les contrôles Loi C-26, SOC 2 Type II, LPRPDE, Loi 25, ISO 27001 et BSIF B-13 sur AWS, Azure, GCP et Kubernetes.'
-        : 'Compare Bill C-26, SOC 2 Type II, PIPEDA, Quebec Law 25, ISO 27001, and OSFI B-13 controls across AWS, Azure, GCP, and Kubernetes.';
-      h1 = isFr ? 'Matrice Multi-Référentiels de Conformité Cloud' : 'Enterprise Multi-Framework Cloud Compliance Matrix';
+        : 'Compare Bill C-26, SOC 2 Type II, PIPEDA, Quebec Law 25, ISO 27001, and OSFI B-13 controls across Canadian infrastructure.';
+      h1 = isFr ? 'Matrice Multi-Référentiels de Conformité' : 'Enterprise Multi-Framework Compliance Matrix';
     } else if (normalizedPath === '/services') {
       title = isFr
-        ? 'Services Entreprise : Automatisation, ERP & Cloud Souverain | Oakivo'
-        : 'Enterprise Services: Automation, ERP & Cloud Security | Oakivo';
+        ? 'Intégrations IA d’Affaires & ERP | Oakivo Solutions'
+        : 'Applied Business AI Integrations | Oakivo Engineering';
       description = isFr
-        ? 'Quatre disciplines ciblées : Croissance Commerciale, Automatisation Déterministe, Studio Expériences Numériques et Cloud Souverain Canadien.'
-        : 'Four focused disciplines: Commercial Acceleration, Deterministic Workflow Automation, Digital Experiences Studio, and Sovereign Canadian Cloud Security.';
-      h1 = isFr ? 'Disciplines d’Ingénierie & Systèmes Clé en Main' : 'Enterprise Engineering Disciplines & Turnkey Systems';
+        ? 'Notre équipe technique connecte l’IA dans QuickBooks, Jobber et M365 : devis en 2 min, rapprochement de factures et 15 h économisées par semaine.'
+        : 'Our engineers connect AI directly into QuickBooks, Jobber, and M365: draft bids in 2 minutes, reconcile vendor bills, and cut 15 admin hours weekly.';
+      h1 = isFr ? 'Nous intégrons l’IA dans vos outils. Réduisez vos délais. Gagnez en marge.' : 'We engineer AI inside your tools. Cut cycle times. Lift net margins.';
+    } else if (normalizedPath === '/solutions') {
+      title = isFr
+        ? 'Intégrations IA d’Affaires & ERP | Oakivo Solutions'
+        : 'Applied Business AI Integrations | Oakivo Engineering';
+      description = isFr
+        ? 'Notre équipe technique connecte l’IA dans QuickBooks, Jobber et M365 : devis en 2 min, rapprochement de factures et 15 h économisées par semaine.'
+        : 'Our engineers connect AI directly into QuickBooks, Jobber, and M365: draft bids in 2 minutes, reconcile vendor bills, and cut 15 admin hours weekly.';
+      h1 = isFr ? 'Nous intégrons l’IA dans vos outils. Réduisez vos délais. Gagnez en marge.' : 'We engineer AI inside your tools. Cut cycle times. Lift net margins.';
+    } else if (normalizedPath === '/security') {
+      title = isFr
+        ? 'Ingénierie Sécurité IA & Loi 25 | Oakivo Solutions'
+        : 'AI Data Security Engineering & Law 25 | Oakivo Solutions';
+      description = isFr
+        ? 'Nos ingénieurs sécurisent votre IA au Canada : zéro fuite vers les IA publiques, hébergement à Montréal, LPRPDE, Loi 25 et SOC 2 Type II.'
+        : 'Our security engineers build private, client-owned AI inside Montreal servers—ending public ChatGPT leaks across PIPEDA, Law 25, and SOC 2.';
+      h1 = isFr ? 'Votre propre IA privée au Canada. Zéro fuite commerciale. Audits réussis.' : 'Client-owned private AI in Canada. Zero margin leaks. Full buyer audit readiness.';
+    } else if (normalizedPath === '/grader') {
+      title = isFr
+        ? 'Évaluateur Sécurité IA & ROI ($ CAD) | Oakivo'
+        : 'AI Security Grader & CAD ROI Calculator | Oakivo';
+      description = isFr
+        ? 'Évaluez votre conformité LPRPDE, Loi 25 et exposition aux fuites IA, et calculez vos économies annuelles en $ CAD en 90 secondes.'
+        : "Score your company's PIPEDA, Law 25, and Shadow AI leak exposure and calculate annual CAD payroll savings in under 90 seconds.";
+      h1 = isFr ? 'Mesurez votre exposition aux fuites & vos gains en $ CAD.' : 'Quantify contract leak exposure & CAD payroll recovery.';
+    } else if (normalizedPath === '/atlantic-canada') {
+      title = isFr
+        ? 'Pôles IA & Sécurité — Canada Atlantique | Oakivo'
+        : 'Atlantic Canada AI Engineering Hubs | Oakivo Solutions';
+      description = isFr
+        ? 'Firme technique IA et sécurité à Dieppe desservant Moncton, Halifax, Saint John, Fredericton, Charlottetown et St. John’s en français/anglais.'
+        : 'Dieppe-based AI engineering & security firm serving Moncton, Halifax, Saint John, Fredericton, Charlottetown, and St. John’s in EN & FR.';
+      h1 = isFr ? 'Siège social à Dieppe. Conçu pour les marges et audits de l’Atlantique.' : 'Headquartered in New Brunswick. Built for Atlantic margins and compliance.';
+    } else if (normalizedPath === '/roadmap') {
+      title = isFr
+        ? 'Feuille de Route IA & Sécurité en 48 h | Oakivo'
+        : 'Request a 48-Hour AI & Security Roadmap | Oakivo';
+      description = isFr
+        ? 'Nos ingénieurs analysent vos processus, ciblent où l’IA réduit délais et coûts dans vos outils et livrent un plan complet en 48 heures.'
+        : 'Our senior engineers audit your workflow, map where AI saves time and money inside your tools, and deliver a fixed-fee plan in 48 hours.';
+      h1 = isFr ? 'Votre feuille de route sur mesure en 48 heures.' : 'Your tailored 48-hour roadmap.';
+    } else if (normalizedPath === '/privacy') {
+      title = isFr
+        ? 'Confidentialité & Résidence au Canada | Oakivo'
+        : 'Canadian Data Residency & Privacy Protocol | Oakivo';
+      description = isFr
+        ? 'Protocole de confidentialité Oakivo : hébergement exclusif à Montréal, zéro entraînement externe, LPRPDE et Loi 25 du Québec.'
+        : 'Oakivo privacy protocol: exclusive AWS Montreal data residency, zero external AI training, AES-256 encryption, PIPEDA, and Law 25.';
+      h1 = isFr ? 'Confidentialité & Résidence Canadienne des Données' : 'Canadian Data Custody & Privacy Protocol';
     } else if (normalizedPath === '/booking') {
       title = isFr
-        ? 'Planifier un Appel Découverte de 30 Minutes | Oakivo Solutions'
-        : 'Schedule a 30-Minute Discovery Call | Oakivo Solutions';
+        ? 'Audit Gratuit de Vos Flux (15 Minutes) | Oakivo'
+        : 'Book a 15-Minute Operating Audit | Oakivo Solutions';
       description = isFr
-        ? 'Réservez un échange découverte de 30 minutes avec les fondateurs d’Oakivo au Canada atlantique pour auditer vos flux et votre sécurité cloud.'
-        : 'Book a free 30-minute engineering discovery session with Oakivo founders in Atlantic Canada to audit your workflow automation and security roadmap.';
-      h1 = isFr ? 'Planifier un Appel Découverte de 30 Minutes' : 'Schedule a 30-Minute Executive Discovery Call';
+        ? 'Réservez un échange exécutif de 15 minutes au Canada atlantique pour chiffrer vos gains de devis, factures et sécurité des données.'
+        : 'Book a 15-minute operating audit with our Atlantic Canada engineers to quantify quoting speed, AP matching, and Montreal privacy readiness.';
+      h1 = isFr ? 'Réserver Votre Audit Exécutif de 15 Minutes' : 'Book Your 15-Minute Operating Audit';
     }
 
     const safeTitle = escapeHtml(title);
@@ -2534,7 +2618,7 @@ ${sitemapUrls}
       <div style="max-width:960px;margin:0 auto;padding:48px 24px;color:#a8b0ad;font-family:sans-serif;">
         <header>
           <nav aria-label="Primary Navigation">
-            <a href="/">Oakivo Solutions</a> | <a href="/services">Services</a> | <a href="/case-studies">${isFr ? 'Études de Cas' : 'Case Studies'}</a> | <a href="/insights">${isFr ? 'Perspectives' : 'Insights'}</a> | <a href="/compliance-matrix">${isFr ? 'Matrice Conformité' : 'Compliance Matrix'}</a> | <a href="/compliance-grader">${isFr ? 'Évaluateur' : 'Compliance Grader'}</a> | <a href="/booking">${isFr ? 'Planifier un Appel' : 'Book Discovery Call'}</a>
+            <a href="/">Oakivo</a> | <a href="/solutions">${isFr ? 'Solutions IA' : 'Solutions'}</a> | <a href="/security">${isFr ? 'Sécurité' : 'Security'}</a> | <a href="/grader">${isFr ? 'ROI & Évaluateur' : 'ROI & Grader'}</a> | <a href="/atlantic-canada">${isFr ? 'Canada Atlantique' : 'Atlantic Canada'}</a> | <a href="/roadmap">${isFr ? 'Feuille de route 48 h' : '48-Hr Roadmap'}</a> | <a href="/insights">${isFr ? 'Guides' : 'Insights'}</a>
           </nav>
         </header>
         <main>

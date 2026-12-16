@@ -695,7 +695,7 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ className = '', on
               <ArrowRight size={15} />
             </button>
             <p className="text-[10px] font-mono text-[#7c8581] text-center">
-              {isFr ? 'Session découverte 30 min sans engagement • Directement avec nos ingénieurs à Dieppe' : 'Free 30-min discovery call • Direct senior partner review in Atlantic Time'}
+              {isFr ? 'Audit gratuit de 15 min sans engagement • Directement avec nos fondateurs à Dieppe' : 'Free 15-min workflow audit • Direct review with Oakivo founders in Atlantic Time'}
             </p>
           </div>
 

@@ -106,8 +106,8 @@ const CaseStudies: React.FC = () => {
 
             <p className="text-lg md:text-xl text-[#a8b0ad] font-normal leading-relaxed max-w-3xl">
               {isFr
-                ? 'Des déploiements mesurables sans promesses exagérées. Explorez nos architectures techniques et comparez l’avant et l’après sur vos flux de facturation, d’ERP et de cybersécurité souveraine.'
-                : 'Measured production outcomes with zero inflated claims. Explore our technical architectures and inspect the before-and-after impact across workflow automation, modern ERP, and sovereign cloud security.'}
+                ? 'Des résultats concrets sans jargon technique. Découvrez comment nos clients canadiens réduisent le montage des devis à quelques minutes et suppriment la ressaisie des factures.'
+                : 'Measured operational results with zero hype. See how Canadian teams cut quoting turnaround to minutes and eliminate manual purchase order and invoice re-typing.'}
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-4">
@@ -116,7 +116,7 @@ const CaseStudies: React.FC = () => {
                 onClick={() => window.dispatchEvent(new CustomEvent('open-lead-drawer'))}
                 className="kpmg-primary-btn px-7 py-4 text-xs flex items-center gap-2 group"
               >
-                <span>{isFr ? 'Planifier une Découverte (30 min)' : 'Schedule 30-Min Discovery'}</span>
+                <span>{isFr ? 'Audit Gratuit de Vos Flux (15 min)' : 'Book Free 15-Min Workflow Audit'}</span>
                 <ArrowRight size={15} className="group-hover:translate-x-0.5 transition-transform" />
               </button>
 

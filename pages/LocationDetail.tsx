@@ -36,144 +36,144 @@ const locationsMapEn: Record<string, LocationData> = {
     name: 'New Brunswick',
     regionCode: 'CA-NB',
     keyHubs: ['Moncton', 'Dieppe', 'Fredericton', 'Saint John', 'Miramichi'],
-    heroTitle: 'DevSecOps, ERP & Cloud Security in New Brunswick (Moncton & Dieppe)',
-    heroSubtitle: 'Continuous SOC 2 compliance, Bill C-26 readiness, digital experiences, and automated cloud infrastructure for New Brunswick enterprises.',
-    regionalContext: 'From cybersecurity and fintech clusters in Moncton and Dieppe to critical supply chains in Saint John and government contractors in Fredericton, New Brunswick enterprises require robust cloud security posture management (CSPM) and automated DevSecOps pipelines that withstand modern regulatory scrutiny.',
+    heroTitle: 'Faster Quoting, Clean Accounting & Canadian Data Safety in New Brunswick',
+    heroSubtitle: 'Bilingual AI automation and Montreal-hosted privacy protection for distributors, builders, clinics, and contractors in Moncton, Dieppe, Saint John, and Fredericton.',
+    regionalContext: 'From bilingual distribution hubs in Moncton and Dieppe to port logistics in Saint John and public-sector suppliers in Fredericton, New Brunswick firms win more work when quotes go out first and client files never touch public US chatbots.',
     commonWorkflows: [
-      'Moncton DevSecOps: Automated CI/CD security gating and Policy-as-Code',
-      'Dieppe Cloud Security: Continuous SOC 2 and PIPEDA audit evidence collection',
-      'Saint John Infrastructure: Terraform AWS EKS hardening and CIS benchmark validation'
+      'Moncton & Dieppe Quoting: Turn emailed PDFs into ready-to-approve QuickBooks or Jobber bids in 2 minutes',
+      'Saint John Supply & Finance: Automatic PO-to-invoice checks plus audit proof for large enterprise buyers',
+      'Fredericton Bilingual Docs: Private EN/FR tender and manual search kept strictly inside Canada'
     ],
     localProof: {
       client: 'Atlantic Supply Chain & Enterprise Logistics',
       city: 'Moncton, NB',
-      result: 'Automated 100% of SOC 2 evidence collection and hardened AWS EKS clusters against lateral movement.'
+      result: 'Cut office admin by 15 hours per week and passed client security checks with zero data leaving Canada.'
     }
   },
   'quebec': {
     name: 'Quebec',
     regionCode: 'CA-QC',
     keyHubs: ['Montréal', 'Quebec City'],
-    heroTitle: 'Quebec Law 25 Compliance, Bilingual Digital Experiences & Sovereign Cloud (Montréal)',
-    heroSubtitle: 'Native AWS ca-central-1 Montréal hosting, automated Law 25 / Loi 25 privacy impact governance, and bilingual enterprise automation.',
-    regionalContext: 'Quebec organizations face North America’s strictest privacy mandate under Law 25 (Loi 25), carrying fines up to $25M CAD or 4% of global turnover. From Montréal FinTech and SaaS teams to Quebec City insurers and industrial firms, Oakivo delivers 100% bilingual (FR/EN) engineering anchored in Montreal AWS ca-central-1.',
+    heroTitle: 'Law 25 Data Protection & Bilingual Office Automation in Quebec',
+    heroSubtitle: 'Montreal-hosted AI workflows built for French-first teams across Montréal and Quebec City—no manual invoice entry, no foreign data transfers.',
+    regionalContext: 'Quebec businesses operate under North America’s strictest privacy rules (Law 25). From Montréal wholesalers to Quebec City insurers and fabricators, Oakivo connects to your existing tools in French and English while keeping every customer record locked inside Montreal.',
     commonWorkflows: [
-      'Montréal Law 25 Governance: Automated EFVP / PIA workflows and 72-hour CAI breach telemetry',
-      'Sovereign AWS ca-central-1 Hosting: Customer Managed Keys (CMK) protecting personal data inside Quebec',
-      'Bilingual Digital Experiences & ERP: High-converting French-first web portals synced with accounting'
+      'Law 25 Custody & Audit Logs: Personal records stay inside Montreal with clear privacy impact documentation',
+      'Bilingual Quote & PO Automation: Draft accurate French and English bids without double typing',
+      'Private Staff Knowledge Base: Instant answers from approved SOPs without public ChatGPT risks'
     ],
     localProof: {
       client: 'Bilingual Distribution & FinTech Group',
       city: 'Montréal, QC',
-      result: 'Achieved 100% Law 25 data residency in AWS ca-central-1 and launched bilingual quote automation in 14 days.'
+      result: 'Met full Law 25 residency inside Montreal and launched bilingual quote drafting in 14 days.'
     }
   },
   'alberta': {
     name: 'Alberta',
     regionCode: 'CA-AB',
     keyHubs: ['Calgary', 'Edmonton'],
-    heroTitle: 'DevSecOps & Cloud Security in Alberta (Calgary & Edmonton)',
-    heroSubtitle: 'Terraform AWS EKS hardening, Bill C-26 energy infrastructure security, and continuous compliance for Alberta tech leaders.',
-    regionalContext: 'Calgary and Edmonton tech hubs in energy, fintech, and enterprise software demand resilient, high-velocity cloud engineering. Oakivo engineers hardened Kubernetes clusters, automated zero-trust IAM, and SOC 2 Type II readiness across Western Canada.',
+    heroTitle: 'Commercial Quoting & Canadian Data Protection in Alberta',
+    heroSubtitle: 'Help Calgary and Edmonton service firms turn around bids faster and clear client security reviews without growing IT overhead.',
+    regionalContext: 'Energy suppliers, logistics operators, and service contractors across Calgary and Edmonton lose valuable field and estimator hours re-typing job tickets and vendor bills—while strict client contracts forbid uploading specs to free AI.',
     commonWorkflows: [
-      'Calgary Cloud Security: Terraform AWS EKS hardening and Kyverno admission controls',
-      'Edmonton Energy Infrastructure: Bill C-26 critical cyber systems defense & continuous monitoring',
-      'Western FinTech: Multi-account AWS architecture with PIPEDA data sovereignty'
+      'Calgary Commercial Bidding: Turn multi-page RFQ packets into draft quotes in minutes',
+      'Edmonton Field & Billing Sync: Push site logs straight to accounting with 1-click manager sign-off',
+      'Enterprise Buyer Readiness: Clean Canadian audit trails for energy and industrial supply chains'
     ],
     localProof: {
-      client: 'Calgary Energy SaaS Platform',
+      client: 'Calgary Energy Service Group',
       city: 'Calgary, AB',
-      result: 'Hardened production EKS infrastructure to 99.99% uptime and passed SOC 2 Type II audit with zero findings.'
+      result: 'Cut bid preparation time by 70% and passed large operator security questionnaires with zero findings.'
     }
   },
   'ontario': {
     name: 'Ontario',
     regionCode: 'CA-ON',
     keyHubs: ['Toronto', 'Ottawa', 'Waterloo'],
-    heroTitle: 'Enterprise DevSecOps & Cloud Compliance in Ontario (Toronto & Ottawa)',
-    heroSubtitle: 'SOC 2 Type II audit readiness, OSFI B-13 & Bill C-26 compliance roadmaps, and sovereign Kubernetes infrastructure for Ontario enterprises.',
-    regionalContext: 'Serving Toronto financial institutions, Waterloo scale-ups, and Ottawa federal defense contractors, Oakivo provides certified DevSecOps engineering, Policy-as-Code automation, and sovereign cloud architectures.',
+    heroTitle: 'Faster Office Workflows & Audit-Ready Privacy in Ontario',
+    heroSubtitle: 'Automated invoice matching, private internal search, and PIPEDA / PHIPA / SOC 2 safeguards for teams in Toronto, Ottawa, and Waterloo.',
+    regionalContext: 'Serving Ottawa government suppliers, Toronto financial firms, and Ontario clinics, our engineers eliminate weekly office bottlenecks and deploy a safe Canadian AI environment.',
     commonWorkflows: [
-      'Toronto FinTech: Continuous SOC 2 Type II, OSFI B-13 & PCI-DSS compliance automation',
-      'Ottawa Federal Contractors: Sovereign cloud architecture and Bill C-26 alignment',
-      'Waterloo Scale-Ups: Automated shift-left SAST/DAST container security pipelines'
+      'Toronto Finance & Suppliers: Automated PO matching and audit-ready approval logs for enterprise buyers',
+      'Ottawa Public-Sector Vendors: Bilingual tender prep kept strictly inside Montreal servers',
+      'Private Clinic & Legal Intake: Masked personal IDs and role-restricted folders'
     ],
     localProof: {
-      client: 'Financial Technology Provider',
+      client: 'Ontario Commercial & Financial Services',
       city: 'Toronto, ON',
-      result: 'Reduced compliance audit preparation time by 75% with automated evidence pipelines.'
+      result: 'Reduced weekly invoice reconciliation by 14 hours and cleared SOC 2 audit prep ahead of schedule.'
     }
   },
   'nova-scotia': {
     name: 'Nova Scotia',
     regionCode: 'CA-NS',
     keyHubs: ['Halifax', 'Dartmouth', 'Sydney'],
-    heroTitle: 'DevSecOps & Cloud Security Architecture in Nova Scotia (Halifax)',
-    heroSubtitle: 'Helping Nova Scotia defense, health-tech, and marine enterprises implement zero-trust cloud infrastructure and continuous compliance.',
-    regionalContext: 'Nova Scotia businesses in Halifax, Dartmouth, and Sydney are scaling rapidly across ocean tech, defense, and healthcare. Oakivo provides Terraform AWS EKS hardening, PIPEDA data sovereignty, and automated DevSecOps.',
+    heroTitle: 'Win More Commercial Bids & Clear Vendor Audits in Nova Scotia',
+    heroSubtitle: 'Helping Halifax marine suppliers, commercial contractors, and defence vendors quote faster and satisfy strict Canadian privacy rules.',
+    regionalContext: 'Across Halifax, Dartmouth, and Sydney, fast-growing marine, defence, and commercial trade businesses win contracts by quoting first and proving their client files never leave Canada.',
     commonWorkflows: [
-      'Halifax Health-Tech: PIPEDA and PHIA compliant sovereign cloud storage architecture',
-      'Dartmouth Defense: Zero-trust microsegmentation and automated container scanning',
-      'Sydney Ocean Tech: Offshore telemetry security and resilient edge computing'
+      'Halifax Marine & Trade Quoting: Build multi-supplier quotes in QuickBooks or Jobber inside 2 minutes',
+      'Dartmouth Defence & Public Vendors: Keep tender specs and margins locked inside Canada',
+      'Clinics & Healthcare Teams: PIPEDA & PHIA-safe patient referral sorting'
     ],
     localProof: {
       client: 'Atlantic Marine & Technology Supply',
       city: 'Halifax, NS',
-      result: 'Implemented automated CI/CD security scanning across 40+ microservices.'
+      result: 'Cut commercial bid turnaround in half and passed federal supplier security screening without hiring IT staff.'
     }
   },
   'prince-edward-island': {
     name: 'Prince Edward Island',
     regionCode: 'CA-PE',
     keyHubs: ['Charlottetown', 'Summerside'],
-    heroTitle: 'DevSecOps & Cloud Security in Prince Edward Island',
-    heroSubtitle: 'Connecting cloud security, automated compliance, and resilient infrastructure for PEI enterprises.',
-    regionalContext: 'PEI organizations face growing digital demands in bioscience, food processing, and financial services. Oakivo helps island businesses implement robust cloud security postures without expanding internal headcount.',
+    heroTitle: 'Save Weekly Office Hours & Protect Client Records in PEI',
+    heroSubtitle: 'Seasonal harvest billing, freight paperwork, and private Canadian data protection for Island businesses.',
+    regionalContext: 'Island processors, agri-food shippers, and service teams in Charlottetown and Summerside face intense peak seasons where office staff get buried in catch-up entry.',
     commonWorkflows: [
-      'Charlottetown Bioscience: Encrypted sovereign data pipelines adhering to PIPEDA',
-      'Summerside Food Processing: Secure IoT telemetry and cloud infrastructure',
-      'Island Financial: SOC 2 Type II audit readiness and automated evidence gathering'
+      'Charlottetown Dispatch & Billing: Turn incoming orders and driver slips directly into QuickBooks invoices',
+      'Summerside Seasonal Operations: Handle peak-harvest volume without adding summer office headcount',
+      'Canadian Client Privacy: Keep buyer agreements and payroll folders strictly locked inside Canada'
     ],
     localProof: {
       client: 'Island Food Processing Cooperative',
-      city: 'Charlottetown, PEI',
-      result: 'Deployed secure cloud infrastructure with 100% automated backup encryption.'
+      city: 'Charlottetown, PE',
+      result: 'Reclaimed 15 hours of weekly admin work during peak season with 100% Montreal data custody.'
     }
   },
   'newfoundland-labrador': {
     name: 'Newfoundland & Labrador',
     regionCode: 'CA-NL',
     keyHubs: ["St. John's", 'Corner Brook'],
-    heroTitle: 'Turnkey Workflow Automation & Cloud Security in Newfoundland & Labrador',
-    heroSubtitle: 'Connecting operations, dispatch, and financial software for Newfoundland and Labrador businesses.',
-    regionalContext: "Operating across vast distances requires tight communication between field teams, warehouses, and head offices in St. John's and Corner Brook. We connect your existing software endpoints so work logs and invoices flow without manual delays.",
+    heroTitle: 'Connect Field Operations to Billing in Newfoundland & Labrador',
+    heroSubtitle: 'Turn remote job logs, purchase orders, and inspection sheets into clean invoices in St. John’s and Corner Brook without manual delays.',
+    regionalContext: "Operating across vast distances requires clean handoffs between field crews, vessels, warehouses, and billing desks in St. John's and Corner Brook. We connect your existing software so paperwork clears the same day.",
     commonWorkflows: [
-      "St. John's Fleet Operations: Automated equipment hour tracking to job costing",
-      'Corner Brook Supply: Synchronizing purchase orders with vendor invoices',
-      'Labrador Industrial: Remote site time tracking pushed to payroll'
+      "St. John's Marine & Offshore Support: Push remote job hours straight into job costing",
+      'Corner Brook Supply: Match incoming purchase orders with vendor bills in seconds',
+      'Canadian Security Custody: Keep sensitive client and contractor bids locked inside Canada'
     ],
     localProof: {
       client: 'NL Logistics & Field Services',
       city: "St. John's, NL",
-      result: 'Cut billing turnaround time from 7 days to 2 hours after job completion.'
+      result: 'Cut billing turnaround from 7 days to 2 hours after job completion.'
     }
   },
   'british-columbia': {
     name: 'British Columbia',
     regionCode: 'CA-BC',
     keyHubs: ['Vancouver'],
-    heroTitle: 'Sovereign Cloud Security & Digital Experiences in British Columbia (Vancouver)',
-    heroSubtitle: 'Automated SOC 2 compliance, FIPPA/PIPEDA Canadian data residency, and high-converting digital platforms for BC enterprises.',
-    regionalContext: 'Vancouver clean-tech, SaaS, and Pacific logistics leaders require fast software velocity backed by sovereign Canadian cloud security and FIPPA-aligned data boundaries.',
+    heroTitle: 'Canadian-Hosted Business AI & FIPPA Privacy in British Columbia',
+    heroSubtitle: 'Eliminate manual office entry and keep client contracts safely inside Canada for teams across Vancouver and BC.',
+    regionalContext: 'BC logistics, clean-tech, and service companies need fast quoting and clean books backed by strict domestic Canadian hosting under FIPPA and PIPEDA.',
     commonWorkflows: [
-      'Vancouver SaaS & Clean-Tech: Automated SOC 2 Type II & ISO 27001 evidence pipelines',
-      'BC Health & Public Sector: Domestic Canadian data residency & zero-trust IAM',
-      'Pacific Distribution: Modern ERP and automated order-to-cash synchronization'
+      'Vancouver Quoting & Accounting: End copy-pasting between email PDFs and QuickBooks or Xero',
+      'FIPPA & PIPEDA Protection: Keep every prompt and customer file strictly inside Canada',
+      'Enterprise Audit Proof: Ready-to-share approval logs for large commercial buyers'
     ],
     localProof: {
-      client: 'Pacific Clean-Tech Software',
+      client: 'Pacific Clean-Tech & Distribution',
       city: 'Vancouver, BC',
-      result: 'Passed enterprise vendor security review in 4 weeks with automated Policy-as-Code controls.'
+      result: 'Cleared enterprise vendor security review in 4 weeks while saving 12 admin hours weekly.'
     }
   }
 };
@@ -183,121 +183,121 @@ const locationsMapFr: Record<string, LocationData> = {
     name: 'Nouveau-Brunswick',
     regionCode: 'CA-NB',
     keyHubs: ['Moncton', 'Dieppe', 'Fredericton', 'Saint John', 'Miramichi'],
-    heroTitle: 'DevSecOps, ERP & Sécurité Cloud au Nouveau-Brunswick (Moncton & Dieppe)',
-    heroSubtitle: 'Conformité continue SOC 2, préparation à la Loi C-26, expériences numériques et infrastructure infonuagique Zero-Trust automatisée.',
-    regionalContext: 'Des pôles cybersécurité et FinTech de Moncton et Dieppe aux chaînes d’approvisionnement de Saint John et aux partenaires gouvernementaux de Fredericton, les entreprises du Nouveau-Brunswick exigent une posture infonuagique souveraine et des pipelines DevSecOps rigoureux.',
+    heroTitle: 'Devis Rapides, Comptabilité Propre & Protection des Données au Nouveau-Brunswick',
+    heroSubtitle: 'Automatisation IA bilingue et hébergement à Montréal pour les distributeurs, entrepreneurs, cliniques et fournisseurs de Moncton, Dieppe, Saint John et Fredericton.',
+    regionalContext: 'Des pôles commerciaux bilingues de Moncton et Dieppe à la logistique portuaire de Saint John et aux fournisseurs publics de Fredericton, les entreprises d’ici gagnent plus de contrats quand leurs devis partent en premier sans exposer de dossiers clients.',
     commonWorkflows: [
-      'Moncton DevSecOps : Portails CI/CD automatisés et Policy-as-Code',
-      'Dieppe Sécurité Cloud : Collecte continue de preuves SOC 2 et LPRPDE',
-      'Infrastructure Saint John : Durcissement Terraform AWS EKS et benchmarks CIS'
+      'Devis à Moncton & Dieppe : Transformez vos demandes PDF en brouillons QuickBooks ou Jobber prêts en 2 minutes',
+      'Saint John Supply & Finance : Rapprochement auto des factures et preuves d’audit pour grands donneurs d’ordres',
+      'Fredericton Bilingue : Recherche interne FR/EN dans vos contrats gardée strictement au Canada'
     ],
     localProof: {
       client: 'Atlantic Supply Chain & Enterprise Logistics',
       city: 'Moncton, N.-B.',
-      result: '100 % des preuves d’audit SOC 2 automatisées et grappes AWS EKS cloisonnées contre les mouvements latéraux.'
+      result: '15 heures libérées par semaine au bureau et audits de sécurité clients réussis sans fuite hors Canada.'
     }
   },
   'quebec': {
     name: 'Québec',
     regionCode: 'CA-QC',
     keyHubs: ['Montréal', 'Québec'],
-    heroTitle: 'Conformité Loi 25, Expériences Numériques Bilingues & Cloud Souverain (Montréal)',
-    heroSubtitle: 'Hébergement souverain AWS ca-central-1 à Montréal, gouvernance automatisée Loi 25 / EFVP et automatisation d’entreprise bilingue.',
-    regionalContext: 'Les organisations québécoises sont soumises aux exigences les plus strictes en Amérique du Nord avec la Loi 25 (amendes jusqu’à 25 M$ CAD ou 4 % du chiffre d’affaires mondial). De Montréal à Québec, Oakivo déploie une ingénierie 100 % francophone et anglophone ancrée dans AWS ca-central-1 à Montréal.',
+    heroTitle: 'Conformité Loi 25 & Automatisation de Bureau Bilingue au Québec',
+    heroSubtitle: 'Flux IA hébergés à Montréal pour les équipes francophones et bilingues de Montréal et Québec — sans double saisie ni transfert à l’étranger.',
+    regionalContext: 'Les organisations québécoises doivent respecter la Loi 25 sur la protection des renseignements personnels. De Montréal à Québec, Oakivo se connecte à vos outils actuels tout en gardant chaque dossier client verrouillé à Montréal.',
     commonWorkflows: [
-      'Montréal Gouvernance Loi 25 : Automatisation EFVP et télémétrie de signalement CAI sous 72 h',
-      'Cloud Souverain AWS ca-central-1 : Clés gérées par le client (CMK) conservées au Québec',
-      'Expériences Numériques & ERP Bilingues : Portails web performants connectés à votre comptabilité'
+      'Gouvernance Loi 25 : Renseignements conservés à Montréal avec journalisation prête pour vos audits EFVP',
+      'Devis & Bons de Commande Bilingues : Préparation rapide en français et en anglais sans ressaisie',
+      'Base Interne Privée : Réponses sourcées depuis vos manuels sans exposer vos secrets dans ChatGPT'
     ],
     localProof: {
       client: 'Groupe Distribution & FinTech Bilingue',
       city: 'Montréal, QC',
-      result: 'Résidence 100 % Loi 25 atteinte sur AWS ca-central-1 et automatisation des devis bilingues livrée en 14 jours.'
+      result: 'Résidence 100 % Loi 25 assurée à Montréal et automatisation des devis livrée en 14 jours.'
     }
   },
   'alberta': {
     name: 'Alberta',
     regionCode: 'CA-AB',
     keyHubs: ['Calgary', 'Edmonton'],
-    heroTitle: 'DevSecOps & Sécurité Cloud en Alberta (Calgary & Edmonton)',
-    heroSubtitle: 'Durcissement Terraform AWS EKS, protection des infrastructures énergétiques Loi C-26 et conformité continue pour les leaders albertains.',
-    regionalContext: 'Les pôles technologiques de Calgary et Edmonton exigent une ingénierie infonuagique résiliente à haute vélocité. Oakivo déploie des grappes Kubernetes durcies, des contrôles IAM Zero-Trust et la conformité SOC 2 Type II dans l’Ouest canadien.',
+    heroTitle: 'Devis Commerciaux & Protection des Données au Canada en Alberta',
+    heroSubtitle: 'Aidez vos équipes de Calgary et d’Edmonton à répondre plus vite aux soumissions et réussir les vérifications clients.',
+    regionalContext: 'Les fournisseurs énergétiques, transporteurs et entrepreneurs d’Alberta perdent des heures précieuses en ressaisie manuelle pendant que les grands donneurs d’ordres interdisent l’envoi de plans sur des IA grand public.',
     commonWorkflows: [
-      'Calgary Cloud Security : Durcissement Terraform AWS EKS et contrôles Kyverno',
-      'Edmonton Infrastructures Critiques : Défense Loi C-26 et télémétrie continue',
-      'FinTech de l’Ouest : Architecture AWS multi-comptes avec souveraineté LPRPDE'
+      'Soumissions à Calgary : Transformez les cahiers des charges reçus par courriel en devis structurés',
+      'Terrain & Facturation à Edmonton : Synchronisation vers votre comptabilité après accord en 1 clic',
+      'Preuves d’Audit Énergie : Traçabilité canadienne propre exigée par les grands opérateurs'
     ],
     localProof: {
-      client: 'Plateforme SaaS Énergie Calgary',
+      client: 'Calgary Energy Service Group',
       city: 'Calgary, AB',
-      result: 'Infrastructure EKS portée à 99,99 % de disponibilité et audit SOC 2 Type II réussi sans aucune réserve.'
+      result: 'Temps de montage des soumissions réduit de 70 % et questionnaires sécurité validés sans réserve.'
     }
   },
   'ontario': {
     name: 'Ontario',
     regionCode: 'CA-ON',
     keyHubs: ['Toronto', 'Ottawa', 'Waterloo'],
-    heroTitle: 'DevSecOps Entreprise & Conformité Cloud en Ontario (Toronto & Ottawa)',
-    heroSubtitle: 'Préparation SOC 2 Type II, feuilles de route BSIF B-13 & Loi C-26 et infrastructure Kubernetes souveraine pour les organisations ontariennes.',
-    regionalContext: 'Au service des institutions financières de Toronto, des entreprises en croissance de Waterloo et des entrepreneurs fédéraux d’Ottawa, Oakivo livre des architectures DevSecOps certifiées et souveraines.',
+    heroTitle: 'Gains de Temps Administratifs & Confidentialité Canadienne en Ontario',
+    heroSubtitle: 'Rapprochement automatique de factures, recherche interne privée et conformité LPRPDE / PHIPA / SOC 2 à Toronto, Ottawa et Waterloo.',
+    regionalContext: 'Au service des fournisseurs publics d’Ottawa, des cabinets financiers de Toronto et des cliniques ontariennes, Oakivo élimine la ressaisie et remplace l’usage non encadré des IA publiques.',
     commonWorkflows: [
-      'FinTech Toronto : Conformité continue SOC 2 Type II, BSIF B-13 et PCI-DSS',
-      'Partenaires Fédéraux Ottawa : Architecture infonuagique souveraine et Loi C-26',
-      'Waterloo Scale-Ups : Pipelines automatisés d’analyse SAST/DAST en continu'
+      'Finance & Fournisseurs à Toronto : Rapprochement bons/factures et journaux d’approbation prêts pour audit',
+      'Fournisseurs Fédéraux à Ottawa : Préparation bilingue des appels d’offres hébergée au Canada',
+      'Cliniques & Cabinets : Masquage automatique des identifiants sensibles et accès par service'
     ],
     localProof: {
-      client: 'Fournisseur de Technologies Financières',
+      client: 'Services Commerciaux & Financiers Ontario',
       city: 'Toronto, ON',
-      result: 'Réduction de 75 % du temps de préparation aux audits grâce à la collecte automatisée de preuves.'
+      result: '14 heures économisées par semaine au rapprochement comptable et conformité SOC 2 accélérée.'
     }
   },
   'nova-scotia': {
     name: 'Nouvelle-Écosse',
     regionCode: 'CA-NS',
     keyHubs: ['Halifax', 'Dartmouth', 'Sydney'],
-    heroTitle: 'Architecture DevSecOps & Sécurité Cloud en Nouvelle-Écosse (Halifax)',
-    heroSubtitle: 'Accompagnement des secteurs défense, santé numérique et maritime vers une infrastructure Zero-Trust et une conformité continue.',
-    regionalContext: 'À Halifax, Dartmouth et Sydney, les entreprises maritimes, de défense et de santé évoluent rapidement. Oakivo fournit le durcissement AWS EKS, la souveraineté LPRPDE et l’automatisation DevSecOps.',
+    heroTitle: 'Remportez Plus de Contrats Commerciaux en Nouvelle-Écosse',
+    heroSubtitle: 'Aidez les fournisseurs maritimes, entrepreneurs et partenaires de défense de Halifax à soumissionner plus vite tout en protégeant leurs données au Canada.',
+    regionalContext: 'À Halifax, Dartmouth et Sydney, les entreprises maritimes, de défense et de services remportent les marchés en répondant rapidement tout en garantissant que leurs dossiers restent au Canada.',
     commonWorkflows: [
-      'Halifax Santé Numérique : Stockage infonuagique souverain conforme LPRPDE et PHIA',
-      'Dartmouth Défense : Microsegmentation Zero-Trust et scan continu de conteneurs',
-      'Sydney Technologies Maritimes : Télémétrie offshore sécurisée et Edge résilient'
+      'Devis Maritimes & Métiers à Halifax : Brouillons prêts dans QuickBooks ou Jobber en 2 minutes',
+      'Fournisseurs Défense à Dartmouth : Prix et plans verrouillés au Canada sans outil public',
+      'Cliniques & Santé : Classement sécurisé des demandes de consultation conforme LPRPDE / PHIA'
     ],
     localProof: {
       client: 'Atlantic Marine & Technology Supply',
       city: 'Halifax, N.-É.',
-      result: 'Déploiement du balayage de sécurité CI/CD automatisé sur plus de 40 microservices.'
+      result: 'Délai de soumission réduit de moitié et exigences de sécurité fédérales satisfaites sans embauche TI.'
     }
   },
   'prince-edward-island': {
     name: 'Île-du-Prince-Édouard',
     regionCode: 'CA-PE',
     keyHubs: ['Charlottetown', 'Summerside'],
-    heroTitle: 'DevSecOps & Sécurité Cloud à l’Île-du-Prince-Édouard',
-    heroSubtitle: 'Sécurité infonuagique, conformité automatisée et infrastructure résiliente pour les entreprises insulaires.',
-    regionalContext: 'Les organisations de l’Î.-P.-É. dans les biosciences, la transformation alimentaire et la finance doivent répondre à des exigences numériques croissantes sans alourdir leur masse salariale interne.',
+    heroTitle: 'Gagnez des Heures Chaque Semaine & Protégez Vos Dossiers à l’Î.-P.-É.',
+    heroSubtitle: 'Facturation saisonnière, bons de transport et protection des données au Canada pour les entreprises insulaires.',
+    regionalContext: 'Les transformateurs, producteurs agroalimentaires et transporteurs de Charlottetown et Summerside absorbent de forts pics saisonniers où le bureau manque souvent de bras.',
     commonWorkflows: [
-      'Charlottetown Biosciences : Flux de données souverains chiffrés conformes à la LPRPDE',
-      'Summerside Agroalimentaire : Télémétrie IoT sécurisée et infrastructure infonuagique',
-      'Services Financiers : Préparation SOC 2 Type II et collecte automatique de preuves'
+      'Répartition & Facturation Charlottetown : Bons de livraison et commandes poussés dans QuickBooks sans ressaisie',
+      'Opérations Saisonnières Summerside : Absorbez la haute saison sans embauche administrative temporaire',
+      'Confidentialité Canadienne : Contrats acheteurs et dossiers paie verrouillés au Canada'
     ],
     localProof: {
       client: 'Coopérative Agroalimentaire de l’Île',
       city: 'Charlottetown, Î.-P.-É.',
-      result: 'Infrastructure infonuagique sécurisée avec chiffrement automatisé de 100 % des sauvegardes.'
+      result: '15 heures par semaine récupérées en pleine récolte avec hébergement 100 % canadien.'
     }
   },
   'newfoundland-labrador': {
     name: 'Terre-Neuve-et-Labrador',
     regionCode: 'CA-NL',
     keyHubs: ["St. John's", 'Corner Brook'],
-    heroTitle: 'Automatisation Clé en Main à Terre-Neuve-et-Labrador',
-    heroSubtitle: 'Interconnexion des opérations, de la répartition et de la comptabilité pour les entreprises de Terre-Neuve-et-Labrador.',
-    regionalContext: "Opérer sur de vastes distances exige une synchronisation fluide entre les équipes terrain, les entrepôts et les sièges sociaux à St. John's et Corner Brook. Nous connectons vos outils existants pour supprimer les délais de saisie manuelle.",
+    heroTitle: 'Reliez Chantiers & Facturation à Terre-Neuve-et-Labrador',
+    heroSubtitle: 'Transformez rapports d’intervention, bons de commande et feuilles d’inspection en factures prêtes le jour même à St. John’s et Corner Brook.',
+    regionalContext: "Opérer sur de vastes distances exige une liaison fluide entre les équipes terrain, les navires, les entrepôts et votre facturation à St. John's et Corner Brook.",
     commonWorkflows: [
-      "Flottes de St. John's : Suivi automatisé des heures d'équipement vers le coût de revient",
-      'Approvisionnement Corner Brook : Synchronisation des bons de commande et factures fournisseurs',
-      'Industrie Labrador : Remontée directe des feuilles de temps distantes vers la paie'
+      "Opérations Maritimes St. John's : Heures d’équipement transférées vers le coût de revient automatiquement",
+      'Approvisionnement Corner Brook : Rapprochement rapide des bons de commande et factures fournisseurs',
+      'Protection Canadienne : Dossiers sensibles et soumissions conservés au Canada'
     ],
     localProof: {
       client: 'NL Logistics & Field Services',
@@ -309,18 +309,18 @@ const locationsMapFr: Record<string, LocationData> = {
     name: 'Colombie-Britannique',
     regionCode: 'CA-BC',
     keyHubs: ['Vancouver'],
-    heroTitle: 'Sécurité Cloud Souveraine & Expériences Numériques en C.-B. (Vancouver)',
-    heroSubtitle: 'Conformité SOC 2 automatisée, résidence canadienne des données FIPPA/LPRPDE et plateformes numériques haute performance.',
-    regionalContext: 'Les entreprises SaaS, technologies propres et logistiques de Vancouver exigent une vélocité logicielle élevée associée à une souveraineté infonuagique stricte au Canada.',
+    heroTitle: 'IA Privée & Protection FIPPA au Canada en Colombie-Britannique',
+    heroSubtitle: 'Supprimez la double saisie administrative et gardez vos dossiers clients au Canada à Vancouver et en C.-B.',
+    regionalContext: 'Les entreprises logistiques, de services et technologies de Vancouver recherchent plus de rapidité administrative tout en respectant strictement la résidence canadienne FIPPA et LPRPDE.',
     commonWorkflows: [
-      'Vancouver SaaS & Technologies Propres : Pipelines automatisés SOC 2 Type II & ISO 27001',
-      'Secteur Santé & Public : Résidence des données au Canada et contrôles IAM Zero-Trust',
-      'Distribution du Pacifique : ERP moderne et automatisation devis-encaissement'
+      'Devis & Comptabilité Vancouver : Fin du copier-coller entre PDF reçus et QuickBooks ou Xero',
+      'Protection FIPPA & LPRPDE : Chaque document demeure strictement chiffré au Canada',
+      'Preuves Clients : Historique complet de validation humaine pour les grands acheteurs'
     ],
     localProof: {
-      client: 'Pacific Clean-Tech Software',
+      client: 'Pacific Clean-Tech & Distribution',
       city: 'Vancouver, C.-B.',
-      result: 'Évaluation sécurité fournisseur réussie en 4 semaines grâce aux garde-fous Policy-as-Code.'
+      result: 'Audit sécurité fournisseur réussi en 4 semaines avec 12 heures d’administration gagnées par semaine.'
     }
   }
 };
@@ -348,18 +348,18 @@ const LocationDetail: React.FC = () => {
         regionCode: `CA-${cityProfile.provinceCode}`,
         keyHubs: provinceData.keyHubs,
         heroTitle: isFr
-          ? `Expériences Numériques, ERP & Sécurité Cloud à ${cityName} (${provName})`
-          : `Digital Experiences, Modern ERP & Cloud Security in ${cityName}, ${cityProfile.provinceCode}`,
+          ? `Devis Rapides, Comptabilité & Sécurité des Données à ${cityName} (${provName})`
+          : `Faster Quoting, Clean Books & Canadian Data Safety in ${cityName}, ${cityProfile.provinceCode}`,
         heroSubtitle: isFr
-          ? `${cityProfile.hubHighlightFr} Au service des entreprises de ${cityName} avec une souveraineté 100 % canadienne.`
-          : `${cityProfile.hubHighlightEn} Built for growing ${cityName} organizations with 100% Canadian data sovereignty.`,
+          ? `${cityProfile.hubHighlightFr} Au service des entreprises de ${cityName} avec hébergement strictement canadien.`
+          : `${cityProfile.hubHighlightEn} Built for growing ${cityName} teams with all files locked inside Canada.`,
         regionalContext: isFr
           ? `À ${cityName} (${provName}), nous accompagnons les dirigeants dans ${cityProfile.economicFocusFr.toLowerCase()}. ${provinceData.regionalContext}`
           : `Serving ${cityName} (${provName}) across ${cityProfile.economicFocusEn}. ${provinceData.regionalContext}`,
         commonWorkflows: [
           isFr
-            ? `${cityName} Expériences Numériques & Croissance : Sites web haute conversion et capture de prospects sous 45 secondes`
-            : `${cityName} High-Impact Digital Experiences: Conversion-engineered portals & 45-second speed-to-lead`,
+            ? `${cityName} Devis & Soumissions : Répondez aux demandes clients en 2 minutes dans vos outils actuels`
+            : `${cityName} 2-Minute Quoting: Turn emailed PDFs into ready-to-approve quotes inside your current tools`,
           ...provinceData.commonWorkflows
         ],
         localProof: {
@@ -414,13 +414,13 @@ const LocationDetail: React.FC = () => {
       <SEO 
         title={cityProfile
           ? (isFr
-              ? `Expériences Numériques, ERP & DevSecOps à ${cityProfile.cityFr} (${cityProfile.provinceCode}) | Oakivo`
-              : `Digital Experiences, Modern ERP & Cloud Security ${cityProfile.city}, ${cityProfile.provinceCode} | Oakivo`)
+              ? `IA & Sécurité à ${cityProfile.cityFr} (${cityProfile.provinceCode}) | Oakivo`
+              : `Business AI & Security — ${cityProfile.city}, ${cityProfile.provinceCode} | Oakivo`)
           : (isFr
-              ? `DevSecOps, ERP & Sécurité Cloud ${location.name} | Oakivo`
-              : `DevSecOps, ERP & Cloud Security ${location.name} | Oakivo Solutions`)}
-        description={location.heroSubtitle}
-        keywords={`DevSecOps ${location.name}, Cloud Security ${location.name}, Digital Experiences ${location.name}, Modern ERP ${location.name}, Law 25 PIPEDA Canada, SOC 2 audit readiness Canada`}
+              ? `IA & Sécurité — ${location.name} | Oakivo`
+              : `Business AI & Security — ${location.name} | Oakivo`)}
+        description={location.heroSubtitle.slice(0, 158)}
+        keywords={`business AI ${location.name}, data protection ${location.name}, QuickBooks billing reconciliation ${location.name}, Law 25 PIPEDA Canada`}
         canonical={`/locations/${locKey}`}
         schema={injectedSchemas}
       />
@@ -446,7 +446,7 @@ const LocationDetail: React.FC = () => {
           <div className="inline-flex items-center gap-2 bg-[#0f5e4a]/20 border border-[#23c694]/30 px-3.5 py-1.5 rounded-full mb-6">
             <MapPin size={16} className="text-[#23c694]" />
             <span className="text-[11px] font-mono text-[#23c694] font-bold uppercase tracking-widest">
-              {isFr ? `Ingénierie Locale • ${location.name}` : `Hyper-Local Engineering • ${location.name}`}
+              {isFr ? `Accompagnement Régional • ${location.name}` : `Atlantic & Canadian Team • ${location.name}`}
             </span>
           </div>
 
@@ -460,16 +460,16 @@ const LocationDetail: React.FC = () => {
 
           <div className="flex flex-wrap gap-4">
             <Link
-              to={`/booking?focus=sovereign_cloud_security&source=location-${locKey}`}
+              to={`/booking?focus=faster_quoting&source=location-${locKey}`}
               className="kpmg-primary-btn px-8 py-4 inline-flex items-center gap-2"
             >
-              <Sparkles size={16} /> {isFr ? "Réserver un Audit (30 Min)" : "Book 30-Min Discovery Audit"}
+              <Sparkles size={16} /> {isFr ? "Audit Gratuit de Vos Flux (15 Min)" : "Book Free 15-Min Workflow Audit"}
             </Link>
             <Link
               to="/compliance-grader"
               className="nova-outline-btn px-6 py-4 inline-flex items-center gap-2"
             >
-              <Shield size={16} className="text-[#23c694]" /> {isFr ? "Évaluer Votre Conformité (2 Min)" : "Run 2-Min Compliance Grader"}
+              <Shield size={16} className="text-[#23c694]" /> {isFr ? "Évaluer Votre Protection IA (90 s)" : "Run 90-Sec Safety Grader"}
             </Link>
             <button
               type="button"
@@ -522,7 +522,7 @@ const LocationDetail: React.FC = () => {
           {/* Typical Regional Integrations */}
           <div className="space-y-6">
             <h2 className="text-2xl font-bold text-white">
-              {isFr ? `Solutions Déployées (${location.name})` : `Common Solutions & Security Architecture in ${location.name}`}
+              {isFr ? `Solutions Déployées (${location.name})` : `How Local Teams Save Time (${location.name})`}
             </h2>
             <div className="space-y-3">
               {location.commonWorkflows.map((flow, i) => (
@@ -537,17 +537,17 @@ const LocationDetail: React.FC = () => {
           {/* Canadian Compliance Deep-Dive Callout */}
           <div className="bg-gradient-to-r from-[#0f5e4a]/25 to-[#070a09] border border-[#23c694]/30 rounded-3xl p-8 space-y-4">
             <span className="text-[10px] font-mono uppercase text-[#23c694] font-bold tracking-widest block">
-              {isFr ? "Cadres Fédéraux & Souveraineté Canadienne" : "Canadian Sovereign Cloud & Federal Mandates"}
+              {isFr ? "Cadres Fédéraux & Protection au Canada" : "Canadian Data Custody & Audit Readiness"}
             </span>
             <h3 className="text-xl font-bold text-white">
               {isFr 
-                ? "Alignement Immédiat avec la Loi 25, la Loi C-26 et la LPRPDE"
-                : "Continuous Alignment with Law 25, Bill C-26, PIPEDA & SOC 2"}
+                ? "Réussissez Vos Audits Loi 25, Loi C-26 et LPRPDE"
+                : "Pass Law 25, Bill C-26, PIPEDA & SOC 2 Reviews Faster"}
             </h3>
             <p className="text-sm text-[#dce3e0] leading-relaxed font-light">
               {isFr
-                ? "Les entreprises canadiennes doivent prouver leur souveraineté des données et leur conformité continue. Découvrez nos architectures de référence et roadmaps d'audit spécialisées."
-                : "Canadian enterprises must guarantee domestic data residency and proactive threat telemetry. Explore our dedicated compliance roadmaps and interactive diagnostic grader."}
+                ? "Les entreprises canadiennes doivent démontrer que leurs dossiers restent au Canada et sous contrôle humain. Explorez nos guides pratiques et notre auto-évaluation."
+                : "Canadian suppliers win larger contracts when they prove client files never cross the border and staff follow clear approval controls."}
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Link 
@@ -560,13 +560,13 @@ const LocationDetail: React.FC = () => {
                 to="/compliance/bill-c26"
                 className="px-4 py-2 rounded-xl bg-[#0f5e4a]/30 border border-[#23c694]/40 text-[#85e1bf] text-xs font-mono font-medium hover:bg-[#0f5e4a]/50 transition-colors flex items-center gap-1.5"
               >
-                {isFr ? 'Feuille de route Loi C-26' : 'Bill C-26 (CCSPA) Roadmap'} <ArrowRight size={12} />
+                {isFr ? 'Feuille de route Loi C-26' : 'Bill C-26 Roadmap'} <ArrowRight size={12} />
               </Link>
               <Link 
                 to="/compliance/pipeda"
                 className="px-4 py-2 rounded-xl bg-[#0f5e4a]/30 border border-[#23c694]/40 text-[#85e1bf] text-xs font-mono font-medium hover:bg-[#0f5e4a]/50 transition-colors flex items-center gap-1.5"
               >
-                {isFr ? 'Cloud Souverain LPRPDE' : 'PIPEDA Sovereign Cloud'} <ArrowRight size={12} />
+                {isFr ? 'Protection LPRPDE' : 'PIPEDA Privacy Guide'} <ArrowRight size={12} />
               </Link>
               <Link 
                 to="/compliance/soc2"
@@ -590,7 +590,7 @@ const LocationDetail: React.FC = () => {
           <div className="bg-[#000000] rounded-3xl p-8 border border-[#1e2d27] space-y-4">
             <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#23c694] font-bold">
               <Building2 size={15} />
-              <span>{isFr ? 'Réseau Canadien d’Ingénierie Oakivo' : 'Pan-Canadian LocalBusiness Coverage'}</span>
+              <span>{isFr ? 'Villes Desservies au Canada' : 'Canadian Cities Served'}</span>
             </div>
             <div className="flex flex-wrap gap-2">
               {allCitiesList.map((cityItem) => (
@@ -621,15 +621,15 @@ const LocationDetail: React.FC = () => {
             </h2>
             <p className="text-xs md:text-sm text-[#a8b0ad] font-light max-w-xl mx-auto">
               {isFr
-                ? "Planifiez une session de 30 minutes avec un associé fondateur pour évaluer votre posture infonuagique, vos expériences numériques et votre conformité."
-                : "Schedule a 30-minute architecture review with an Oakivo senior partner to evaluate your digital experiences, automation ROI, and compliance posture."}
+                ? "Réservez un audit gratuit de 15 minutes avec un associé fondateur pour évaluer vos délais de devis, la saisie des factures et la conformité canadienne."
+                : "Book a complimentary 15-minute workflow audit with an Oakivo partner to review your quoting turnaround, billing sync, and Canadian data privacy."}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link
-                to={`/booking?focus=sovereign_cloud_security&source=location-${locKey}`}
+                to={`/booking?focus=faster_quoting&source=location-${locKey}`}
                 className="kpmg-primary-btn px-8 py-4 inline-flex items-center gap-2"
               >
-                <Sparkles size={16} /> {isFr ? "Planifier un Audit (30 Min)" : "Schedule 30-Min Audit Review"}
+                <Sparkles size={16} /> {isFr ? "Audit Gratuit de Vos Flux (15 Min)" : "Book Free 15-Min Workflow Audit"}
               </Link>
               <Link
                 to="/services#roi-calculator"

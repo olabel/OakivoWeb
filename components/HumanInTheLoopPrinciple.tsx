@@ -14,18 +14,18 @@ export const HumanInTheLoopPrinciple: React.FC = () => {
         {/* Header */}
         <div className="max-w-3xl mb-16">
           <span className="nova-eyebrow text-[#23c694] mb-3">
-            {isFr ? 'NOTRE PHILOSOPHIE D’INGÉNIERIE' : 'OUR ENGINEERING STANDARD'}
+            {isFr ? 'NOTRE RÈGLE DE SÉCURITÉ' : 'OUR SAFETY GUARANTEE'}
           </span>
           <h2 className="text-3xl sm:text-5xl font-display font-light tracking-[-0.035em] text-[#f7faf9] mb-4">
             {isFr 
-              ? 'La règle d’or : « L’automatisation prépare, l’humain valide »'
-              : 'The golden rule: "Automation prepares, humans approve."'
+              ? 'La règle d’or : « Le logiciel prépare, votre équipe valide »'
+              : 'The golden rule: "Software prepares, your team approves."'
             }
           </h2>
           <p className="text-[#a8b0ad] text-sm sm:text-base leading-relaxed font-light">
             {isFr
-              ? "La plus grande crainte des entrepreneurs est justifiée : que se passe-t-il si un algorithme envoie un courriel embarrassant à un client fidèle ou commet une erreur de facturation ? Voici comment notre architecture élimine ce risque à la racine."
-              : "Business owners are rightly protective of their reputation and cash flow. Unchecked autonomous software breaks in production. We engineer an irrevocable human checkpoint into every single operational workflow."
+              ? "La plus grande crainte des dirigeants est justifiée : et si un outil automatique envoyait un mauvais prix à un client ou modifiait vos chiffres comptables ? Chaque flux intègre une validation humaine obligatoire en 1 clic."
+              : "Business owners are rightly protective of their pricing, reputation, and accounting ledgers. Software should never send quotes or post invoices unchecked. Every workflow pauses for your 1-click sign-off."
             }
           </p>
         </div>
@@ -38,17 +38,17 @@ export const HumanInTheLoopPrinciple: React.FC = () => {
             <div>
               <div className="flex items-center gap-2 text-xs font-mono text-rose-400 uppercase tracking-wider mb-4 font-semibold">
                 <AlertCircle size={15} />
-                <span>{isFr ? 'L’Autonomie Sans Contrôle (Le Risque)' : 'Unchecked Autonomy (The Risky Path)'}</span>
+                <span>{isFr ? 'Automatisation Aveugle (Le Risque)' : 'Unchecked Automation (The Risk)'}</span>
               </div>
 
               <h3 className="text-xl font-display font-light text-white mb-3">
-                {isFr ? 'Pourquoi l’autonomie aveugle échoue sur le terrain' : 'Why blind automation fails in real businesses'}
+                {isFr ? 'Pourquoi le 100 % automatique échoue sur le terrain' : 'Why blind automation breaks in real operations'}
               </h3>
 
               <p className="text-xs sm:text-sm text-[#a8b0ad] font-light leading-relaxed mb-6">
                 {isFr
-                  ? 'Les modèles de langage sont des moteurs statistiques. Lorsqu’on les connecte directement à vos comptes bancaires, logiciels comptables ou communications clients sans barrière humaine, l’erreur est inévitable.'
-                  : 'Language models are statistical engines, not deterministic accountants. When connected directly to client email or accounting ledgers without guardrails, failure is mathematically guaranteed over time.'
+                  ? 'Lorsqu’on laisse un logiciel répondre seul aux clients ou écrire sans surveillance dans votre comptabilité, une simple pièce jointe floue suffit à créer des erreurs coûteuses.'
+                  : 'When tools send customer replies or write into accounting ledgers completely unsupervised, a single unusual PDF or special customer discount leads to expensive errors.'
                 }
               </p>
 
@@ -87,13 +87,13 @@ export const HumanInTheLoopPrinciple: React.FC = () => {
               </div>
 
               <h3 className="text-xl sm:text-2xl font-display font-light text-white mb-3">
-                {isFr ? 'La machine prépare, vous validez en 3 secondes' : 'Machine prepares in seconds; humans verify in one tap'}
+                {isFr ? 'Le système prépare en quelques secondes, vous validez en 1 clic' : 'Software drafts in seconds; your team approves in 1 click'}
               </h3>
 
               <p className="text-xs sm:text-sm text-[#dce3e0] font-light leading-relaxed mb-6">
                 {isFr
-                  ? 'Le système fait 95 % du travail lourd : lecture des PDF, calcul des coûts de main-d’œuvre, extraction des numéros de pièces et rédaction soignée du devis. Le dirigeant jette un coup d’œil et valide d’un seul clic.'
-                  : 'Machine intelligence executes 95% of tedious toil: reading invoices, checking price lists, cross-referencing inventory, and formatting the draft. The owner or trusted staff retains the final 1-click confirmation key.'
+                  ? 'Le logiciel accomplit 95 % du travail répétitif : lecture des PDF, calcul des prix et rédaction de la soumission ou de la facture. Votre responsable vérifie en un coup d’œil et approuve d’un simple clic.'
+                  : 'Software does 95% of the repetitive clerical work: reading PDFs, checking price lists, matching PO items, and preparing drafts. Your manager glances over it and clicks Approve in seconds.'
                 }
               </p>
 

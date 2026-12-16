@@ -43,27 +43,35 @@ interface ConsultationOption {
 
 const getConsultationTopics = (isFr: boolean): ConsultationOption[] => [
   {
-    id: 'modern_erp_operations',
-    title: isFr ? 'ERP Moderne & Opérations Claires' : 'Modern ERP & Clean Operations',
-    desc: isFr ? 'Remplacer vos tableurs disparates par une source unique de données reliant ventes, stocks et comptabilité en moins de 90 jours.' : 'Replace messy spreadsheets with a single source of truth connecting sales, inventory, and accounting in under 90 days.',
-    icon: 'database'
-  },
-  {
-    id: 'workflow_billing_automation',
-    title: isFr ? 'Automatisation des Flux & Facturation' : 'Workflow & Billing Automation',
-    desc: isFr ? 'Éliminer la ressaisie manuelle, automatiser le cycle devis-facturation et accélérer les rentrées de fonds.' : 'Eliminate manual double-entry, automate your quote-to-cash pipeline, and speed up customer payments.',
+    id: 'faster_quoting',
+    title: isFr ? 'Devis Rapides (< 2 Minutes)' : 'Fast Quote Drafting (< 2 Minutes)',
+    desc: isFr
+      ? 'Lire les courriels et PDF entrants et préparer un devis précis à partir de votre grille de prix en moins de 2 minutes.'
+      : 'Read incoming customer emails or PDFs and prepare an accurate draft quote using your own price list in under 2 minutes.',
     icon: 'zap'
   },
   {
-    id: 'digital_experiences_studio',
-    title: isFr ? 'Expériences Numériques & Studio Web' : 'High-Impact Digital Experiences & Web Studio',
-    desc: isFr ? 'Concevoir des expériences numériques sur mesure, rapides et optimisées pour la conversion qui fidélisent vos clients.' : 'Design custom, high-converting digital experiences and web portals that strengthen your market presence and win clients.',
+    id: 'po_invoice_sync',
+    title: isFr ? 'Saisie Auto des Bons & Factures' : 'Zero-Typing PO & Invoice Entry',
+    desc: isFr
+      ? 'Extraire automatiquement les bons de commande et factures fournisseurs pour supprimer 10 à 15 h/sem. de double saisie.'
+      : 'Pull purchase orders, vendor bills, and line items automatically to eliminate 10–15 hours weekly of manual re-typing.',
+    icon: 'database'
+  },
+  {
+    id: 'software_integration',
+    title: isFr ? 'Connexion à Vos Logiciels Actuels' : 'Connect QuickBooks, Xero, Odoo or Jobber',
+    desc: isFr
+      ? 'Relier votre boîte de réception à vos outils comptables et de répartition actuels sans remplacer votre pile logicielle.'
+      : 'Sync approved quotes, jobs, and invoices into the accounting or field software you already use—no rip-and-replace.',
     icon: 'palette'
   },
   {
-    id: 'sovereign_cloud_security',
-    title: isFr ? 'Cloud Souverain & Sécurité Concrète' : 'Sovereign Canadian Cloud & Practical Security',
-    desc: isFr ? 'Hébergement souverain au Canada (AWS/Azure), 99,99 % de disponibilité et conformité LPRPDE / Loi 25 / SOC 2 sans stress.' : 'Sovereign Canadian cloud hosting (AWS/Azure), 99.99% uptime, and painless compliance for PIPEDA, Law 25, and SOC 2.',
+    id: 'canadian_privacy_approval',
+    title: isFr ? 'Validation en 1 Clic & Données au Canada' : '1-Click Approval & Canadian Data Privacy',
+    desc: isFr
+      ? 'Aucun envoi ni écriture comptable sans votre approbation en 1 clic. Hébergement au Canada conforme Loi 25 et LPRPDE.'
+      : 'Nothing sends or posts to billing without your 1-click sign-off. Hosted strictly in Canada (AWS Montreal, Law 25 & PIPEDA).',
     icon: 'shield'
   },
 ];
@@ -120,10 +128,14 @@ export const Booking: React.FC = () => {
   const meetingFormats = useMemo(() => getMeetingFormats(isFr), [isFr]);
 
   const bData = {
-    hero_title: isFr ? "Appel Découverte & Stratégie de 30 Minutes." : "30-Minute Discovery & Strategy Call.",
-    hero_subtitle: isFr ? "Sélectionnez un créneau pratique pour échanger directement avec nos fondateurs seniors. Sans pression commerciale." : "Choose a time that works for you. You'll speak directly with our senior founders to explore your bottlenecks, software needs, or digital experience goals.",
-    success_title: isFr ? "Appel Découverte Confirmé." : "Discovery Call Confirmed.",
-    success_message: isFr ? "Une invitation d'agenda (.ics) avec les détails de la réunion a été envoyée à votre courriel professionnel." : "A calendar invitation (.ics) with meeting details has been sent to your work email."
+    hero_title: isFr ? "Audit Gratuit de Vos Flux (15 Minutes)." : "Free 15-Minute Workflow Audit.",
+    hero_subtitle: isFr
+      ? "Montrez-nous une soumission, un bon de commande ou une facture que votre équipe retape encore à la main. Repartez avec un plan chiffré pour le déploiement en 14 jours."
+      : "Show us one quote, PO, or invoice workflow your team still types by hand. Walk away with a plain-English rollout plan for a 14-day pilot connected to your existing software.",
+    success_title: isFr ? "Audit de Flux Confirmé." : "Workflow Audit Confirmed.",
+    success_message: isFr
+      ? "Une invitation d'agenda (.ics) avec les détails de la réunion a été envoyée à votre courriel professionnel."
+      : "A calendar invitation (.ics) with meeting details has been sent to your work email."
   };
 
   // Live Atlantic (Moncton/Dieppe) live clock
@@ -191,13 +203,21 @@ export const Booking: React.FC = () => {
   const diagnosticHours = searchParams.get('hours') || '';
   const urlFocusParam = searchParams.get('focus') || '';
 
-  const validFocusIds = useMemo(
-    () => new Set(['modern_erp_operations', 'workflow_billing_automation', 'digital_experiences_studio', 'sovereign_cloud_security']),
+  const legacyFocusMap: Record<string, string> = useMemo(
+    () => ({
+      faster_quoting: 'faster_quoting',
+      modern_erp_operations: 'faster_quoting',
+      po_invoice_sync: 'po_invoice_sync',
+      workflow_billing_automation: 'po_invoice_sync',
+      software_integration: 'software_integration',
+      digital_experiences_studio: 'software_integration',
+      canadian_privacy_approval: 'canadian_privacy_approval',
+      sovereign_cloud_security: 'canadian_privacy_approval',
+    }),
     []
   );
-  const [selectedFocus, setSelectedFocus] = useState<string>(() =>
-    validFocusIds.has(urlFocusParam) ? urlFocusParam : 'modern_erp_operations'
-  );
+  const resolvedInitialFocus = legacyFocusMap[urlFocusParam] || 'faster_quoting';
+  const [selectedFocus, setSelectedFocus] = useState<string>(resolvedInitialFocus);
   const [meetingFormat, setMeetingFormat] = useState<string>('google_meet');
   const [timezone, setTimezone] = useState<string>('AST');
 
@@ -210,15 +230,15 @@ export const Booking: React.FC = () => {
     email: '',
     phone: '',
     company: '',
-    teamSize: '20-100 employees',
-    cloudProvider: 'Multi-Cloud (AWS + Azure/GCP)',
-    urgency: 'Standard (Within 2 Weeks)',
+    teamSize: '10-50 employees',
+    cloudProvider: 'QuickBooks + Microsoft 365 / Gmail',
+    urgency: 'Pilot This Month (14-Day Rollout)',
     bottleneck: '',
   });
 
   useEffect(() => {
-    if (urlFocusParam && validFocusIds.has(urlFocusParam)) {
-      setSelectedFocus(urlFocusParam);
+    if (urlFocusParam && legacyFocusMap[urlFocusParam]) {
+      setSelectedFocus(legacyFocusMap[urlFocusParam]);
     }
     if (diagnosticSource && !form.bottleneck) {
       const parts: string[] = [`Diagnostic source: ${diagnosticSource}`];
@@ -227,7 +247,7 @@ export const Booking: React.FC = () => {
       if (diagnosticHours) parts.push(`Manual hours reclaimed: ${Number(diagnosticHours).toLocaleString()} hrs/yr`);
       setForm(prev => (prev.bottleneck ? prev : { ...prev, bottleneck: parts.join(' | ') }));
     }
-  }, [urlFocusParam, diagnosticSource, diagnosticScore, diagnosticGrade, diagnosticSavings, diagnosticHours, validFocusIds]);
+  }, [urlFocusParam, diagnosticSource, diagnosticScore, diagnosticGrade, diagnosticSavings, diagnosticHours, legacyFocusMap]);
 
   const [honeypot, setHoneypot] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -293,7 +313,7 @@ export const Booking: React.FC = () => {
       ...(diagnosticGrade ? { diagnosticGrade } : {}),
       ...(diagnosticSavings ? { diagnosticSavings } : {}),
       utmAttribution: getStoredUtmAttribution(),
-      type: '30_MIN_DISCOVERY_BOOKING',
+      type: '15_MIN_WORKFLOW_AUDIT_BOOKING',
       submittedAt: new Date().toISOString(),
     };
 
@@ -374,7 +394,7 @@ export const Booking: React.FC = () => {
 
     const offsetHrs = TZ_OFFSETS[timezone] ?? -4;
     const startMs = Date.UTC(year, month - 1, day, hour - offsetHrs, minute, 0);
-    const endMs = startMs + 30 * 60 * 1000;
+    const endMs = startMs + 15 * 60 * 1000;
     const fmtUtc = (ms: number) => new Date(ms).toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
     return {
       startUtc: fmtUtc(startMs),
@@ -385,11 +405,11 @@ export const Booking: React.FC = () => {
   const googleCalendarUrl = useMemo(() => {
     const focusLabel = consultationTopics.find(c => c.id === selectedFocus)?.title || selectedFocus;
     const formatLabel = meetingFormats.find(m => m.id === meetingFormat)?.label || meetingFormat;
-    const title = encodeURIComponent(isFr ? `Session Découverte Oakivo (${form.company || 'Entreprise'})` : `Oakivo Discovery & Strategy Call (${form.company || 'Enterprise'})`);
+    const title = encodeURIComponent(isFr ? `Audit de Flux Oakivo (${form.company || 'Entreprise'})` : `Oakivo 15-Min Workflow Audit (${form.company || 'Company'})`);
     const details = encodeURIComponent(
       isFr
-        ? `Session Découverte Confidentielle - Oakivo Solutions\n\nClient : ${form.name} (${form.company})\nThème : ${focusLabel}\nFormat : ${formatLabel}\nFuseau : ${timezone}\n\nOakivo Solutions Inc. (Dieppe, N.-B.) • hello@oakivo.com`
-        : `Oakivo Solutions Confidential Discovery Session\n\nClient: ${form.name} (${form.company})\nFocus: ${focusLabel}\nFormat: ${formatLabel}\nTimezone: ${timezone}\n\nAssigned: Senior Partner Team\nOakivo Solutions Inc. (Dieppe, NB)\nInquiries: hello@oakivo.com`
+        ? `Audit Confidentiel de Flux Devis-Facturation - Oakivo Solutions\n\nClient : ${form.name} (${form.company})\nObjectif : ${focusLabel}\nFormat : ${formatLabel}\nFuseau : ${timezone}\n\nOakivo Solutions Inc. (Dieppe, N.-B.) • hello@oakivo.com`
+        : `Oakivo Solutions Confidential Workflow Audit\n\nClient: ${form.name} (${form.company})\nFocus: ${focusLabel}\nFormat: ${formatLabel}\nTimezone: ${timezone}\n\nAssigned: Senior Partner Team\nOakivo Solutions Inc. (Dieppe, NB)\nInquiries: hello@oakivo.com`
     );
     const location = encodeURIComponent(formatLabel || 'Google Meet');
     return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${calendarWindow.startUtc}/${calendarWindow.endUtc}&details=${details}&location=${location}`;
@@ -401,7 +421,7 @@ export const Booking: React.FC = () => {
     const icsContent = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//Oakivo Solutions Inc//Discovery Schedule//EN',
+      'PRODID:-//Oakivo Solutions Inc//Workflow Audit//EN',
       'CALSCALE:GREGORIAN',
       'METHOD:REQUEST',
       'BEGIN:VEVENT',
@@ -409,8 +429,8 @@ export const Booking: React.FC = () => {
       `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z`,
       `DTSTART:${calendarWindow.startUtc}`,
       `DTEND:${calendarWindow.endUtc}`,
-      `SUMMARY:${isFr ? 'Session Découverte Oakivo' : 'Oakivo Discovery & Strategy Call'} - ${form.company || 'Enterprise'}`,
-      `DESCRIPTION:${isFr ? 'Consultation confidentielle avec l’équipe associée Oakivo.' : 'Confidential consultation with Oakivo Senior Partners.'}\\nFocus: ${focusLabel}\\nFormat: ${formatLabel}\\nTimezone: ${timezone}`,
+      `SUMMARY:${isFr ? 'Audit de Flux Oakivo (15 min)' : 'Oakivo 15-Min Workflow Audit'} - ${form.company || 'Company'}`,
+      `DESCRIPTION:${isFr ? 'Audit confidentiel devis-facturation avec l’équipe Oakivo.' : 'Confidential quote-to-billing audit with Oakivo Partners.'}\\nFocus: ${focusLabel}\\nFormat: ${formatLabel}\\nTimezone: ${timezone}`,
       `LOCATION:${formatLabel}`,
       'STATUS:CONFIRMED',
       'END:VEVENT',
@@ -432,21 +452,18 @@ export const Booking: React.FC = () => {
   return (
     <>
       <SEO 
-        title={isFr ? "Réserver un Appel Découverte de 30 Minutes | Oakivo Solutions" : "Book a 30-Minute Discovery & Strategy Call | Oakivo Solutions"}
-        description={isFr ? "Réservez un échange sans engagement de 30 minutes avec nos fondateurs seniors. Discutons de vos besoins ERP, d'automatisation, d'expériences numériques ou de sécurité infonuagique." : "Schedule a free 30-minute discovery call with senior founders. Explore your ERP bottlenecks, workflow automations, digital experience goals, or Canadian cloud security."}
-        keywords="Book discovery call, Modern ERP Atlantic Canada, Workflow Automation Moncton, Digital Experiences Halifax, Canadian Cloud Security"
+        title={isFr ? "Réserver un Audit Gratuit de Vos Flux (15 Min) | Oakivo Solutions" : "Book a Free 15-Minute Workflow Audit | Oakivo Solutions"}
+        description={isFr ? "Réservez un audit gratuit de 15 minutes avec nos fondateurs seniors. Identifiez les heures récupérables sur vos devis, bons de commande et factures sans changer de logiciel." : "Schedule a free 15-minute workflow audit with our senior founders. See how much weekly admin time you can save on quotes, POs, and invoicing without switching software."}
+        keywords="Workflow Audit Canada, Quote to Billing Automation, QuickBooks Sync Moncton, Odoo Automation Halifax, Canadian Law 25 Hosting"
         canonical="/booking"
       />
 
       {/* Hero Header */}
       <section className="bg-[#000000] text-[#f7faf9] pt-36 pb-14 relative overflow-hidden border-b border-[#1e2d27]" aria-label="Appointment Hero">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-full max-w-6xl h-80 bg-[#23c694]/10 rounded-full blur-[140px] pointer-events-none" />
-
         <div className="container mx-auto px-4 text-center max-w-3xl relative z-10">
-          <div className="inline-flex items-center gap-2 bg-[#070a09] border border-[#23c694]/35 px-4 py-1.5 rounded-full mb-6">
-            <Terminal size={14} className="text-[#23c694]" />
-            <span className="text-[11px] font-mono text-[#85e1bf] font-semibold uppercase tracking-wider">
-              {isFr ? 'Session Stratégique & Découverte' : 'Senior Partner Discovery Desk'}
+          <div className="mb-4">
+            <span className="nova-eyebrow text-[#23c694]">
+              {isFr ? 'Audit Gratuit Devis-Facturation' : 'Senior Partner Workflow Audit Desk'}
             </span>
           </div>
 
@@ -544,12 +561,12 @@ export const Booking: React.FC = () => {
                       <Video size={22} />
                     </div>
                     <h2 className="text-xl font-bold text-[#f7faf9] tracking-tight">
-                      {isFr ? 'Session Découverte 30 Min' : '30-Min Discovery Session'}
+                      {isFr ? 'Audit Gratuit (15 Min)' : '15-Min Workflow Audit'}
                     </h2>
                     <p className="text-xs text-[#a8b0ad] mt-1 font-light leading-relaxed">
                       {isFr 
-                        ? 'Session stratégique directe axée sur des gains opérationnels rapides.'
-                        : 'Senior partner briefing focused on clear, actionable operational next steps.'
+                        ? 'Appel direct avec nos fondateurs pour chiffrer les heures récupérables sur vos devis et factures.'
+                        : 'Direct partner review to spot your biggest manual quoting, PO, and invoice bottlenecks.'
                       }
                     </p>
                   </div>
@@ -558,7 +575,7 @@ export const Booking: React.FC = () => {
                   {monctonTimeStr && (
                     <div className="px-3.5 py-2.5 rounded-xl bg-[#070a09] border border-[#1e2d27] flex items-center justify-between text-[11px] font-mono">
                       <span className="text-[#7c8581] flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-[#23c694] animate-pulse" />
+                        <Building2 size={12} className="text-[#23c694]" />
                         {isFr ? 'Heure Moncton (Siège)' : 'Dieppe / Moncton HQ'}
                       </span>
                       <span className="text-[#23c694] font-bold">{monctonTimeStr}</span>
@@ -569,7 +586,7 @@ export const Booking: React.FC = () => {
                   <div className="space-y-3.5 pt-4 border-t border-[#1e2d27] text-xs text-[#a8b0ad]">
                     <div className="flex items-center gap-3">
                       <Clock size={16} className="text-[#23c694] shrink-0" />
-                      <span><strong className="text-[#f7faf9]">{isFr ? 'Durée :' : 'Duration:'}</strong> {isFr ? '30 Minutes (Démarrage ponctuel)' : '30 Minutes (Prompt start)'}</span>
+                      <span><strong className="text-[#f7faf9]">{isFr ? 'Durée :' : 'Duration:'}</strong> {isFr ? '15 Minutes (Démarrage ponctuel)' : '15 Minutes (Focused review)'}</span>
                     </div>
                     <div className="flex items-center gap-3">
                       <Globe size={16} className="text-[#23c694] shrink-0" />
@@ -661,13 +678,13 @@ export const Booking: React.FC = () => {
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
                           <h3 className="text-lg font-bold text-[#f7faf9]">
-                            {isFr ? '1. Sélectionnez le Thème d\'Intervention' : '1. Choose Consultation Objective'}
+                            {isFr ? '1. Quel goulot souhaitez-vous automatiser en premier ?' : '1. Which workflow bottleneck comes first?'}
                           </h3>
                           <p className="text-xs text-[#a8b0ad]">
-                            {isFr ? 'Personnalisez le périmètre de la revue technique selon les priorités de votre architecture.' : 'Tailor the technical evaluation to your architecture\'s priority.'}
+                            {isFr ? 'Choisissez l’étape devis-facturation où votre équipe perd le plus de temps chaque semaine.' : 'Select the part of your quote-to-billing routine where staff spend the most manual time.'}
                           </p>
                         </div>
-                        <span className="text-xs font-mono text-[#23c694] bg-[#0f5e4a]/25 px-2.5 py-1 rounded-full border border-[#23c694]/35">
+                        <span className="text-xs font-mono text-[#23c694]">
                           {isFr ? 'Étape 1 sur 3' : 'Step 1 of 3'}
                         </span>
                       </div>
@@ -956,12 +973,12 @@ export const Booking: React.FC = () => {
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div>
                             <h3 className="text-lg font-bold text-[#f7faf9]">
-                              {isFr ? '3. Dossier Technique de l\'Organisation' : '3. Organization & Architecture Brief'}
+                              {isFr ? '3. Aperçu de Vos Logiciels & Processus' : '3. Your Current Software & Workflow Brief'}
                             </h3>
                             <p className="text-xs text-[#a8b0ad]">
                               {isFr 
-                                ? 'Permet à notre architecte senior d\'analyser les schémas d\'architecture pertinents avant l\'appel.'
-                                : 'Helps our senior architect review relevant blueprints before connecting.'
+                                ? 'Permet à notre équipe de préparer un exemple concret avec vos outils avant l’appel.'
+                                : 'Helps us prepare relevant QuickBooks, Xero, Odoo, or Jobber examples before connecting.'
                               }
                             </p>
                           </div>
@@ -1046,7 +1063,7 @@ export const Booking: React.FC = () => {
                                 required
                                 value={form.company}
                                 onChange={(e) => setForm({ ...form, company: e.target.value })}
-                                placeholder="Acme Logistics Corp"
+                                placeholder="Acme Distribution Inc."
                                 className="w-full bg-[#040706] border border-[#1e2d27] rounded-xl pl-9 pr-3 py-2.5 text-xs text-[#f7faf9] placeholder-[#7c8581] focus:outline-none focus:border-[#23c694]"
                               />
                             </div>
@@ -1063,16 +1080,16 @@ export const Booking: React.FC = () => {
                               onChange={(e) => setForm({ ...form, teamSize: e.target.value })}
                               className="w-full bg-[#040706] border border-[#1e2d27] rounded-xl px-3 py-2.5 text-xs text-[#f7faf9] focus:outline-none focus:border-[#23c694] font-mono"
                             >
-                              <option value="1-20 engineers">{isFr ? '1 - 20 ingénieurs / employés' : '1 - 20 engineers / staff'}</option>
-                              <option value="20-100 employees">{isFr ? '20 - 100 employés' : '20 - 100 employees'}</option>
-                              <option value="100-500 employees">{isFr ? '100 - 500 employés' : '100 - 500 employees'}</option>
-                              <option value="500+ enterprise">{isFr ? '500+ Grande Entreprise / Secteur Public' : '500+ Enterprise / Public Sector'}</option>
+                              <option value="1-10 staff">{isFr ? '1 - 10 employés' : '1 - 10 staff'}</option>
+                              <option value="10-50 employees">{isFr ? '10 - 50 employés' : '10 - 50 employees'}</option>
+                              <option value="50-200 employees">{isFr ? '50 - 200 employés' : '50 - 200 employees'}</option>
+                              <option value="200+ enterprise">{isFr ? '200+ employés / Multi-sites' : '200+ Staff / Multi-Site'}</option>
                             </select>
                           </div>
 
                           <div>
                             <label className="text-[11px] font-mono uppercase text-[#dce3e0] block mb-1.5 font-semibold">
-                              {isFr ? 'Environnement Cloud Principal' : 'Primary Cloud Environment'}
+                              {isFr ? 'Logiciel Comptable ou ERP Actuel' : 'Current Accounting or Job Software'}
                             </label>
                             <div className="relative">
                               <Server size={14} className="absolute left-3.5 top-3.5 text-[#7c8581]" />
@@ -1080,7 +1097,7 @@ export const Booking: React.FC = () => {
                                 type="text"
                                 value={form.cloudProvider}
                                 onChange={(e) => setForm({ ...form, cloudProvider: e.target.value })}
-                                placeholder={isFr ? "AWS, Azure, GCP ou Hybride" : "AWS, Azure, GCP, or Hybrid"}
+                                placeholder={isFr ? "QuickBooks, Xero, Odoo, Jobber ou Excel" : "QuickBooks, Xero, Odoo, Jobber, or Excel"}
                                 className="w-full bg-[#040706] border border-[#1e2d27] rounded-xl pl-9 pr-3 py-2.5 text-xs text-[#f7faf9] placeholder-[#7c8581] focus:outline-none focus:border-[#23c694]"
                               />
                             </div>
@@ -1089,29 +1106,29 @@ export const Booking: React.FC = () => {
 
                         <div>
                           <label className="text-[11px] font-mono uppercase text-[#dce3e0] block mb-1.5 font-semibold">
-                            {isFr ? 'Échéance / Urgence' : 'Timeline / Urgency'}
+                            {isFr ? 'Échéance Souhaitée' : 'Target Timeline'}
                           </label>
                           <select
                             value={form.urgency}
                             onChange={(e) => setForm({ ...form, urgency: e.target.value })}
                             className="w-full bg-[#040706] border border-[#1e2d27] rounded-xl px-3 py-2.5 text-xs text-[#f7faf9] focus:outline-none focus:border-[#23c694] font-mono"
                           >
-                            <option value="Immediate (Active Audit/Remediation)">{isFr ? 'Immédiat (Audit actif / Remédiation urgente)' : 'Immediate (Active Audit / Remediation Needed)'}</option>
-                            <option value="Standard (Within 2 Weeks)">{isFr ? 'Standard (Dans les 2 prochaines semaines)' : 'Standard (Within Next 2 Weeks)'}</option>
-                            <option value="Strategic Planning (Next Quarter)">{isFr ? 'Planification Stratégique (Budget prochain trimestre)' : 'Strategic Planning (Next Quarter Budget)'}</option>
+                            <option value="Immediate (Start 14-Day Pilot ASAP)">{isFr ? 'Immédiat (Démarrer un pilote de 14 jours)' : 'Immediate (Start 14-Day Pilot ASAP)'}</option>
+                            <option value="Pilot This Month (14-Day Rollout)">{isFr ? 'Ce mois-ci (Déploiement en 14 jours)' : 'This Month (14-Day Rollout)'}</option>
+                            <option value="Next Quarter Planning">{isFr ? 'Planification du prochain trimestre' : 'Next Quarter Planning'}</option>
                           </select>
                         </div>
 
                         <div>
                           <label className="text-[11px] font-mono uppercase text-[#dce3e0] block mb-1.5 font-semibold">
-                            {isFr ? 'Défi Technique Principal / Objectif de Sécurité *' : 'Primary Infrastructure Challenge / Security Goal *'}
+                            {isFr ? 'Quel flux manuel souhaitez-vous supprimer en premier ? *' : 'Which manual quote, PO, or invoice task takes the most time? *'}
                           </label>
                           <textarea
                             rows={3}
                             required
                             value={form.bottleneck}
                             onChange={(e) => setForm({ ...form, bottleneck: e.target.value })}
-                            placeholder={isFr ? "ex. Préparation à l'audit SOC 2 Type II, automatisation des barrières de sécurité conteneurs dans GitLab/GitHub Actions, ou isolation de bases de données ERP multi-tenants..." : "e.g. Preparing for SOC 2 Type II audit, automating container security gating in GitLab/GitHub Actions, or isolating multi-tenant ERP databases..."}
+                            placeholder={isFr ? "ex. Préparer les devis à partir des courriels clients, retaper les bons de commande PDF dans QuickBooks, vérifier les factures fournisseurs..." : "e.g. Building quotes from customer email specs, re-typing PDF purchase orders into QuickBooks/Odoo, or chasing job approvals..."}
                             className="w-full bg-[#040706] border border-[#1e2d27] rounded-xl p-3 text-xs text-[#f7faf9] placeholder-[#7c8581] focus:outline-none focus:border-[#23c694] resize-none font-sans"
                           />
                         </div>
@@ -1138,11 +1155,11 @@ export const Booking: React.FC = () => {
                             className="kpmg-primary-btn px-6 py-3.5 text-xs disabled:opacity-50"
                           >
                             {isSubmitting ? (
-                              <span className="animate-pulse">{isFr ? 'Confirmation du créneau...' : 'Confirming Discovery Slot...'}</span>
+                              <span>{isFr ? 'Confirmation du créneau...' : 'Confirming Workflow Audit...'}</span>
                             ) : (
                               <>
                                 <Sparkles size={14} />
-                                <span>{isFr ? 'Confirmer l’Appel Découverte' : 'Confirm Discovery Session'}</span>
+                                <span>{isFr ? 'Confirmer Mon Audit Gratuit (15 Min)' : 'Confirm 15-Min Workflow Audit'}</span>
                               </>
                             )}
                           </button>
@@ -1165,7 +1182,7 @@ export const Booking: React.FC = () => {
                           <CheckCircle2 size={32} />
                         </div>
                         <span className="text-[11px] font-mono text-[#23c694] font-bold uppercase tracking-widest block mb-1">
-                          {isFr ? 'Consultation Confirmée et Transmise' : 'Consultation Confirmed & Dispatched'}
+                          {isFr ? 'Audit Confirmé et Transmis' : 'Workflow Audit Confirmed & Dispatched'}
                         </span>
                         <h3 className="text-2xl font-bold text-[#f7faf9] tracking-tight">
                           {bData.success_title}
@@ -1232,12 +1249,12 @@ export const Booking: React.FC = () => {
                       <div className="p-4 bg-[#040706] rounded-2xl border border-[#1e2d27] text-xs text-[#a8b0ad]">
                         <p className="font-mono text-[#23c694] text-[11px] font-semibold uppercase mb-1.5 flex items-center gap-1.5">
                           <FileCheck2 size={13} />
-                          <span>{isFr ? 'Préparation Recommandée pour Optimiser la Session' : 'Recommended Preparation for Maximum Value'}</span>
+                          <span>{isFr ? 'Préparation Rapide (2 Minutes)' : 'Quick Prep (Takes 2 Minutes)'}</span>
                         </p>
                         <ul className="space-y-1 list-disc list-inside text-[#a8b0ad] font-light text-[11px]">
-                          <li>{isFr ? 'Identifiez les principaux outils ou tableurs que votre équipe souhaite remplacer ou relier.' : 'Have a quick list of core software tools or spreadsheets your team wants to streamline.'}</li>
-                          <li>{isFr ? 'Notez vos priorités de croissance, vos cibles d’expériences numériques ou vos exigences de conformité (LPRPDE, Loi 25, SOC 2).' : 'Note key growth targets, digital experience priorities, or compliance requirements (SOC 2, PIPEDA, Law 25).'}</li>
-                          <li>{isFr ? 'Invitez les décideurs clés qui bénéficieraient d’une démonstration ou feuille de route directe.' : 'Include any operational leads who would benefit from a practical architecture roadmap.'}</li>
+                          <li>{isFr ? 'Gardez sous la main un exemple de soumission, de bon de commande ou de facture fournisseur (données sensibles masquées si souhaité).' : 'Have one sample customer quote, vendor bill, or PDF purchase order ready to walk through.'}</li>
+                          <li>{isFr ? 'Sachez quel logiciel comptable ou de gestion vous utilisez aujourd’hui (QuickBooks, Xero, Odoo, Jobber ou Excel).' : 'Know which accounting or job tool your team uses today (QuickBooks, Xero, Odoo, Jobber, or Excel).'}</li>
+                          <li>{isFr ? 'Nous préparons votre estimation d’heures récupérables et votre plan de pilote de 14 jours.' : 'We will map your hours saved and show how our 14-day sandbox pilot works.'}</li>
                         </ul>
                       </div>
 
@@ -1254,15 +1271,15 @@ export const Booking: React.FC = () => {
                               email: '',
                               phone: '',
                               company: '',
-                              teamSize: '20-100 employees',
-                              cloudProvider: 'Multi-Cloud (AWS + Azure/GCP)',
-                              urgency: 'Standard (Within 2 Weeks)',
+                              teamSize: '10-50 employees',
+                              cloudProvider: 'QuickBooks + Microsoft 365 / Gmail',
+                              urgency: 'Pilot This Month (14-Day Rollout)',
                               bottleneck: '',
                             });
                           }}
                           className="text-xs font-mono text-[#7c8581] hover:text-[#f7faf9] transition-colors cursor-pointer"
                         >
-                          {isFr ? 'Planifier une autre session découverte' : 'Schedule another discovery consultation'}
+                          {isFr ? 'Planifier un autre audit de flux' : 'Schedule another workflow audit'}
                         </button>
                       </div>
                     </motion.div>

@@ -26,18 +26,18 @@ export const DiagnosticStrip: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div className="space-y-3 max-w-2xl">
             <span className="nova-eyebrow text-[#23c694]">
-              {isFr ? 'DIAGNOSTICS INTERACTIFS GRATUITS' : 'SELF-SERVE EXECUTIVE DIAGNOSTICS'}
+              {isFr ? 'OUTILS GRATUITS DE CALCUL' : 'FREE WORKFLOW & PRIVACY CALCULATORS'}
             </span>
             <h2 className="text-3xl sm:text-4xl font-display font-light text-white tracking-[-0.03em] leading-tight">
               {isFr
-                ? 'Mesurez votre RCI et votre conformité en moins de 2 minutes.'
-                : 'Quantify your operational ROI & compliance gaps in under 2 minutes.'}
+                ? 'Calculez vos heures libérées et vérifiez votre conformité en 2 minutes.'
+                : 'Calculate your saved hours and Canadian data compliance in 2 minutes.'}
             </h2>
           </div>
           <p className="text-sm text-[#a8b0ad] font-light max-w-md leading-relaxed">
             {isFr
-              ? 'Obtenez des chiffres vérifiables sur vos économies ERP, votre exposition à la Loi 25 ou votre posture SOC 2 avant même de réserver un appel.'
-              : 'Benchmark real Canadian labour savings, Quebec Law 25 / PIPEDA residency compliance, and SOC 2 readiness before scheduling a call.'}
+              ? 'Estimez vos économies de main-d’œuvre en $ CAD et vérifiez vos obligations Loi 25 / LPRPDE avant même de réserver votre audit.'
+              : 'Estimate real annual payroll savings in CAD and verify your PIPEDA / Quebec Law 25 readiness before booking an audit call.'}
           </p>
         </div>
 
@@ -57,17 +57,17 @@ export const DiagnosticStrip: React.FC = () => {
                   {isFr ? '60 Secondes • Gratuit' : '60 Seconds • Instant'}
                 </span>
                 <h3 className="text-lg font-display font-medium text-white group-hover:text-[#85e1bf] transition-colors">
-                  {isFr ? 'Audit de Maturité Opérationnelle' : '60-Sec Operational Readiness Audit'}
+                  {isFr ? 'Diagnostic Devis & Facturation' : '60-Sec Quote-to-Billing Audit'}
                 </h3>
                 <p className="text-xs text-[#8f9995] font-light leading-relaxed">
                   {isFr
-                    ? 'Identifiez vos goulots d’étranglement entre ventes, facturation et logiciels.'
-                    : 'Pinpoint your highest-return automation and software integration bottlenecks.'}
+                    ? 'Repérez où votre équipe perd le plus d’heures entre soumissions, bons de commande et comptabilité.'
+                    : 'Pinpoint where your office loses the most hours between quotes, purchase orders, and billing.'}
                 </p>
               </div>
             </div>
             <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#23c694] group-hover:translate-x-1 transition-transform">
-              <span>{isFr ? 'Lancer l’audit' : 'Launch 60s audit'}</span>
+              <span>{isFr ? 'Lancer le test' : 'Launch 60s audit'}</span>
               <ArrowRight size={13} />
             </span>
           </button>
@@ -84,20 +84,20 @@ export const DiagnosticStrip: React.FC = () => {
               </div>
               <div className="space-y-1.5">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-[#23c694] block">
-                  {isFr ? 'Calculateur CAD' : 'CAD Savings Modeler'}
+                  {isFr ? 'Calculateur $ CAD' : 'CAD Savings Modeler'}
                 </span>
                 <h3 className="text-lg font-display font-medium text-white group-hover:text-[#85e1bf] transition-colors">
-                  {isFr ? 'Calculateur de RCI & Heures Libérées' : 'Automation & ERP ROI Calculator'}
+                  {isFr ? 'Calculateur d’Économies & Heures' : 'Back-Office Time & ROI Calculator'}
                 </h3>
                 <p className="text-xs text-[#8f9995] font-light leading-relaxed">
                   {isFr
-                    ? 'Calculez vos économies annuelles en $ CAD selon la taille de votre équipe.'
-                    : 'Model annual CAD payroll recovery, DSO cash acceleration, and 3-year compounding ROI.'}
+                    ? 'Calculez vos économies annuelles en $ CAD selon les heures passées à recopier devis et factures.'
+                    : 'Model annual CAD payroll savings from eliminating manual quote, PO, and invoice re-typing.'}
                 </p>
               </div>
             </div>
             <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#23c694] group-hover:translate-x-1 transition-transform">
-              <span>{isFr ? 'Calculer mes gains' : 'Calculate ROI'}</span>
+              <span>{isFr ? 'Calculer mes gains' : 'Calculate savings'}</span>
               <ArrowRight size={13} />
             </span>
           </Link>
@@ -117,22 +117,22 @@ export const DiagnosticStrip: React.FC = () => {
                   {isFr ? 'Loi 25 • LPRPDE • SOC 2' : 'Law 25 • PIPEDA • SOC 2'}
                 </span>
                 <h3 className="text-lg font-display font-medium text-white group-hover:text-[#85e1bf] transition-colors">
-                  {isFr ? 'Évaluateur de Conformité Canadienne' : 'Canadian Sovereignty & Law 25 Grader'}
+                  {isFr ? 'Vérificateur Confidentialité Canada' : 'Canadian Data Privacy Grader'}
                 </h3>
                 <p className="text-xs text-[#8f9995] font-light leading-relaxed">
                   {isFr
-                    ? 'Obtenez une note de A à C sur la résidence au Canada, le MFA et vos preuves d’audit.'
-                    : 'Receive an instant Grade A–C score on Canadian data residency, IAM, and audit proof.'}
+                    ? 'Vérifiez si vos factures et dossiers clients respectent la Loi 25, la LPRPDE et les règles d’hébergement.'
+                    : 'Check if your client records, quotes, and cloud storage meet PIPEDA, Quebec Law 25, and audit rules.'}
                 </p>
               </div>
             </div>
             <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#23c694] group-hover:translate-x-1 transition-transform">
-              <span>{isFr ? 'Évaluer mon score' : 'Check readiness grade'}</span>
+              <span>{isFr ? 'Vérifier ma note' : 'Check readiness grade'}</span>
               <ArrowRight size={13} />
             </span>
           </Link>
 
-          {/* Card 4: Cloud Breach Risk Calculator */}
+          {/* Card 4: IT & Cyber Risk Calculator */}
           <Link
             to="/risk-calculator"
             onClick={() => trackToolClick('risk_calculator')}
@@ -144,20 +144,20 @@ export const DiagnosticStrip: React.FC = () => {
               </div>
               <div className="space-y-1.5">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-[#23c694] block">
-                  {isFr ? '5 Étapes • DevSecOps' : '5-Step Assessment'}
+                  {isFr ? '5 Étapes • Sécurité PME' : '5-Step Assessment'}
                 </span>
                 <h3 className="text-lg font-display font-medium text-white group-hover:text-[#85e1bf] transition-colors">
-                  {isFr ? 'Calculateur de Risque Infonuagique' : 'Cloud Security Maturity Assessment'}
+                  {isFr ? 'Évaluateur de Risque Opérationnel' : 'IT & Data Exposure Assessment'}
                 </h3>
                 <p className="text-xs text-[#8f9995] font-light leading-relaxed">
                   {isFr
-                    ? 'Évaluez votre exposition au rançongiciel, Projet de loi C-26 et dérive Terraform.'
-                    : 'Measure exposure across Bill C-26 critical systems, Zero Trust IAM, and CI/CD gates.'}
+                    ? 'Mesurez vos risques de fuite de données, accès non contrôlés et exigences d’assurance.'
+                    : 'Assess exposure to ransomware, shared passwords, and cyber-insurance requirements.'}
                 </p>
               </div>
             </div>
             <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#23c694] group-hover:translate-x-1 transition-transform">
-              <span>{isFr ? 'Démarrer le test' : 'Start risk assessment'}</span>
+              <span>{isFr ? 'Démarrer le test' : 'Start risk check'}</span>
               <ArrowRight size={13} />
             </span>
           </Link>

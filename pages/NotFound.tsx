@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Home, ShieldAlert } from 'lucide-react';
+import { Home as HomeIcon, ArrowRight } from 'lucide-react';
 import SEO from '../components/SEO';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -10,31 +10,34 @@ export const NotFound: React.FC = () => {
 
   return (
     <>
-      <SEO 
-        title="404 - Page Not Found | Oakivo"
+      <SEO
+        title="404 - Page Not Found | Oakivo Solutions"
         description="The requested page could not be found."
         canonical="/404"
+        noindex
       />
-      <div className="min-h-[75vh] flex flex-col items-center justify-center px-6 text-center bg-[#000000] py-24">
-        <div className="w-16 h-16 rounded-2xl bg-[#0f5e4a]/20 border border-[#23c694]/30 flex items-center justify-center text-[#23c694] mb-6">
-          <ShieldAlert size={32} />
+      <div className="min-h-[70vh] flex flex-col items-center justify-center px-6 text-center bg-[#F8F7F4] text-[#0B192C] py-24 border-b border-[#CBD5E1]">
+        <div className="font-mono-tech text-xs uppercase tracking-[0.14em] text-[#1D4ED8] mb-3">
+          404 · {isFr ? 'PAGE INTROUVABLE' : 'ROUTE NOT FOUND'}
         </div>
-        <span className="nova-eyebrow text-[#23c694] mb-2">Error 404</span>
-        <h1 className="text-3xl sm:text-5xl font-display font-bold text-white tracking-tight mb-4">
-          {isFr ? 'Page Introuvable' : 'System Route Not Found'}
+        <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#0B192C] mb-4">
+          {isFr ? 'Cette adresse n’existe plus.' : 'This page could not be found.'}
         </h1>
-        <p className="text-[#a8b0ad] max-w-md mx-auto text-sm leading-relaxed mb-8 font-light">
-          {isFr 
-            ? "L'adresse demandée n'existe pas ou a été déplacée dans notre nouvelle architecture." 
-            : "The requested route does not exist or has been relocated to our sovereign production cluster."}
+        <p className="text-[#475569] max-w-md mx-auto text-sm leading-relaxed mb-8">
+          {isFr
+            ? 'Explorez nos solutions IA et sécurité pour le Canada atlantique ou demandez votre feuille de route sur 48 heures.'
+            : 'Explore our Atlantic Canada AI and security solutions or request your tailored 48-hour transformation roadmap.'}
         </p>
-        <Link
-          to="/"
-          className="kpmg-primary-btn inline-flex items-center gap-2 px-6 py-3 text-xs uppercase tracking-wider"
-        >
-          <Home size={14} />
-          <span>{isFr ? "Retour à l'Accueil" : "Return to Operations"}</span>
-        </Link>
+        <div className="flex flex-wrap items-center justify-center gap-4">
+          <Link to="/" className="arch-btn-primary">
+            <HomeIcon size={14} />
+            <span>{isFr ? 'Retour à l’accueil' : 'Return to Home'}</span>
+          </Link>
+          <Link to="/roadmap" className="arch-link-secondary">
+            <span>{isFr ? 'Feuille de route 48 h' : 'Request 48-Hr Roadmap'}</span>
+            <ArrowRight size={14} />
+          </Link>
+        </div>
       </div>
     </>
   );

@@ -140,16 +140,16 @@ const Insights: React.FC = () => {
           ? "Analyses & Rapports Techniques | Oakivo Solutions" 
           : "Engineering Insights & Strategic Briefings | Oakivo Solutions"}
         description={isFr
-          ? "Recherche appliquée sur les architectures ERP modernes, l'automatisation des flux, le platform engineering et la souveraineté canadienne des données."
-          : "Authoritative engineering briefings on modern headless ERP, autonomous agentic workflows, platform engineering for growth, and Canadian cloud data sovereignty."}
+          ? "Guides pratiques sur l'automatisation des devis et factures, l'intégration à vos logiciels comptables et la souveraineté des données canadiennes (Loi 25, LPRPDE)."
+          : "Practical briefings on quote-to-billing workflow automation, connecting QuickBooks, Xero, and Odoo with human approval, and Canadian data privacy (Law 25, PIPEDA)."}
         canonical="/insights"
-        keywords="modern ERP architecture, headless ERP, workflow automation, platform engineering, Canadian data sovereignty, SOC 2 Type II, Law 25, PIPEDA, generative engine optimization"
+        keywords="quote-to-billing automation, purchase order automation, QuickBooks workflow sync, Xero Odoo automation, Canadian data privacy, Law 25, PIPEDA, human-in-the-loop approval"
         schema={{
           '@context': 'https://schema.org',
           '@type': 'CollectionPage',
           name: 'Oakivo Engineering Insights & Strategic Briefings',
           url: 'https://www.oakivo.com/insights',
-          description: 'Authoritative research briefings on modern ERP, workflow automation, platform engineering, and cloud data sovereignty.',
+          description: 'Practical research briefings on quote-to-billing workflow automation, accounting system integration, and Canadian data privacy.',
           publisher: {
             '@type': 'Organization',
             name: 'Oakivo Solutions Inc.',
@@ -169,13 +169,13 @@ const Insights: React.FC = () => {
             </p>
 
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-light text-white tracking-[-0.03em] leading-tight mb-4">
-              {isFr ? 'Analyses & Rapports Techniques' : 'Engineering Insights & Strategic Briefings'}
+              {isFr ? 'Analyses & Guides Pratiques' : 'Operational Guides & Briefings'}
             </h1>
 
             <p className="text-sm sm:text-base text-[#a8b0ad] font-light leading-relaxed mb-5">
               {isFr
-                ? 'Recherche appliquée sur les architectures ERP modernes, l’automatisation des flux, le platform engineering et la souveraineté des données.'
-                : 'Authoritative analysis on composable ERP backbones, autonomous agentic workflows, platform growth engineering, and sovereign cloud security.'}
+                ? 'Guides concrets sur l’automatisation des devis et factures, la synchronisation avec vos logiciels actuels et la protection des données au Canada.'
+                : 'Clear, jargon-free guides on automating quote drafting and bill entry, syncing with your existing accounting tools, and keeping client data safely inside Canada.'}
             </p>
 
             {/* Syndication Feeds & Diagnostic Quick-Links */}

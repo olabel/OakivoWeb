@@ -1,6 +1,6 @@
 {
   "name": "Oakivo Solutions",
-  "description": "A unified engineering practice for Canadian enterprise: business software modernization, deterministic workflow automation, high-impact digital experiences, and sovereign cloud security.",
+  "description": "Automated quote-to-billing and back-office operations connected to your existing accounting, quoting, and ERP software — with 1-click human approval and Canadian data hosting.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

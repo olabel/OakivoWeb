@@ -20,154 +20,104 @@ const Services: React.FC = () => {
 
   const corePillars = [
     {
-      id: 'ai-sales-cost-automation',
-      title: isFr ? 'Micro-Systèmes de Croissance & Réduction des Coûts' : 'Commercial Growth & Cost-Reduction Micro-Systems',
-      tagline: isFr ? 'Réponse en < 90s & 15h récupérées par semaine' : 'Under 90s Speed-to-Lead & 15h Reclaimed Weekly',
+      id: 'faster-quoting',
+      title: isFr ? '01 · Préparation Rapide des Devis & Soumissions' : '01 · Fast Quote & Estimate Drafting',
+      tagline: isFr ? 'Brouillons prêts en < 2 minutes · Sans réapprendre d’outil' : 'Draft Quotes Ready in < 2 Min · Uses Your Price Sheet',
       icon: <Sparkles size={28} className="text-emerald-400" />,
-      headline: isFr ? 'Multipliez vos ventes entrantes et éliminez la double saisie.' : 'Multiply Inbound Sales & Slash Repetitive Busywork.',
+      headline: isFr ? 'Répondez aux demandes de soumission en minutes plutôt qu’en jours.' : 'Prepare complex customer quotes in minutes instead of waiting days.',
       problem: isFr
-        ? 'Prospects perdus pendant les heures occupées, devis oubliés et 15+ heures hebdomadaires gaspillées à ressaisir factures et reçus.'
-        : 'Inbound leads lost during busy job hours, un-followed cold quotes, and 15+ hours lost to manual receipt typing.',
+        ? 'Les demandes de prix arrivent par courriel ou PDF et attendent des jours parce que les responsables doivent recopier les fiches techniques dans des feuilles de calcul.'
+        : 'Quote inquiries pile up in inboxes because estimators have to manually copy part lists, specs, and customer pricing tiers into spreadsheets.',
       capabilities: isFr ? [
-        'Qualification automatisée et prise de rendez-vous en moins de 90 secondes',
-        'Campagnes automatisées de relance des soumissions en attente à 3, 7 et 14 jours',
-        'Extraction de factures et reçus directement vers QuickBooks, Xero ou Odoo',
-        'Garantie « L’automatisation prépare, l’humain valide » : validation en 1 clic'
+        'Lecture automatique des courriels entrants et plans ou listes PDF',
+        'Calcul immédiat selon votre grille tarifaire, marges et taxes canadiennes',
+        'Relances automatiques en attente de réponse après 3, 7 et 14 jours',
+        'Validation en 1 clic sur mobile ou ordinateur avant tout envoi client'
       ] : [
-        'Under-90-second speed-to-lead automated qualification and calendar booking',
-        'Automated quote resurrection campaigns that revive stalled estimates after 3, 7, and 14 days',
-        'Zero-typing invoice & receipt extraction directly into QuickBooks, Xero, or Odoo',
-        'The "Automation Prepares, Humans Approve" guarantee: 100% owner control with 1-click approvals'
+        'Extracts items automatically from incoming quote emails and PDF spec sheets',
+        'Calculates accurate pricing using your catalog, markups, and regional tax rules',
+        'Stages clean customer follow-up drafts at 3, 7, and 14 days for stalled quotes',
+        'Requires your 1-click sign-off before any quote leaves your inbox'
       ],
-      outcomeMetric: isFr ? '+42 k$ de Devis Récupérés' : '+$42k Revived Quotes',
+      outcomeMetric: isFr ? '< 2 min / Devis' : '< 2 Min Drafts',
       outcomeDesc: isFr
-        ? 'Valeur moyenne des mandats récupérés et 14+ heures économisées par semaine en cycle fixe de 14 jours.'
-        : 'Average resurrected deal value and 14+ hours saved weekly with a fixed 14-day deployment cycle.'
+        ? 'Préparation quasi instantanée des devis avec 100 % de contrôle sur les prix finaux.'
+        : 'Consistent under-2-minute quote preparation while owners keep full pricing control.'
     },
     {
-      id: 'modern-erp-transformation',
-      title: isFr ? 'ERP Moderne & Modernisation Opérationnelle' : 'Modern ERP & Operations Modernization',
-      tagline: isFr ? 'Source unique de vérité & fluidité opérationnelle' : 'Single Source of Truth & Operational Flow',
-      icon: <Database size={28} className="text-[#23c694]" />,
-      headline: isFr ? 'Remplacez les silos par un moteur d’entreprise unifié.' : 'Replace Disjointed Systems with One Unified Business Engine.',
-      problem: isFr
-        ? 'Des tableurs déconnectés et logiciels obsolètes qui provoquent des erreurs de livraison, de stock et de facturation.'
-        : 'Disconnected spreadsheets, outdated software, and manual silos bleed administrative hours and cause shipping and billing errors.',
-      capabilities: isFr ? [
-        'Déploiement Odoo / ERP moderne clé en main, personnalisation et migration propre',
-        'CRM, ventes, inventaire, comptabilité, facturation et expédition unifiés',
-        'Connecteurs bancaires canadiens, passerelles de paiement et transporteurs',
-        'Direction directe par les fondateurs, formation pratique et zéro arrêt de service'
-      ] : [
-        'Turnkey modern ERP implementation, module customization & data migration',
-        'Integrated CRM, Sales, Inventory, Accounting, Invoicing & Dispatch',
-        'Canadian banking, payment gateway & carrier API integrations',
-        'Direct founder leadership, hands-on team training & zero operational downtime'
-      ],
-      outcomeMetric: isFr ? '-60 % Charge Administrative' : '60% Less Admin Overhead',
-      outcomeDesc: isFr
-        ? 'Opérations unifiées de bout en bout éliminant la double saisie entre tous les services.'
-        : 'Unified end-to-end business operations, eliminating double-entry and synchronizing all departments.'
-    },
-    {
-      id: 'workflow-revenue-automation',
-      title: isFr ? 'Automatisation des Flux & Trésorerie' : 'Workflow & Revenue Automation',
-      tagline: isFr ? 'Encaissements accélérés & pipelines fiables' : 'Accelerated Cash Flow & Automated Pipelines',
+      id: 'po-invoice-entry',
+      title: isFr ? '02 · Saisie Automatique Bons de Commande & Factures' : '02 · Zero-Typing PO & Supplier Bill Entry',
+      tagline: isFr ? 'Fini la double saisie comptable & les erreurs de ligne' : 'No Manual Re-Typing Across PDFs & Ledgers',
       icon: <Zap size={28} className="text-[#d4a373]" />,
-      headline: isFr ? 'Transformez vos relances manuelles en revenus réguliers.' : 'Turn Manual Hand-Offs into Reliable Revenue.',
+      headline: isFr ? 'Supprimez 10 à 15 heures par semaine de saisie manuelle.' : 'Cut 10 to 15 hours of weekly copy-paste across orders and bills.',
       problem: isFr
-        ? 'Délais entre commande et facturation, inventaires désynchronisés et suivi bancaire manuel.'
-        : 'Manual quote-to-cash handoffs, delayed invoicing, and disconnected inventory lead to missed sales, slow collections, and cash flow strain.',
+        ? 'Votre personnel recopie manuellement les mêmes bons de commande clients et factures fournisseurs de la boîte courriel vers la comptabilité.'
+        : 'Office staff spend hours each morning re-typing customer purchase orders, packing slips, and supplier bills from PDFs into accounting.',
       capabilities: isFr ? [
-        'Pipelines automatisés devis-facturation et rapprochement bancaire instantané',
-        'Synchronisation en temps réel des stocks entre entrepôts et canaux de vente',
-        'Journalisation des tournées de livraison et notifications clients automatiques',
-        'Validation déterministe des données éliminant les erreurs humaines'
+        'Extraction ligne par ligne des bons de commande et factures PDF',
+        'Vérification automatique des écarts de quantité ou de tarif vs le devis',
+        'Génération des bons de livraison et factures clients en un seul clic',
+        'Rapprochement simplifié des paiements EFT, Helcim et Stripe canadiens'
       ] : [
-        'Automated quote-to-cash and instant invoice reconciliation pipelines',
-        'Real-time inventory synchronization across warehouse hubs and sales channels',
-        'Automated route dispatch logging and customer status alerts',
-        'Deterministic data validation pipelines that prevent manual entry errors'
+        'Reads line items from PDF customer POs, work orders, and supplier bills',
+        'Flags quantity or price mismatches against the approved quote automatically',
+        'Prepares warehouse packing slips and final customer invoices ready to approve',
+        'Supports Canadian EFT reconciliations, Helcim, and Stripe billing flows'
       ],
-      outcomeMetric: isFr ? 'Trésorerie Accélérée' : 'Accelerated Cash Flow',
+      outcomeMetric: isFr ? '10–15h / sem' : '10–15h Saved / Wk',
       outcomeDesc: isFr
-        ? 'Suppression des goulots de facturation et accélération du cycle commande-encaissement.'
-        : 'Eliminated invoicing bottlenecks and manual double-entry, accelerating order-to-cash cycles.'
+        ? 'Heures administratives libérées chaque semaine dès le premier mois en production.'
+        : 'Weekly administrative hours reclaimed per department within the first 30 days.'
     },
     {
-      id: 'cloud-architecture-devops',
-      title: isFr ? 'Architecture Cloud & DevOps Souverain' : 'Cloud Architecture & DevOps Modernization',
-      tagline: isFr ? 'Multi-cloud résilient & livraisons sécurisées' : 'Resilient Multi-Cloud & Fast Software Delivery',
-      icon: <Server size={28} className="text-[#23c694]" />,
-      headline: isFr ? 'Une infrastructure infonuagique bâtie pour la croissance.' : 'Resilient Cloud Infrastructure Built for Scale.',
+      id: 'software-bridge',
+      title: isFr ? '03 · Connexion Directe à Vos Logiciels Actuels' : '03 · Direct Sync With Software You Already Use',
+      tagline: isFr ? 'QuickBooks · Xero · Odoo · Jobber · Microsoft 365' : 'QuickBooks · Xero · Odoo · Jobber · Microsoft 365',
+      icon: <Database size={28} className="text-[#23c694]" />,
+      headline: isFr ? 'Reliez vos outils existants sans tout remplacer.' : 'Connect your email, field tools, and accounting without ripping them out.',
       problem: isFr
-        ? 'Serveurs fragiles, coûts cloud non maîtrisés et cycles de mise en production lents.'
-        : 'Fragile server environments, unmonitored cloud spending, and slow deployment cycles drag down business velocity.',
+        ? 'Vos ventes, votre entrepôt ou vos techniciens travaillent dans des outils différents qui ne communiquent pas avec votre comptabilité.'
+        : 'Sales spreadsheets, warehouse inventory, field service apps, and accounting sit in separate silos—forcing staff to act as human copy-paste bridges.',
       capabilities: isFr ? [
-        'Architecture et migration vers un cloud souverain canadien (AWS ca-central-1, Azure)',
-        'Pipelines CI/CD automatisés (GitHub Actions, GitLab) sans temps d’arrêt',
-        'Infrastructure-as-Code déclarative (Terraform / OpenTofu) anti-dérive',
-        'Haute disponibilité avec SLA de 99,99 % en exploitation continue'
+        'Ponts directs entre courriels, QuickBooks, Xero, Odoo et Jobber',
+        'Synchronisation des stocks entre entrepôts et facturation en temps réel',
+        'Mise en place d’un socle Odoo ERP léger uniquement là où vos tableurs bloquent',
+        'Test complet sur une copie sécurisée (bac à sable) en 14 jours sans arrêt de travail'
       ] : [
-        'Canadian sovereign cloud architecture design and migration (AWS, Azure)',
-        'Automated CI/CD pipelines (GitHub Actions, GitLab) for zero-downtime releases',
-        'Declarative Infrastructure-as-Code (Terraform / OpenTofu) with drift detection',
-        'High-availability cloud clustering with 99.99% operational uptime'
+        'Two-way bridges linking email, QuickBooks, Xero, Odoo, and Jobber',
+        'Keeps warehouse inventory counts and billed orders automatically aligned',
+        'Targeted Odoo ERP rollouts only where fragmented spreadsheets break down',
+        'Tested in a safe sandbox copy in 14 days with zero daily work disruption'
       ],
-      outcomeMetric: isFr ? '99,99 % Disponibilité Cloud' : '99.99% Cloud Uptime',
+      outcomeMetric: isFr ? '0 Migration Forcée' : 'Zero Forced Rip-Out',
       outcomeDesc: isFr
-        ? 'Environnements fiables avec vélocité doublée et résidence souveraine au Canada.'
-        : 'Reliable, scalable cloud environments with 2x faster release velocity and Canadian data sovereignty.'
+        ? 'Vos équipes gardent leurs logiciels quotidiens; seule la saisie répétitive disparaît.'
+        : 'Your staff keep familiar daily software while the copy-paste busywork disappears.'
     },
     {
-      id: 'creative-web-design',
-      title: isFr ? 'Expériences Numériques & Visibilité de Marque' : 'Digital Experiences & Brand Exposure',
-      tagline: isFr ? 'Expériences sur mesure · Autorité de marque · Conversion' : 'Custom Experiences · Brand Exposure · High Conversion',
-      icon: <Palette size={28} className="text-[#85e1bf]" />,
-      headline: isFr ? 'Une expérience numérique qui confère une autorité immédiate.' : 'Digital Experiences That Give Your Enterprise Undeniable Presence.',
-      problem: isFr
-        ? 'Des plateformes génériques lentes à charger, mal référencées sur Google et qui laissent filer vos prospects.'
-        : 'Outdated digital properties that look like template clones, take 6 seconds to load, fail to rank on search engines, and leak potential clients.',
-      capabilities: isFr ? [
-        'Direction artistique sur mesure alignée à votre marque et inspirant confiance',
-        'Temps de chargement inférieurs à la seconde sur mobile et ordinateur',
-        'SEO technique, données structurées Schema.org et visibilité Google locale',
-        'Capture directe des demandes connectée à votre CRM et vos agendas'
-      ] : [
-        'Bespoke, brand-aligned digital experience design that commands immediate authority',
-        'Blazing-fast mobile and desktop load speeds built on modern engineering stacks',
-        'On-page technical SEO, rich schema metadata, and Google search readiness',
-        'Direct inquiry pipelines connecting customer journeys to your CRM or inbox'
-      ],
-      outcomeMetric: isFr ? 'Présence Numérique d’Élite' : 'High-Impact Brand Presence',
-      outcomeDesc: isFr
-        ? 'Des expériences numériques conçues pour convertir le trafic organique en appels, soumissions et mandats.'
-        : 'Custom-crafted digital experiences that turn cold search visitors into qualified phone calls, quote requests, and client bookings.'
-    },
-    {
-      id: 'compliance-security-assurance',
-      title: isFr ? 'Cybersécurité & Conformité Continue' : 'Enterprise Cybersecurity & Practical Compliance',
-      tagline: isFr ? 'Protection Zéro Confiance & preuves automatisées' : 'Continuous Zero Trust Protection & Automated Proof',
+      id: 'canadian-privacy-approval',
+      title: isFr ? '04 · Validation Humaine 1-Clic & Données au Canada' : '04 · 1-Click Approval & Canadian Data Privacy',
+      tagline: isFr ? 'AWS Montréal · Conforme LPRPDE, Loi 25 & SOC 2' : 'Montreal Cloud Hosting · PIPEDA, Law 25 & SOC 2',
       icon: <ShieldCheck size={28} className="text-[#23c694]" />,
-      headline: isFr ? 'Sérénité corporative sans bureaucratie superflue.' : 'Enterprise-Grade Peace of Mind Without the Bureaucracy.',
+      headline: isFr ? 'Rien n’est envoyé ni comptabilisé sans votre clic. Tout reste au Canada.' : 'Nothing posts or sends unchecked, and every client record stays in Canada.',
       problem: isFr
-        ? 'Failles non surveillées, risques de rançongiciel ou blocage commercial face aux questionnaires SOC 2, LPRPDE et Loi 25.'
-        : 'Unmonitored security gaps, ransomware exposure, or delayed enterprise deals due to unresolved SOC 2, PIPEDA, and Law 25 audits.',
+        ? 'Les dirigeants craignent les erreurs d’automatisation, les fuites vers des serveurs étrangers ou les échecs d’audit Loi 25 et LPRPDE.'
+        : 'Owners worry that automation might send wrong prices, leak customer records across the border, or fail Quebec Law 25 and PIPEDA vendor reviews.',
       capabilities: isFr ? [
-        'Gestion continue de posture cloud (CSPM) avec collecte de preuves 24/7',
-        'Garanties strictes de résidence des données au Canada (AWS ca-central-1, Azure Canada)',
-        'Gouvernance d’identité Zéro Confiance et rotation automatique des accès',
-        'Plans de remédiation clairs satisfaisant audits corporatifs et cyberassureurs'
+        'Règle stricte : le logiciel prépare, votre responsable approuve en 1 clic',
+        'Hébergement exclusif au Canada (AWS ca-central-1 à Montréal)',
+        'Journal complet d’approbation montrant qui a validé chaque document',
+        'Garanties pratiques conformes à la LPRPDE, Loi 25 (Québec) et SOC 2'
       ] : [
-        'Automated Cloud Security Posture Management (CSPM) with 24/7 continuous evidence',
-        'Canadian sovereign data residency guarantees (AWS ca-central-1, Azure Canada)',
-        'Granular Zero Trust identity governance and automated credential rotation',
-        'Plain-English remediation blueprints that satisfy enterprise vendor audits & cyber insurance'
+        'Strict rule: software drafts the record, your team approves in 1 click',
+        'Hosted strictly in Canadian data centers (AWS Montreal ca-central-1)',
+        'Timestamped approval log showing who verified every quote and bill',
+        'Clear privacy safeguards aligned with PIPEDA, Quebec Law 25, and SOC 2'
       ],
-      outcomeMetric: isFr ? 'Preuves Continues 24/7' : 'Continuous 24/7 Proof',
+      outcomeMetric: isFr ? '100 % au Canada' : '100% Canadian Cloud',
       outcomeDesc: isFr
-        ? 'Génération automatisée des preuves d’audit remplaçant les collectes manuelles en urgence.'
-        : 'Continuous automated compliance evidence generation replacing chaotic manual spreadsheet gathering.'
+        ? 'Conformité complète à la vie privée canadienne sans bureaucratie superflue.'
+        : 'Canadian data residency and clear audit trails built into every connected workflow.'
     }
   ];
 
@@ -196,12 +146,12 @@ const Services: React.FC = () => {
     <>
       <SEO 
         title={isFr
-          ? 'ERP Moderne, Automatisation & Expériences Numériques | Oakivo Solutions'
-          : 'Modern ERP, Workflow Automation & Digital Experiences | Oakivo Solutions'}
+          ? 'Automatisation Devis-à-Facturation & Synchro Logicielle | Oakivo Solutions'
+          : 'Automated Quote-to-Billing & Accounting Sync | Oakivo Solutions'}
         description={isFr
-          ? 'Modernisez vos opérations avec nos déploiements ERP, l’automatisation devis-facturation, des expériences numériques sur mesure et le cloud souverain canadien.'
-          : 'Modernize operations with clean ERP implementations, automated quote-to-cash workflows, high-impact digital experiences, and sovereign cloud security for Canadian businesses.'}
-        keywords="Modern ERP Atlantic Canada, Business Workflow Automation, Digital Experiences Moncton, High Converting Digital Experiences Halifax, Cloud Architecture Dieppe, SOC 2 compliance Canada"
+          ? 'Connectez vos courriels, devis, bons de commande et logiciels comptables (QuickBooks, Xero, Odoo, Jobber) avec validation en 1 clic et hébergement 100 % canadien.'
+          : 'Connect quote drafting, purchase orders, and invoicing to QuickBooks, Xero, Odoo, or Jobber—with 1-click human approval and 100% Canadian data hosting.'}
+        keywords="Quote to Billing Automation Canada, QuickBooks Xero Odoo Sync, Purchase Order OCR Canada, Workflow Automation Atlantic Canada, Law 25 PIPEDA Automation"
         canonical="/services"
       />
 
@@ -405,7 +355,7 @@ const Services: React.FC = () => {
         <div className="container mx-auto px-4 md:px-6 max-w-7xl">
           <div className="nova-card rounded-2xl md:rounded-3xl p-8 md:p-14 text-center space-y-6 relative overflow-hidden">
             <div className="max-w-3xl mx-auto space-y-4">
-              <span className="inline-block px-3.5 py-1.5 rounded-full bg-[#0f5e4a]/25 border border-[#23c694]/35 text-[#23c694] text-xs font-mono uppercase font-bold">
+              <span className="nova-eyebrow text-[#23c694] block">
                 {t('drawer.tag')}
               </span>
               <h2 className="text-3xl md:text-5xl font-display font-light tracking-[-0.03em] text-white">

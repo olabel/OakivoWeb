@@ -389,7 +389,7 @@ export const SmallBizRoiCalculator: React.FC<SmallBizRoiCalculatorProps> = ({
                 <ArrowRight size={14} />
               </button>
               <div className="text-center text-[10px] font-mono text-[#7c8581] mt-2">
-                {isFr ? 'Sans engagement · Accès direct aux fondateurs en 30 min' : 'No obligation · Direct 30-min session with senior founders'}
+                {isFr ? 'Sans engagement · Audit gratuit de 15 min avec les fondateurs' : 'No obligation · Free 15-min workflow audit with Oakivo founders'}
               </div>
             </div>
 

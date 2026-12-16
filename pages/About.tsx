@@ -17,103 +17,97 @@ const About: React.FC = () => {
   const operatingPrinciples = [
     {
       number: '01',
-      title: isFr ? 'Proximité & Accès Direct aux Fondateurs' : 'Personal Touch & Direct Founder Access',
+      title: isFr ? 'Accès Direct aux Associés à Dieppe' : 'Direct Partner Access in Dieppe, NB',
       icon: <Users size={24} className="text-[#23c694]" />,
       description: isFr
-        ? 'Aucun intermédiaire junior ni file d’attente anonyme. Vous collaborez directement avec les fondateurs et ingénieurs seniors qui assument l’entière responsabilité de vos résultats.'
-        : 'No junior hand-offs or multi-tier ticket escalation. You work directly with experienced founders and senior engineers who take personal ownership of your outcomes.'
+        ? 'Aucun centre d’appels ni intermédiaire junior. Vous travaillez directement avec les associés qui conçoivent, testent et livrent vos flux devis-facturation.'
+        : 'No call centers or junior ticket queues. You work directly with the partners who map, build, and verify your quote-to-billing integrations.'
     },
     {
       number: '02',
-      title: isFr ? 'ERP Moderne & Automatisation Pragmatique' : 'Pragmatic Modern ERP & Automation',
+      title: isFr ? 'Relie Vos Logiciels Sans Tout Remplacer' : 'Connects Software You Already Know',
       icon: <Zap size={24} className="text-[#23c694]" />,
       description: isFr
-        ? 'Nous remplaçons les tableurs dispersés et la double saisie par des systèmes ERP modernes et des pipelines automatisés rentables dès les premières semaines.'
-        : 'We replace messy spreadsheets and double-entry busywork with clean modern ERP systems, automated billing workflows, and back-office pipelines that pay for themselves.'
+        ? 'Au lieu de vous imposer un projet logiciel de six mois, nous connectons vos courriels et PDF directement à QuickBooks, Xero, Odoo, Jobber ou Microsoft 365.'
+        : 'Instead of forcing a costly six-month software rip-out, we connect your inbox and PDFs directly into QuickBooks, Xero, Odoo, Jobber, or Microsoft 365.'
     },
     {
       number: '03',
-      title: isFr ? 'Expériences Numériques & Présence de Marque' : 'Digital Experiences & Brand Presence',
-      icon: <Palette size={24} className="text-[#85e1bf]" />,
+      title: isFr ? 'Le Logiciel Prépare, Votre Équipe Valide' : 'Software Prepares, Humans Approve',
+      icon: <CheckCircle2 size={24} className="text-[#85e1bf]" />,
       description: isFr
-        ? 'Nous concevons des expériences numériques sur mesure à forte conversion qui renforcent votre crédibilité sur le marché canadien et génèrent de nouveaux mandats.'
-        : 'We design high-converting, bespoke digital experiences that give Canadian enterprises undeniable market authority, rank strongly on Google, and win new clients.'
+        ? 'Aucune soumission n’est envoyée et aucune facture n’est comptabilisée sans la validation en 1 clic d’un responsable. Vitesse d’exécution sans risque d’erreur.'
+        : 'No quote sends and no bill posts to your ledger unchecked. Every draft pauses for a quick 1-click sign-off on phone or desktop.'
     },
     {
       number: '04',
-      title: isFr ? 'Sécurité Intégrée & Souveraineté Canadienne' : 'Built-in Security & Canadian Sovereignty',
+      title: isFr ? 'Données Strictement Hébergées au Canada' : '100% Canadian Cloud Residency',
       icon: <ShieldCheck size={24} className="text-[#d4a373]" />,
       description: isFr
-        ? 'Chaque environnement logiciel et base de données est hébergé au Canada (AWS/Azure) avec conformité automatisée (SOC 2, LPRPDE, Loi 25) dès le premier jour.'
-        : 'Every software environment and database is fortified with sovereign Canadian hosting (AWS/Azure) and automated compliance (SOC 2, PIPEDA, Law 25) from day one.'
+        ? 'Chaque soumission, bon de commande et dossier client reste chiffré au Canada (AWS Montréal ca-central-1), en conformité totale avec la LPRPDE et la Loi 25.'
+        : 'Every customer quote, PO, and invoice stays encrypted inside Canada (AWS Montreal ca-central-1), meeting PIPEDA, Quebec Law 25, and SOC 2 rules.'
     }
   ];
 
   const trustMetrics = [
     {
       value: isFr ? '100 % Bilingue' : '100% Bilingual',
-      label: isFr ? 'Ingénierie Français & Anglais' : 'English & French Engineering',
+      label: isFr ? 'Service Français & Anglais' : 'English & French Team',
       subtext: isFr ? 'Équipe directe à Dieppe, N.-B.' : 'Direct Dieppe, NB team'
     },
     {
       value: '< 15 Mins',
-      label: isFr ? 'SLA de Réponse Locale' : 'Local Response SLA',
+      label: isFr ? 'Réponse Directe Locale' : 'Local Partner Response',
       subtext: isFr ? 'Heure de l’Atlantique (HNA)' : 'Atlantic Standard Time'
     },
     {
-      value: isFr ? 'Semaines, pas Années' : 'Weeks, Not Years',
-      label: isFr ? 'Déploiement Rapide ERP & Numérique' : 'Rapid ERP & Experience Delivery',
-      subtext: isFr ? 'Livraison agile itérative' : 'Agile delivery model'
+      value: isFr ? '14 Jours' : '14 Days',
+      label: isFr ? 'Premier Flux En Ligne' : 'First Workflow Live',
+      subtext: isFr ? 'Garantie pilote de 30 jours' : '30-day pilot guarantee'
     },
     {
-      value: '24/7/365',
-      label: isFr ? 'Conformité Automatisée Continue' : 'Continuous Automated Compliance',
-      subtext: isFr ? 'Prêt pour SOC 2 & LPRPDE' : 'SOC 2 & PIPEDA ready'
+      value: '100% Canada',
+      label: isFr ? 'Hébergement à Montréal' : 'Montreal Data Residency',
+      subtext: isFr ? 'Conforme LPRPDE & Loi 25' : 'PIPEDA & Law 25 Ready'
     }
   ];
 
   const boutiqueComparison = [
     {
-      parameter: isFr ? 'Modèle d’Équipe' : 'Team & Leadership',
-      bigConsulting: isFr ? 'Consultants juniors après la vente, bureaucratie lourde' : 'Junior staff post-pitch, heavy layers of bureaucracy',
-      commodityMSP: isFr ? 'Techniciens de soutien généralistes (niveau 1)' : 'Tier-1 helpdesk & break-fix technicians',
-      oakivo: isFr ? 'Accès direct aux fondateurs & ingénieurs seniors' : 'Direct senior founders & engineers on every project'
+      parameter: isFr ? 'Qui Livre le Travail' : 'Who Does the Work',
+      bigConsulting: isFr ? 'Associés vendeurs au début, analystes juniors ensuite' : 'Senior pitch team, junior staff after signing',
+      commodityMSP: isFr ? 'Techniciens de soutien généralistes' : 'Break-fix IT helpdesk technicians',
+      oakivo: isFr ? 'Directement nos associés bilingues à chaque étape' : 'Direct founding partners on every step'
     },
     {
-      parameter: isFr ? 'ERP Moderne & Opérations' : 'Modern ERP & Operations',
-      bigConsulting: isFr ? 'Projets lourds à plusieurs millions de dollars et 12 mois de slides' : 'Multi-million dollar custom builds or SAP only',
-      commodityMSP: isFr ? 'Aucune compétence en programmation ou ERP' : 'Zero ERP or business software capabilities',
-      oakivo: isFr ? 'Déploiement ERP pragmatique et sur mesure en quelques semaines' : 'Pragmatic, tailored modern ERP delivering ROI in weeks'
+      parameter: isFr ? 'Vos Logiciels Actuels' : 'Your Existing Software',
+      bigConsulting: isFr ? 'Recommandent de tout jeter pour un ERP à 500 k$' : 'Push multi-year $500k software replacements',
+      commodityMSP: isFr ? 'Aucune intégration entre devis et comptabilité' : 'Do not connect email, quoting, or accounting tools',
+      oakivo: isFr ? 'Relie QuickBooks, Xero, Odoo et Jobber sans tout changer' : 'Connects QuickBooks, Xero, Odoo & Jobber as-is'
     },
     {
-      parameter: isFr ? 'Automatisation des Flux' : 'Workflow Automation',
-      bigConsulting: isFr ? 'Intergiciels complexes et hors de prix' : 'Expensive custom middleware retainers',
-      commodityMSP: isFr ? 'Bricolages manuels ou scripts fragiles' : 'Basic script / fragile manual fixes',
-      oakivo: isFr ? 'Pipelines automatisés déterministes et résilients' : 'End-to-end resilient automated pipelines'
+      parameter: isFr ? 'Contrôle Anti-Erreur' : 'Accuracy & Control',
+      bigConsulting: isFr ? 'Livrables génériques sans contexte terrain' : 'Generic playbooks far from daily operations',
+      commodityMSP: isFr ? 'Scripts fragiles ou macros manuelles' : 'Fragile ad-hoc scripts and spreadsheets',
+      oakivo: isFr ? 'Validation humaine en 1 clic avant chaque envoi/saisie' : 'Mandatory 1-click human approval before posting'
     },
     {
-      parameter: isFr ? 'Expériences Numériques' : 'Digital Experiences',
-      bigConsulting: isFr ? 'Sous-traité à des agences de branding tierces' : 'Outsourced to expensive third-party agencies',
-      commodityMSP: isFr ? 'Modèles génériques lents et peu attrayants' : 'Slow cookie-cutter templates that fail to convert',
-      oakivo: isFr ? 'Expériences numériques ultra-rapides, optimisées SEO et axées conversion' : 'Custom, blazing-fast digital experiences engineered to convert'
+      parameter: isFr ? 'Délai des Premiers Gains' : 'Time to First Result',
+      bigConsulting: isFr ? '6 à 12 mois de réunions et de diapositives' : '6–12 months of workshops and slide decks',
+      commodityMSP: isFr ? 'Tickets réactifs sans gain opérationnel' : 'Reactive IT tickets with zero workflow ROI',
+      oakivo: isFr ? 'Premier flux automatisé en 14 jours + garantie 30 j' : 'First live workflow in 14 days + 30-day guarantee'
     },
     {
-      parameter: isFr ? 'Délai de Rentabilité' : 'Speed to Value',
-      bigConsulting: isFr ? '6 à 12 mois de présentations PowerPoint' : '6–12 months of slide decks & discovery',
-      commodityMSP: isFr ? 'Réactif au coup par coup' : 'Ad-hoc / reactive break-fix tickets',
-      oakivo: isFr ? 'Prototypes fonctionnels et gains mesurables en semaines' : 'Working prototypes & ROI in weeks'
+      parameter: isFr ? 'Proximité & Langue' : 'Local Presence',
+      bigConsulting: isFr ? 'Équipes éloignées à Toronto ou à l’étranger' : 'Remote Toronto or offshore teams',
+      commodityMSP: isFr ? 'Local mais sans expertise de flux d’affaires' : 'Local, but limited to hardware and email support',
+      oakivo: isFr ? '100 % Bilingue (FR/EN) • Dieppe, N.-B. (HNA)' : '100% Bilingual (EN/FR) in Atlantic Standard Time'
     },
     {
-      parameter: isFr ? 'Proximité & Culture' : 'Local Touch & Culture',
-      bigConsulting: isFr ? 'Équipes éloignées à Toronto ou à l’étranger' : 'Remote Toronto / offshore call centers',
-      commodityMSP: isFr ? 'Local mais portée technique très restreinte' : 'Local, but limited technical scope',
-      oakivo: isFr ? '100 % Bilingue (FR/EN) • Heure de l’Atlantique (HNA)' : '100% Bilingual (EN/FR) in Atlantic Standard Time'
-    },
-    {
-      parameter: isFr ? 'Sécurité & Conformité' : 'Security & Compliance',
-      bigConsulting: isFr ? 'Classeurs théoriques de 300 pages' : '300-page theoretical binders',
-      commodityMSP: isFr ? 'Simple antivirus de base' : 'Basic antivirus installation only',
-      oakivo: isFr ? 'Garde-fous automatisés continus (SOC 2, LPRPDE, Loi 25)' : 'Automated, continuous compliance guardrails'
+      parameter: isFr ? 'Données & Vie Privée' : 'Canadian Privacy',
+      bigConsulting: isFr ? 'Classeurs théoriques de 300 pages' : '300-page theoretical compliance binders',
+      commodityMSP: isFr ? 'Outils dispersés souvent hébergés hors Canada' : 'Disjointed SaaS tools often hosted outside Canada',
+      oakivo: isFr ? 'Hébergé au Canada (Montréal) conforme LPRPDE / Loi 25' : 'Hosted strictly in Canada (PIPEDA & Law 25 ready)'
     }
   ];
 
@@ -121,12 +115,12 @@ const About: React.FC = () => {
     <>
       <SEO 
         title={isFr
-          ? 'À Propos d’Oakivo | Logiciels Modernes, Automatisation & Expériences Numériques'
-          : 'About Oakivo | Modern Software, Automation & Digital Experiences Studio'}
+          ? 'À Propos d’Oakivo | Automatisation Devis-Facturation au Canada'
+          : 'About Oakivo | Quote-to-Billing Automation Partners in Canada'}
         description={isFr
-          ? 'Basée à Dieppe, Nouveau-Brunswick, Oakivo déploie des ERP modernes, l’automatisation des flux, des expériences numériques performantes et la sécurité cloud souveraine au Canada.'
-          : 'Founded in Dieppe, New Brunswick, Oakivo delivers tailored modern ERP implementations, workflow automation, high-impact digital experiences, and built-in cloud compliance with direct senior founder access.'}
-        keywords="About Oakivo, Modern ERP Atlantic Canada, Digital Experiences Moncton, Workflow Automation New Brunswick, Cloud Engineers Dieppe NB, SOC 2 Canada"
+          ? 'Basée à Dieppe, Nouveau-Brunswick, Oakivo aide les PME canadiennes à relier devis, bons de commande et facturation à leurs logiciels actuels avec validation 1-clic et données au Canada.'
+          : 'Headquartered in Dieppe, New Brunswick, Oakivo helps Canadian B2B teams automate quote drafting, purchase orders, and invoicing inside existing software—hosted strictly in Canada.'}
+        keywords="About Oakivo, Quote to Billing Automation Canada, Dieppe New Brunswick Software Partners, QuickBooks Odoo Integration Canada, Law 25 PIPEDA"
         canonical="/about"
       />
 
@@ -139,28 +133,29 @@ const About: React.FC = () => {
         <div className="container mx-auto px-6 sm:px-8 lg:px-12 relative z-10 max-w-7xl">
           <div className="max-w-4xl space-y-6">
             <span className="nova-eyebrow text-[#23c694]">
-              {isFr ? 'Dieppe, Nouveau-Brunswick · Siège Social Canada Atlantique' : 'Dieppe, New Brunswick · Atlantic Canada Headquarters'}
+              {isFr ? 'Dieppe, Nouveau-Brunswick · Partenaires Bilingues au Canada' : 'Dieppe, New Brunswick · Canadian Operations Partners'}
             </span>
 
             <h1 className="text-4xl sm:text-6xl xl:text-7xl font-display font-light text-white tracking-[-0.035em] leading-[1.06]">
-              {isFr ? 'L\'Approche Boutique : ' : 'The Boutique Practice: '}<span className="text-[#23c694] font-normal">{isFr ? 'Rigueur & Vélocité.' : 'Senior Engineering & Velocity.'}</span>
+              {isFr ? 'Des Associés Directs Qui ' : 'Senior Partners Who Fix '}
+              <span className="text-[#23c694] font-normal">{isFr ? 'Suppriment Votre Paperasse.' : 'Quote-to-Billing Bottlenecks.'}</span>
             </h1>
 
             {/* Brand Mission Statement */}
             <div className="p-6 md:p-8 rounded-2xl nova-card space-y-3">
               <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#23c694] block">
-                {isFr ? 'Notre Positionnement & Notre Raison d\'Être' : 'Our Positioning & Mission'}
+                {isFr ? 'Notre Mission Pratique' : 'Why We Built Oakivo'}
               </span>
               <p className="text-base md:text-lg text-[#dce3e0] font-normal leading-relaxed tracking-normal">
                 {isFr
-                  ? 'Oakivo Solutions Inc. est implantée à Dieppe, au Nouveau-Brunswick. Nous concevons des implémentations Odoo ERP sur mesure, des automatisations de processus d\'affaires et des architectures infonuagiques résilientes pour les entreprises en croissance à travers le Canada atlantique.'
-                  : 'Oakivo Solutions Inc. is headquartered in Dieppe, New Brunswick. We provide tailored Odoo ERP implementations, workflow automations, and resilient cloud engineering for growing businesses across Atlantic Canada.'
+                  ? 'Établie à Dieppe, au Nouveau-Brunswick, Oakivo Solutions Inc. aide les entreprises canadiennes à arrêter de recopier à la main leurs soumissions, bons de commande et factures entre leurs courriels, fichiers PDF et logiciels comptables.'
+                  : 'Headquartered in Dieppe, New Brunswick, Oakivo Solutions Inc. helps Canadian businesses stop re-typing customer quotes, purchase orders, and vendor bills by hand between email, PDFs, and accounting tools.'
                 }
               </p>
               <p className="text-xs text-[#a8b0ad] pt-1 leading-relaxed">
                 {isFr
-                  ? 'Contrairement aux méga-consultants distants qui délèguent vos projets à des juniors ou aux dépanneurs informatiques limités au matériel, notre équipe bilingue intervient directement avec les fondateurs dans votre fuseau horaire pour libérer votre temps et sécuriser vos systèmes.'
-                  : 'Unlike national consulting monoliths that delegate work to junior staff after the pitch or commodity IT shops with zero software capabilities, our bilingual senior team works directly with founders in Atlantic Standard Time to eliminate operational toil and accelerate revenue.'
+                  ? 'Plutôt que de vous vendre un changement complet de logiciel ou des présentations théoriques, nos associés bilingues relient QuickBooks, Xero, Odoo, Jobber et vos feuilles de prix en 14 jours—avec validation humaine en 1 clic et données hébergées strictement au Canada.'
+                  : 'Instead of pitching expensive software rip-outs or slide decks, our bilingual partners connect QuickBooks, Xero, Odoo, Jobber, and your price sheets in 14 days—with mandatory 1-click sign-off and Canadian data residency.'
                 }
               </p>
             </div>
@@ -207,15 +202,15 @@ const About: React.FC = () => {
         <div className="container mx-auto px-4 md:px-6 max-w-7xl">
           <div className="max-w-3xl mb-16 space-y-3">
             <span className="nova-eyebrow text-[#23c694]">
-              {isFr ? 'Nos Principes Directeurs' : 'Our Principles'}
+              {isFr ? 'Nos 4 Engagements' : 'How We Work'}
             </span>
             <h2 className="text-3xl md:text-5xl font-display font-light tracking-[-0.03em] text-white">
-              {isFr ? 'Une Rigueur d’Ingénierie avant Tout' : 'Engineering-First Values'}
+              {isFr ? 'Pratique, Rapide et Sans Surprise' : 'Practical Standards, Zero Buzzwords'}
             </h2>
             <p className="text-sm md:text-base text-[#a8b0ad] font-light">
               {isFr
-                ? 'Comment nous modernisons et protégeons les entreprises au Nouveau-Brunswick, en Nouvelle-Écosse, à l’Île-du-Prince-Édouard et à Terre-Neuve.'
-                : 'How we defend critical infrastructure across New Brunswick, Nova Scotia, Prince Edward Island, and Newfoundland.'}
+                ? 'Comment nous libérons 10 à 15 heures par semaine pour les entreprises du Canada atlantique, du Québec et de partout au Canada.'
+                : 'How we eliminate weekly quote and billing busywork across Atlantic Canada, Quebec, and nationwide.'}
             </p>
           </div>
 
@@ -249,7 +244,7 @@ const About: React.FC = () => {
         </div>
       </section>
 
-      {/* Meet Our Senior DevSecOps Architects (Dieppe, NB) */}
+      {/* Direct Partners (Dieppe, NB) */}
       <MeetOurExperts />
 
       {/* Comparison Matrix */}
@@ -257,15 +252,15 @@ const About: React.FC = () => {
         <div className="container mx-auto px-4 md:px-6 max-w-7xl">
           <div className="max-w-3xl mb-12 space-y-3">
             <span className="nova-eyebrow text-[#23c694]">
-              {isFr ? 'L’Avantage Oakivo' : 'The Oakivo Boutique Advantage'}
+              {isFr ? 'Pourquoi Les PME Nous Choisissent' : 'Why Growing Teams Choose Oakivo'}
             </span>
             <h2 className="text-3xl md:text-4xl font-display font-light tracking-[-0.03em] text-white">
-              {isFr ? 'Comment nous nous démarquons' : 'How We Compare in Atlantic Canada'}
+              {isFr ? 'Comment Nous Nous Comparons' : 'How We Compare'}
             </h2>
             <p className="text-sm md:text-base text-[#a8b0ad] font-light">
               {isFr 
-                ? 'Ni cabinet de conseil lourd aux honoraires astronomiques, ni simple dépanneur informatique. Une équipe agile de haut niveau à vos côtés.'
-                : 'Neither an overpriced global consultancy selling slideware, nor a commodity IT shop stuck resetting passwords. A high-touch, senior engineering partner.'
+                ? 'Ni cabinet lourd aux projets interminables, ni simple dépanneur informatique qui ne touche pas à votre facturation.'
+                : 'Neither an expensive national consultancy selling six-month slide decks, nor an IT helpdesk that leaves staff re-typing invoices.'
               }
             </p>
           </div>

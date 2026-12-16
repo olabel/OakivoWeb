@@ -10,6 +10,11 @@ export interface RouteCheckResult {
 
 export const VALID_STATIC_ROUTES = new Set([
   '/',
+  '/solutions',
+  '/security',
+  '/grader',
+  '/atlantic-canada',
+  '/roadmap',
   '/services',
   '/case-studies',
   '/contact',

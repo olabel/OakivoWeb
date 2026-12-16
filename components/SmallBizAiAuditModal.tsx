@@ -49,11 +49,11 @@ export const SmallBizAiAuditModal: React.FC = () => {
 
   const calculateScore = () => {
     let score = 50;
-    if (answers.responseTime.includes('Under 5') || answers.responseTime.includes('Moins de 5')) score += 15;
-    else if (answers.responseTime.includes('Next') || answers.responseTime.includes('Lendemain')) score -= 20;
+    if (answers.responseTime.includes('Under 15') || answers.responseTime.includes('Moins de 15')) score += 15;
+    else if (answers.responseTime.includes('1–2') || answers.responseTime.includes('Week')) score -= 20;
 
-    if (answers.followUpStyle.includes('3+')) score += 15;
-    else if (answers.followUpStyle.includes('rarely') || answers.followUpStyle.includes('Rarement')) score -= 25;
+    if (answers.followUpStyle.includes('Auto') || answers.followUpStyle.includes('Automatique')) score += 15;
+    else if (answers.followUpStyle.includes('typed') || answers.followUpStyle.includes('Retapé')) score -= 25;
 
     if (answers.adminHours.includes('30+')) score -= 20;
     else if (answers.adminHours.includes('5–15')) score -= 5;
@@ -147,27 +147,27 @@ export const SmallBizAiAuditModal: React.FC = () => {
             <div className="mb-6 space-y-1">
               <div className="flex items-center gap-2 text-[10px] font-mono font-bold text-[#23c694] uppercase tracking-widest">
                 <Sparkles size={12} className="text-[#23c694]" />
-                <span>{isFr ? 'DIAGNOSTIC EXPRESS EN 60 SECONDES' : '60-SECOND OPERATIONAL AUDIT'}</span>
+                <span>{isFr ? 'BILAN EXPRESS DEVIS-FACTURATION' : '60-SECOND QUOTE-TO-BILLING AUDIT'}</span>
                 <span className="text-[#36423d]">·</span>
                 <span className="text-[#a8b0ad]">{isFr ? `Étape ${step} sur 5` : `Step ${step} of 5`}</span>
               </div>
               <h3 className="text-xl sm:text-2xl font-display font-light text-white tracking-tight">
-                {step === 1 && (isFr ? 'À quelle vitesse répondez-vous aux nouveaux prospects ?' : 'How fast does your team respond to new inbound leads?')}
-                {step === 2 && (isFr ? 'Comment relancez-vous vos devis sans réponse ?' : 'How consistently do you follow up on sent quotes & estimates?')}
-                {step === 3 && (isFr ? 'Combien d’heures par semaine sont perdues en paperasse ?' : 'How many hours a week does your team spend on manual paperwork?')}
-                {step === 4 && (isFr ? 'Quels sont vos logiciels d’exploitation principaux ?' : 'What primary software does your business run on today?')}
-                {step === 5 && (isFr ? 'Où devons-nous transmettre votre feuille de route ?' : 'Where should we send your custom Operational Roadmap?')}
+                {step === 1 && (isFr ? 'Combien de temps faut-il pour transformer une demande en devis ?' : 'How long does it take to turn a customer request into a quote?')}
+                {step === 2 && (isFr ? 'Comment les bons de commande et factures entrent-ils en comptabilité ?' : 'How do purchase orders and vendor bills enter your accounting tool?')}
+                {step === 3 && (isFr ? 'Combien d’heures par semaine partent en ressaisie manuelle ?' : 'How many hours weekly go into re-typing quotes, POs, and invoices?')}
+                {step === 4 && (isFr ? 'Quels logiciels utilisez-vous aujourd’hui ?' : 'What primary software does your business run on today?')}
+                {step === 5 && (isFr ? 'Où devons-nous transmettre votre bilan ?' : 'Where should we send your Workflow Audit Report?')}
               </h3>
             </div>
 
-            {/* Step 1: Speed to Lead */}
+            {/* Step 1: Quote Turnaround */}
             {step === 1 && (
               <div className="space-y-2.5">
                 {[
-                  { label: isFr ? '⚡ Moins de 5 minutes (réponse instantanée)' : '⚡ Under 5 minutes (Instant responder)', val: 'Under 5 mins' },
-                  { label: isFr ? '⏱️ Entre 1 et 4 heures' : '⏱️ Within 1 to 4 hours', val: '1-4 hours' },
-                  { label: isFr ? '📅 Le lendemain ou le soir après la tournée' : '📅 Next business day / evening catchup', val: 'Next day' },
-                  { label: isFr ? '⚠️ Quand nous avons le temps (aléatoire)' : '⚠️ Inconsistent / when time permits', val: 'Inconsistent' }
+                  { label: isFr ? 'Moins de 15 minutes (déjà automatisé)' : 'Under 15 minutes (mostly automated)', val: 'Under 15 mins' },
+                  { label: isFr ? 'Entre 2 et 4 heures' : 'Within 2 to 4 hours', val: '2-4 hours' },
+                  { label: isFr ? '1 à 2 jours ouvrables' : '1 to 2 business days', val: '1-2 days' },
+                  { label: isFr ? 'Le soir ou en fin de semaine' : 'End of week / whenever we catch up', val: 'Week backlog' }
                 ].map((opt) => (
                   <button
                     key={opt.val}
@@ -182,14 +182,14 @@ export const SmallBizAiAuditModal: React.FC = () => {
               </div>
             )}
 
-            {/* Step 2: Followup Consistency */}
+            {/* Step 2: PO & Invoice Entry */}
             {step === 2 && (
               <div className="space-y-2.5">
                 {[
-                  { label: isFr ? '✅ Nous relançons 3+ fois de façon systématique' : '✅ We follow up 3+ times systematically', val: '3+ systematic' },
-                  { label: isFr ? '📨 Nous envoyons 1 seul courriel poli' : '📨 We send 1 polite follow-up email', val: '1 email only' },
-                  { label: isFr ? '⏳ Nous relançons rarement (manque de temps)' : '⏳ We rarely follow up (lack of time)', val: 'Rarely follow up' },
-                  { label: isFr ? '🤷 Pas de suivi : si le client veut, il rappelle' : '🤷 We wait for them to call back', val: 'Passive / No follow-up' }
+                  { label: isFr ? 'Synchronisation automatique (sans frappe)' : 'Automatic sync into accounting', val: 'Automatic sync' },
+                  { label: isFr ? 'Copier-coller depuis les courriels et PDF' : 'Copied from customer emails and PDFs by hand', val: 'Re-typed from PDF/email' },
+                  { label: isFr ? 'Retapé dans Excel puis dans le logiciel comptable' : 'Typed into Excel first, then accounting', val: 'Re-typed twice' },
+                  { label: isFr ? 'Mélange de papier, courriels et appels' : 'Mixed paper folders and manual follow-up', val: 'Manual mix' }
                 ].map((opt) => (
                   <button
                     key={opt.val}
@@ -209,9 +209,9 @@ export const SmallBizAiAuditModal: React.FC = () => {
               <div className="space-y-2.5">
                 {[
                   { label: isFr ? 'Moins de 5 heures par semaine' : 'Under 5 hours per week', val: '< 5 hrs' },
-                  { label: isFr ? '5 à 15 heures par semaine (1 à 2 jours perdus)' : '5 to 15 hours per week (1-2 days lost)', val: '5–15 hrs' },
-                  { label: isFr ? '15 à 30 heures par semaine (lourd goulot)' : '15 to 30 hours per week (heavy friction)', val: '15–30 hrs' },
-                  { label: isFr ? '30+ heures par semaine (chaos administratif)' : '30+ hours per week (constant backlog)', val: '30+ hrs' }
+                  { label: isFr ? '5 à 15 heures par semaine' : '5 to 15 hours per week', val: '5–15 hrs' },
+                  { label: isFr ? '15 à 30 heures par semaine' : '15 to 30 hours per week', val: '15–30 hrs' },
+                  { label: isFr ? '30+ heures par semaine' : '30+ hours per week', val: '30+ hrs' }
                 ].map((opt) => (
                   <button
                     key={opt.val}
@@ -230,10 +230,10 @@ export const SmallBizAiAuditModal: React.FC = () => {
             {step === 4 && (
               <div className="space-y-2.5">
                 {[
-                  { label: 'QuickBooks / Xero + Google Workspace / Outlook', val: 'QB/Xero + Workspace' },
+                  { label: 'QuickBooks / Xero + Microsoft 365 / Gmail', val: 'QB/Xero + Email' },
                   { label: 'Jobber / ServiceTitan / Procore', val: 'Jobber/ServiceTitan' },
-                  { label: 'ERP Sur Mesure / Odoo / NetSuite', val: 'Custom ERP / Odoo' },
-                  { label: isFr ? 'Principalement papier, Excel et messages textes' : 'Primarily paper receipts, Excel & text messages', val: 'Paper & Excel' }
+                  { label: 'Odoo / Sage / NetSuite', val: 'Odoo/Sage/NetSuite' },
+                  { label: isFr ? 'Principalement papier, PDF et Excel' : 'Primarily paper, PDFs & Excel spreadsheets', val: 'Paper & Excel' }
                 ].map((opt) => (
                   <button
                     key={opt.val}
@@ -376,31 +376,31 @@ export const SmallBizAiAuditModal: React.FC = () => {
             <div className="p-4 rounded-xl bg-[#000000]/60 border border-[#1e2d27] space-y-3 text-xs font-mono">
               <div className="text-white font-medium uppercase tracking-wider text-[11px] flex items-center gap-2">
                 <CheckCircle2 size={13} className="text-[#23c694]" />
-                <span>{isFr ? 'Vos 3 Micro-Systèmes Prioritaires :' : 'Your Top 3 High-Yield Opportunities:'}</span>
+                <span>{isFr ? 'Vos 3 Gains Devis-Facturation :' : 'Your Top 3 Quote-to-Billing Wins:'}</span>
               </div>
               <ul className="space-y-2 text-[#a8b0ad] font-sans">
                 <li className="flex items-start gap-2">
                   <span className="text-[#23c694] font-mono font-bold">1.</span>
                   <span>
                     {isFr
-                      ? <><strong>Réponse en 45s :</strong> Rédaction instantanée de devis avant que la concurrence n’ouvre son courriel.</>
-                      : <><strong>Speed-to-Lead 45s:</strong> Instant quote drafting before competitors review inquiries.</>}
+                      ? <><strong>Devis Préparés en &lt; 2 Min :</strong> Bâtis automatiquement depuis vos grilles de prix dès qu’une demande arrive.</>
+                      : <><strong>Fast Quote Drafting (&lt; 2 Min):</strong> Prepared from incoming customer specs using your own price list.</>}
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-[#23c694] font-mono font-bold">2.</span>
                   <span>
                     {isFr
-                      ? <><strong>Relance de Devis Automatisée :</strong> Réactivation courtoise des soumissions en attente par SMS.</>
-                      : <><strong>Automated Quote Resurrector:</strong> Reactivate stalled proposals with polite SMS.</>}
+                      ? <><strong>Bons de Commande & Factures Sans Frappe :</strong> Récupération automatique de 10 à 15 h/semaine vers QuickBooks, Xero, Odoo ou Jobber.</>
+                      : <><strong>Zero-Typing PO &amp; Bill Entry:</strong> Sync purchase orders and invoices into QuickBooks, Xero, Odoo, or Jobber.</>}
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-[#23c694] font-mono font-bold">3.</span>
                   <span>
                     {isFr
-                      ? <><strong>Facturation Zéro Saisie :</strong> Élimination de 8 à 12 heures hebdomadaires de saisie comptable.</>
-                      : <><strong>Zero-Typing Invoices:</strong> Eradicate 8–12 hours of weekly invoice entry into accounting.</>}
+                      ? <><strong>Validation en 1 Clic au Canada :</strong> Rien n’est envoyé ou comptabilisé sans votre accord. Hébergé à Montréal (Loi 25).</>
+                      : <><strong>1-Click Approval &amp; Canada Hosting:</strong> Nothing posts without staff sign-off; hosted strictly in Montreal (Law 25).</>}
                   </span>
                 </li>
               </ul>
@@ -413,7 +413,7 @@ export const SmallBizAiAuditModal: React.FC = () => {
                 className="w-full nova-outline-btn justify-center cursor-pointer py-3.5"
               >
                 <Calendar size={14} className="text-[#23c694]" />
-                <span>{isFr ? 'Planifier une Consultation avec les Fondateurs' : 'Schedule Consultation with Senior Founders'}</span>
+                <span>{isFr ? 'Réserver un Audit Gratuit (15 Min)' : 'Book Free 15-Min Workflow Audit'}</span>
               </button>
 
               <button

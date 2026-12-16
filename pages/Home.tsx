@@ -1,402 +1,542 @@
-import React, { useState, useEffect } from 'react';
-import { 
-  ArrowRight, CheckCircle2, ShieldCheck, AlertCircle, Loader2, 
-  Mail, MapPin, Clock, Check, Sparkles, Calendar, PhoneCall, Terminal
-} from 'lucide-react';
-import SEO from '../components/SEO';
-import DynamicHero from '../components/DynamicHero';
-import CoreDisciplines from '../components/CoreDisciplines';
-import HumanInTheLoopPrinciple from '../components/HumanInTheLoopPrinciple';
-import SmallBizCaseStudies from '../components/SmallBizCaseStudies';
-import DiagnosticStrip from '../components/DiagnosticStrip';
-import SmallBizFaq from '../components/SmallBizFaq';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, ArrowUpRight, Check, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { db } from '../utils/database';
+import {
+  ATLANTIC_SECTOR_PLAYBOOKS,
+  BUSINESS_WORKFLOWS,
+  type SectorPlaybook
+} from '../content/atlanticPlaybook';
+import SEO from '../components/SEO';
+import waterfrontImg from '../src/assets/images/atlantic_coastal_engineering_1797446832121.jpg';
 
-export const Home: React.FC = () => {
+const HOME_FAQS = [
+  {
+    qEn: 'Is Oakivo a software product we have to buy and learn?',
+    qFr: 'Oakivo est-il un logiciel supplémentaire à acheter et apprendre ?',
+    aEn: 'No. Oakivo is a technical AI engineering and advisory firm. We design, connect, and secure AI capabilities directly inside the tools your company already runs—QuickBooks, Jobber, Odoo, Microsoft 365, and Google Workspace—to reduce cycle times and improve net profit.',
+    aFr: 'Non. Oakivo est une firme technique d’ingénierie et de conseil en IA. Nous concevons et intégrons des capacités d’IA directement dans vos logiciels existants (QuickBooks, Jobber, Odoo, Microsoft 365, Google) pour réduire vos délais et accroître votre rentabilité.'
+  },
+  {
+    qEn: 'How do you stop employees from pasting bids and pricing into free ChatGPT?',
+    qFr: 'Comment empêchez-vous le copier-coller de devis et prix dans ChatGPT gratuit ?',
+    aEn: 'Blocking AI tools creates workarounds on personal phones. Our engineers configure a private, client-owned AI environment inside Montreal servers—enforcing zero external training, automatic ID redaction, and your existing Microsoft 365 / Google permissions.',
+    aFr: 'Interdire l’IA pousse les équipes à contourner sur leurs téléphones personnels. Nos ingénieurs déploient votre propre environnement IA privé au Canada (Montréal), sans entraînement externe, avec masquage des données sensibles et droits Microsoft 365 / Google.'
+  },
+  {
+    qEn: 'Does this satisfy PIPEDA, Quebec Law 25, and prime-contractor security audits?',
+    qFr: 'Votre architecture satisfait-elle la LPRPDE, la Loi 25 et les audits de grands donneurs d’ordres ?',
+    aEn: 'Yes. We engineer every deployment strictly inside Montreal cloud boundaries (AWS ca-central-1) with AES-256 encryption and timestamped human approval logs—producing audit-ready evidence for healthcare, public-sector, defence, and enterprise procurement questionnaires.',
+    aFr: 'Oui. Chaque architecture est bâtie exclusivement à Montréal (AWS ca-central-1) avec chiffrement AES-256 et journaux de validation humaine horodatés prêts pour les questionnaires de sécurité clients, LPRPDE et Loi 25.'
+  },
+  {
+    qEn: 'What does your engineering team deliver in the 48-hour roadmap?',
+    qFr: 'Que livre votre équipe technique dans la feuille de route de 48 heures ?',
+    aEn: 'Within two business days, our Dieppe technical leads map your highest-cost manual bottlenecks, assess contract data exposure, model exact CAD bottom-line payback, and present a fixed-fee 14-day implementation plan.',
+    aFr: 'En deux jours ouvrables, nos ingénieurs principaux à Dieppe identifient vos goulots manuels les plus coûteux, évaluent l’exposition de vos données, chiffrent l’impact en $ CAD et livrent un plan d’implantation à budget fixe sur 14 jours.'
+  }
+];
+
+const Home: React.FC = () => {
   const { language } = useLanguage();
   const isFr = language === 'fr';
 
-  // Live Atlantic Time Clock (Dieppe, NB)
-  const [astTime, setAstTime] = useState<string>('');
+  const [selectedSectorId, setSelectedSectorId] = useState<SectorPlaybook['id']>('seafood');
+  const [selectedWorkflowId, setSelectedWorkflowId] = useState<string>('quote-prep');
 
-  useEffect(() => {
-    const updateTime = () => {
-      try {
-        const formatter = new Intl.DateTimeFormat(isFr ? 'fr-CA' : 'en-CA', {
-          timeZone: 'America/Moncton',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: !isFr
-        });
-        setAstTime(formatter.format(new Date()));
-      } catch {
-        setAstTime(new Date().toLocaleTimeString());
+  const activeSector =
+    ATLANTIC_SECTOR_PLAYBOOKS.find((s) => s.id === selectedSectorId) || ATLANTIC_SECTOR_PLAYBOOKS[0];
+  const activeWorkflow =
+    BUSINESS_WORKFLOWS.find((w) => w.id === selectedWorkflowId) || BUSINESS_WORKFLOWS[0];
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: HOME_FAQS.map((item) => ({
+      '@type': 'Question',
+      name: isFr ? item.qFr : item.qEn,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: isFr ? item.aFr : item.aEn
       }
-    };
-    updateTime();
-    const interval = setInterval(updateTime, 30000);
-    return () => clearInterval(interval);
-  }, [isFr]);
-
-  // Streamlined 1-Field Fast Executive Consultation Dispatch
-  const [contactInput, setContactInput] = useState('');
-  const [selectedFocus, setSelectedFocus] = useState('Sales Acceleration (< 90s Lead Response)');
-  const [honeypot, setHoneypot] = useState('');
-  const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
-  const [inputError, setInputError] = useState('');
-
-  const handleFastSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (honeypot) {
-      setFormStatus('success');
-      return;
-    }
-    const val = contactInput.trim();
-    if (!val) {
-      setInputError(isFr ? 'Veuillez saisir votre courriel ou téléphone' : 'Please provide your work email or phone');
-      return;
-    }
-    const isEmail = val.includes('@');
-    if (isEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
-      setInputError(isFr ? 'Veuillez saisir un courriel professionnel valide.' : 'Please enter a valid work email address.');
-      return;
-    }
-    if (!isEmail && val.replace(/\D/g, '').length < 7) {
-      setInputError(isFr ? 'Veuillez saisir un courriel valide ou un numéro de téléphone complet.' : 'Please enter a valid email address or full phone number.');
-      return;
-    }
-    setInputError('');
-    setFormStatus('submitting');
-
-    try {
-      await db.saveEntry(
-        'lead',
-        {
-          ...(isEmail ? { email: val.toLowerCase() } : { phone: val }),
-          contact: val,
-          focusArea: selectedFocus,
-          source: 'Homepage Streamlined Founder Fast-Track',
-          timestamp: new Date().toISOString()
-        },
-        { language }
-      );
-      setFormStatus('success');
-    } catch (err) {
-      console.error('Failed to submit consultation request:', err);
-      setFormStatus('error');
-    }
-  };
-
-  const scrollToContact = (focusStream?: string) => {
-    if (focusStream) {
-      setSelectedFocus(focusStream);
-    }
-    const el = document.getElementById('contact');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
-  const scrollToBlueprints = () => {
-    const el = document.getElementById('blueprints');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
-  const openAuditModal = () => {
-    window.dispatchEvent(new CustomEvent('open-ai-audit-modal'));
+    }))
   };
 
   return (
-    <div className="min-h-screen bg-[#000000] text-[#f7faf9] selection:bg-[#23c694]/30 selection:text-[#dffff1]">
-      
-      {/* Dynamic SEO Meta */}
-      <SEO 
-        title={isFr 
-          ? "Oakivo | Automatisation IA, ERP & Sécurité Cloud Canada" 
-          : "Oakivo | Agentic AI Automation, ERP & Cloud Security Canada"
+    <div className="bg-[#F8F7F4] text-[#0B192C]">
+      <SEO
+        title={
+          isFr
+            ? 'Oakivo | Firme d’Automatisation IA & Sécurité — Atlantique'
+            : 'Oakivo | Business AI Engineering Firm — Atlantic Canada'
         }
-        description={isFr
-          ? "Automatisation déterministe des flux, ERP moderne, expériences numériques et sécurité cloud souveraine (Loi 25, LPRPDE, SOC 2) au Canada."
-          : "Agentic workflow automation, modern ERP, high-converting digital experiences, and sovereign Canadian cloud security (SOC 2, PIPEDA, Law 25) engineered in Canada."
+        description={
+          isFr
+            ? 'Firme technique en IA et sécurité au Canada atlantique. Nous intégrons l’IA dans vos outils pour réduire vos coûts, délais et risques de fuite.'
+            : "Atlantic Canada's technical AI & security firm. We wire AI into your tools to cut cycle times, protect margins, and keep company data in Canada."
         }
-        keywords="agentic AI workflows Canada, MCP shadow agent governance, deterministic workflow automation, modern headless ERP, digital experiences studio, eBPF runtime security, zero trust cloud security, SOC 2 Type II Canada, PIPEDA Law 25 compliance"
+        keywords="business AI engineering firm Atlantic Canada, technical AI consulting Moncton Halifax, custom QuickBooks AI integration, Law 25 PIPEDA data security"
+        schema={faqSchema}
       />
 
-      {/* 1. Calm, Minimalist Hero Section (Faithful to Nova Intelligence design) */}
-      <DynamicHero 
-        onOpenAudit={openAuditModal}
-        onScrollToContact={() => scrollToContact()}
-        onScrollToBlueprints={scrollToBlueprints}
-      />
+      {/* BAND 1: EDITORIAL BROADSHEET HERO */}
+      <section className="border-b border-[#CBD5E1]">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 border-x border-[#CBD5E1]">
+            {/* Left 8 Columns: Outcome-First Headline + Client Proof */}
+            <div className="lg:col-span-8 p-6 sm:p-10 lg:p-14 border-b lg:border-b-0 lg:border-r border-[#CBD5E1] flex flex-col justify-between">
+              <div>
+                <p className="font-mono-tech text-[11px] sm:text-xs tracking-[0.14em] uppercase text-[#475569] mb-6">
+                  ATLANTIC CANADA AI &amp; SECURITY ENGINEERING FIRM · DIEPPE · MONCTON · HALIFAX · SAINT JOHN · CHARLOTTETOWN · ST. JOHN&apos;S
+                </p>
 
-      {/* 2. The Four Core Disciplines (Spacious, Minimalist Editorial Grid) */}
-      <CoreDisciplines 
-        onSelectTopic={(topic) => scrollToContact(topic)} 
-      />
+                <h1 className="text-[clamp(2.3rem,4.3vw,4rem)] font-bold tracking-[-0.035em] leading-[1.05] text-[#0B192C] max-w-3xl">
+                  {isFr ? (
+                    <>
+                      Soumissionnez en 2 min. Libérez 15 h par semaine.{' '}
+                      <span className="font-serif-editorial italic font-normal text-[#1D4ED8]">
+                        Améliorez vos marges nettes.
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      Quote in 2 Minutes. Cut 15 Hours Weekly.{' '}
+                      <span className="font-serif-editorial italic font-normal text-[#1D4ED8]">
+                        Improve Your Bottom Line.
+                      </span>
+                    </>
+                  )}
+                </h1>
 
-      {/* 3. The Core Safeguard Philosophy: "AI Prepares, Humans Approve" */}
-      <HumanInTheLoopPrinciple />
-
-      {/* 4. Tested Operational Blueprints with Photography */}
-      <SmallBizCaseStudies />
-
-      {/* 4b. Self-Serve Diagnostics & Evaluators for Cold Traffic */}
-      <DiagnosticStrip />
-
-      {/* 5. Streamlined Founder Partnership & Low-Form Executive Console */}
-      <section id="contact" className="py-24 bg-[#000000] border-t border-[#1e2d27]/70 relative">
-        <div className="container mx-auto max-w-6xl px-6 sm:px-8 lg:px-12">
-          
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            
-            {/* Left Column: Direct Founder Access (6 cols) */}
-            <div className="lg:col-span-6 space-y-6">
-              
-              <div className="space-y-3">
-                <span className="nova-eyebrow text-[#23c694]">
-                  {isFr ? 'ACCÈS DIRECT AUX FONDATEURS' : 'DIRECT FOUNDER ACCESS'}
-                </span>
-                
-                <h2 className="text-3xl sm:text-5xl font-display font-light text-white tracking-tight">
-                  {isFr 
-                    ? 'Parlons de vos opérations.'
-                    : 'Let’s look at your operations.'
-                  }
-                </h2>
-
-                <p className="text-[#a8b0ad] text-sm sm:text-base leading-relaxed font-light">
+                <p className="mt-6 text-base sm:text-lg text-[#475569] leading-relaxed max-w-2xl">
                   {isFr
-                    ? "Aucun commercial. Vous échangez directement avec les fondateurs et ingénieurs seniors à Dieppe (N.-B.). Nous auditons vos processus manuels et vous indiquons en toute franchise si un sprint de 14 jours est rentable pour votre entreprise."
-                    : "Zero junior account reps or sales pitches. You talk directly with our engineering founders in Dieppe, New Brunswick. We review your workflows and provide a frank, honest assessment of what can be automated in a 14-day sprint."
-                  }
+                    ? 'Oakivo n’est pas un logiciel supplémentaire. Nos ingénieurs intègrent des capacités d’IA éprouvées dans QuickBooks, Jobber et Microsoft 365 pour accélérer vos soumissions, bloquer les écarts de facturation et garder vos données en sécurité au Canada.'
+                    : 'Oakivo is not another software subscription. Our engineers build, integrate, and govern custom AI capabilities directly inside QuickBooks, Jobber, and Microsoft 365—helping Atlantic businesses reduce manual cycle times, protect margins, and grow bottom-line profit safely.'}
                 </p>
               </div>
 
-              {/* Founder Guarantees (Clean Unboxed Grid) */}
-              <div className="p-6 rounded-2xl bg-[#070a09] border border-[#1e2d27] space-y-3">
-                <div className="text-xs font-mono text-[#7c8581] uppercase tracking-wider mb-2">
-                  {isFr ? 'Nos Engagements d’Ingénierie :' : 'Our Engineering Commitments:'}
-                </div>
-
-                <div className="space-y-2.5 text-xs text-[#dce3e0] font-mono">
-                  <div className="flex items-center gap-2.5">
-                    <Check size={14} className="text-[#23c694] shrink-0" />
-                    <span>{isFr ? 'Sprints à périmètre et tarif fixes (14 jours)' : 'Fixed-scope, fixed-investment 14-day sprint delivery'}</span>
+              {/* Active Sector Outcome Proof Strip */}
+              <div className="mt-10 pt-6 border-t border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
+                <div className="sm:col-span-4">
+                  <div className="font-mono-tech text-[11px] uppercase tracking-[0.1em] text-[#64748B]">
+                    {isFr ? activeSector.cityFr : activeSector.cityEn}
                   </div>
-                  <div className="flex items-center gap-2.5">
-                    <Check size={14} className="text-[#23c694] shrink-0" />
-                    <span>{isFr ? 'Garantie pilote de 30 jours sans risque' : '30-day risk-free production pilot milestone'}</span>
+                  <div className="mt-1 text-3xl font-bold tracking-tight font-mono-tech text-[#0B192C]">
+                    {activeSector.metricValue}
                   </div>
-                  <div className="flex items-center gap-2.5">
-                    <Check size={14} className="text-[#23c694] shrink-0" />
-                    <span>{isFr ? 'Hébergement souverain 100% canadien (AWS ca-central-1)' : '100% Canadian data residency (AWS ca-central-1)'}</span>
-                  </div>
-                  <div className="flex items-center gap-2.5">
-                    <Check size={14} className="text-[#23c694] shrink-0" />
-                    <span>{isFr ? 'Sas de sécurité humain « L’automatisation prépare, l’humain valide »' : 'Irrevocable human gate: "Automation prepares, humans approve"'}</span>
+                  <div className="text-xs font-medium text-[#475569]">
+                    {isFr ? activeSector.metricLabelFr : activeSector.metricLabelEn}
                   </div>
                 </div>
-              </div>
-
-              {/* Direct Founder Coordinates */}
-              <div className="flex flex-wrap items-center gap-6 text-xs font-mono text-[#7c8581] pt-2">
-                <div className="flex items-center gap-2 text-[#a8b0ad]">
-                  <MapPin size={13} className="text-[#23c694] shrink-0" />
-                  <span>Dieppe, NB, Canada</span>
-                  {astTime && (
-                    <>
-                      <span className="text-[#1e2d27]">·</span>
-                      <span className="text-[#23c694]">{astTime} AST</span>
-                    </>
-                  )}
-                </div>
-                <div className="flex items-center gap-2 text-[#a8b0ad]">
-                  <Mail size={13} className="text-[#23c694] shrink-0" />
-                  <a href="mailto:hello@oakivo.com" className="hover:text-[#23c694] transition-colors">
-                    hello@oakivo.com
-                  </a>
+                <div className="sm:col-span-8 space-y-2">
+                  <p className="text-sm text-[#0B192C] leading-relaxed font-medium">
+                    &ldquo;{isFr ? activeSector.proofQuoteFr : activeSector.proofQuoteEn}&rdquo;
+                  </p>
+                  <div className="font-mono-tech text-[11px] text-[#64748B] flex flex-wrap items-center gap-3">
+                    <span>{activeSector.proofAttribution}</span>
+                    <span>·</span>
+                    <span className="text-[#0F766E] font-semibold">{activeSector.residencyTag}</span>
+                  </div>
                 </div>
               </div>
-
             </div>
 
-            {/* Right Column: Zero-Friction 1-Step Executive Action Card (6 cols) */}
-            <div className="lg:col-span-6">
-              <div className="p-8 sm:p-10 rounded-3xl bg-[#070a09] border border-[#23c694]/35 shadow-2xl relative overflow-hidden">
-                
-                {/* Soft Emerald Luster in corner */}
-                <div className="absolute -top-16 -right-16 w-48 h-48 bg-[#0f5e4a]/25 blur-3xl rounded-full pointer-events-none" />
+            {/* Right 4 Columns: Interactive Atlantic Sector Results Index */}
+            <div className="lg:col-span-4 bg-[#FFFFFF] flex flex-col justify-between">
+              <div>
+                <div className="px-6 py-4 border-b border-[#CBD5E1] flex items-center justify-between">
+                  <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0B192C]">
+                    {isFr ? 'INDICE SECTORIEL ATLANTIQUE' : 'ATLANTIC OPERATING BENCHMARKS'}
+                  </span>
+                  <span className="font-mono-tech text-[11px] text-[#64748B]">CANADA</span>
+                </div>
 
-                <div className="space-y-6 relative z-10">
-                  
-                  <div className="flex items-center justify-between border-b border-[#1e2d27] pb-4">
-                    <div className="flex items-center gap-2 text-xs font-mono text-[#23c694] uppercase tracking-wider font-semibold">
-                      <Terminal size={14} />
-                      <span>{isFr ? 'Ligne Directe Fondateurs' : 'Founder Direct Line'}</span>
-                    </div>
-                    <span className="text-[10px] font-mono text-[#7c8581] bg-[#000000] px-2.5 py-1 rounded-full border border-[#1e2d27]">
-                      {isFr ? 'Réponse < 2h' : 'Response < 2h'}
-                    </span>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl sm:text-2xl font-display font-light text-white mb-2">
-                      {isFr ? 'Planifier une Session de Découverte' : 'Schedule an Executive Discovery'}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[#a8b0ad] font-light leading-relaxed">
-                      {isFr 
-                        ? 'Indiquez simplement votre courriel professionnel ou téléphone. Un fondateur vous contactera aujourd’hui pour une session de 15 minutes.' 
-                        : 'Simply enter your work email or direct phone. A senior founder will follow up today for a 15-minute operational review.'}
-                    </p>
-                  </div>
-
-                  {formStatus === 'success' ? (
-                    <div className="p-6 rounded-2xl bg-[#0f5e4a]/20 border border-[#23c694]/50 text-center space-y-3">
-                      <div className="w-10 h-10 rounded-full bg-[#23c694]/20 text-[#23c694] flex items-center justify-center mx-auto">
-                        <CheckCircle2 size={20} />
-                      </div>
-                      <div className="text-sm font-semibold text-white">
-                        {isFr ? 'Demande transmise directement aux fondateurs.' : 'Sent directly to senior founders.'}
-                      </div>
-                      <p className="text-xs text-[#a8b0ad] font-mono">
-                        {isFr 
-                          ? 'Nous reviendrons vers vous d’ici 2 heures ouvrables.' 
-                          : 'We will follow up with scheduling coordinates within 2 business hours.'}
-                      </p>
+                <div className="divide-y divide-[#CBD5E1]">
+                  {ATLANTIC_SECTOR_PLAYBOOKS.map((sector) => {
+                    const isSelected = sector.id === selectedSectorId;
+                    return (
                       <button
+                        key={sector.id}
                         type="button"
-                        onClick={() => {
-                          setFormStatus('idle');
-                          setContactInput('');
-                        }}
-                        className="text-xs text-[#23c694] underline hover:text-[#85e1bf] font-mono pt-2 cursor-pointer"
+                        onClick={() => setSelectedSectorId(sector.id)}
+                        className={`w-full text-left px-6 py-4 transition-colors cursor-pointer grid grid-cols-12 gap-2 items-center ${
+                          isSelected
+                            ? 'bg-[#0B192C] text-[#F8F7F4]'
+                            : 'bg-[#FFFFFF] text-[#0B192C] hover:bg-[#F8F7F4]'
+                        }`}
                       >
-                        {isFr ? 'Envoyer une autre demande' : 'Submit another inquiry'}
+                        <div className="col-span-6 text-sm font-semibold">
+                          {isFr ? sector.labelFr : sector.labelEn}
+                        </div>
+                        <div
+                          className={`col-span-3 font-mono-tech text-xs text-right ${
+                            isSelected ? 'text-[#93C5FD]' : 'text-[#0B192C]'
+                          }`}
+                        >
+                          {sector.metricValue}
+                        </div>
+                        <div
+                          className={`col-span-3 font-mono-tech text-[11px] text-right truncate ${
+                            isSelected ? 'text-[#CBD5E1]' : 'text-[#64748B]'
+                          }`}
+                        >
+                          {sector.residencyTag}
+                        </div>
                       </button>
-                    </div>
-                  ) : (
-                    <form onSubmit={handleFastSubmit} className="space-y-4">
-                      {/* Honeypot */}
-                      <input 
-                        type="text" 
-                        name="hp_check" 
-                        value={honeypot} 
-                        onChange={(e) => setHoneypot(e.target.value)} 
-                        className="hidden" 
-                        tabIndex={-1} 
-                        autoComplete="off" 
-                      />
-
-                      {/* Focus Selector Tags */}
-                      <div>
-                        <span className="text-[11px] font-mono text-[#7c8581] uppercase tracking-wider block mb-2">
-                          {isFr ? 'Votre priorité opérationnelle :' : 'Your primary focus:'}
-                        </span>
-                        <div className="grid grid-cols-2 gap-2">
-                          {[
-                            { id: 'Sales Acceleration (< 90s Lead Response)', label: isFr ? 'Ventes (< 90s)' : 'Sales (< 90s Lead)' },
-                            { id: 'Operational Cost Reduction', label: isFr ? 'Zéro Saisie Comptable' : 'Zero Paperwork' },
-                            { id: 'Custom Software / MVP Studio', label: isFr ? 'Logiciel Sur Mesure' : 'Custom Software' },
-                            { id: 'Canadian Sovereign Cyber Security', label: isFr ? 'Souveraineté LPRPDE' : 'PIPEDA / Law 25' }
-                          ].map((item) => (
-                            <button
-                              key={item.id}
-                              type="button"
-                              onClick={() => setSelectedFocus(item.id)}
-                              className={`px-3 py-2 rounded-xl text-[11px] font-mono text-left transition-colors cursor-pointer border ${
-                                selectedFocus === item.id
-                                  ? 'bg-[#0f5e4a]/40 border-[#23c694] text-white font-medium shadow-[0_0_12px_rgba(35,198,148,0.2)]'
-                                  : 'bg-[#000000]/50 border-[#1e2d27] text-[#7c8581] hover:text-[#dce3e0] hover:border-[#1e2d27]'
-                              }`}
-                            >
-                              {item.label}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* 1-Step Input Line */}
-                      <div>
-                        <label className="block text-xs font-mono text-[#a8b0ad] mb-1.5">
-                          {isFr ? 'Courriel professionnel ou téléphone direct *' : 'Work email or direct phone *'}
-                        </label>
-                        <div className="relative">
-                          <input
-                            type="text"
-                            value={contactInput}
-                            onChange={(e) => {
-                              setContactInput(e.target.value);
-                              if (inputError) setInputError('');
-                            }}
-                            placeholder={isFr ? "marc@entreprise.ca ou (506) 555-0192" : "marc@company.ca or (506) 555-0192"}
-                            className={`w-full px-4 py-3.5 rounded-xl bg-[#000000]/60 border text-white text-sm focus:outline-none focus:border-[#23c694] transition-colors ${
-                              inputError ? 'border-rose-500' : 'border-[#1e2d27]'
-                            }`}
-                          />
-                        </div>
-                        {inputError && (
-                          <span className="text-[11px] text-rose-400 font-mono mt-1 block">{inputError}</span>
-                        )}
-                      </div>
-
-                      {formStatus === 'error' && (
-                        <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-mono flex items-center gap-2">
-                          <AlertCircle size={14} />
-                          <span>{isFr ? 'Erreur lors de la transmission. Écrivez à hello@oakivo.com.' : 'Transmission error. Please email hello@oakivo.com directly.'}</span>
-                        </div>
-                      )}
-
-                      <div className="pt-2">
-                        <button
-                          type="submit"
-                          disabled={formStatus === 'submitting'}
-                          className="w-full nova-outline-btn justify-center cursor-pointer py-3.5"
-                        >
-                          {formStatus === 'submitting' ? (
-                            <>
-                              <Loader2 size={15} className="animate-spin text-[#23c694]" />
-                              <span>{isFr ? 'Transmission directe...' : 'Sending to Founders...'}</span>
-                            </>
-                          ) : (
-                            <>
-                              <span>{isFr ? 'Prendre Rendez-vous (15 Min)' : 'Book Consultation (15 Min)'}</span>
-                              <ArrowRight size={14} className="text-[#23c694]" />
-                            </>
-                          )}
-                        </button>
-                      </div>
-
-                      {/* Secondary instant option: Launch 60s Efficiency Audit modal */}
-                      <div className="text-center pt-2">
-                        <button
-                          type="button"
-                          onClick={openAuditModal}
-                          className="text-xs font-mono text-[#7c8581] hover:text-[#23c694] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
-                        >
-                          <Sparkles size={12} className="text-[#23c694]" />
-                          <span>{isFr ? 'Ou lancer le diagnostic de maturité en 60s →' : 'Or run the 60-second operational readiness audit first →'}</span>
-                        </button>
-                      </div>
-
-                    </form>
-                  )}
-
+                    );
+                  })}
                 </div>
+              </div>
 
+              <div className="p-6 border-t border-[#CBD5E1] bg-[#F8F7F4] space-y-3">
+                <div className="font-mono-tech text-[11px] uppercase tracking-[0.1em] text-[#1D4ED8] font-semibold">
+                  {isFr ? 'IMPACT OPÉRATIONNEL MESURÉ' : 'MEASURED OPERATING IMPACT'}
+                </div>
+                <p className="text-xs sm:text-sm text-[#0B192C] leading-relaxed">
+                  {isFr ? activeSector.workflowFr : activeSector.workflowEn}
+                </p>
+                <div className="pt-2 border-t border-[#E2E8F0] flex items-start gap-2 text-xs text-[#0F766E] font-medium">
+                  <ShieldCheck size={14} className="shrink-0 mt-0.5" />
+                  <span>{isFr ? activeSector.guardrailFr : activeSector.guardrailEn}</span>
+                </div>
               </div>
             </div>
-
           </div>
-
         </div>
       </section>
 
-      {/* 6. Direct & Honest FAQ Accordion */}
-      <SmallBizFaq />
+      {/* BAND 2: WATERFRONT ENGINEERING + DEEP NAVY ROADMAP MONOLITH */}
+      <section className="border-b border-[#CBD5E1]">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 border-x border-[#CBD5E1]">
+            <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[#CBD5E1] bg-[#E2E8F0] relative overflow-hidden min-h-[280px] sm:min-h-[380px]">
+              <img
+                src={waterfrontImg}
+                alt={
+                  isFr
+                    ? 'Installation d’ingénierie et logistique côtière au Canada atlantique'
+                    : 'Atlantic Canadian coastal engineering and distribution facility'
+                }
+                className="w-full h-full object-cover object-center"
+              />
+            </div>
 
+            <div className="lg:col-span-5 bg-[#0B192C] text-[#F8F7F4] p-7 sm:p-10 lg:p-12 flex flex-col justify-between">
+              <div>
+                <div className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#93C5FD]">
+                  {isFr ? 'AUDIT & PLAN D’ACTION SOUS 48 H' : '48-HOUR OPERATING DIAGNOSTIC'}
+                </div>
+
+                <h2 className="mt-4 text-2xl sm:text-3xl font-bold tracking-[-0.025em] leading-tight">
+                  {isFr
+                    ? 'Chiffrez vos pertes de marge, retards de devis et risques de fuite en 48 heures.'
+                    : 'Quantify quote delays, margin leakage, and contract exposure inside 48 hours.'}
+                </h2>
+
+                <div className="mt-8 divide-y divide-white/15 border-y border-white/15">
+                  <div className="py-3.5 flex items-baseline gap-4">
+                    <span className="font-mono-tech text-xs text-[#93C5FD]">01</span>
+                    <div>
+                      <div className="text-sm font-semibold">
+                        {isFr ? 'Audit temps-mouvements & exposition IA' : 'Time-Motion Audit & Leak Map'}
+                      </div>
+                      <div className="text-xs text-[#CBD5E1] mt-0.5">
+                        {isFr
+                          ? 'Mesure des heures perdues en ressaisie et des risques liés aux comptes IA publics.'
+                          : 'Locate quote delays, unflagged PO variances, and unmonitored ChatGPT use.'}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="py-3.5 flex items-baseline gap-4">
+                    <span className="font-mono-tech text-xs text-[#93C5FD]">02</span>
+                    <div>
+                      <div className="text-sm font-semibold">
+                        {isFr ? 'Architecture de résidence canadienne' : 'Canadian Data Custody Specification'}
+                      </div>
+                      <div className="text-xs text-[#CBD5E1] mt-0.5">
+                        {isFr
+                          ? 'Hébergement à Montréal et gouvernance 1 clic conformes LPRPDE, Loi 25 et SOC 2.'
+                          : 'Montreal data isolation and 1-click authorization logs satisfying PIPEDA, Law 25, and SOC 2.'}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="py-3.5 flex items-baseline gap-4">
+                    <span className="font-mono-tech text-xs text-[#93C5FD]">03</span>
+                    <div>
+                      <div className="text-sm font-semibold">
+                        {isFr ? 'Dossier financier $ CAD & pilote de 14 jours' : 'Fixed-Fee CAD Case & 14-Day Build'}
+                      </div>
+                      <div className="text-xs text-[#CBD5E1] mt-0.5">
+                        {isFr
+                          ? 'Calcul du retour sur investissement en $ CAD et budget ferme avant engagement.'
+                          : 'Ranked payroll recovery in CAD and a fixed-price two-week initial deployment.'}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-8 flex flex-wrap items-center gap-5">
+                <Link to="/roadmap" className="arch-btn-light">
+                  <span>{isFr ? 'Demander ma feuille de route' : 'Request 48-Hr Roadmap'}</span>
+                  <ArrowRight size={15} />
+                </Link>
+                <Link
+                  to="/grader"
+                  className="text-sm font-semibold text-[#F8F7F4] border-b border-white/50 hover:border-white pb-0.5 transition-colors"
+                >
+                  {isFr ? 'Calculer votre score' : 'Run Security Grader'}
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* BAND 3: THREE BUSINESS OUTCOMES */}
+      <section className="border-b border-[#CBD5E1] bg-[#FFFFFF]">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 border-x border-[#CBD5E1] divide-y md:divide-y-0 md:divide-x divide-[#CBD5E1]">
+            <div className="p-6 sm:p-8">
+              <div className="font-mono-tech text-xs text-[#64748B] mb-3">01 · {isFr ? 'TAUX DE CONCLUSION' : 'BID VELOCITY'}</div>
+              <h3 className="text-xl font-bold tracking-tight text-[#0B192C]">
+                {isFr ? 'Capturer la prime du premier soumissionnaire' : 'Capture the first-to-quote win-rate advantage'}
+              </h3>
+              <p className="mt-2.5 text-sm text-[#475569] leading-relaxed">
+                {isFr
+                  ? 'Le premier fournisseur à remettre un devis juste remporte 35 à 50 % des marchés B2B urgents. Assemblez prix, marges et TVH en deux minutes sous validation humaine.'
+                  : 'First qualified responders capture 35–50% of time-sensitive B2B awards. Convert emailed tender specs into margin-checked QuickBooks or Jobber bids inside two minutes.'}
+              </p>
+            </div>
+
+            <div className="p-6 sm:p-8">
+              <div className="font-mono-tech text-xs text-[#64748B] mb-3">02 · {isFr ? 'PROTECTION DES MARGES & CONTRATS' : 'CONTRACT & MARGIN DEFENSE'}</div>
+              <h3 className="text-xl font-bold tracking-tight text-[#0B192C]">
+                {isFr ? 'Éliminer les fuites vers les IA publiques' : 'Eliminate bid leakage and qualify for prime tenders'}
+              </h3>
+              <p className="mt-2.5 text-sm text-[#475569] leading-relaxed">
+                {isFr
+                  ? 'Interdire ChatGPT pousse les équipes à contourner les règles. Nos ingénieurs déploient un espace canadien privé sous vos droits d’accès, conforme aux questionnaires Loi 25 et SOC 2.'
+                  : 'Staff copy-pasting quotes into consumer AI compromises gross margin and prime-contractor confidentiality. Our team configures private, client-owned Montreal infrastructure with auditable logs.'}
+              </p>
+            </div>
+
+            <div className="p-6 sm:p-8">
+              <div className="font-mono-tech text-xs text-[#64748B] mb-3">03 · {isFr ? 'CONTRÔLE DES COÛTS UNITAIRES' : 'UNIT ECONOMICS FIRST'}</div>
+              <h3 className="text-xl font-bold tracking-tight text-[#0B192C]">
+                {isFr ? 'Bloquer la surfacturation avant tout décaissement' : 'Catch 1–3% invoice variance before cash leaves'}
+              </h3>
+              <p className="mt-2.5 text-sm text-[#475569] leading-relaxed">
+                {isFr
+                  ? 'Le rapprochement automatique à trois volets repère hausses non approuvées et manquants avant paiement tout en accélérant votre clôture mensuelle.'
+                  : 'Three-way matching across purchase orders, receiving slips, and vendor bills flags creeping freight or unit-price surcharges before accounting posts disbursement.'}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* BAND 4: WORKFLOW BEFORE / AFTER PROOF */}
+      <section className="border-b border-[#CBD5E1]">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-8">
+          <div className="border-x border-[#CBD5E1]">
+            <div className="p-6 sm:p-10 border-b border-[#CBD5E1] flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div>
+                <div className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#64748B]">
+                  {isFr ? 'BILAN TEMPS & TRÉSORERIE' : 'CYCLE-TIME & MARGIN COMPARISON'}
+                </div>
+                <h2 className="mt-2 text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#0B192C]">
+                  {isFr
+                    ? 'Comparez votre coût opérationnel actuel et votre structure cible.'
+                    : 'Compare manual operating drag today against 14-day deployment.'}
+                </h2>
+              </div>
+              <Link to="/solutions" className="arch-link-secondary">
+                <span>{isFr ? 'Voir les spécifications opérationnelles' : 'Examine operating specifications'}</span>
+                <ArrowUpRight size={14} />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12">
+              <div className="lg:col-span-5 divide-y divide-[#CBD5E1] border-b lg:border-b-0 lg:border-r border-[#CBD5E1] bg-[#FFFFFF]">
+                {BUSINESS_WORKFLOWS.map((wf) => {
+                  const active = wf.id === selectedWorkflowId;
+                  return (
+                    <button
+                      key={wf.id}
+                      type="button"
+                      onClick={() => setSelectedWorkflowId(wf.id)}
+                      className={`w-full text-left p-6 transition-colors cursor-pointer flex items-start justify-between gap-4 ${
+                        active ? 'bg-[#0B192C] text-[#F8F7F4]' : 'hover:bg-[#F8F7F4] text-[#0B192C]'
+                      }`}
+                    >
+                      <div>
+                        <div className={`font-mono-tech text-xs mb-1 ${active ? 'text-[#93C5FD]' : 'text-[#64748B]'}`}>
+                          {wf.num} · {isFr ? wf.afterTimeFr : wf.afterTimeEn}
+                        </div>
+                        <div className="text-base font-bold">{isFr ? wf.titleFr : wf.titleEn}</div>
+                      </div>
+                      <ArrowRight
+                        size={16}
+                        className={`shrink-0 mt-1 ${active ? 'text-[#93C5FD]' : 'text-[#94A3B8]'}`}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="lg:col-span-7 p-6 sm:p-10 bg-[#F8F7F4] flex flex-col justify-between gap-8">
+                <div>
+                  <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
+                    {isFr ? activeWorkflow.summaryFr : activeWorkflow.summaryEn}
+                  </p>
+
+                  <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 border border-[#CBD5E1] bg-[#FFFFFF]">
+                    <div className="p-5 border-b sm:border-b-0 sm:border-r border-[#CBD5E1]">
+                      <div className="font-mono-tech text-[11px] uppercase tracking-[0.1em] text-[#64748B]">
+                        {isFr ? 'ÉTAT ACTUEL · FRICTION MANUELLE' : 'BASELINE · MANUAL COST'}
+                      </div>
+                      <div className="mt-1 text-sm font-bold text-[#0B192C]">
+                        {isFr ? activeWorkflow.beforeTimeFr : activeWorkflow.beforeTimeEn}
+                      </div>
+                      <ul className="mt-4 space-y-2.5 text-xs text-[#475569]">
+                        {(isFr ? activeWorkflow.beforeStepsFr : activeWorkflow.beforeStepsEn).map((step, i) => (
+                          <li key={i} className="flex items-start gap-2">
+                            <span className="font-mono-tech text-[#94A3B8]">—</span>
+                            <span>{step}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="p-5 bg-[#FFFFFF]">
+                      <div className="font-mono-tech text-[11px] uppercase tracking-[0.1em] text-[#1D4ED8] font-semibold">
+                        {isFr ? 'MODÈLE CIBLE · SOUS CONTRÔLE' : 'TARGET STATE · 1-CLICK SIGN-OFF'}
+                      </div>
+                      <div className="mt-1 text-sm font-bold text-[#0F766E]">
+                        {isFr ? activeWorkflow.afterTimeFr : activeWorkflow.afterTimeEn}
+                      </div>
+                      <ul className="mt-4 space-y-2.5 text-xs text-[#0B192C]">
+                        {(isFr ? activeWorkflow.afterStepsFr : activeWorkflow.afterStepsEn).map((step, i) => (
+                          <li key={i} className="flex items-start gap-2">
+                            <Check size={13} className="text-[#0F766E] shrink-0 mt-0.5" />
+                            <span>{step}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-[#CBD5E1] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="flex items-center gap-2 text-xs font-medium text-[#0B192C]">
+                    <ShieldCheck size={15} className="text-[#1D4ED8] shrink-0" />
+                    <span>{isFr ? activeWorkflow.approvalGateFr : activeWorkflow.approvalGateEn}</span>
+                  </div>
+                  <div className="font-mono-tech text-[11px] text-[#64748B]">
+                    {activeWorkflow.tools.join(' · ')}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* BAND 5: EXECUTIVE DUE DILIGENCE FAQ */}
+      <section className="border-b border-[#CBD5E1] bg-[#FFFFFF]">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-8">
+          <div className="border-x border-[#CBD5E1]">
+            <div className="p-6 sm:p-10 border-b border-[#CBD5E1]">
+              <div className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#64748B]">
+                {isFr ? 'QUESTIONS DE DIRECTION' : 'EXECUTIVE DUE DILIGENCE'}
+              </div>
+              <h2 className="mt-1 text-2xl font-bold tracking-tight text-[#0B192C]">
+                {isFr ? 'Intégration, gouvernance et délais de déploiement' : 'Governance, accounting compatibility, and payback clarity'}
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 border-[#CBD5E1]">
+              {HOME_FAQS.map((faq, idx) => (
+                <div
+                  key={idx}
+                  className={`p-6 sm:p-8 border-[#CBD5E1] ${
+                    idx % 2 === 0 ? 'md:border-r' : ''
+                  } ${idx < 2 ? 'md:border-b' : ''}`}
+                >
+                  <h3 className="text-base font-bold text-[#0B192C]">
+                    {isFr ? faq.qFr : faq.qEn}
+                  </h3>
+                  <p className="mt-2.5 text-sm text-[#475569] leading-relaxed">
+                    {isFr ? faq.aFr : faq.aEn}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* BAND 6: BENCHMARK & ATLANTIC AUTHORITY */}
+      <section className="border-b border-[#CBD5E1] bg-[#FFFFFF]">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 border-x border-[#CBD5E1]">
+            <div className="lg:col-span-6 p-6 sm:p-10 border-b lg:border-b-0 lg:border-r border-[#CBD5E1] flex flex-col justify-between">
+              <div>
+                <div className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#64748B]">
+                  {isFr ? 'DIAGNOSTIC EN 90 SECONDES' : '90-SECOND SELF-CHECK'}
+                </div>
+                <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0B192C]">
+                  {isFr
+                    ? 'Calculez le coût annuel de votre ressaisie en $ CAD et mesurez votre exposition.'
+                    : 'Quantify manual admin cost in CAD and audit client contract exposure.'}
+                </h2>
+                <p className="mt-3 text-sm text-[#475569] leading-relaxed">
+                  {isFr
+                    ? 'Évaluez l’impact financier de la ressaisie hebdomadaire et vérifiez si vos pratiques actuelles protègent vos contrats sous LPRPDE et Loi 25.'
+                    : 'Calculate exact weekly payroll currently absorbed by manual keying—and check whether Shadow AI habits jeopardize PIPEDA or Law 25 buyer audits.'}
+                </p>
+              </div>
+              <div className="mt-6">
+                <Link to="/grader" className="arch-link-secondary">
+                  <span>{isFr ? 'Ouvrir l’évaluateur ROI & sécurité' : 'Open ROI & Security Grader'}</span>
+                  <ArrowRight size={14} />
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 p-6 sm:p-10 bg-[#0B192C] text-[#F8F7F4] flex flex-col justify-between">
+              <div>
+                <div className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#93C5FD]">
+                  {isFr ? 'NOUVEAU-BRUNSWICK · N.-É. · Î.-P.-É. · T.-N.-L.' : 'ATLANTIC CANADA HEADQUARTERS'}
+                </div>
+                <h2 className="mt-2 text-2xl font-bold tracking-tight">
+                  {isFr
+                    ? 'Votre partenaire technique en Atlantique — du diagnostic à la mise en production.'
+                    : 'Your Dieppe engineering partner—built to lift Atlantic productivity and net margins.'}
+                </h2>
+                <p className="mt-3 text-sm text-[#CBD5E1] leading-relaxed">
+                  {isFr
+                    ? 'Accès direct aux associés principaux en français et en anglais à Moncton, Halifax, Saint John, Fredericton, Charlottetown et St. John’s — sans intermédiaire ni décalage horaire.'
+                    : 'Direct access to senior engineers in English and French across Moncton, Halifax, Saint John, Fredericton, Charlottetown, and St. John’s—same time zone, fixed-scope delivery.'}
+                </p>
+              </div>
+              <div className="mt-6 flex flex-wrap items-center gap-5">
+                <Link to="/roadmap" className="arch-btn-light">
+                  <span>{isFr ? 'Demander ma feuille de route 48 h' : 'Request 48-Hr Roadmap'}</span>
+                  <ArrowRight size={14} />
+                </Link>
+                <Link
+                  to="/atlantic-canada"
+                  className="text-sm font-semibold text-[#F8F7F4] border-b border-white/50 hover:border-white pb-0.5"
+                >
+                  {isFr ? 'Voir nos pôles atlantiques' : 'Explore Atlantic hubs'}
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 };

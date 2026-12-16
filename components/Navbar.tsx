@@ -1,251 +1,161 @@
 import React, { useState, useEffect } from 'react';
-import { NavLink, useLocation, Link } from 'react-router-dom';
-import { Menu, X, ArrowRight, ChevronRight, Globe } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import LeadDrawer from './LeadDrawer';
-import Logo from './Logo';
 
-export const Navbar: React.FC = () => {
+const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [drawerTopic, setDrawerTopic] = useState<string>('');
-  const [drawerFocus, setDrawerFocus] = useState<string>('');
-  
   const location = useLocation();
   const { language, setLanguage } = useLanguage();
   const isFr = language === 'fr';
 
   useEffect(() => {
-    let ticking = false;
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          setIsScrolled(window.scrollY > 15);
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-
-    const openDrawer = (e?: Event) => {
-      const customEvent = e as CustomEvent<{ focus?: string; topic?: string }>;
-      setDrawerFocus(customEvent?.detail?.focus || '');
-      setDrawerTopic(customEvent?.detail?.topic || customEvent?.detail?.focus || '');
-      setIsDrawerOpen(true);
-    };
-    window.addEventListener('open-lead-drawer', openDrawer);
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('open-lead-drawer', openDrawer);
-    };
-  }, []);
-
-  useEffect(() => {
     setIsOpen(false);
-  }, [location]);
+  }, [location.pathname]);
 
-  // KPMG Standard Enterprise Menu (Clean, institutional, no 14-day sprint clutter)
   const navLinks = [
-    { 
-      name: isFr ? 'Services' : 'Services', 
-      path: '/services' 
+    {
+      path: '/solutions',
+      label: isFr ? 'Solutions IA' : 'Solutions',
+      matchPaths: ['/solutions', '/services', '/verticals', '/case-studies']
     },
-    { 
-      name: isFr ? 'Secteurs' : 'Industries', 
-      path: '/verticals' 
+    {
+      path: '/security',
+      label: isFr ? 'Sécurité' : 'Security',
+      matchPaths: ['/security', '/compliance-matrix', '/methodology', '/privacy']
     },
-    { 
-      name: isFr ? 'Études de Cas' : 'Case Studies', 
-      path: '/case-studies' 
+    {
+      path: '/grader',
+      label: isFr ? 'ROI & Évaluateur' : 'ROI & Grader',
+      matchPaths: ['/grader', '/compliance-grader', '/risk-calculator']
     },
-    { 
-      name: isFr ? 'Perspectives' : 'Insights', 
-      path: '/insights' 
-    },
-    { 
-      name: isFr ? 'Le Cabinet' : 'About', 
-      path: '/about' 
+    {
+      path: '/atlantic-canada',
+      label: isFr ? 'Canada Atlantique' : 'Atlantic Canada',
+      matchPaths: ['/atlantic-canada', '/locations', '/about', '/contact']
     }
   ];
 
+  const isLinkActive = (item: (typeof navLinks)[number]) =>
+    item.matchPaths.some((prefix) => location.pathname === prefix || location.pathname.startsWith(`${prefix}/`));
+
   return (
-    <>
-      <header 
-        role="banner" 
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-          isScrolled 
-            ? 'bg-[#000000]/92 backdrop-blur-2xl border-b border-[#1e2d27]/80 shadow-[0_10px_35px_rgba(0,0,0,0.85)]' 
-            : 'bg-[#000000]/75 backdrop-blur-md border-b border-[#1e2d27]/40'
-        }`}
-      >
-        <div className="container mx-auto max-w-7xl h-20 px-6 sm:px-8 lg:px-12 flex items-center justify-between">
-          
-          {/* Brand Wordmark & Emblem */}
-          <Link 
-            to="/" 
-            aria-label="Oakivo Solutions homepage" 
-            className="flex items-center group focus:outline-none focus:ring-1 focus:ring-[#23c694] rounded py-1"
+    <header className="fixed top-0 left-0 right-0 z-50 bg-[#F8F7F4]/95 backdrop-blur-md border-b border-[#CBD5E1]">
+      <div className="max-w-[1380px] mx-auto px-4 sm:px-8">
+        <div className="h-[68px] flex items-center justify-between gap-4">
+          {/* Zone 1: Single Clean Geometric Wordmark */}
+          <Link
+            to="/"
+            className="text-[#0B192C] font-extrabold text-[22px] tracking-[-0.04em] leading-none shrink-0 hover:opacity-80 transition-opacity"
+            aria-label="Oakivo Solutions Home"
           >
-            <Logo size="md" />
+            OAKIVO
           </Link>
 
-          {/* KPMG-Standard Minimalist Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-9" aria-label="Main Navigation">
-            {navLinks.map((link) => (
-              <NavLink
-                key={link.path}
-                to={link.path}
-                className={({ isActive }) => 
-                  `text-[13px] font-sans tracking-wide transition-colors duration-200 py-1 relative ${
-                    isActive 
-                      ? 'text-[#ffffff] font-semibold' 
-                      : 'text-[#9ba6a1] hover:text-[#f7faf9]'
-                  }`
-                }
-              >
-                {({ isActive }) => (
-                  <span className="flex items-center gap-1.5">
-                    {link.name}
-                    {isActive && (
-                      <span className="w-1 h-1 rounded-full bg-[#23c694] inline-block" />
-                    )}
-                  </span>
-                )}
-              </NavLink>
-            ))}
+          {/* Zone 2: Center 4 Single-Line Navigation Links */}
+          <nav className="hidden lg:flex items-center gap-8" aria-label="Main navigation">
+            {navLinks.map((item) => {
+              const active = isLinkActive(item);
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`text-[14px] font-medium whitespace-nowrap transition-colors py-1 border-b ${
+                    active
+                      ? 'text-[#0B192C] border-[#0B192C] font-semibold'
+                      : 'text-[#475569] border-transparent hover:text-[#0B192C]'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
 
-          {/* Right Action Cluster: Language Switcher + Single Authoritative Executive CTA */}
-          <div className="hidden lg:flex items-center gap-6">
-            
-            {/* Minimalist Bilingual Toggle */}
-            <div 
-              className="flex items-center gap-1.5 text-xs font-mono text-[#7c8581] select-none"
-              role="group"
-              aria-label="Language selection"
-            >
+          {/* Zone 3: Language Switcher + Single Primary CTA */}
+          <div className="hidden lg:flex items-center gap-5 shrink-0">
+            <div className="flex items-center text-[13px] font-mono-tech" role="group" aria-label="Language selection">
               <button
                 type="button"
                 onClick={() => setLanguage('en')}
-                className={`transition-colors cursor-pointer px-1 py-0.5 rounded ${
-                  language === 'en' ? 'text-white font-bold' : 'hover:text-[#dce3e0]'
+                className={`px-1.5 py-0.5 cursor-pointer transition-colors ${
+                  language === 'en' ? 'text-[#0B192C] font-bold' : 'text-[#64748B] hover:text-[#0B192C]'
                 }`}
-                aria-pressed={language === 'en'}
-                aria-label="Switch to English"
               >
                 EN
               </button>
-              <span className="text-[#36423d]" aria-hidden="true">/</span>
+              <span className="text-[#CBD5E1] px-0.5">/</span>
               <button
                 type="button"
                 onClick={() => setLanguage('fr')}
-                className={`transition-colors cursor-pointer px-1 py-0.5 rounded ${
-                  language === 'fr' ? 'text-white font-bold' : 'hover:text-[#dce3e0]'
+                className={`px-1.5 py-0.5 cursor-pointer transition-colors ${
+                  language === 'fr' ? 'text-[#0B192C] font-bold' : 'text-[#64748B] hover:text-[#0B192C]'
                 }`}
-                aria-pressed={language === 'fr'}
-                aria-label="Passer au français"
               >
                 FR
               </button>
             </div>
 
-            {/* Reviewed Executive Call to Action */}
             <Link
-              to="/booking"
-              className="nova-outline-btn text-xs font-mono tracking-wider uppercase py-2 px-5"
+              to="/roadmap"
+              className="arch-btn-primary !py-2.5 !px-4 !text-[13px]"
             >
-              <span>{isFr ? 'Prendre Rendez-vous' : 'Book Consultation'}</span>
-              <ArrowRight size={13} className="text-[#23c694]" />
+              <span>{isFr ? 'Feuille de route 48 h' : 'Request 48-Hr Roadmap'}</span>
+              <ArrowUpRight size={14} aria-hidden="true" />
             </Link>
           </div>
 
-          {/* Mobile Menu Hamburger */}
+          {/* Mobile Menu Controls */}
           <div className="flex lg:hidden items-center gap-3">
-            <div className="flex items-center gap-1.5 text-xs font-mono text-[#7c8581]">
-              <button
-                type="button"
-                onClick={() => setLanguage('en')}
-                className={language === 'en' ? 'text-white font-bold' : 'hover:text-[#dce3e0]'}
-              >
-                EN
-              </button>
-              <span>/</span>
-              <button
-                type="button"
-                onClick={() => setLanguage('fr')}
-                className={language === 'fr' ? 'text-white font-bold' : 'hover:text-[#dce3e0]'}
-              >
-                FR
-              </button>
-            </div>
-
-            <button 
+            <button
               type="button"
-              className="text-[#dce3e0] hover:text-white p-2 rounded-lg bg-[#070a09] border border-[#1e2d27] focus:outline-none focus:ring-1 focus:ring-[#23c694]"
-              onClick={() => setIsOpen(!isOpen)}
-              aria-label={isOpen ? "Close menu" : "Open menu"}
-              aria-expanded={isOpen}
+              onClick={() => setLanguage(isFr ? 'en' : 'fr')}
+              className="text-xs font-mono-tech font-semibold text-[#0B192C] border border-[#CBD5E1] px-2.5 py-1.5 bg-[#FFFFFF]"
             >
-              {isOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+              {isFr ? 'EN' : 'FR'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsOpen(!isOpen)}
+              aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              className="p-2 text-[#0B192C] border border-[#CBD5E1] bg-[#FFFFFF]"
+            >
+              {isOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>
-
         </div>
+      </div>
 
-        {/* Minimalist Mobile Drawer */}
-        {isOpen && (
-          <div 
-            id="mobile-menu"
-            role="region"
-            aria-label="Mobile Navigation"
-            className="lg:hidden bg-[#000000]/98 backdrop-blur-3xl border-b border-[#1e2d27] shadow-2xl px-6 py-6 space-y-4 animate-in fade-in duration-150"
-          >
-            <nav className="flex flex-col space-y-1">
-              {navLinks.map((link) => (
-                <NavLink
-                  key={link.path}
-                  to={link.path}
-                  onClick={() => setIsOpen(false)}
-                  className={({ isActive }) => 
-                    `px-4 py-3 rounded-xl text-xs font-mono uppercase tracking-wider transition-colors flex items-center justify-between ${
-                      isActive 
-                        ? 'bg-[#0f5e4a]/25 text-[#23c694] font-semibold border border-[#23c694]/30' 
-                        : 'text-[#dce3e0] hover:bg-white/[0.04]'
-                    }`
-                  }
-                >
-                  <span>{link.name}</span>
-                  <ChevronRight size={13} className="text-[#7c8581]" />
-                </NavLink>
-              ))}
-            </nav>
-
-            <div className="pt-4 border-t border-[#1e2d27]">
+      {/* Mobile Architectural Drawer */}
+      {isOpen && (
+        <div className="lg:hidden bg-[#F8F7F4] border-t border-[#CBD5E1]">
+          <nav className="max-w-[1380px] mx-auto px-4 py-4 flex flex-col divide-y divide-[#CBD5E1]">
+            {navLinks.map((item) => (
               <Link
-                to="/booking"
+                key={item.path}
+                to={item.path}
                 onClick={() => setIsOpen(false)}
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-full bg-white text-black font-mono font-semibold text-xs uppercase tracking-wider hover:bg-[#23c694] transition-colors"
+                className={`py-3.5 text-base font-medium flex items-center justify-between ${
+                  isLinkActive(item) ? 'text-[#0B192C] font-bold' : 'text-[#475569]'
+                }`}
               >
-                <span>{isFr ? 'Prendre Rendez-vous' : 'Book Consultation'}</span>
-                <ArrowRight size={13} />
+                <span>{item.label}</span>
+                <ArrowUpRight size={15} className="text-[#64748B]" />
+              </Link>
+            ))}
+            <div className="pt-4 pb-2">
+              <Link
+                to="/roadmap"
+                onClick={() => setIsOpen(false)}
+                className="arch-btn-primary w-full justify-center"
+              >
+                {isFr ? 'Demander votre feuille de route 48 h' : 'Request Your 48-Hr Roadmap'}
               </Link>
             </div>
-          </div>
-        )}
-      </header>
-
-      {/* Global Lead Capture Drawer */}
-      <LeadDrawer 
-        isOpen={isDrawerOpen} 
-        onClose={() => setIsDrawerOpen(false)} 
-        defaultTopic={drawerTopic}
-        defaultFocus={drawerFocus}
-      />
-    </>
+          </nav>
+        </div>
+      )}
+    </header>
   );
 };
 
