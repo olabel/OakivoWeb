@@ -137,11 +137,11 @@ const Insights: React.FC = () => {
     <>
       <SEO 
         title={isFr 
-          ? "Analyses & Rapports Techniques | Oakivo Solutions" 
-          : "Engineering Insights & Strategic Briefings | Oakivo Solutions"}
+          ? "Guides IA & Sécurité des Données | Oakivo Solutions" 
+          : "AI Automation & Security Insights | Oakivo Solutions"}
         description={isFr
-          ? "Guides pratiques sur l'automatisation des devis et factures, l'intégration à vos logiciels comptables et la souveraineté des données canadiennes (Loi 25, LPRPDE)."
-          : "Practical briefings on quote-to-billing workflow automation, connecting QuickBooks, Xero, and Odoo with human approval, and Canadian data privacy (Law 25, PIPEDA)."}
+          ? "Guides pratiques sur l'IA dans QuickBooks et Odoo, l'automatisation des devis et factures et la conformité Loi 25 et LPRPDE au Canada."
+          : "Practical briefings on QuickBooks & Odoo AI workflows, quote-to-billing speed, and Canadian Law 25 & PIPEDA data residency compliance."}
         canonical="/insights"
         keywords="quote-to-billing automation, purchase order automation, QuickBooks workflow sync, Xero Odoo automation, Canadian data privacy, Law 25, PIPEDA, human-in-the-loop approval"
         schema={{

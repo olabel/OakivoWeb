@@ -96,10 +96,10 @@ const Careers: React.FC = () => {
   return (
     <>
       <SEO 
-        title={isFr ? 'Carrières en Ingénierie & Sécurité Cloud | Oakivo Canada Atlantique' : 'DevSecOps & Cloud Security Careers | Oakivo Atlantic Canada'}
+        title={isFr ? 'Carrières IA & Sécurité Cloud | Oakivo Atlantique' : 'AI & Security Engineering Careers | Oakivo Canada'}
         description={isFr
-          ? "Rejoignez l'équipe d'ingénieurs DevSecOps, de concepteurs d'expériences numériques et d'architectes cloud d'Oakivo au Canada atlantique."
-          : "Join Oakivo's elite team of DevSecOps engineers and cloud security specialists building advanced compliance and process automation solutions in Atlantic Canada."}
+          ? "Rejoignez l'équipe d'ingénieurs IA, sécurité cloud et automatisation d'Oakivo au Canada atlantique (Dieppe, Moncton, Halifax)."
+          : "Join Oakivo's senior AI and security engineering team in Atlantic Canada building Law 25 private AI and workflow automation for SMEs."}
         canonical="/careers"
       />
 

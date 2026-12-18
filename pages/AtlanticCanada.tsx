@@ -17,14 +17,16 @@ const AtlanticCanada: React.FC = () => {
       <SEO
         title={
           isFr
-            ? 'Pôles IA & Sécurité — Canada Atlantique | Oakivo'
-            : 'Atlantic Canada AI Engineering Hubs | Oakivo Solutions'
+            ? 'Firme IA Atlantique : Moncton, Halifax & N.-B. | Oakivo'
+            : 'Atlantic Canada AI Firm: Moncton & Halifax | Oakivo'
         }
         description={
           isFr
-            ? 'Firme technique IA et sécurité à Dieppe desservant Moncton, Halifax, Saint John, Fredericton, Charlottetown et St. John’s en français/anglais.'
-            : 'Dieppe-based AI engineering & security firm serving Moncton, Halifax, Saint John, Fredericton, Charlottetown, and St. John’s in EN & FR.'
+            ? 'Firme d’ingénierie IA et sécurité à Dieppe desservant Moncton, Halifax, Saint John, Fredericton, Charlottetown et St. John’s en français/anglais.'
+            : "Dieppe AI engineering & security firm serving Moncton, Halifax, Saint John, Fredericton, Charlottetown & St. John's in bilingual EN/FR."
         }
+        keywords="AI company Moncton Dieppe, AI consulting Halifax Nova Scotia, New Brunswick AI security, Atlantic Canada business AI firm"
+        canonical="/atlantic-canada"
         localBusinessCity={activeHub.slug}
       />
 

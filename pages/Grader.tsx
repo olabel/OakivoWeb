@@ -118,14 +118,16 @@ const Grader: React.FC<GraderProps> = ({ defaultTab = 'security' }) => {
       <SEO
         title={
           isFr
-            ? 'Évaluateur Sécurité IA & ROI ($ CAD) | Oakivo'
-            : 'AI Security Grader & CAD ROI Calculator | Oakivo'
+            ? 'Évaluateur Loi 25, Sécurité IA & ROI CAD | Oakivo'
+            : 'AI Security Score & CAD ROI Calculator | Oakivo'
         }
         description={
           isFr
-            ? 'Évaluez votre conformité LPRPDE, Loi 25 et exposition aux fuites IA, et calculez vos économies annuelles en $ CAD en 90 secondes.'
-            : "Score your company's PIPEDA, Law 25, and Shadow AI leak exposure and calculate annual CAD payroll savings in under 90 seconds."
+            ? 'Évaluez votre conformité LPRPDE, Loi 25 et exposition Shadow AI, et calculez vos économies annuelles en $ CAD en moins de 90 secondes.'
+            : "Score your company's PIPEDA, Law 25 & Shadow AI data exposure and calculate annual CAD payroll savings from business AI in under 90 seconds."
         }
+        keywords="AI security grader Canada, Law 25 compliance readiness calculator, PIPEDA Shadow AI risk score, business AI ROI calculator CAD"
+        canonical="/grader"
         schema={webAppSchema}
       />
 

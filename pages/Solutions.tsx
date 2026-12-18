@@ -43,14 +43,16 @@ const Solutions: React.FC = () => {
       <SEO
         title={
           isFr
-            ? 'Intégrations IA d’Affaires & ERP | Oakivo Solutions'
-            : 'Applied Business AI Integrations | Oakivo Engineering'
+            ? 'Intégration IA QuickBooks, Jobber & ERP | Oakivo'
+            : 'Business AI Integration: QuickBooks & M365 | Oakivo'
         }
         description={
           isFr
-            ? 'Notre équipe technique connecte l’IA dans QuickBooks, Jobber et M365 : devis en 2 min, rapprochement de factures et 15 h économisées par semaine.'
-            : 'Our engineers connect AI directly into QuickBooks, Jobber, and M365: draft bids in 2 minutes, reconcile vendor bills, and cut 15 admin hours weekly.'
+            ? 'Intégration IA sur mesure dans QuickBooks, Jobber, Odoo et M365 : devis en 2 min, rapprochement de factures et protection de vos marges nettes.'
+            : 'Custom business AI integration inside QuickBooks, Jobber, Odoo & M365. Cut quoting to 2 minutes, catch supplier billing errors, and protect margins.'
         }
+        keywords="QuickBooks AI integration Canada, Jobber commercial quoting AI, Odoo ERP invoice matching, Microsoft 365 private business AI Atlantic Canada"
+        canonical="/solutions"
         schema={serviceSchema}
       />
 

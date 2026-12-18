@@ -1,5 +1,47 @@
 [
   {
+    "id": "log_1797557314899_12vy0",
+    "timestamp": "2026-12-18T01:28:34.899Z",
+    "type": "client_thank_you",
+    "recipient": "smoke-qa@example.com (Mirrored to olabel@gmail.com)",
+    "sender": "Oakivo Security <onboarding@resend.dev>",
+    "subject": "Confirmation: Your 15-Min Workflow Audit with Oakivo Solutions",
+    "provider": "resend",
+    "status": "sandbox_mode",
+    "resendMessageId": "01a286c3-e508-720f-8151-c12bb8a229da",
+    "error": "In Resend Testing Mode, client reply + .ics calendar invite was mirrored to olabel@gmail.com. Complete DNS verification on resend.com/domains to deliver to external inboxes.",
+    "metadata": {
+      "clientName": "Smoke Verification Check",
+      "clientEmail": "smoke-qa@example.com",
+      "clientCompany": "Oakivo QA Verification",
+      "selectedDate": "Mon Nov 30 2026",
+      "selectedTime": "10:15 AM",
+      "icsAttached": true,
+      "calendarWindow": "20261130T141500Z/20261130T143000Z"
+    }
+  },
+  {
+    "id": "log_1797557314728_3ba2j",
+    "timestamp": "2026-12-18T01:28:34.728Z",
+    "type": "admin_audit_alert",
+    "recipient": "olabel@gmail.com",
+    "sender": "Oakivo Solutions <onboarding@resend.dev>",
+    "subject": "[Oakivo 15-Min Audit] Workflow Review - Oakivo QA Verification (Smoke Verification Check)",
+    "provider": "resend",
+    "status": "sandbox_mode",
+    "resendMessageId": "01a286c3-e480-707b-9504-a3cdaa08376f",
+    "error": "Delivered safely via Resend (onboarding@resend.dev). Add DNS verification for custom domain at resend.com/domains.",
+    "metadata": {
+      "clientName": "Smoke Verification Check",
+      "clientEmail": "smoke-qa@example.com",
+      "clientCompany": "Oakivo QA Verification",
+      "selectedDate": "Mon Nov 30 2026",
+      "selectedTime": "10:15 AM",
+      "consultationFocus": "Cloud & Security Architecture",
+      "language": "en"
+    }
+  },
+  {
     "id": "log_1797450045699_oy7hd",
     "timestamp": "2026-12-16T19:40:45.699Z",
     "type": "client_thank_you",

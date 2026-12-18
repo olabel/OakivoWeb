@@ -166,14 +166,16 @@ const Roadmap: React.FC = () => {
       <SEO
         title={
           isFr
-            ? 'Feuille de Route IA & Sécurité en 48 h | Oakivo'
-            : 'Request a 48-Hour AI & Security Roadmap | Oakivo'
+            ? 'Feuille de Route IA & Sécurité 48 h | Oakivo'
+            : '48-Hour AI & Security Roadmap | Oakivo Atlantic'
         }
         description={
           isFr
-            ? 'Nos ingénieurs analysent vos processus, ciblent où l’IA réduit délais et coûts dans vos outils et livrent un plan complet en 48 heures.'
-            : 'Our senior engineers audit your workflow, map where AI saves time and money inside your tools, and deliver a fixed-fee plan in 48 hours.'
+            ? 'Demandez votre audit technique IA et sécurité en 48 h. Nos ingénieurs chiffrent vos gains en $ CAD et planifient la conformité Loi 25 / LPRPDE.'
+            : 'Request a 48-hour technical AI & security audit. Our engineers quantify CAD payroll savings and map Law 25 / PIPEDA data residency across your tools.'
         }
+        keywords="48-hour AI transformation roadmap Atlantic Canada, business AI workflow audit Dieppe Moncton, PIPEDA Law 25 implementation plan"
+        canonical="/roadmap"
         schema={serviceSchema}
       />
 

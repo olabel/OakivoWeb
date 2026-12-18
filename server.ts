@@ -2203,7 +2203,7 @@ Timestamp: ${new Date().toISOString()}
     res.json(jsonFeed);
   });
   
-  app.get('/sitemap.xml', (req, res) => {
+  app.get('/sitemap.xml', (_req, res) => {
     const coreRoutes = [
       '/',
       '/solutions',
@@ -2211,25 +2211,14 @@ Timestamp: ${new Date().toISOString()}
       '/grader',
       '/atlantic-canada',
       '/roadmap',
-      '/services',
       '/case-studies',
-      '/contact',
-      '/booking',
-      '/methodology',
-      '/careers',
-      '/about',
-      '/verticals',
-      '/privacy',
-      '/compliance-matrix',
-      '/compliance-grader',
-      '/client-portal',
       '/insights',
-      '/risk-calculator'
+      '/careers',
+      '/privacy'
     ];
 
     let allRoutes: string[] = [...coreRoutes];
 
-    VALID_SOLUTIONS.forEach(slug => allRoutes.push(`/solutions/${slug}`));
     VALID_LOCATIONS.forEach(slug => allRoutes.push(`/locations/${slug}`));
 
     VALID_FRAMEWORKS.forEach(fw => {
@@ -2252,11 +2241,11 @@ Timestamp: ${new Date().toISOString()}
 
     allRoutes = [...new Set(allRoutes)];
     const currentDate = new Date().toISOString().split('T')[0];
-    
+
     const sitemapUrls = allRoutes.map(route => {
-      let priority = '0.7';
+      let priority = '0.75';
       let changefreq = 'weekly';
-      
+
       if (route === '/') {
         priority = '1.0';
         changefreq = 'daily';
@@ -2269,13 +2258,12 @@ Timestamp: ${new Date().toISOString()}
       ) {
         priority = '0.95';
         changefreq = 'weekly';
-      } else if (route === '/insights' || route === '/services' || route === '/compliance-matrix') {
+      } else if (route === '/insights' || route === '/case-studies') {
         priority = '0.9';
         changefreq = 'daily';
       } else if (
         route.startsWith('/insights/') ||
         route.startsWith('/case-studies/') ||
-        route.startsWith('/solutions/') ||
         route.startsWith('/locations/')
       ) {
         priority = '0.85';
@@ -2283,13 +2271,19 @@ Timestamp: ${new Date().toISOString()}
       } else if (route.startsWith('/compliance/')) {
         priority = '0.8';
         changefreq = 'weekly';
-      } else if (route === '/privacy') {
+      } else if (route === '/privacy' || route === '/careers') {
         priority = '0.5';
         changefreq = 'monthly';
       }
 
+      const enHref = `https://www.oakivo.com${route}`;
+      const frHref = `https://www.oakivo.com${route}?lang=fr`;
+
       return `  <url>
-    <loc>https://www.oakivo.com${route}</loc>
+    <loc>${enHref}</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="${enHref}" />
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="${frHref}" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${enHref}" />
     <lastmod>${currentDate}</lastmod>
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
@@ -2297,7 +2291,7 @@ Timestamp: ${new Date().toISOString()}
     }).join('\n');
 
     const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${sitemapUrls}
 </urlset>`;
 
@@ -2339,35 +2333,64 @@ Sitemap: https://www.oakivo.com/sitemap.xml
     res.json({ status: 'ok', secure: true });
   });
 
-  // Route-aware SEO head + pre-hydration semantic HTML shell for crawlers (Dev & Prod)
-  const injectRouteSeoAndShell = (htmlTemplate: string, reqPath: string, origin: string, queryLang?: string) => {
+  // Route-aware SEO head + unified @graph JSON-LD + pre-hydration semantic HTML shell
+  const injectRouteSeoAndShell = (htmlTemplate: string, reqPath: string, _origin: string, queryLang?: string) => {
     const cleanPath = reqPath.split('?')[0].split('#')[0].trim() || '/';
     const normalizedPath = cleanPath === '/' ? '/' : cleanPath.replace(/\/+$/, '');
     const isFr = queryLang?.toLowerCase() === 'fr';
     const canonicalBase = 'https://www.oakivo.com';
-    const canonicalUrl = `${canonicalBase}${normalizedPath === '/' ? '/' : normalizedPath}`;
 
-    let title = isFr
-      ? 'Oakivo | Firme d’Automatisation IA & Sécurité — Atlantique'
-      : 'Oakivo | Business AI Engineering Firm — Atlantic Canada';
-    let description = isFr
-      ? 'Firme technique en IA et sécurité au Canada atlantique. Nous intégrons l’IA dans vos outils pour réduire vos coûts, délais et risques de fuite.'
-      : "Atlantic Canada's technical AI & security firm. We wire AI into your tools to cut cycle times, protect margins, and keep company data in Canada.";
-    let ogType = 'website';
-    let image = `${origin}/og-image.png`;
-    let noindex = normalizedPath === '/admin-portal' || normalizedPath === '/client-portal-demo';
-    let h1 = isFr
-      ? 'Soumissionnez en 2 min. Libérez 15 h par semaine. Améliorez vos marges nettes.'
-      : 'Quote in 2 Minutes. Cut 15 Hours Weekly. Improve Your Bottom Line.';
-    let summaryCopy = description;
-    let extraSchemaScripts = '';
-    let articleDetailHtml = '';
+    const ALIAS_CANONICAL_MAP: Record<string, string> = {
+      '/services': '/solutions',
+      '/verticals': '/solutions',
+      '/compliance-matrix': '/security',
+      '/methodology': '/security',
+      '/compliance-grader': '/grader',
+      '/risk-calculator': '/grader',
+      '/about': '/atlantic-canada',
+      '/booking': '/roadmap',
+      '/contact': '/roadmap',
+      '/brand-identity': '/'
+    };
 
     const insightMatch = normalizedPath.match(/^\/insights\/([^/]+)$/);
     const caseStudyMatch = normalizedPath.match(/^\/case-studies\/([^/]+)$/);
     const locationMatch = normalizedPath.match(/^\/locations\/([^/]+)$/);
     const complianceMatch = normalizedPath.match(/^\/compliance\/([^/]+)$/);
     const solutionMatch = normalizedPath.match(/^\/solutions\/([^/]+)$/);
+
+    let canonicalPath = ALIAS_CANONICAL_MAP[normalizedPath] || normalizedPath;
+    if (solutionMatch) {
+      canonicalPath = '/solutions';
+    }
+
+    const enUrl = `${canonicalBase}${canonicalPath === '/' ? '/' : canonicalPath}`;
+    const frUrl = `${enUrl}?lang=fr`;
+    const selfCanonical = isFr ? frUrl : enUrl;
+
+    let title = isFr
+      ? 'Automatisation IA & Sécurité — Canada Atlantique | Oakivo'
+      : 'AI & Security Consulting Atlantic Canada | Oakivo';
+    let description = isFr
+      ? 'Firme d’ingénierie IA et sécurité au Canada atlantique. Nous intégrons l’IA à QuickBooks et M365 pour réduire les délais et protéger vos données.'
+      : 'Atlantic Canada AI & security engineering firm. We integrate AI into QuickBooks, Jobber & M365 to cut quoting time to 2 min and keep data in Canada.';
+    let keywords = 'AI consulting Atlantic Canada, business AI Moncton Halifax, Canadian data residency AI, QuickBooks AI integration, Law 25 PIPEDA compliance';
+    let ogType = 'website';
+    let image = `${canonicalBase}/og-image.png`;
+    const noindex = normalizedPath === '/admin-portal' || normalizedPath === '/client-portal-demo';
+    let h1 = isFr
+      ? 'IA & Sécurité au Canada Atlantique. Soumissionnez en 2 min. Libérez 15 h/sem.'
+      : 'AI & Security for Atlantic Businesses. Quote in 2 Min. Save 15 Hrs Weekly.';
+    let summaryCopy = description;
+    let routeSchemaNode: Record<string, any> | null = null;
+    let routeDetailHtml = '';
+
+    const fitDescription = (raw: string) => {
+      const cleaned = raw.replace(/\s+/g, ' ').trim();
+      if (cleaned.length <= 160 && cleaned.length >= 120) return cleaned;
+      if (cleaned.length > 160) return `${cleaned.slice(0, 157).replace(/\s+\S*$/, '')}...`;
+      return `${cleaned} Engineered in Atlantic Canada under AWS Montreal Law 25 & PIPEDA custody.`.slice(0, 158);
+    };
 
     if (insightMatch) {
       const post = insightsData.find((p) => p.id.toLowerCase() === decodeURIComponent(insightMatch[1]).toLowerCase());
@@ -2380,14 +2403,31 @@ Sitemap: https://www.oakivo.com/sitemap.xml
         const activeReadTime = (isFr && post.readTimeFr) ? post.readTimeFr : post.readTime;
         const activeContent = (isFr && post.contentFr) ? post.contentFr : post.content;
 
-        title = `${activeTitle} | Oakivo Insights`;
-        description = (activeExcerpt || description).slice(0, 160);
+        title = activeTitle.length > 48 ? `${activeTitle.slice(0, 48).replace(/\s+\S*$/, '')} | Oakivo` : `${activeTitle} | Oakivo`;
+        description = fitDescription(activeExcerpt || description);
+        keywords = Array.isArray(post.complianceStandards) && post.complianceStandards.length > 0
+          ? `${post.complianceStandards.join(', ')}, ${activeCategory}, Canadian data residency`
+          : `${activeCategory}, Canadian data residency, business AI Atlantic Canada`;
         ogType = 'article';
         h1 = activeTitle;
         summaryCopy = activeExcerpt || description;
         if (post.coverImage) {
-          image = post.coverImage.startsWith('http') ? post.coverImage : `${origin}${post.coverImage.startsWith('/') ? '' : '/'}${post.coverImage}`;
+          image = post.coverImage.startsWith('http') ? post.coverImage : `${canonicalBase}${post.coverImage.startsWith('/') ? '' : '/'}${post.coverImage}`;
         }
+
+        routeSchemaNode = {
+          '@type': 'Article',
+          '@id': `${selfCanonical}#article`,
+          headline: activeTitle,
+          description,
+          datePublished: post.date || '2026-10-01',
+          dateModified: post.date || '2026-10-01',
+          inLanguage: isFr ? 'fr-CA' : 'en-CA',
+          image,
+          author: { '@type': 'Organization', name: activeAuthor || 'Oakivo Solutions Inc.' },
+          publisher: { '@id': `${canonicalBase}/#organization` },
+          mainEntityOfPage: `${selfCanonical}#webpage`
+        };
 
         const takeawayItems = Array.isArray(activeTakeaways) && activeTakeaways.length > 0
           ? `<section aria-label="Key Takeaways"><h2>${isFr ? 'Points Clés à Retenir' : 'Key Takeaways'}</h2><ul>${activeTakeaways.map((t: string) => `<li>${escapeHtml(t)}</li>`).join('')}</ul></section>`
@@ -2396,7 +2436,7 @@ Sitemap: https://www.oakivo.com/sitemap.xml
           ? activeContent.split('\n\n').filter((blk: string) => blk.trim() && !blk.trim().startsWith('#')).slice(0, 2).map((p: string) => `<p>${escapeHtml(p.trim())}</p>`).join('')
           : '';
 
-        articleDetailHtml = `
+        routeDetailHtml = `
           <article>
             <p><strong>${escapeHtml(activeCategory)}</strong> · ${escapeHtml(activeAuthor)} · ${escapeHtml(post.date)} · ${escapeHtml(activeReadTime)}</p>
             ${takeawayItems}
@@ -2407,14 +2447,27 @@ Sitemap: https://www.oakivo.com/sitemap.xml
       const activeList = isFr ? caseStudiesDataFr : caseStudiesData;
       const cs = activeList.find((c) => c.id.toLowerCase() === decodeURIComponent(caseStudyMatch[1]).toLowerCase());
       if (cs) {
-        title = `${cs.client}: ${cs.title} | Oakivo Case Study`;
-        description = cs.challenge.slice(0, 160);
+        const rawTitle = `${cs.client}: ${cs.title}`;
+        title = rawTitle.length > 48 ? `${rawTitle.slice(0, 48).replace(/\s+\S*$/, '')} | Oakivo` : `${rawTitle} | Oakivo`;
+        description = fitDescription(cs.challenge);
+        keywords = cs.keywords || `${cs.industry}, business AI Canada, QuickBooks workflow automation, Law 25 compliance`;
         ogType = 'article';
         h1 = `${cs.client}: ${cs.title}`;
         summaryCopy = `${cs.challenge} ${cs.solution}`;
         if (cs.coverImage) {
-          image = `${origin}${cs.coverImage}`;
+          image = cs.coverImage.startsWith('http') ? cs.coverImage : `${canonicalBase}${cs.coverImage.startsWith('/') ? '' : '/'}${cs.coverImage}`;
         }
+
+        routeSchemaNode = {
+          '@type': 'Article',
+          '@id': `${selfCanonical}#casestudy`,
+          headline: h1,
+          description,
+          inLanguage: isFr ? 'fr-CA' : 'en-CA',
+          image,
+          publisher: { '@id': `${canonicalBase}/#organization` },
+          mainEntityOfPage: `${selfCanonical}#webpage`
+        };
       }
     } else if (locationMatch) {
       const slug = locationMatch[1].toLowerCase();
@@ -2426,19 +2479,24 @@ Sitemap: https://www.oakivo.com/sitemap.xml
         const highlightLabel = isFr ? city.hubHighlightFr : city.hubHighlightEn;
         title = isFr
           ? `IA & Sécurité à ${cityLabel}, ${city.provinceCode} | Oakivo`
-          : `Business AI & Security — ${cityLabel}, ${city.provinceCode} | Oakivo`;
-        description = `${focusLabel}. ${highlightLabel}`.slice(0, 158);
+          : `AI & Security Consulting ${cityLabel}, ${city.provinceCode} | Oakivo`;
+        description = fitDescription(`${focusLabel}. ${highlightLabel}`);
+        keywords = `AI consulting ${cityLabel}, business AI ${provLabel}, Canadian data residency ${cityLabel}, Law 25 PIPEDA ${city.provinceCode}`;
         h1 = isFr
-          ? `Devis Rapides, Comptabilité & Sécurité des Données à ${cityLabel}, ${provLabel}`
-          : `Faster Quoting, Clean Books & Canadian Data Safety in ${cityLabel}, ${provLabel}`;
+          ? `IA d’Affaires & Sécurité des Données à ${cityLabel}, ${provLabel}`
+          : `Business AI & Canadian Data Security in ${cityLabel}, ${provLabel}`;
         summaryCopy = `${focusLabel}. ${highlightLabel}`;
-        const citySchema = buildCityLocalBusinessSchema(city.slug, isFr ? 'fr' : 'en');
-        extraSchemaScripts = `\n    <script type="application/ld+json">${JSON.stringify(citySchema).replace(/</g, '\\u003c')}</script>`;
+        routeSchemaNode = buildCityLocalBusinessSchema(city.slug, isFr ? 'fr' : 'en');
       } else {
         const prettyLoc = slug.replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase());
         title = isFr
           ? `IA & Sécurité — ${prettyLoc} | Oakivo`
           : `Business AI & Security — ${prettyLoc} | Oakivo`;
+        description = fitDescription(
+          isFr
+            ? `Firme d'ingénierie IA et sécurité au Canada (${prettyLoc}) : soumissions en 2 minutes et résidence à Montréal.`
+            : `Oakivo AI engineering and security advisory for ${prettyLoc}: 2-minute quoting and AWS Montreal data residency.`
+        );
         h1 = isFr
           ? `IA d’Affaires & Protection des Données — ${prettyLoc}`
           : `Applied Business AI & Data Safety — ${prettyLoc}`;
@@ -2446,135 +2504,336 @@ Sitemap: https://www.oakivo.com/sitemap.xml
     } else if (complianceMatch) {
       const fwSlug = complianceMatch[1].toUpperCase();
       title = isFr
-        ? `Conformité ${fwSlug} au Canada | Oakivo`
-        : `${fwSlug} Cloud Compliance Canada | Oakivo`;
-      description = isFr
-        ? `Collecte automatisée de preuves ${fwSlug} et résidence des données à Montréal (Canada) selon LPRPDE et Loi 25 avec Oakivo Solutions.`
-        : `Automate ${fwSlug} audit evidence collection and Montreal Canadian data residency aligned with PIPEDA and Law 25 via Oakivo Solutions.`;
+        ? `Conformité ${fwSlug} IA au Canada | Oakivo`
+        : `${fwSlug} AI Compliance & Residency Canada | Oakivo`;
+      description = fitDescription(
+        isFr
+          ? `Collecte automatisée de preuves ${fwSlug} et résidence des données à Montréal selon LPRPDE et Loi 25 avec Oakivo Solutions.`
+          : `Automated ${fwSlug} audit evidence and AWS Montreal Canadian data residency aligned with PIPEDA and Quebec Law 25.`
+      );
+      keywords = `${fwSlug} compliance Canada, Canadian data residency AI, Law 25, PIPEDA, AWS ca-central-1`;
       h1 = isFr
         ? `Conformité ${fwSlug} & Résidence Canadienne`
         : `${fwSlug} Compliance & Canadian Data Custody`;
-    } else if (solutionMatch) {
-      const solName = solutionMatch[1].replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase());
-      title = `${solName} Solutions | Oakivo Canada`;
-      description = `Production-ready ${solName} systems for Canadian enterprises—2-minute commercial quoting, invoice matching, and 14-day pilot rollout.`;
-      h1 = `${solName} — Operating Economics`;
-    } else if (normalizedPath === '/insights') {
+      routeSchemaNode = {
+        '@type': 'Service',
+        '@id': `${selfCanonical}#service`,
+        name: `${fwSlug} Compliance Engineering`,
+        provider: { '@id': `${canonicalBase}/#organization` },
+        areaServed: { '@type': 'Country', name: 'Canada' }
+      };
+    } else if (solutionMatch || canonicalPath === '/solutions') {
       title = isFr
-        ? 'Guides Pratiques & Perspectives | Oakivo Solutions'
-        : 'Operational Guides & Briefings | Oakivo Solutions';
-      description = isFr
-        ? 'Guides concrets sur l’automatisation des devis et factures, la synchronisation avec vos logiciels comptables et la protection Loi 25.'
-        : 'Clear briefings on automating commercial quotes and vendor bills, connecting QuickBooks and Jobber, and Canadian Law 25 / PIPEDA security.';
+        ? 'Intégration IA QuickBooks, Jobber & ERP | Oakivo'
+        : 'Business AI Integration: QuickBooks & M365 | Oakivo';
+      description = fitDescription(
+        isFr
+          ? 'Intégration IA sur mesure dans QuickBooks, Jobber, Odoo et M365 : devis en 2 min, rapprochement de factures et protection de vos marges nettes.'
+          : 'Custom business AI integration inside QuickBooks, Jobber, Odoo & M365. Cut quoting to 2 minutes, catch supplier billing errors, and protect margins.'
+      );
+      keywords = 'QuickBooks AI integration Canada, Jobber commercial quoting AI, Odoo ERP invoice matching, Microsoft 365 private business AI Atlantic Canada';
+      h1 = isFr
+        ? 'Nous intégrons l’IA dans vos outils. Réduisez vos délais. Gagnez en marge.'
+        : 'We engineer AI inside your tools. Cut cycle times. Lift net margins.';
+      routeSchemaNode = {
+        '@type': 'Service',
+        '@id': `${selfCanonical}#service`,
+        name: isFr ? 'Intégration IA d’Affaires sur Mesure' : 'Custom Business AI Workflow Integration',
+        provider: { '@id': `${canonicalBase}/#organization` },
+        areaServed: ['New Brunswick', 'Nova Scotia', 'Prince Edward Island', 'Newfoundland and Labrador', 'Canada']
+      };
+    } else if (canonicalPath === '/security') {
+      title = isFr
+        ? 'Résidence des Données, Loi 25 & LPRPDE IA | Oakivo'
+        : 'Canadian Data Residency, PIPEDA & Law 25 AI | Oakivo';
+      description = fitDescription(
+        isFr
+          ? 'Résidence des données à Montréal, Loi 25, LPRPDE et SOC 2 Type II. Vérifiez nos contrôles de sécurité IA et éliminez les fuites hors du Canada.'
+          : 'Canadian data residency, Law 25, PIPEDA & SOC 2 AI security firm. Verify Montreal cloud controls, end Shadow AI leaks, and keep client data in Canada.'
+      );
+      keywords = 'Canadian data residency AI, Law 25 AI compliance, PIPEDA data protection Canada, AWS Montreal ca-central-1 AI, Shadow AI security Atlantic Canada, SOC 2 Type II';
+      h1 = isFr
+        ? 'Résidence Canadienne, Loi 25 & LPRPDE. Zéro fuite vers les IA publiques.'
+        : 'Canadian Data Residency, PIPEDA & Law 25. Zero Public AI Data Leaks.';
+      routeSchemaNode = {
+        '@type': 'Service',
+        '@id': `${selfCanonical}#service`,
+        name: isFr ? 'Sécurité IA Privée & Résidence Canadienne' : 'Canadian Data Residency & Law 25 AI Security Engineering',
+        provider: { '@id': `${canonicalBase}/#organization` },
+        areaServed: 'Canada'
+      };
+      routeDetailHtml = `
+        <section aria-label="${isFr ? 'Matrice de Vérification Loi 25 et LPRPDE' : 'Canadian Data Residency & Law 25 Verification Controls'}">
+          <h2>${isFr ? 'Contrôles Vérifiés : AWS Montréal, Loi 25, LPRPDE & SOC 2 Type II' : 'Verified Controls: AWS Montreal, Quebec Law 25, PIPEDA & SOC 2 Type II'}</h2>
+          <ul>
+            <li>DR-01: Sovereign Canadian Inference Region (aws ca-central-1 Montreal) — PIPEDA &amp; Law 25 Art. 17</li>
+            <li>DR-02: Zero-Retention &amp; No-Training Contractual Isolation — PIPEDA Principle 4.5</li>
+            <li>LP-03: Bilingual PII Scrubbing &amp; Redaction Gateway — Quebec Law 25 EFVP</li>
+            <li>LP-04: Dedicated Customer-Managed KMS HSM Encryption Keys — SOC 2 CC6.1 &amp; Bill C-26</li>
+            <li>AC-05: Entra ID / Okta RBAC Inheritance &amp; Zero-Prompt-Leak — SOC 2 CC6.3</li>
+            <li>AC-06: Mandatory 1-Click Human Approval Before ERP Write-Back — PIPEDA Accountability</li>
+            <li>EV-07: Immutable SHA-256 Audit Logs Stored Inside Canada — Law 25 Breach Audit</li>
+            <li>EV-08: Automated Vendor Security Questionnaire &amp; EFVP Pack — Law 25 Art. 3.1</li>
+          </ul>
+          <p><a href="/compliance/law-25">Law 25 Compliance</a> · <a href="/compliance/pipeda">PIPEDA Compliance</a> · <a href="/compliance/bill-c26">Bill C-26 Readiness</a> · <a href="/compliance/soc2">SOC 2 Type II</a></p>
+        </section>`;
+    } else if (canonicalPath === '/grader') {
+      title = isFr
+        ? 'Évaluateur Loi 25, Sécurité IA & ROI CAD | Oakivo'
+        : 'AI Security Score & CAD ROI Calculator | Oakivo';
+      description = fitDescription(
+        isFr
+          ? 'Évaluez votre conformité LPRPDE, Loi 25 et exposition Shadow AI, et calculez vos économies annuelles en $ CAD en moins de 90 secondes.'
+          : "Score your company's PIPEDA, Law 25 & Shadow AI data exposure and calculate annual CAD payroll savings from business AI in under 90 seconds."
+      );
+      keywords = 'AI security grader Canada, Law 25 compliance readiness calculator, PIPEDA Shadow AI risk score, business AI ROI calculator CAD';
+      image = `${canonicalBase}/images/compliance-grader-hero.jpg`;
+      h1 = isFr ? 'Évaluateur Loi 25, Sécurité IA & ROI ($ CAD)' : 'AI Security Score & CAD ROI Calculator';
+      routeSchemaNode = {
+        '@type': 'WebApplication',
+        '@id': `${selfCanonical}#webapp`,
+        name: title,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'All',
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'CAD' }
+      };
+    } else if (canonicalPath === '/atlantic-canada') {
+      title = isFr
+        ? 'Firme IA Atlantique : Moncton, Halifax & N.-B. | Oakivo'
+        : 'Atlantic Canada AI Firm: Moncton & Halifax | Oakivo';
+      description = fitDescription(
+        isFr
+          ? 'Firme d’ingénierie IA et sécurité à Dieppe desservant Moncton, Halifax, Saint John, Fredericton, Charlottetown et St. John’s en français/anglais.'
+          : "Dieppe AI engineering & security firm serving Moncton, Halifax, Saint John, Fredericton, Charlottetown & St. John's in bilingual EN/FR."
+      );
+      keywords = 'AI company Moncton Dieppe, AI consulting Halifax Nova Scotia, New Brunswick AI security, Atlantic Canada business AI firm';
+      h1 = isFr
+        ? 'Siège social à Dieppe. Conçu pour les marges et audits de l’Atlantique.'
+        : 'Headquartered in New Brunswick. Built for Atlantic margins and compliance.';
+      routeSchemaNode = buildCityLocalBusinessSchema('dieppe', isFr ? 'fr' : 'en');
+      routeDetailHtml = `
+        <section aria-label="${isFr ? 'Villes Desservies au Canada Atlantique' : 'Atlantic Canada Cities Served'}">
+          <h2>${isFr ? 'Couverture Régionale Bilingue' : 'Bilingual Regional Coverage'}</h2>
+          <ul>
+            <li><a href="/locations/dieppe">Dieppe, NB (HQ)</a></li>
+            <li><a href="/locations/moncton">Moncton, NB</a></li>
+            <li><a href="/locations/saint-john">Saint John, NB</a></li>
+            <li><a href="/locations/fredericton">Fredericton, NB</a></li>
+            <li><a href="/locations/halifax">Halifax, NS</a></li>
+            <li><a href="/locations/charlottetown">Charlottetown, PE</a></li>
+            <li><a href="/locations/st-johns">St. John's, NL</a></li>
+          </ul>
+        </section>`;
+    } else if (canonicalPath === '/roadmap') {
+      title = isFr
+        ? 'Feuille de Route IA & Sécurité 48 h | Oakivo'
+        : '48-Hour AI & Security Roadmap | Oakivo Atlantic';
+      description = fitDescription(
+        isFr
+          ? 'Demandez votre audit technique IA et sécurité en 48 h. Nos ingénieurs chiffrent vos gains en $ CAD et planifient la conformité Loi 25 / LPRPDE.'
+          : 'Request a 48-hour technical AI & security audit. Our engineers quantify CAD payroll savings and map Law 25 / PIPEDA data residency across your tools.'
+      );
+      keywords = '48-hour AI transformation roadmap Atlantic Canada, business AI workflow audit Dieppe Moncton, PIPEDA Law 25 implementation plan';
+      h1 = isFr ? 'Votre feuille de route IA et sécurité en 48 heures.' : 'Your tailored 48-hour AI & security roadmap.';
+      routeSchemaNode = {
+        '@type': 'Service',
+        '@id': `${selfCanonical}#service`,
+        name: isFr ? 'Audit & Feuille de Route IA 48 h' : '48-Hour AI & Security Roadmap Audit',
+        provider: { '@id': `${canonicalBase}/#organization` },
+        areaServed: 'Atlantic Canada'
+      };
+    } else if (canonicalPath === '/insights') {
+      title = isFr
+        ? 'Guides IA & Sécurité des Données | Oakivo Solutions'
+        : 'AI Automation & Security Insights | Oakivo Solutions';
+      description = fitDescription(
+        isFr
+          ? "Guides pratiques sur l'IA dans QuickBooks et Odoo, l'automatisation des devis et factures et la conformité Loi 25 et LPRPDE au Canada."
+          : 'Practical briefings on QuickBooks & Odoo AI workflows, quote-to-billing speed, and Canadian Law 25 & PIPEDA data residency compliance.'
+      );
+      keywords = 'quote-to-billing automation, QuickBooks workflow sync, Xero Odoo automation, Canadian data privacy, Law 25, PIPEDA';
       h1 = isFr ? 'Analyses & Guides Pratiques' : 'Operational Guides & Briefings';
-    } else if (normalizedPath === '/case-studies') {
+      routeSchemaNode = {
+        '@type': 'CollectionPage',
+        '@id': `${selfCanonical}#collection`,
+        name: title,
+        url: selfCanonical,
+        publisher: { '@id': `${canonicalBase}/#organization` }
+      };
+    } else if (canonicalPath === '/case-studies') {
       title = isFr
-        ? 'Études de Cas : Devis & Facturation | Oakivo Solutions'
-        : 'Quote-to-Billing Case Studies | Oakivo Solutions';
-      description = isFr
-        ? 'Résultats vérifiés au Canada : soumissions en 2 minutes, rapprochement QuickBooks sans ressaisie et hébergement conforme Loi 25.'
-        : 'Verified Canadian deployments: 2-minute customer quote drafting, zero-typing QuickBooks and Odoo bill sync, and Law 25 compliance.';
+        ? 'Études de Cas & Architectures PME | Oakivo'
+        : 'Enterprise Automation & Security Case Studies | Oakivo';
+      description = fitDescription(
+        isFr
+          ? 'Déploiements concrets pour PME canadiennes : automatisation des flux, ERP, expériences numériques, Loi 25 et cybersécurité souveraine.'
+          : 'Verified Canadian deployments: SOC 2 automation, Law 25 healthcare telemetry, QuickBooks ERP inventory sync, and fleet dispatch workflows.'
+      );
+      keywords = 'enterprise automation case studies Canada, SOC 2 Type II automation, Law 25 compliance healthcare, ERP QuickBooks workflow automation';
       h1 = isFr ? 'Gains Concrets et Mesurés pour les PME Canadiennes' : 'Measurable Operating Results for Canadian Teams';
-    } else if (normalizedPath === '/compliance-grader') {
-      title = isFr
-        ? 'Évaluateur Sécurité IA & ROI ($ CAD) | Oakivo'
-        : 'AI Security Grader & CAD ROI Calculator | Oakivo';
-      description = isFr
-        ? 'Évaluez votre conformité LPRPDE, Loi 25 et exposition aux fuites IA, et calculez vos économies annuelles en $ CAD en 90 secondes.'
-        : "Score your company's PIPEDA, Law 25, and Shadow AI leak exposure and calculate annual CAD payroll savings in under 90 seconds.";
-      image = `${origin}/images/compliance-grader-hero.jpg`;
-      h1 = isFr ? 'Évaluateur Canadien de Conformité & ROI' : 'Canadian Security Readiness & ROI Grader';
-    } else if (normalizedPath === '/compliance-matrix') {
-      title = isFr
-        ? 'Matrice de Conformité Cloud Canada | Oakivo Solutions'
-        : 'Canadian Cloud Compliance Matrix | Oakivo Solutions';
-      description = isFr
-        ? 'Comparez les contrôles Loi C-26, SOC 2 Type II, LPRPDE, Loi 25, ISO 27001 et BSIF B-13 sur AWS, Azure, GCP et Kubernetes.'
-        : 'Compare Bill C-26, SOC 2 Type II, PIPEDA, Quebec Law 25, ISO 27001, and OSFI B-13 controls across Canadian infrastructure.';
-      h1 = isFr ? 'Matrice Multi-Référentiels de Conformité' : 'Enterprise Multi-Framework Compliance Matrix';
-    } else if (normalizedPath === '/services') {
-      title = isFr
-        ? 'Intégrations IA d’Affaires & ERP | Oakivo Solutions'
-        : 'Applied Business AI Integrations | Oakivo Engineering';
-      description = isFr
-        ? 'Notre équipe technique connecte l’IA dans QuickBooks, Jobber et M365 : devis en 2 min, rapprochement de factures et 15 h économisées par semaine.'
-        : 'Our engineers connect AI directly into QuickBooks, Jobber, and M365: draft bids in 2 minutes, reconcile vendor bills, and cut 15 admin hours weekly.';
-      h1 = isFr ? 'Nous intégrons l’IA dans vos outils. Réduisez vos délais. Gagnez en marge.' : 'We engineer AI inside your tools. Cut cycle times. Lift net margins.';
-    } else if (normalizedPath === '/solutions') {
-      title = isFr
-        ? 'Intégrations IA d’Affaires & ERP | Oakivo Solutions'
-        : 'Applied Business AI Integrations | Oakivo Engineering';
-      description = isFr
-        ? 'Notre équipe technique connecte l’IA dans QuickBooks, Jobber et M365 : devis en 2 min, rapprochement de factures et 15 h économisées par semaine.'
-        : 'Our engineers connect AI directly into QuickBooks, Jobber, and M365: draft bids in 2 minutes, reconcile vendor bills, and cut 15 admin hours weekly.';
-      h1 = isFr ? 'Nous intégrons l’IA dans vos outils. Réduisez vos délais. Gagnez en marge.' : 'We engineer AI inside your tools. Cut cycle times. Lift net margins.';
-    } else if (normalizedPath === '/security') {
-      title = isFr
-        ? 'Ingénierie Sécurité IA & Loi 25 | Oakivo Solutions'
-        : 'AI Data Security Engineering & Law 25 | Oakivo Solutions';
-      description = isFr
-        ? 'Nos ingénieurs sécurisent votre IA au Canada : zéro fuite vers les IA publiques, hébergement à Montréal, LPRPDE, Loi 25 et SOC 2 Type II.'
-        : 'Our security engineers build private, client-owned AI inside Montreal servers—ending public ChatGPT leaks across PIPEDA, Law 25, and SOC 2.';
-      h1 = isFr ? 'Votre propre IA privée au Canada. Zéro fuite commerciale. Audits réussis.' : 'Client-owned private AI in Canada. Zero margin leaks. Full buyer audit readiness.';
-    } else if (normalizedPath === '/grader') {
-      title = isFr
-        ? 'Évaluateur Sécurité IA & ROI ($ CAD) | Oakivo'
-        : 'AI Security Grader & CAD ROI Calculator | Oakivo';
-      description = isFr
-        ? 'Évaluez votre conformité LPRPDE, Loi 25 et exposition aux fuites IA, et calculez vos économies annuelles en $ CAD en 90 secondes.'
-        : "Score your company's PIPEDA, Law 25, and Shadow AI leak exposure and calculate annual CAD payroll savings in under 90 seconds.";
-      h1 = isFr ? 'Mesurez votre exposition aux fuites & vos gains en $ CAD.' : 'Quantify contract leak exposure & CAD payroll recovery.';
-    } else if (normalizedPath === '/atlantic-canada') {
-      title = isFr
-        ? 'Pôles IA & Sécurité — Canada Atlantique | Oakivo'
-        : 'Atlantic Canada AI Engineering Hubs | Oakivo Solutions';
-      description = isFr
-        ? 'Firme technique IA et sécurité à Dieppe desservant Moncton, Halifax, Saint John, Fredericton, Charlottetown et St. John’s en français/anglais.'
-        : 'Dieppe-based AI engineering & security firm serving Moncton, Halifax, Saint John, Fredericton, Charlottetown, and St. John’s in EN & FR.';
-      h1 = isFr ? 'Siège social à Dieppe. Conçu pour les marges et audits de l’Atlantique.' : 'Headquartered in New Brunswick. Built for Atlantic margins and compliance.';
-    } else if (normalizedPath === '/roadmap') {
-      title = isFr
-        ? 'Feuille de Route IA & Sécurité en 48 h | Oakivo'
-        : 'Request a 48-Hour AI & Security Roadmap | Oakivo';
-      description = isFr
-        ? 'Nos ingénieurs analysent vos processus, ciblent où l’IA réduit délais et coûts dans vos outils et livrent un plan complet en 48 heures.'
-        : 'Our senior engineers audit your workflow, map where AI saves time and money inside your tools, and deliver a fixed-fee plan in 48 hours.';
-      h1 = isFr ? 'Votre feuille de route sur mesure en 48 heures.' : 'Your tailored 48-hour roadmap.';
-    } else if (normalizedPath === '/privacy') {
+      routeSchemaNode = {
+        '@type': 'ItemList',
+        '@id': `${selfCanonical}#casestudies`,
+        name: title,
+        numberOfItems: caseStudiesData.length
+      };
+    } else if (canonicalPath === '/privacy') {
       title = isFr
         ? 'Confidentialité & Résidence au Canada | Oakivo'
         : 'Canadian Data Residency & Privacy Protocol | Oakivo';
-      description = isFr
-        ? 'Protocole de confidentialité Oakivo : hébergement exclusif à Montréal, zéro entraînement externe, LPRPDE et Loi 25 du Québec.'
-        : 'Oakivo privacy protocol: exclusive AWS Montreal data residency, zero external AI training, AES-256 encryption, PIPEDA, and Law 25.';
+      description = fitDescription(
+        isFr
+          ? 'Protocole de confidentialité Oakivo : hébergement exclusif à Montréal, zéro entraînement externe, LPRPDE et Loi 25 du Québec.'
+          : 'Oakivo privacy protocol: exclusive AWS Montreal data residency, zero external AI training, AES-256 encryption, PIPEDA, and Law 25.'
+      );
+      keywords = 'Oakivo privacy protocol, AWS Montreal ca-central-1 residency, PIPEDA compliance, Quebec Law 25';
       h1 = isFr ? 'Confidentialité & Résidence Canadienne des Données' : 'Canadian Data Custody & Privacy Protocol';
-    } else if (normalizedPath === '/booking') {
+    } else if (canonicalPath === '/careers') {
       title = isFr
-        ? 'Audit Gratuit de Vos Flux (15 Minutes) | Oakivo'
-        : 'Book a 15-Minute Operating Audit | Oakivo Solutions';
-      description = isFr
-        ? 'Réservez un échange exécutif de 15 minutes au Canada atlantique pour chiffrer vos gains de devis, factures et sécurité des données.'
-        : 'Book a 15-minute operating audit with our Atlantic Canada engineers to quantify quoting speed, AP matching, and Montreal privacy readiness.';
-      h1 = isFr ? 'Réserver Votre Audit Exécutif de 15 Minutes' : 'Book Your 15-Minute Operating Audit';
+        ? 'Carrières IA & Sécurité Cloud | Oakivo Atlantique'
+        : 'AI & Security Engineering Careers | Oakivo Canada';
+      description = fitDescription(
+        isFr
+          ? "Rejoignez l'équipe d'ingénieurs IA, sécurité cloud et automatisation d'Oakivo au Canada atlantique (Dieppe, Moncton, Halifax)."
+          : "Join Oakivo's senior AI and security engineering team in Atlantic Canada building Law 25 private AI and workflow automation for SMEs."
+      );
+      keywords = 'AI engineer careers Moncton Halifax, cloud security engineering jobs New Brunswick, Oakivo careers';
+      h1 = isFr ? 'Carrières en Ingénierie IA & Sécurité Cloud' : 'AI & Security Engineering Careers — Atlantic Canada';
+    } else {
+      // Homepage ('/') default FAQPage + Atlantic Canada regional links
+      routeSchemaNode = {
+        '@type': 'FAQPage',
+        '@id': `${selfCanonical}#faq`,
+        mainEntity: isFr
+          ? [
+              {
+                '@type': 'Question',
+                name: 'Combien de temps faut-il pour déployer le premier flux IA ?',
+                acceptedAnswer: { '@type': 'Answer', text: 'Votre feuille de route chiffrée arrive sous 48 heures et le premier flux en production sous 14 jours.' }
+              },
+              {
+                '@type': 'Question',
+                name: 'Nos données commerciales quittent-elles le Canada ?',
+                acceptedAnswer: { '@type': 'Answer', text: 'Jamais. Tout traitement est chiffré et isolé sur AWS Montréal (ca-central-1) selon la LPRPDE et la Loi 25, sans entraînement externe.' }
+              }
+            ]
+          : [
+              {
+                '@type': 'Question',
+                name: 'How quickly does the first AI workflow go live?',
+                acceptedAnswer: { '@type': 'Answer', text: 'We deliver your fixed-fee roadmap within 48 hours and connect your first quoting or invoice workflow in 14 days.' }
+              },
+              {
+                '@type': 'Question',
+                name: 'Do company financials or client files ever leave Canada?',
+                acceptedAnswer: { '@type': 'Answer', text: 'Never. Processing stays encrypted inside AWS Canada (Montreal ca-central-1) under PIPEDA and Quebec Law 25 with zero external model training.' }
+              }
+            ]
+      };
+      routeDetailHtml = `
+        <section aria-label="${isFr ? 'Questions Fréquentes' : 'Executive FAQ'}">
+          <h2>${isFr ? 'Réponses Clés aux Dirigeants de l’Atlantique' : 'Direct Answers for Atlantic Canada Executives'}</h2>
+          <ul>
+            <li><strong>${isFr ? 'Déploiement en 14 jours' : '14-day live pilot'}</strong>: ${isFr ? 'Intégration directe dans QuickBooks, Jobber, Odoo et Microsoft 365.' : 'Connected directly inside QuickBooks, Jobber, Odoo & Microsoft 365 with 1-click staff approval.'}</li>
+            <li><strong>${isFr ? 'Résidence à Montréal (ca-central-1)' : 'Montreal Data Residency (ca-central-1)'}</strong>: ${isFr ? 'Conformité vérifiable LPRPDE, Loi 25 et SOC 2 Type II.' : 'Verifiable PIPEDA, Quebec Law 25 & SOC 2 Type II isolation with zero external training.'}</li>
+          </ul>
+          <p><a href="/locations/moncton">Moncton AI &amp; Security</a> · <a href="/locations/halifax">Halifax AI &amp; Security</a> · <a href="/locations/dieppe">Dieppe NB HQ</a> · <a href="/locations/saint-john">Saint John</a> · <a href="/locations/fredericton">Fredericton</a> · <a href="/locations/charlottetown">Charlottetown</a> · <a href="/locations/st-johns">St. John's</a></p>
+        </section>`;
     }
+
+    const breadcrumbItems = [
+      { '@type': 'ListItem', position: 1, name: isFr ? 'Accueil' : 'Home', item: `${canonicalBase}/${isFr ? '?lang=fr' : ''}` }
+    ];
+    if (canonicalPath !== '/') {
+      breadcrumbItems.push({
+        '@type': 'ListItem',
+        position: 2,
+        name: title.replace(/\s*\|\s*Oakivo.*$/i, ''),
+        item: selfCanonical
+      });
+    }
+
+    const graphNodes: Record<string, any>[] = [
+      {
+        '@type': 'ProfessionalService',
+        '@id': `${canonicalBase}/#organization`,
+        name: 'Oakivo Solutions Inc.',
+        url: canonicalBase,
+        logo: `${canonicalBase}/logo.png`,
+        description: "Atlantic Canada's technical AI & security engineering firm. We wire business AI inside existing tools and isolate company data inside Montreal under Law 25 & PIPEDA.",
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Dieppe',
+          addressRegion: 'NB',
+          addressCountry: 'CA'
+        },
+        areaServed: [
+          'New Brunswick',
+          'Nova Scotia',
+          'Prince Edward Island',
+          'Newfoundland and Labrador',
+          'Atlantic Canada'
+        ],
+        availableLanguage: ['English', 'French'],
+        sameAs: ['https://www.linkedin.com/company/oakivo']
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${canonicalBase}/#website`,
+        name: 'Oakivo Solutions',
+        url: canonicalBase,
+        publisher: { '@id': `${canonicalBase}/#organization` }
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${selfCanonical}#webpage`,
+        url: selfCanonical,
+        name: title,
+        description,
+        inLanguage: isFr ? 'fr-CA' : 'en-CA',
+        isPartOf: { '@id': `${canonicalBase}/#website` },
+        about: { '@id': `${canonicalBase}/#organization` },
+        breadcrumb: { '@id': `${selfCanonical}#breadcrumb` }
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${selfCanonical}#breadcrumb`,
+        itemListElement: breadcrumbItems
+      }
+    ];
+
+    if (routeSchemaNode) {
+      const cleanedNode = { ...routeSchemaNode };
+      delete cleanedNode['@context'];
+      graphNodes.push(cleanedNode);
+    }
+
+    const unifiedJsonLd = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': graphNodes
+    }).replace(/</g, '\\u003c');
 
     const safeTitle = escapeHtml(title);
     const safeDesc = escapeHtml(description);
+    const safeKeywords = escapeHtml(keywords);
     const safeImage = escapeHtml(image);
-    const safeCanonical = escapeHtml(canonicalUrl);
-    const safeOgUrl = escapeHtml(`${origin}${normalizedPath === '/' ? '/' : normalizedPath}`);
+    const safeCanonical = escapeHtml(selfCanonical);
+    const safeEnUrl = escapeHtml(enUrl);
+    const safeFrUrl = escapeHtml(frUrl);
 
-    const hreflangAlt = canonicalUrl.includes('?') ? `${canonicalUrl}&lang=fr` : `${canonicalUrl}?lang=fr`;
     const headTags = `
     <title>${safeTitle}</title>
     <meta name="title" content="${safeTitle}" />
     <meta name="description" content="${safeDesc}" />
+    <meta name="keywords" content="${safeKeywords}" />
     ${noindex ? '<meta name="robots" content="noindex, nofollow" />' : `<link rel="canonical" href="${safeCanonical}" />
-    <link rel="alternate" hreflang="en-CA" href="${safeCanonical}" />
-    <link rel="alternate" hreflang="fr-CA" href="${escapeHtml(hreflangAlt)}" />
-    <link rel="alternate" hreflang="x-default" href="${safeCanonical}" />`}
+    <link rel="alternate" hreflang="en-CA" href="${safeEnUrl}" />
+    <link rel="alternate" hreflang="fr-CA" href="${safeFrUrl}" />
+    <link rel="alternate" hreflang="x-default" href="${safeEnUrl}" />`}
     <meta property="og:type" content="${ogType}" />
     <meta property="og:site_name" content="Oakivo Solutions" />
+    <meta property="og:locale" content="${isFr ? 'fr_CA' : 'en_CA'}" />
+    <meta property="og:locale:alternate" content="${isFr ? 'en_CA' : 'fr_CA'}" />
     <meta property="og:url" content="${safeCanonical}" />
     <meta property="og:title" content="${safeTitle}" />
     <meta property="og:description" content="${safeDesc}" />
@@ -2586,11 +2845,12 @@ Sitemap: https://www.oakivo.com/sitemap.xml
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@oakivosolutions" />
     <meta name="twitter:creator" content="@oakivosolutions" />
-    <meta name="twitter:url" content="${safeOgUrl}" />
+    <meta name="twitter:url" content="${safeCanonical}" />
     <meta name="twitter:title" content="${safeTitle}" />
     <meta name="twitter:description" content="${safeDesc}" />
     <meta name="twitter:image" content="${safeImage}" />
-    <meta name="twitter:image:alt" content="${safeTitle}" />${extraSchemaScripts}`;
+    <meta name="twitter:image:alt" content="${safeTitle}" />
+    <script type="application/ld+json" data-oakivo-ssr-schema="true">${unifiedJsonLd}</script>`;
 
     let out = htmlTemplate;
     if (isFr) {
@@ -2599,13 +2859,15 @@ Sitemap: https://www.oakivo.com/sitemap.xml
     out = out.replace(/<title>[\s\S]*?<\/title>/gi, '');
     out = out.replace(/<meta[^>]*name=["']title["'][^>]*>/gi, '');
     out = out.replace(/<meta[^>]*name=["']description["'][^>]*>/gi, '');
+    out = out.replace(/<meta[^>]*name=["']keywords["'][^>]*>/gi, '');
     out = out.replace(/<link[^>]*rel=["']canonical["'][^>]*>/gi, '');
     out = out.replace(/<link[^>]*hreflang=["'][^"']+["'][^>]*>/gi, '');
     out = out.replace(/<meta[^>]*property=["']og:[^"']+["'][^>]*>/gi, '');
     out = out.replace(/<meta[^>]*name=["']twitter:[^"']+["'][^>]*>/gi, '');
+    out = out.replace(/<script[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi, '');
     out = out.replace('</head>', `${headTags}\n  </head>`);
 
-    // Pre-hydration semantic summary inside #root (cleanly replaced by React createRoot on client mount)
+    // Pre-hydration semantic shell inside #root (cleanly replaced by React createRoot on client mount)
     const featuredLinks = insightsData.slice(0, 6).map(
       (p) => `<li><a href="/insights/${escapeHtml(p.id)}${isFr ? '?lang=fr' : ''}">${escapeHtml((isFr && p.titleFr) ? p.titleFr : p.title)}</a></li>`
     ).join('\n          ');
@@ -2615,16 +2877,16 @@ Sitemap: https://www.oakivo.com/sitemap.xml
     ).join('\n          ');
 
     const semanticShell = `<div id="root">
-      <div style="max-width:960px;margin:0 auto;padding:48px 24px;color:#a8b0ad;font-family:sans-serif;">
+      <div style="max-width:1040px;margin:0 auto;padding:48px 24px;color:#0B192C;background:#F8F7F4;font-family:sans-serif;">
         <header>
           <nav aria-label="Primary Navigation">
-            <a href="/">Oakivo</a> | <a href="/solutions">${isFr ? 'Solutions IA' : 'Solutions'}</a> | <a href="/security">${isFr ? 'Sécurité' : 'Security'}</a> | <a href="/grader">${isFr ? 'ROI & Évaluateur' : 'ROI & Grader'}</a> | <a href="/atlantic-canada">${isFr ? 'Canada Atlantique' : 'Atlantic Canada'}</a> | <a href="/roadmap">${isFr ? 'Feuille de route 48 h' : '48-Hr Roadmap'}</a> | <a href="/insights">${isFr ? 'Guides' : 'Insights'}</a>
+            <a href="/${isFr ? '?lang=fr' : ''}">Oakivo</a> | <a href="/solutions${isFr ? '?lang=fr' : ''}">${isFr ? 'Solutions IA' : 'Solutions'}</a> | <a href="/security${isFr ? '?lang=fr' : ''}">${isFr ? 'Sécurité' : 'Security'}</a> | <a href="/grader${isFr ? '?lang=fr' : ''}">${isFr ? 'ROI & Évaluateur' : 'ROI & Grader'}</a> | <a href="/atlantic-canada${isFr ? '?lang=fr' : ''}">${isFr ? 'Canada Atlantique' : 'Atlantic Canada'}</a> | <a href="/roadmap${isFr ? '?lang=fr' : ''}">${isFr ? 'Feuille de route 48 h' : '48-Hr Roadmap'}</a> | <a href="/insights${isFr ? '?lang=fr' : ''}">${isFr ? 'Guides' : 'Insights'}</a>
           </nav>
         </header>
         <main>
           <h1>${escapeHtml(h1)}</h1>
           <p>${escapeHtml(summaryCopy)}</p>
-          ${articleDetailHtml}
+          ${routeDetailHtml}
           <section aria-label="Trending Engineering Briefings">
             <h2>${isFr ? 'Perspectives & Recherche Technique' : 'Engineering Insights & Research'}</h2>
             <ul>${featuredLinks}</ul>

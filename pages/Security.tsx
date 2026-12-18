@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Check, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import SEO from '../components/SEO';
+import ComplianceVerificationMatrix from '../components/ComplianceVerificationMatrix';
 import vaultImg from '../src/assets/images/sovereign_server_architecture_1797446831441.jpg';
 
 const SECURITY_LAYERS = [
@@ -104,14 +105,16 @@ const Security: React.FC = () => {
       <SEO
         title={
           isFr
-            ? 'Ingénierie Sécurité IA & Loi 25 | Oakivo Solutions'
-            : 'AI Data Security Engineering & Law 25 | Oakivo Solutions'
+            ? 'Résidence des Données, Loi 25 & LPRPDE IA | Oakivo'
+            : 'Canadian Data Residency, PIPEDA & Law 25 AI | Oakivo'
         }
         description={
           isFr
-            ? 'Nos ingénieurs sécurisent votre IA au Canada : zéro fuite vers les IA publiques, hébergement à Montréal, LPRPDE, Loi 25 et SOC 2 Type II.'
-            : 'Our security engineers build private, client-owned AI inside Montreal servers—ending public ChatGPT leaks across PIPEDA, Law 25, and SOC 2.'
+            ? 'Résidence des données à Montréal, Loi 25, LPRPDE et SOC 2 Type II. Vérifiez nos contrôles de sécurité IA et éliminez les fuites hors du Canada.'
+            : 'Canadian data residency, Law 25, PIPEDA & SOC 2 AI security firm. Verify Montreal cloud controls, end Shadow AI leaks, and keep client data in Canada.'
         }
+        keywords="Canadian data residency AI, Law 25 AI compliance, PIPEDA data protection Canada, AWS Montreal ca-central-1 AI, Shadow AI security Atlantic Canada, SOC 2 Type II"
+        canonical="/security"
         schema={serviceSchema}
       />
 
@@ -121,21 +124,21 @@ const Security: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 border-x border-[#CBD5E1]">
             <div className="lg:col-span-7 p-6 sm:p-10 lg:p-14 border-b lg:border-b-0 lg:border-r border-[#CBD5E1]">
               <div className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#64748B]">
-                {isFr ? 'ARCHITECTURE SÉCURITAIRE SUR MESURE' : 'CUSTOM AI SECURITY ENGINEERING'}
+                {isFr ? 'ARCHITECTURE SÉCURITAIRE SUR MESURE' : 'CANADIAN DATA RESIDENCY & AI GOVERNANCE'}
               </div>
               <h1 className="mt-4 text-[clamp(2.1rem,3.8vw,3.4rem)] font-bold tracking-[-0.03em] leading-[1.06]">
                 {isFr ? (
                   <>
-                    Votre propre IA privée au Canada.{' '}
+                    Résidence Canadienne, Loi 25 &amp; LPRPDE.{' '}
                     <span className="font-serif-editorial italic font-normal text-[#1D4ED8]">
-                      Zéro fuite commerciale. Audits réussis.
+                      Zéro fuite commerciale. Audits vérifiés.
                     </span>
                   </>
                 ) : (
                   <>
-                    Client-owned private AI in Canada.{' '}
+                    Canadian Data Residency, PIPEDA &amp; Law 25.{' '}
                     <span className="font-serif-editorial italic font-normal text-[#1D4ED8]">
-                      Zero margin leaks. Full buyer audit readiness.
+                      Zero margin leaks. Verified audit readiness.
                     </span>
                   </>
                 )}
@@ -227,6 +230,9 @@ const Security: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Interactive Canadian Data Residency & Law 25 / PIPEDA Compliance Verification Matrix */}
+      <ComplianceVerificationMatrix />
 
       {/* Five Security Outcomes */}
       <section className="border-b border-[#CBD5E1]">

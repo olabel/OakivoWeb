@@ -67,15 +67,16 @@ const Home: React.FC = () => {
       <SEO
         title={
           isFr
-            ? 'Oakivo | Firme d’Automatisation IA & Sécurité — Atlantique'
-            : 'Oakivo | Business AI Engineering Firm — Atlantic Canada'
+            ? 'Automatisation IA & Sécurité — Canada Atlantique | Oakivo'
+            : 'AI & Security Consulting Atlantic Canada | Oakivo'
         }
         description={
           isFr
-            ? 'Firme technique en IA et sécurité au Canada atlantique. Nous intégrons l’IA dans vos outils pour réduire vos coûts, délais et risques de fuite.'
-            : "Atlantic Canada's technical AI & security firm. We wire AI into your tools to cut cycle times, protect margins, and keep company data in Canada."
+            ? 'Firme d’ingénierie IA et sécurité au Canada atlantique. Nous intégrons l’IA à QuickBooks et M365 pour réduire les délais et protéger vos données.'
+            : 'Atlantic Canada AI & security engineering firm. We integrate AI into QuickBooks, Jobber & M365 to cut quoting time to 2 min and keep data in Canada.'
         }
-        keywords="business AI engineering firm Atlantic Canada, technical AI consulting Moncton Halifax, custom QuickBooks AI integration, Law 25 PIPEDA data security"
+        keywords="AI consulting Atlantic Canada, business AI Moncton Halifax, Canadian data residency AI, QuickBooks AI integration, Law 25 PIPEDA compliance"
+        canonical="/"
         schema={faqSchema}
       />
 
@@ -93,16 +94,16 @@ const Home: React.FC = () => {
                 <h1 className="text-[clamp(2.3rem,4.3vw,4rem)] font-bold tracking-[-0.035em] leading-[1.05] text-[#0B192C] max-w-3xl">
                   {isFr ? (
                     <>
-                      Soumissionnez en 2 min. Libérez 15 h par semaine.{' '}
+                      IA &amp; Sécurité au Canada Atlantique.{' '}
                       <span className="font-serif-editorial italic font-normal text-[#1D4ED8]">
-                        Améliorez vos marges nettes.
+                        Soumissionnez en 2 min. Libérez 15 h/sem.
                       </span>
                     </>
                   ) : (
                     <>
-                      Quote in 2 Minutes. Cut 15 Hours Weekly.{' '}
+                      AI &amp; Security for Atlantic Businesses.{' '}
                       <span className="font-serif-editorial italic font-normal text-[#1D4ED8]">
-                        Improve Your Bottom Line.
+                        Quote in 2 Min. Save 15 Hrs Weekly.
                       </span>
                     </>
                   )}
